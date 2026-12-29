@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://mecwinindia.com/sitemap.xml
 Sitemap: https://mecwinindia.com/sitemap-oem.xml

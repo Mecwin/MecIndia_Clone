@@ -248,52 +248,6 @@
       /* ===== END NEW SPECIFICATIONS BOX STYLING ===== */
     </style>
 
-    <!-- Structured Data: Organization -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Mecwin",
-        "url": "https://mecwinindia.com/",
-        "logo": "https://mecwinindia.com/images/logoC.png",
-        "sameAs": [
-          "https://www.facebook.com/mecwintechindia",
-          "https://www.youtube.com/@mecwinsolarpumpsbangalore2498/videos",
-          "https://www.instagram.com/mecwin_solar_pumps__",
-          "https://www.youtube.com/@MecwinEVMotors",
-          "https://www.instagram.com/mecwinevmotors/"
-        ]
-      }
-    </script>
-
-    <!-- Structured Data: Breadcrumb -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Homepage",
-          "item": "https://mecwinindia.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Wiring Harness",
-          "item": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Aerospace and Defense Wiring Harnesses",
-          "item": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html"
-        }
-      ]
-    }
-    </script>
-
     <!-- ===== NAVBAR NO-OVERLAP LAYOUT FIX ===== -->
     <style>
       @media (min-width: 1200px) {
@@ -359,7 +313,100 @@
 
     <script data-goatcounter="https://mecwinindia.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <link rel="stylesheet" href="/build/css/mecwin-oem.css" />
-      </head>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mecwinindia.com/#organization",
+      "name": "Mecwin Technologies India Pvt. Ltd.",
+      "url": "https://mecwinindia.com/",
+      "logo": "https://mecwinindia.com/images/logoC.png"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mecwinindia.com/#website",
+      "url": "https://mecwinindia.com/",
+      "name": "Mecwin",
+      "publisher": {
+        "@id": "https://mecwinindia.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mecwinindia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Custom Wiring Harnesses",
+          "item": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aerospace and Defense Wiring Harnesses",
+          "item": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html#product",
+      "name": "Aerospace and Defense Wiring Harnesses",
+      "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html",
+      "description": "Review build-to-print harness capabilities for aerospace, including component traceability, pin mapping, continuity testing and inspection records.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Mecwin"
+      },
+      "manufacturer": {
+        "@id": "https://mecwinindia.com/#organization"
+      },
+      "category": "Wiring harnesses and fiber optics",
+      "image": [
+        "https://mecwinindia.com/images/Aerospace%20Wiring%20Harness%20with%20Fighter%20Jet.png"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html#page",
+      "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html",
+      "name": "Aerospace Wiring Harness Assemblies | Mecwin",
+      "description": "Review build-to-print harness capabilities for aerospace, including component traceability, pin mapping, continuity testing and inspection records.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://mecwinindia.com/#website"
+      },
+      "publisher": {
+        "@id": "https://mecwinindia.com/#organization"
+      },
+      "image": "https://mecwinindia.com/images/Aerospace%20Wiring%20Harness%20with%20Fighter%20Jet.png",
+      "citation": [
+        {
+          "@type": "DigitalDocument",
+          "url": "https://mecwinindia.com/Documents/mecwin%20wiring%20harness%20Catalogue.pdf",
+          "encodingFormat": "application/pdf"
+        }
+      ],
+      "breadcrumb": {
+        "@id": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/aerospace.html#product"
+      }
+    }
+  ]
+}
+</script>
+  </head>
 
   <body>
     <noscript>
@@ -1002,6 +1049,7 @@
 
           <div>
             <ul class="uk-list">
+              <li><a href="/products.html">Product directory</a></li>
               <li><a href="../../../About/Mecwin/Privacy/index.html">Privacy Policy</a></li>
               <li><a href="../../../About/Mecwin/Warranty.html">Warranty Terms and Conditions</a></li>
               <li style="font-size:11px; color:#000"><strong>Sales Ph:</strong> +91 6364592495 (9:00 am To 6:00 pm)</li>
