@@ -10,6 +10,8 @@ menu.addEventListener('click', () => {
   else {
     nav.classList.add('open');
     menu.setAttribute('aria-expanded', 'true');
+    nav.scrollTop = 0;
+    nav.querySelector('summary').focus({preventScroll:true});
   }
 });
 nav.addEventListener('click', event => {
@@ -36,6 +38,114 @@ document.addEventListener('keydown', event => {
   }
 });
 
+// Keep navigation usable through regular links, including when a search request fails.
+const finder = document.querySelector('#finder');
+const trigger = document.querySelector('.masthead .find');
+if (finder && typeof finder.showModal === 'function') {
+  const input = finder.querySelector('input');
+  const results = finder.querySelector('.matches');
+  const message = finder.querySelector('.match-count');
+  const normalize = value => value.toLowerCase().replace(/&/g, ' and ')
+    .replace(/defense/g, 'defence').replace(/catalogues?/g,'catalog')
+    .replace(/[^a-z0-9]/g, '');
+  let data;
+  const popular = ['/products.html','/industries/aerospace-space-defence/',
+    '/technologies/bldc/','/services/','/digital/','/resources/','/contact/company-contacts.html'];
+  function update() {
+    if (!data) return;
+    const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const scored = [];
+    for (const item of data) {
+      if (!terms.length) {
+        const rank = popular.indexOf(item.path);
+        if (rank !== -1) scored.push([100-rank,item]);
+        continue;
+      }
+      let score = 0;
+      for (const term of terms) {
+        const word = term.length > 4 ? term.replace(/s$/, '') : term;
+        if (item.name.includes(word)) score += item.name.startsWith(word) ? 20 : 10;
+        else if (item.extra.includes(word)) score++;
+        else { score = 0; break; }
+      }
+      // Prefer a product page to an immediate download for a general search.
+      if (score && item.kind === 'PDF') score *= 0.45;
+      if (score && item.kind === 'Product') score += 1;
+      if (score) scored.push([score,item]);
+    }
+    scored.sort((a,b) => b[0]-a[0]);
+    results.replaceChildren();
+    results.scrollTop = 0;
+    message.textContent = !terms.length ? 'Popular destinations' : !scored.length ?
+      'No matches. Try a model number or a shorter search.' :
+      scored.length + (scored.length === 1 ? ' result' : ' results');
+    const rows = document.createDocumentFragment();
+    for (const [,item] of scored) {
+      const link = document.createElement('a');
+      link.href = item.path;
+      if (item.kind === 'PDF') link.download = '';
+      const kind = document.createElement('small');
+      kind.textContent = item.kind === 'PDF' ? 'Download PDF' : item.kind;
+      link.append(document.createTextNode(item.title),kind);
+      rows.append(link);
+    }
+    results.append(rows);
+  }
+  trigger.addEventListener('click',async event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    closeMenu();
+    finder.showModal();
+    input.focus();
+    input.select();
+    if (data) return;
+    message.textContent = 'Loading products and documents…';
+    try {
+      const response = await fetch('/assets/search.json?v=3');
+      if (!response.ok) throw Error();
+      const list = await response.json();
+      data = list.map(item => ({
+        ...item, name:normalize(item.title), extra:normalize(item.kind+' '+item.text+' '+decodeURIComponent(item.path))
+      }));
+      update();
+    } catch {
+      message.textContent = 'Search is unavailable. Browse the product directory or PDF catalogues below.';
+    }
+  });
+  input.addEventListener('input', update);
+  finder.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      finder.close();
+    } else if (event.key === 'ArrowDown' && event.target === input) {
+      event.preventDefault();
+      results.firstElementChild?.focus();
+    } else if (results.contains(event.target)) {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        event.target.nextElementSibling?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        (event.target.previousElementSibling || input).focus();
+      }
+    }
+  });
+  finder.querySelector('form').addEventListener('submit',event => {
+    event.preventDefault();
+    results.querySelector('a')?.focus();
+  });
+  finder.querySelector('.dismiss').addEventListener('click', () => finder.close());
+  finder.addEventListener('click',event => {
+    if (event.target === finder) {
+      const rect = finder.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) finder.close();
+    }
+    if (event.target.closest('a:not([download])')) finder.close();
+  });
+  finder.addEventListener('close', () => trigger.focus({preventScroll:true}));
+}
+
 const quote = document.querySelector('#quote');
 if (quote) initForm(quote);
 function initForm(form) {
@@ -44,20 +154,29 @@ function initForm(form) {
   const topic = form.elements.topic;
   const selected = new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some(opt => opt.value === selected)) topic.value = selected;
+  const product = new URLSearchParams(location.search).get('product');
+  if (product && !form.elements.application.value) {
+    form.elements.application.value = product.slice(0,120).replace(/[\r\n]/g,' ') + ' — ';
+  }
+  form.addEventListener('invalid', event => {
+    const panel = event.target.closest('details');
+    if (panel) panel.open = true;
+  },true);
   let online = false;
   submit.disabled = false;
   // A static host has no inbox. Only offer uploads after a positive API handshake.
-  fetch('/api/rfq/status', {cache:'no-store'}).then(res => res.ok ? res.json() : null)
+  if (form.dataset.online === 'true' || ['localhost','127.0.0.1'].includes(location.hostname)) fetch('/api/rfq/status', {cache:'no-store'}).then(res => res.ok ? res.json() : null)
     .then(result => {
       if (result?.accepting !== true || result?.service !== 'mecwin-rfq') return;
       online = true;
+      document.querySelector('.delivery-note').textContent = 'Your enquiry goes to the Mecwin marketing team. Save the reference after submitting.';
       submit.textContent = 'Submit RFQ';
       status.textContent = 'Your request will be recorded for the Mecwin marketing team.';
       form.querySelector('#upload').hidden = false;
       form.elements.drawing.disabled = false;
     }).catch(() => {});
   function plain() {
-    return [...form.elements].filter(el => el.name && !['website','drawing'].includes(el.name))
+    return [...form.elements].filter(el => el.name && el.value && !['website','drawing'].includes(el.name))
       .map(el => el.labels[0].firstChild.textContent.replace(/\s*\*$/, '') + ': ' +
         (el === topic ? topic.selectedOptions[0].text : el.value)).join('\n');
   }
@@ -133,16 +252,25 @@ function loadTags() {
 
 const bannerIndex = document.querySelector('.banner-index');
 if (bannerIndex) {
-  const choices = [...bannerIndex.querySelectorAll('button')];
+  const choices = [...bannerIndex.querySelectorAll('[aria-controls]')];
+  let active = 0;
   bannerIndex.hidden = false;
-  choices.forEach(button => {
-    button.addEventListener('click', () => {
-      choices.forEach(choice => {
-        const selected = button === choice;
-        choice.setAttribute('aria-pressed', String(selected));
-        document.getElementById(choice.getAttribute('aria-controls')).hidden = !selected;
-      });
+  const show = index => {
+    active = (index + choices.length) % choices.length;
+    choices.forEach((choice,i) => {
+      choice.setAttribute('aria-pressed', String(i === active));
+      document.getElementById(choice.getAttribute('aria-controls')).hidden = i !== active;
     });
+  };
+  choices.forEach((button,i) => button.addEventListener('click', () => show(i)));
+  bannerIndex.querySelector('.previous').addEventListener('click', () => show(active-1));
+  bannerIndex.querySelector('.next').addEventListener('click', () => show(active+1));
+  bannerIndex.addEventListener('keydown',event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      show(active + (event.key === 'ArrowRight' ? 1 : -1));
+      choices[active].focus();
+    }
   });
 }
 
@@ -182,3 +310,11 @@ if (pdfSearch) {
   window.addEventListener('hashchange', clearDocumentFilter);
   filterDocuments();
 }
+
+// Expose the current catalogue filter to keyboard and screen reader users.
+const filters = [...document.querySelectorAll('#range-products button[id^="filter-"]')];
+function selectFilter(selected) {
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+}
+selectFilter(document.getElementById('filter-all'));
+filters.forEach(button => button.addEventListener('click', () => selectFilter(button)));

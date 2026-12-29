@@ -104,3 +104,16 @@ for source,anchor in fragments:
     assert anchor in ids[source],(source,anchor)
 assert public==seen,(public-seen,seen-public)
 print(f'{len(seen)} pages reachable. Sitemaps, static links, metadata and document paths passed.')
+
+index=json.loads(Path('assets/search.json').read_text())
+assert len(index)==len({i['path'] for i in index})
+for item in index:
+    dest=target(item['path'])
+    assert item['title'] and item['kind'] and item['path'].startswith('/'),item
+    assert dest in (listed if item['kind']=='PDF' else public),item
+indexed={target(i['path']) for i in index}
+assert public <= indexed,public-indexed
+primary={Path(row.split('|')[1]) for row in Path('_engineering/downloads.txt').read_text().splitlines()
+         if row and not row.startswith('[')}
+assert primary <= indexed,primary-indexed
+print(f'{len(index)} search destinations verified.')

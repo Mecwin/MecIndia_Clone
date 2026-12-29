@@ -273,13 +273,16 @@
 
 
     <!-- shared navigation -->
-<link rel="stylesheet" href="/assets/shell.css?v=classic2">
-<script src="/assets/site.js?v=classic2" type="module"></script>
+<link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shell.css?v=3">
+<link rel="stylesheet" href="/assets/technical.css?v=3">
+<script src="/assets/site.js?v=3" type="module"></script>
 <div class="mw-shell mw-top" id="top"><a class="skip" href="#main-content">Skip to content</a>
 <header class="masthead">
-  <div class="utility"><div><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div></div>
+  <div class="utility"><div><a class="sales-line" href="tel:+916364592495">Sales &nbsp; +91 63645 92495</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a></div></div>
   <div class="mast-row">
     <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav aria-label="Main navigation" id="nav">
       <details><summary>Products &amp; Solutions</summary>
         <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a><a href="/ProductCatagory/AerospaceDefence/index.html">Aerospace &amp; defence</a><a href="/ProductCatagory/IndustrialAutomation/index.html">Industrial motors</a><a href="/ProductCatagory/MaterialHandling/index.html">Material handling &amp; off-highway</a><a href="/ProductCatagory/WiringHarness/index.html">Wiring harnesses</a><a href="/ProductCatagory/Agriculture/index.html">Agriculture &amp; solar pumps</a><a href="/ProductCatagory/IoT/index.html">IoT &amp; SCADA</a><a href="/ProductCatagory/AIML/index.html">AI &amp; machine learning</a><a href="/ProductCatagory/Medical/index.html">Medical applications</a><a href="/ProductCatagory/HomeAppliances/index.html">Home appliances</a></div>
@@ -295,17 +298,23 @@
       </details>
       <a href="/About/Mecwin/facilities-and-testing.html">Facilities &amp; Testing</a>
       <a href="/About/Mecwin/CertificationsAwards.html">Certifications &amp; Awards</a>
-      <form class="store" action="https://www.mecwinstore.com/search-products" method="get" role="search" target="_blank" rel="noopener">
-        <input type="search" name="q" aria-label="Search Mecwin store" placeholder="Search products" required>
-        <button aria-label="Search store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-      </form>
-      <a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a><div class="mobile-links"><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div>
+      <div class="mobile-links"><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a><a href="tel:+916364592495">Sales +91 63645 92495</a></div>
     </nav>
+    <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></a>
     <a class="mobile-pdf" href="/resources/#catalogues">PDFs</a>
-    <a class="rfq" href="/rfq/">Submit RFQ</a>
-    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    <a class="rfq" href="/rfq/?topic=wiring-harnesses&amp;product=Automotive%20Wiring%20Harnesses">Submit RFQ</a>
   </div>
-</header></div>
+  <noscript><div class="fallback-links"><a href="/products.html">Products</a><a href="/services/">Engineering Services</a><a href="/digital/">Digital Solutions</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div></noscript>
+</header><dialog class="finder" id="finder" aria-labelledby="search-title">
+  <div class="finder-heading"><h2 id="search-title">Search Mecwin</h2>
+  <button class="dismiss" aria-label="Close search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <form role="search" action="/products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <input autofocus type="search" placeholder="Product, service or model" aria-label="Search products, services and PDFs" maxlength="100" autocomplete="off">
+  </form>
+  <p role="status" class="match-count"></p>
+  <div class="matches"></div>
+  <div class="finder-links"><a href="/products.html">Product directory</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a></div>
+</dialog></div>
 <main id="main-content">
       <section class="uk-section uk-padding-small" aria-label="Breadcrumb">
         <div class="uk-container">

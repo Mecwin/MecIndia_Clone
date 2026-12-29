@@ -6,6 +6,7 @@
 
 - [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. International OEMs and Indian public sector undertakings can request an engineering review.
 - [PDF catalogues, data sheets and manuals](https://mecwinindia.com/resources/#catalogues)
+- [Website and PDF directory in JSON](https://mecwinindia.com/assets/search.json)
 - [Capabilities in JSON](https://mecwinindia.com/capabilities.json)
 - [Product specification tables and documents](https://mecwinindia.com/products.json)
 - [Technical catalogue](https://mecwinindia.com/products.html)

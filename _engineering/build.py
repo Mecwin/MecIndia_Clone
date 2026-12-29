@@ -5,7 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from html import escape as esc
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 SRC = Path(__file__).resolve().parent
 os.chdir(SRC.parent)
@@ -76,11 +76,23 @@ def range_links():
 downloads_link='<a href="/resources/#catalogues">PDF catalogues</a>'
 contact_links='<a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a>'
 shop='''<a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a>'''
+search_icon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>'
+search_panel=f'''<dialog class="finder" id="finder" aria-labelledby="search-title">
+  <div class="finder-heading"><h2 id="search-title">Search Mecwin</h2>
+  <button class="dismiss" aria-label="Close search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <form role="search" action="/products.html">{search_icon}
+    <input autofocus type="search" placeholder="Product, service or model" aria-label="Search products, services and PDFs" maxlength="100" autocomplete="off">
+  </form>
+  <p role="status" class="match-count"></p>
+  <div class="matches"></div>
+  <div class="finder-links"><a href="/products.html">Product directory</a>{downloads_link}<a href="/contact/company-contacts.html">Contact us</a></div>
+</dialog>'''
 header=f'''<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="utility"><div>{downloads_link}{contact_links}</div></div>
+  <div class="utility"><div><a class="sales-line" href="tel:+916364592495">Sales &nbsp; +91 63645 92495</a>{downloads_link}{contact_links}{shop}</div></div>
   <div class="mast-row">
     <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav aria-label="Main navigation" id="nav">
       <details><summary>Products &amp; Solutions</summary>
         <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a>{range_links()}</div>
@@ -96,17 +108,14 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
       </details>
       <a href="/About/Mecwin/facilities-and-testing.html">Facilities &amp; Testing</a>
       <a href="/About/Mecwin/CertificationsAwards.html">Certifications &amp; Awards</a>
-      <form class="store" action="https://www.mecwinstore.com/search-products" method="get" role="search" target="_blank" rel="noopener">
-        <input type="search" name="q" aria-label="Search Mecwin store" placeholder="Search products" required>
-        <button aria-label="Search store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-      </form>
-      {shop}<div class="mobile-links">{contact_links}</div>
+      <div class="mobile-links">{downloads_link}{contact_links}{shop}<a href="tel:+916364592495">Sales +91 63645 92495</a></div>
     </nav>
+    <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog">{search_icon}<span>Search</span></a>
     <a class="mobile-pdf" href="/resources/#catalogues">PDFs</a>
     <a class="rfq" href="/rfq/">Submit RFQ</a>
-    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
   </div>
-</header>'''
+  <noscript><div class="fallback-links"><a href="/products.html">Products</a>{link('services')}{link('digital')}{contact_links}</div></noscript>
+</header>{search_panel}'''
 footer=f'''<footer class="directory"><div class="wrap">
 <div class="columns">
 <div><strong>Corporate Office</strong><p>2/106, 3rd Floor, Kassia Udyog Bhawan, 17th Cross, Service Road, Vijayanagar, Magadi, Bengaluru 560040, India</p><a href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -118,7 +127,7 @@ footer=f'''<footer class="directory"><div class="wrap">
 <div class="legal">© {NAME} <span>{link('privacy','Privacy')} · <a href="/About/Mecwin/Privacy/index.html">App privacy</a> · <a href="/privacy/#preferences">Cookie settings</a> · <a href="https://www.linkedin.com/company/102040230/">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=61574735027705">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
 cutouts = 'steering automated actuator motors control harness drone pmsm flame cut motor solar pmdc bldc'.split()
 def picture(img,alt='',eager=False):
-    return f'<img class="{"studio" if img in cutouts else "photo"}" src="/assets/{img}.webp" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}">'
+    return f'<img class="{"studio" if img in cutouts else "photo"}" src="/assets/{img}.webp" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" fetchpriority="{"high" if eager else "auto"}">'
 def tiles(keys,images=False):
     items=''
     for k in keys:
@@ -150,12 +159,14 @@ def home():
         ('robotics','Industrial Software Development','Embedded software, IoT, SCADA and AI for connected equipment','Digital solutions',paths['digital'])]
     panels=''
     controls=''
+    subjects=['Overview','Aerospace','Material handling','Solar pumps','Wiring harnesses','Industrial IoT','Engineering','Software']
     for n,(img,title,subtitle,label,url) in enumerate(banners,1):
         tag='h1' if n==1 else 'h2'
+        action=btn('/resources/#catalogues','PDF catalogues','outline') if n==1 else ''
         panels+=f'''<div class="banner" id="banner-{n}" {'hidden' if n!=1 else ''}>
-        {picture(img,eager=n==1)}<div class="wrap"><{tag}>{esc(title)}</{tag}><p>{esc(subtitle)}</p>
-        {btn(url,label)}</div></div>'''
-        controls+=f'<button type="button" aria-controls="banner-{n}" aria-label="{esc(title)}" aria-pressed="{str(n==1).lower()}">{n}</button>'
+        {picture(img,eager=n==1)}<div class="wrap"><div class="eyebrow">Mecwin Technologies India</div><{tag}>{esc(title)}</{tag}><p>{esc(subtitle)}</p>
+        <div class="actions">{btn(url,label)}{action}</div></div></div>'''
+        controls+=f'<button type="button" aria-controls="banner-{n}" aria-label="{esc(title)}" aria-pressed="{str(n==1).lower()}"> <span>{n:02}</span> {subjects[n-1]}</button>'
     def links(keys):
         targets = {**paths, **original, **{k:spec[k] for k in groups['technologies'] if k in spec}}
         return '<div class="quick-links">'+''.join(f'<a href="{targets[k]}">{esc(label)}</a>' for k,label in keys)+'</div>'
@@ -163,14 +174,15 @@ def home():
              ('material-handling','handling','Material Handling & Off-Highway'),('wiring-harnesses','cables','Wiring Harnesses'),
              ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas'),
              ('agriculture','agriculture','Agriculture & Solar Pumps'),('iot','digital','IoT & SCADA'),('ai-development','robotics','AI & Machine Learning')]
-    grid=''.join(f'<a href="{original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}</span></a>' for k,img,label in markets)
+    grid=''.join(f'<a href="{original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}{ARROW}</span></a>' for k,img,label in markets)
     return f'''<section class="banners" aria-label="Mecwin capabilities">{panels}
-    <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>{controls}</div></section>
-    <section class="wrap guide"><div class="row"><h2>Electric motors and wiring harnesses for OEMs</h2>{btn('/resources/#catalogues','Download PDF catalogues')}</div>
-    <p>Mecwin Technologies India Pvt. Ltd. designs and manufactures electromechanical systems in Bengaluru, India. Browse the <a href="/products.html">product directory</a> or select a motor technology below.</p>
+    <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>
+    <button class="previous" aria-label="Previous banner">{ARROW}</button>{controls}<button class="next" aria-label="Next banner">{ARROW}</button></div></section>
+    <section class="wrap guide"><div class="row"><h2>Electric motors and wiring harnesses for OEMs</h2><a href="/products.html">Product directory {ARROW}</a></div>
+    <p>Mecwin Technologies India Pvt. Ltd. designs and manufactures electromechanical systems in Bengaluru, India. Select a product to compare models and specifications.</p>
     {links([('bldc','BLDC motors'),('pmsm','PMSM motors'),('pmdc','PMDC motors'),('ac-induction','AC induction motors'),('axial-flux','Axial flux motors'),('wiring-harnesses','Wiring harnesses')])}
-    <h3>Explore by industry</h3>
-    {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</section>
+    <details class="industry-links"><summary>Browse by industry</summary>
+    {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</details></section>
     <section class="wrap markets"><div class="row"><h2>Our Markets</h2>{link('industries','All industries')}</div><div class="market-grid">{grid}</div></section>
     <section class="group"><div><h2>Mecwin Group</h2><p>Our teams bring motor design, electronics, software and manufacturing together, from the first prototype to serial production. We engineer and manufacture solar water pumps, controllers and drives for renewable energy and industrial applications.</p>
     <div class="actions">{btn('/company/about/','About Mecwin')}{btn('/About/index.html','Our vision','outline')}{btn('/WorkWithUs/professional-opportunities.html','Work with us','outline')}</div></div>
@@ -352,22 +364,44 @@ def hub(g):
     {library() if g=='resources' else ''}{'<div class="quick-links"><a href="/products.html">Product directory</a>'+downloads_link+range_links()+'</div>' if g in ('products','industries') else ''}
     {tiles(groups[g],g!='equipment')}</section>{cta(g)}'''
 def rfq():
-    options=''.join(f'<option value="{k}">{esc(v["title"])}</option>' for k,v in pages.items())
-    fields=[('name','Customer name','text'),('company','Company name','text'),('country','Country','text'),('email','Official email','email'),('phone','Contact number','tel'),('industry','Industry','text'),('prototype','Prototype quantity','number'),('annual','Estimated annual volume','number'),('delivery','Target delivery date','date')]
-    controls=''.join(f'<label>{title}{" *" if i<4 else ""}<input type="{typ}" name="{key}" maxlength="140" min="0" {"required" if i<4 else ""}></label>' for i,(key,title,typ) in enumerate(fields))
-    return f'''<div class="wrap section"><div class="label">Engineering enquiries</div><h1>Request a quotation</h1>
-    <p class="intro">Share your requirements with <a href="mailto:{EMAIL}">{EMAIL}</a>. Fields marked * are required.</p>
-    <form id="quote" method="post" enctype="multipart/form-data" action="/api/rfq">
-    <label>Product or service *<select name="topic" required><option value="">Select a requirement</option>{options}<option value="other">Other project</option></select></label>
-    {controls}<label class="wide">Application details *<textarea name="application" maxlength="1500" required></textarea></label>
+    options='<optgroup label="General enquiries">'+''.join(
+        f'<option value="{key}">{esc(label)}</option>' for key,label in sections.items())+'</optgroup>'
+    online=' data-online="true"' if os.getenv('MECWIN_RFQ_ONLINE')=='1' else ''
+    for group,keys in groups.items():
+        options+=f'<optgroup label="{esc(sections[group])}">'+''.join(
+            f'<option value="{k}">{esc(names[k])}</option>' for k in keys)+'</optgroup>'
+    return f'''<div class="wrap quote-layout section">
+    <div class="quote-intro"><div class="label">Engineering enquiries</div><h1>Request a quotation</h1>
+    <p>Tell us what you need and where it will be used. Include the model number if you have one.</p>
+    <p class="delivery-note">Review the draft in your email app, attach any non-confidential specifications and send it to Mecwin.</p>
+    <div class="quote-contact"><strong>Contact sales directly</strong>
+    <a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+916364592495">+91 63645 92495</a>
+    <a href="/contact/company-contacts.html">Regional contacts</a></div></div>
+    <form id="quote"{online} method="post" enctype="multipart/form-data" action="/api/rfq">
+    <div class="wide"><h2>Project details</h2><p>Fields marked * are required.</p></div>
+    <label class="wide">Product or service *<select name="topic" required><option value="">Select a product or service</option>{options}<option value="other">Other project</option></select></label>
+    <label class="wide">Application details *<textarea name="application" placeholder="Describe the equipment, operating conditions or project requirements." maxlength="1500" required></textarea></label>
+    <details class="wide more-fields"><summary>Specifications, quantities and delivery (optional)</summary>
+    <div class="extra-fields">
     <label class="wide">Technical requirements<textarea name="requirements" maxlength="1500"></textarea></label>
+    <label>Industry<input name="industry" maxlength="140"></label>
+    <label>Target delivery date<input type="date" name="delivery"></label>
+    <label>Prototype quantity<input type="number" min="0" name="prototype"></label>
+    <label>Annual volume<input type="number" min="0" name="annual"></label>
+    </div></details>
+    <h2 class="wide">Your contact details</h2>
+    <label>Full name *<input name="name" autocomplete="name" maxlength="140" required></label>
+    <label>Work email *<input name="email" type="email" autocomplete="email" maxlength="140" required></label>
+    <label>Company *<input name="company" autocomplete="organization" maxlength="140" required></label>
+    <label>Country *<input name="country" autocomplete="country-name" maxlength="140" required></label>
+    <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="140"></label>
     <label>NDA required?<select name="nda"><option>No</option><option>Yes</option></select></label>
-    <label id="upload" hidden>Non-confidential drawing or specification (PDF, up to 5 MB)<input name="drawing" type="file" accept=".pdf,application/pdf" disabled></label>
+    <label class="wide" id="upload" hidden>Non-confidential drawing or specification (PDF, up to 5 MB)<input name="drawing" type="file" accept=".pdf,application/pdf" disabled></label>
     <input hidden name="website" tabindex="-1" autocomplete="off">
-    <p class="wide">Do not include restricted or confidential information. Ask for an agreed transfer channel for sensitive files. {link('privacy','How we use your information')}</p>
-    <p class="wide" id="status" role="status">Email mode opens a draft for you to review and send. Attach non-confidential specifications in your email app.</p>
-    <button class="btn" type="submit" disabled>Prepare email</button><button type="button" id="copy">Copy enquiry</button>
-    </form><noscript>Send your request directly to {EMAIL}.</noscript>{contact()}</div>'''
+    <p class="wide">For sensitive files, ask us to arrange a secure transfer first. {link('privacy','Privacy policy')}</p>
+    <div class="wide quote-actions"><button class="btn" type="submit" disabled>Prepare email</button><button type="button" id="copy">Copy enquiry</button></div>
+    <p class="wide" id="status" role="status">Send the draft from your email app, or copy the enquiry into webmail.</p>
+    </form><noscript>Send your request directly to <a href="mailto:{EMAIL}">{EMAIL}</a>.</noscript></div>'''
 listing=[]
 def render(k,title,description,body,img='factory'):
     path=paths[k]
@@ -402,14 +436,15 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{photo}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/shell.css?v=classic2">
-<link rel="stylesheet" href="/assets/site.css?v=classic2">
+<link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shell.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=classic2"></script>
+<script defer src="/assets/site.js?v=3"></script>
 </head>
 <body>
-{header}
+{header.replace('class="rfq" href="/rfq/"', 'class="rfq" href="/rfq/?topic='+k+'"') if group else header}
 <main id="main">{body}</main>
 {footer}
 </body></html>
@@ -431,6 +466,41 @@ render('privacy','Website privacy','Information about handling project enquiries
 <div class="actions"><button type="button" class="btn" id="allow">Allow tags</button><button class="btn" type="button" id="deny">Keep off</button></div>
 <p class="intro">You can change your choice here. Turning tags off prevents future loads. Clear previously set cookies in your browser.</p></div></section>''')
 Path('capabilities.json').write_text(json.dumps(dict(organization=org,pages=listing),ensure_ascii=False,indent=2)+'\n')
+# Search data is requested only after a visitor opens search. Every destination
+# also has a static link in the site navigation, directory or download library.
+def make_index():
+    rows={}
+    def entry(url,title,kind,summary=''):
+        rows[url.removeprefix(BASE)] = [title,kind,summary]
+    for item in listing:
+        entry(item['url'],item['title'],sections.get(item['section'],'Mecwin'),item['description'])
+    for product in catalog:
+        source=Path(unquote(product['url'].removeprefix(BASE+'/')))
+        # Include the model identifiers from the specification sections.
+        models=re.findall(r'<h[23] id="([^"]*\d[^"]*)"',source.read_text())
+        entry(product['url'],product['name'],'Product',' '.join([product.get('summary',''),*models]))
+    other={
+        'About/Mecwin/Privacy/Nethra2G.html':'Nethra 2G privacy policy',
+        'About/Mecwin/Privacy/Nethra4G.html':'Nethra 4G privacy policy',
+        'About/Mecwin/Privacy/workroute.html':'WorkRoute privacy policy',
+        'About/Mecwin/Privacy/index.html':'Mecwin privacy policy',
+        'products.html':'Product directory', 'About/index.html':'Mecwin Group',
+        'About/Mecwin/CertificationsAwards.html':'Certifications and awards',
+        'About/Mecwin/CsrActivities.html':'Corporate social responsibility',
+        'About/Mecwin/Warranty.html':'Warranty terms',
+        'About/Mecwin/facilities-and-testing.html':'Facilities and testing',
+        'WorkWithUs/professional-opportunities.html':'Careers and vacancies',
+        'contact/company-contacts.html':'Contact sales and service offices',
+    }
+    for name,title in other.items():
+        entry('/'+name,title,'Mecwin')
+    for _,(category,documents) in downloads.items():
+        for label,files in documents:
+            entry('/'+quote(files[0]),label,'PDF',category+' '+Path(files[0]).stem)
+    Path('assets/search.json').write_text(json.dumps([dict(path=url,title=t,kind=k,text=s)
+        for url,(t,k,s) in rows.items()],ensure_ascii=False,separators=(',',':'))+'\n')
+make_index()
+
 ns='http://www.sitemaps.org/schemas/sitemap/0.9'
 ET.register_namespace('',ns)
 tree=ET.parse(SRC/'legacy.xml')
@@ -443,6 +513,7 @@ tree.write('sitemap.xml',encoding='utf-8',xml_declaration=True)
 lines=['# '+NAME,'','> '+listing[0]['description'],'','## Enquiries and technical data','',
        f'- [Contact Mecwin marketing]({BASE}/rfq/): {EMAIL}. International OEMs and Indian public sector undertakings can request an engineering review.',
        f'- [PDF catalogues, data sheets and manuals]({BASE}/resources/#catalogues)',
+       f'- [Website and PDF directory in JSON]({BASE}/assets/search.json)',
        f'- [Capabilities in JSON]({BASE}/capabilities.json)',f'- [Product specification tables and documents]({BASE}/products.json)',f'- [Technical catalogue]({BASE}/products.html)']
 for g in groups:
     lines+=['','## '+sections[g],'']
@@ -458,13 +529,32 @@ print('Generated',len(listing),'pages')
 # The same navigation is emitted as HTML for readers without JavaScript.
 # The header and footer stylesheet is shared by new and retained pages.
 legacy_head='''<!-- shared navigation -->
-<link rel="stylesheet" href="/assets/shell.css?v=classic2">
-<script src="/assets/site.js?v=classic2" type="module"></script>
+<link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shell.css?v=3">
+<link rel="stylesheet" href="/assets/technical.css?v=3">
+<script src="/assets/site.js?v=3" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]
 for folder in ['ProductCatagory','About','WorkWithUs','contact']:
     legacy_files.extend(f for f in Path(folder).rglob('*.html') if f.is_file())
+product_names={unquote(item['url'].removeprefix(BASE+'/')):item['name'] for item in catalog}
+family_topics={'IndustrialAutomation':'industrial','AerospaceDefence':'aerospace-space-defence',
+               'Agriculture':'agriculture','IoT':'iot','AIML':'ai-development','WiringHarness':'wiring-harnesses',
+               'MaterialHandling':'material-handling','Drone':'drone-motors','HomeAppliances':'motors','Medical':'motors'}
+def product_quote(f):
+    if f.parts[0]!='ProductCatagory':return '/rfq/'
+    topic=family_topics.get(f.parts[1],'other')
+    for keyword,key in [('controller','controllers'),('bldc','bldc'),('pmsm','pmsm'),('pmdc','pmdc'),
+                        ('induction','ac-induction'),('flameproof','oil-gas'),('uav','drone-motors'),
+                        ('drone','drone-motors'),('actuator','actuators'),('agvs','agv'),('steering','steering')]:
+        if keyword in f.stem.lower():
+            topic=key
+            break
+    url='/rfq/?topic='+topic
+    model=product_names.get(str(f))
+    if model and f.name!='index.html':url+='&product='+quote(model)
+    return esc(url)
 count=0
 for f in legacy_files:
     s=f.read_text()
@@ -473,7 +563,12 @@ for f in legacy_files:
     start=s.index(marker if marker in s else '<header')
     end=s.index('<main')
     assert start<end
-    s=s[:start]+legacy_head+s[end:]
+    quote_url=product_quote(f)
+    s=s[:start]+legacy_head.replace('class="rfq" href="/rfq/"',f'class="rfq" href="{quote_url}"')+s[end:]
+    s=re.sub(r'class="model-quote" href="[^"]+"',f'class="model-quote" href="{quote_url}"',s)
+    s=s.replace('uk-sticky="offset: 81"','')
+    s=s.replace('class="uk-tab-custom-bg" >','class="uk-tab-custom-bg">')
+    s=s.replace('class="uk-tab-custom-bg uk-margin-remove-bottom" >','class="uk-tab-custom-bg uk-margin-remove-bottom">')
     s=re.sub(r'<!-- WhatsApp Floating Button -->.*?</a>', '', s, flags=re.S)
     s=s.replace('<main>', '<main id="main-content">',1)
     s,n=re.subn(r'(?:<div class="mw-shell"><footer[^>]*>.*?</footer></div>|<footer\b[^>]*>.*?</footer>)',lambda m:legacy_footer,s,count=1,flags=re.S)

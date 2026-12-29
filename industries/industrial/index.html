@@ -12,8 +12,9 @@
 <meta property="og:url" content="https://mecwinindia.com/industries/industrial/">
 <meta property="og:image" content="https://mecwinindia.com/assets/motors.webp">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/shell.css?v=classic2">
-<link rel="stylesheet" href="/assets/site.css?v=classic2">
+<link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/shell.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -98,14 +99,15 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=classic2"></script>
+<script defer src="/assets/site.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="utility"><div><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div></div>
+  <div class="utility"><div><a class="sales-line" href="tel:+916364592495">Sales &nbsp; +91 63645 92495</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a></div></div>
   <div class="mast-row">
     <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav aria-label="Main navigation" id="nav">
       <details><summary>Products &amp; Solutions</summary>
         <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a><a href="/ProductCatagory/AerospaceDefence/index.html">Aerospace &amp; defence</a><a href="/ProductCatagory/IndustrialAutomation/index.html">Industrial motors</a><a href="/ProductCatagory/MaterialHandling/index.html">Material handling &amp; off-highway</a><a href="/ProductCatagory/WiringHarness/index.html">Wiring harnesses</a><a href="/ProductCatagory/Agriculture/index.html">Agriculture &amp; solar pumps</a><a href="/ProductCatagory/IoT/index.html">IoT &amp; SCADA</a><a href="/ProductCatagory/AIML/index.html">AI &amp; machine learning</a><a href="/ProductCatagory/Medical/index.html">Medical applications</a><a href="/ProductCatagory/HomeAppliances/index.html">Home appliances</a></div>
@@ -121,20 +123,26 @@
       </details>
       <a href="/About/Mecwin/facilities-and-testing.html">Facilities &amp; Testing</a>
       <a href="/About/Mecwin/CertificationsAwards.html">Certifications &amp; Awards</a>
-      <form class="store" action="https://www.mecwinstore.com/search-products" method="get" role="search" target="_blank" rel="noopener">
-        <input type="search" name="q" aria-label="Search Mecwin store" placeholder="Search products" required>
-        <button aria-label="Search store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-      </form>
-      <a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a><div class="mobile-links"><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div>
+      <div class="mobile-links"><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a><a href="tel:+916364592495">Sales +91 63645 92495</a></div>
     </nav>
+    <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></a>
     <a class="mobile-pdf" href="/resources/#catalogues">PDFs</a>
-    <a class="rfq" href="/rfq/">Submit RFQ</a>
-    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+    <a class="rfq" href="/rfq/?topic=industrial">Submit RFQ</a>
   </div>
-</header>
+  <noscript><div class="fallback-links"><a href="/products.html">Products</a><a href="/services/">Engineering Services</a><a href="/digital/">Digital Solutions</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div></noscript>
+</header><dialog class="finder" id="finder" aria-labelledby="search-title">
+  <div class="finder-heading"><h2 id="search-title">Search Mecwin</h2>
+  <button class="dismiss" aria-label="Close search" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <form role="search" action="/products.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <input autofocus type="search" placeholder="Product, service or model" aria-label="Search products, services and PDFs" maxlength="100" autocomplete="off">
+  </form>
+  <p role="status" class="match-count"></p>
+  <div class="matches"></div>
+  <div class="finder-links"><a href="/products.html">Product directory</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a></div>
+</dialog>
 <main id="main"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/industries/">Industries</a></div>
     <section class="feature lead"><div><h1>Industrial Motors &amp; Automation</h1><p>Mecwin supplies PMDC, BLDC, PMSM and squirrel cage induction motors for machinery, robotics, packaging, pumps, fans and compressors.</p><a class="btn " href="/rfq/?topic=industrial">Submit RFQ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-    <img class="studio" src="/assets/motors.webp" alt="" loading="eager"></section>
+    <img class="studio" src="/assets/motors.webp" alt="" loading="eager" fetchpriority="high"></section>
     <section class="pair"><div><h2>Engineering considerations</h2><p>A compact positioning axis needs torque and feedback at low speed. A continuous fan application needs a different assessment of efficiency, airflow and starting current. Low and high voltage options are selected against the site supply and driven load.</p><a class="btn text" href="/ProductCatagory/IndustrialAutomation/index.html">View technical details <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="/resources/#motors">Industrial motors PDFs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     <div><h2>What to include in a brief</h2><p>Provide running speed, torque, starting method, frame, enclosure, frequency and hours of operation. For a retrofit include the current nameplate and shaft drawing.</p><a class="btn text" href="/rfq/?topic=industrial">Prepare a quotation request <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></div>
     <section class="wrap technical"><div class="row"><h2>Product details and specifications</h2></div><div class="spec-list"><a href="/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html">Brushless DC Motors (BLDC)</a><a href="/ProductCatagory/IndustrialAutomation/Products/PMSMMotors.html">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/ProductCatagory/IndustrialAutomation/Products/PMDCMotors.html">Permanent Magnet DC Motors (PMDC)</a><a href="/ProductCatagory/IndustrialAutomation/Products/InductionMotors.html">Industrial Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/LowVoltageInductionMotors.html">Low Voltage Squirrel Cage Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/HighVoltageInductionMotors.html">High Voltage Squirrel Cage Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/SlipRingInductionMotors.html">Slip Ring Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/LowVoltageFlameproofInductionMotors.html">Low Voltage Flameproof Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/HighVoltageFlameproofMotors.html">High Voltage Flameproof Induction Motors</a><a href="/ProductCatagory/IndustrialAutomation/Products/Pivote_motor.html">Integrated Pivot Actuator</a><a href="/ProductCatagory/IndustrialAutomation/Products/Sorting_motor.html">Direct-Drive Sorter Wheel Hub Motor</a><a href="/ProductCatagory/IndustrialAutomation/Products/SpecialPurposeMotors.html">Special Purpose Industrial Motors</a></div></section><section class="section wrap"><div class="row"><h2>Related capabilities</h2></div><div class="tiles"><a href="/technologies/ac-induction/"><div><h3>AC Induction Motors (ACI) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>An induction motor develops torque through currents induced in the rotor. Squirrel cage designs drive pumps, fans, compressors and process machinery.</p></div></a><a href="/technologies/pmdc/"><div><h3>Permanent Magnet DC Motors (PMDC) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>A brushed PMDC motor uses fixed magnets and a mechanical commutator. It suits compact mechanisms with straightforward DC speed control.</p></div></a><a href="/products/controllers/"><div><h3>Controllers &amp; Drives <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.</p></div></a></div></section><section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
