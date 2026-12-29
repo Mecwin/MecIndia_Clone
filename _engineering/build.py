@@ -44,7 +44,6 @@ paths = {k:f"/{v['group']}/{k}/" for k,v in pages.items()}
 paths.update({g:f'/{g}/' for g in sections})
 paths.update(home='/',rfq='/rfq/',privacy='/privacy/')
 names = {k:v['title'] for k,v in pages.items()} | sections | dict(home='Home',rfq='Submit RFQ',privacy='Website privacy')
-short = dict(technologies='Technologies',services='Services',digital='Digital')
 org = {'@type':'Organization','@id':BASE+'/#company','name':NAME,'alternateName':'Mecwin',
        'url':BASE+'/', 'email':EMAIL,'telephone':'+916364592495','logo':BASE+'/images/logoC.png',
        'address':{'@type':'PostalAddress','addressLocality':'Bengaluru','addressCountry':'IN'}}
@@ -52,24 +51,50 @@ def link(k,label=None):
     return f'<a href="{paths[k]}">{esc(label or names[k])}</a>'
 def btn(url,label,style=''):
     return f'<a class="btn {style}" href="{esc(url)}">{esc(label)} {ARROW}</a>'
-def navitem(g):
-    extras = ''
-    if g=='company':
-        extras=link('resources')+'<a href="/contact/company-contacts.html">Contact directory</a><a href="/WorkWithUs/professional-opportunities.html">Careers</a>'
-    if g=='products':
-        extras='<a href="/products.html">Technical catalogue</a>'
-    items=''.join(link(i) for i in groups[g])
-    return f'<details><summary>{short.get(g,sections[g])}</summary><div>{link(g,"All "+sections[g].lower() if g!="company" else "Company overview")}{items}{extras}</div></details>'
+def menu_group(group, title=None):
+    links=''.join(link(key) for key in groups[group])
+    return f'<div class="menu-group">{link(group,title)}{links}</div>'
+
+contact_links='<a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a>'
+shop='''<a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a>'''
 header=f'''<a class="skip" href="#main">Skip to content</a>
-<header><div class="wrap"><a href="/"><img class="logo" src="/assets/logo.webp" width="142" height="57" alt="Mecwin home"></a>
-<nav aria-label="Main" id="nav">{''.join(navitem(g) for g in list(sections)[:6])}</nav>
-{btn('/rfq/','Submit RFQ','rfq')}<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu">☰</button></div></header>'''
-footer=f'''<footer><div class="wrap"><div class="columns"><div><strong>{NAME}</strong>
-<p>Bengaluru, India<br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:+916364592495">+91 6364592495</a></p></div>
-<div><a href="https://www.mecwinstore.com/">Mecwin store</a>{link('industries')}{link('products')}{link('technologies')}{link('services')}{link('digital')}</div>
-<div>{link('about')}{link('capabilities')}{link('resources')}<a href="/products.html">Technical catalogue</a><a href="/WorkWithUs/professional-opportunities.html">Careers</a></div>
-<div>{link('rfq')}{link('international')}{link('public-sector')}<a href="/contact/company-contacts.html">Contact directory</a>{link('privacy')}</div></div>
-<div class="legal">© Mecwin Technologies India Pvt. Ltd. · <a href="/About/Mecwin/Warranty.html">Warranty terms</a> · <a href="/About/Mecwin/Privacy/index.html">App privacy</a> · <a href="/About/Mecwin/CsrActivities.html">Community</a> · <a href="/privacy/#preferences">Cookie settings</a> · <a href="/sitemap.xml">Sitemap</a></div></div></footer>'''
+<header class="masthead">
+  <div class="utility"><div>{contact_links}</div></div>
+  <div class="mast-row">
+    <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
+    <nav aria-label="Main navigation" id="nav">
+      <details><summary>Products &amp; Solutions</summary>
+        <div class="mega">{menu_group('industries','Markets')}{menu_group('products')}{menu_group('technologies')}
+          <div class="menu-group"><a href="/products.html">Product directory</a>{link('equipment')}{link('resources')}{link('international')}{link('public-sector')}</div>
+        </div>
+      </details>
+      <details><summary>Services</summary>
+        <div class="mega services">{menu_group('services')}{menu_group('digital','Software & Digital')}</div>
+      </details>
+      <details><summary>Company</summary>
+        <div class="mega company">{menu_group('company')}<div class="menu-group"><a href="/About/index.html">Mecwin Group</a><a href="/About/Mecwin/CsrActivities.html">Community</a>{contact_links}{link('resources')}</div></div>
+      </details>
+      <a href="/About/Mecwin/facilities-and-testing.html">Facilities &amp; Testing</a>
+      <a href="/About/Mecwin/CertificationsAwards.html">Certifications &amp; Awards</a>
+      <form class="store" action="https://www.mecwinstore.com/search-products" method="get" role="search" target="_blank" rel="noopener">
+        <input type="search" name="q" aria-label="Search Mecwin store" placeholder="Search products" required>
+        <button aria-label="Search store"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      </form>
+      {shop}<div class="mobile-links">{contact_links}</div>
+    </nav>
+    <a class="rfq" href="/rfq/">Submit RFQ</a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>'''
+footer=f'''<footer class="directory"><div class="wrap">
+<div class="columns">
+<div><strong>Corporate Office</strong><p>2/106, 3rd Floor, Kassia Udyog Bhawan, 17th Cross, Service Road, Vijayanagar, Magadi, Bengaluru 560040, India</p><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><strong>Manufacturing</strong><p>Mecwin Infinity Tech Park, #42/2, opposite Machohalli Lake, K.G. Lakkenahalli Road, Bengaluru North 560091, India</p><a href="/company/capabilities/">Facilities &amp; capabilities</a></div>
+<div><strong>United Kingdom</strong><p>12 Amber Close, Rugby CV22 5GE, United Kingdom</p><a href="tel:+447404031886">+44 74040 31886</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><strong>US Representative</strong><p>Indus USA Inc, 18510 Green Land Way, Ste E, Houston, TX 77084, USA</p><a href="tel:+12814590111">+1 281 459 0111</a><a href="mailto:info@indus-usa.com">info@indus-usa.com</a></div>
+<div><strong>Sales &amp; Service</strong><a href="tel:+916364592495">Sales +91 6364592495</a><a href="tel:+919741229797">Service +91 9741229797</a><a href="https://wa.me/919606485937">WhatsApp</a>{link('rfq')}{link('public-sector','PSU enquiries')}</div></div>
+<div class="foot-links">{link('industries')}{link('products')}{link('technologies')}{link('services')}{link('digital')}{link('resources')}<a href="/products.html">Technical catalogue</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div>
+<div class="legal">© {NAME} <span>{link('privacy','Privacy')} · <a href="/About/Mecwin/Privacy/index.html">App privacy</a> · <a href="/privacy/#preferences">Cookie settings</a> · <a href="https://www.linkedin.com/company/102040230/">LinkedIn</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
 cutouts = 'actuator motors control harness drone pmsm flame cut motor solar pmdc bldc'.split()
 def picture(img,alt='',eager=False):
     return f'<img class="{"studio" if img in cutouts else "photo"}" src="/assets/{img}.webp" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}">'
@@ -87,34 +112,48 @@ def section(g,title=None,shade=False,images=False):
 def cta(key):
     return f'''<section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
     {btn('/rfq/?topic='+key,'Submit RFQ')}</div></section>'''
-def feature(k,label):
-    p=pages[k]
-    return f'''<div class="feature">{picture(p["img"])}<div><div class="label">{label}</div><h2>{esc(p["title"])}</h2>
-    <p>{esc(p["description"])}</p>{btn(paths[k],"Explore "+label.lower(),"text")}</div></div>'''
 def contact():
     return '''<div class="regions"><div><h3>United States</h3><p>Houston representative<br><a href="tel:+12814590111">+1 281 459 0111</a></p></div>
     <div><h3>United Kingdom &amp; Europe</h3><p>Rugby, UK<br><a href="tel:+447404031886">+44 74040 31886</a></p></div>
     <div><h3>India &amp; global enquiries</h3><p>Bengaluru headquarters<br><a href="tel:+916364592495">+91 6364592495</a></p></div></div>'''
 def home():
-    stages=['Concept','Design','Prototype','Testing','Production','Support']
-    steps=''.join(f'<li><b>0{i}</b>{s}</li>' for i,s in enumerate(stages,1))
-    cards=''.join(f'<a href="{paths[k]}">{picture("hangar" if k=="aerospace-space-defence" else pages[k]["img"])}<h3>{esc(names[k])}</h3>{ARROW}</a>' for k in groups['industries'][:4])
-    return f'''<div class="hero"><div class="wrap"><div class="label">Engineering &amp; manufacturing</div>
-    <h1>Engineering Motion.<br>Enabling Innovation.</h1>
-    <p>Mecwin designs and manufactures custom motors, actuators, electronics and intelligent control systems for global OEMs.</p>
-    <div class="actions">{btn('#industries','Explore industries')}{btn(paths["capabilities"],'Our capabilities','outline')}</div>
-    <ol class="steps" aria-label="Product lifecycle">{steps}</ol></div></div>
-    <section class="wrap section" id="industries"><div class="label">Industries</div>
-    <div class="row"><h2>Industries we serve</h2>{btn('/industries/','View all industries','text')}</div>
-    <div class="cards">{cards}</div>{feature('aerospace-space-defence','Aerospace engineering')}</section>
-    {section('products','Product portfolio',True,True)}
-    <section class="wrap section"><div class="label">Motor technologies</div><div class="row"><h2>Compare motor families</h2></div>
-    <div class="tech">{''.join(btn(paths[k],label,'text') for k,label in zip(groups['technologies'],['BLDC','PMSM','PMDC','AC Induction','Axial Flux']))}</div></section>
-    {section('services','Engineering services',True)}{section('digital','Software & digital solutions')}
-    <section class="shade section"><div class="wrap">{feature('capabilities','Manufacturing')}{feature('quality','Quality')}</div></section>
-    <section class="wrap section"><div class="label">Global support</div><div class="row"><h2>Contact our team</h2>{btn('/company/international/','International sourcing','text')}</div>
-    {contact()}<p>{link('public-sector','Indian PSU and utility enquiries')}</p></section>
-    {section('resources','Technical guides',True)}{cta('home')}'''
+    # One still banner at a time. Content stays in the HTML for keyboard and non-script access.
+    banners=[
+        ('wire','Engineering Motion. Enabling Innovation.','Custom motors, actuators, wiring harnesses and control systems for OEMs','Products & solutions','/products/'),
+        ('jet','Aerospace, Space & Defence','Frameless motors, precision actuators and cable assemblies','Explore aerospace',paths['aerospace-space-defence']),
+        ('lift','Material Handling & Off-Highway','Drives for warehouse equipment, conveyors and industrial machinery','Find an application',paths['equipment']),
+        ('lathe','Engineering & Manufacturing','Electrical and mechanical design, prototyping, CNC machining and PCB testing','Engineering services',paths['services']),
+        ('digital','Industrial Software Development','Embedded software, IoT, SCADA and AI for connected equipment','Digital solutions',paths['digital'])]
+    panels=''
+    controls=''
+    for n,(img,title,subtitle,label,url) in enumerate(banners,1):
+        tag='h1' if n==1 else 'h2'
+        panels+=f'''<div class="banner" id="banner-{n}" {'hidden' if n!=1 else ''}>
+        {picture(img,eager=n==1)}<div class="wrap"><{tag}>{esc(title)}</{tag}><p>{esc(subtitle)}</p>
+        {btn(url,label)}</div></div>'''
+        controls+=f'<button type="button" aria-controls="banner-{n}" aria-label="{esc(title)}" aria-pressed="{str(n==1).lower()}">{n}</button>'
+    def links(keys):
+        return '<div class="quick-links">'+''.join(link(k,label) for k,label in keys)+'</div>'
+    markets=[('aerospace-space-defence','aero','Aerospace, Space & Defence'),('industrial','motors','Industrial Motors'),
+             ('material-handling','handling','Material Handling & Off-Highway'),('wiring-harnesses','cables','Wiring Harnesses'),
+             ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas')]
+    grid=''.join(f'<a href="{paths[k]}">{picture(img)}<span>{esc(label)}</span></a>' for k,img,label in markets)
+    return f'''<section class="banners" aria-label="Mecwin capabilities">{panels}
+    <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>{controls}</div></section>
+    <section class="wrap guide"><h2>Electric motors and wiring harnesses for OEMs</h2>
+    <p>Mecwin Technologies India Pvt. Ltd. designs and manufactures electromechanical systems in Bengaluru, India. Browse the <a href="/products.html">product directory</a> or select a motor technology below.</p>
+    {links([('bldc','BLDC motors'),('pmsm','PMSM motors'),('pmdc','PMDC motors'),('ac-induction','AC induction motors'),('axial-flux','Axial flux motors'),('wiring-harnesses','Wiring harnesses')])}
+    <h3>Explore by industry</h3>
+    {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</section>
+    <section class="wrap markets"><div class="row"><h2>Our Markets</h2>{link('industries','All industries')}</div><div class="market-grid">{grid}</div></section>
+    <section class="group"><div><h2>MECWIN GROUP</h2><p>Our teams bring motor design, electronics, software and manufacturing together, from the first prototype to serial production.</p>
+    <div class="actions">{btn('/About/index.html','About us')}{btn('/WorkWithUs/professional-opportunities.html','Work with us','outline')}</div></div>
+    <img src="/images/Our%20People.webp" alt="Mecwin team in a technical training session" loading="lazy"></section>
+    <section class="wrap disciplines">
+    <div><h2>Engineering Services</h2><p>Develop a new assembly or refine an existing design for production.</p>{''.join(link(k) for k in groups['services'])}</div>
+    <div><h2>Software &amp; Digital</h2><p>Connect machines, monitor plant operations and analyse equipment data.</p>{''.join(link(k) for k in groups['digital'])}</div>
+    <div><h2>Technical Resources</h2><p>Compare product specifications and prepare an engineering enquiry.</p>{link('resources','Catalogues & datasheets')}{link('motor-selection')}{link('monitoring-pilot')}{link('capabilities')}{link('quality')}</div></section>
+    <section class="wrap global"><h2>Global sales &amp; support</h2>{contact()}<div class="actions">{btn('/contact/company-contacts.html','Find your contact','outline')}{btn('/rfq/','Submit RFQ')}</div></section>'''
 docs={
  'aerospace-space-defence':('Defence and aerospace portfolio','Mecwin_Defence_Aerospace_Portfolio.pdf'),
  'material-handling':('Material handling motors','Mecwin Material Handling.pdf'),
@@ -180,7 +219,7 @@ def detail(k):
     <div><h2>What to include in a brief</h2><p>{esc(p['inputs'])}</p>{btn('/rfq/?topic='+k,'Prepare a quotation request','text')}</div></section></div>
     {extra}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'])}</section>{cta(k)}'''
 def hub(g):
-    return f'''<section class="wrap section"><div class="label">Mecwin</div><h1>{esc(names[g])}</h1>
+    return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
     <p class="intro">{esc(intro[g])}</p>{tiles(groups[g],g!='equipment')}
     {library() if g=='resources' else ''}</section>{cta(g)}'''
 def rfq():
@@ -229,10 +268,11 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{photo}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/shell.css?v=classic1">
+<link rel="stylesheet" href="/assets/site.css?v=classic1">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js"></script>
+<script defer src="/assets/site.js?v=classic1"></script>
 </head>
 <body>
 {header}
@@ -243,7 +283,7 @@ def render(k,title,description,body,img='factory'):
     dest=Path(path.lstrip('/'))/'index.html'
     dest.parent.mkdir(exist_ok=True,parents=True)
     dest.write_text(content)
-render('home','Custom Motors, Engineering Services & Industrial Software','Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.',home())
+render('home','Custom Motors, Engineering Services & Industrial Software','Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.',home(),"wire")
 for g in groups:
     render(g,sections[g],intro[g],hub(g),pages[groups[g][0]]['img'])
 for k,p in pages.items():
@@ -277,27 +317,10 @@ print('Generated',len(listing),'pages')
 
 # Keep the original specification tables, downloads and interactive product content.
 # The same navigation is emitted as HTML for readers without JavaScript.
-shell_css = Path('assets/site.css').read_text()
-# Namespace legacy shell styles without changing UIkit's product grid.
-Path('assets/shell.css').write_text('''
-:root{--ink:#081e3b;--blue:#075cbc;--line:#d3deea;--light:#f1f6fb}
-.mw-shell{font:16px Arial,Helvetica,sans-serif;color:#081e3b}
-.mw-shell:first-of-type{z-index:10}
-.mw-shell.mw-top{position:sticky;top:0;z-index:1000}
-@scope (.mw-shell) {
-'''+shell_css+'''
-header{position:relative}
-footer{font-size:16px}
-header .logo{margin:0;padding:0;position:static}
-header .menu{color:var(--ink)}
-a.btn{color:white}
-nav{background:white}
-footer p{font-size:16px}
-}
-''')
+# The header and footer stylesheet is shared by new and retained pages.
 legacy_head='''<!-- shared navigation -->
-<link rel="stylesheet" href="/assets/shell.css">
-<script src="/assets/site.js" type="module"></script>
+<link rel="stylesheet" href="/assets/shell.css?v=classic1">
+<script src="/assets/site.js?v=classic1" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]
@@ -312,8 +335,9 @@ for f in legacy_files:
     end=s.index('<main')
     assert start<end
     s=s[:start]+legacy_head+s[end:]
+    s=re.sub(r'<!-- WhatsApp Floating Button -->.*?</a>', '', s, flags=re.S)
     s=s.replace('<main>', '<main id="main-content">',1)
-    s,n=re.subn(r'(?:<div class="mw-shell"><footer>.*?</footer></div>|<footer\b[^>]*>.*?</footer>)',lambda m:legacy_footer,s,count=1,flags=re.S)
+    s,n=re.subn(r'(?:<div class="mw-shell"><footer[^>]*>.*?</footer></div>|<footer\b[^>]*>.*?</footer>)',lambda m:legacy_footer,s,count=1,flags=re.S)
     assert n==1,f
     s=re.sub(r'<script[^>]*>(?:(?!</script>).)*googletagmanager\.com/gtm\.js(?:(?!</script>).)*</script>', '', s,flags=re.S)
     s=re.sub(r'<noscript>\s*<iframe[^>]+googletagmanager\.com/ns\.html.*?</noscript>', '', s,flags=re.S)

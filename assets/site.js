@@ -19,8 +19,14 @@ nav.addEventListener('click', event => {
     });
   }
 });
+document.addEventListener('focusin', event => {
+  if (!nav.contains(event.target) && event.target !== menu) closeMenu();
+  else nav.querySelectorAll('details[open]').forEach(item => {
+    if (!item.contains(event.target)) item.open = false;
+  });
+});
 document.addEventListener('click', event => {
-  if (!event.target.closest('header')) closeMenu();
+  if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
@@ -123,4 +129,19 @@ function loadTags() {
   tag.async = true;
   tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MFZN8MT';
   document.head.append(tag);
+}
+
+const bannerIndex = document.querySelector('.banner-index');
+if (bannerIndex) {
+  const choices = [...bannerIndex.querySelectorAll('button')];
+  bannerIndex.hidden = false;
+  choices.forEach(button => {
+    button.addEventListener('click', () => {
+      choices.forEach(choice => {
+        const selected = button === choice;
+        choice.setAttribute('aria-pressed', String(selected));
+        document.getElementById(choice.getAttribute('aria-controls')).hidden = !selected;
+      });
+    });
+  });
 }
