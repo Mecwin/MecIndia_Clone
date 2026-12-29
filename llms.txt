@@ -1,39 +1,87 @@
 # Mecwin Technologies India Pvt. Ltd.
 
-> Mecwin manufactures electric motors, pumps, controllers and wiring harnesses in Bengaluru, India. U.S. and international buyers can request quotes directly at marketing@mecwinindia.com.
+> Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.
 
-## Catalog
+## Enquiries and technical data
 
-- [Product and application directory](https://mecwinindia.com/products.html): Product selection, industry pages and sourcing information.
-- [Product catalog in JSON](https://mecwinindia.com/products.json): Product and application pages with selected specification tables and links to technical documents.
+- [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. International OEMs and Indian public sector undertakings can request an engineering review.
+- [Capabilities in JSON](https://mecwinindia.com/capabilities.json)
+- [Product specification tables and documents](https://mecwinindia.com/products.json)
+- [Technical catalogue](https://mecwinindia.com/products.html)
 
-## Motor families and wiring harnesses
+## Industries
 
-- [Brushless DC Motors (BLDC)](https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html): Compare brushless DC motor models by voltage, rated speed, torque, power and motor length for conveyors and automated material handling equipment.
-- [Permanent Magnet Synchronous Motors (PMSM)](https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/PMSMMotors.html): Compare 1.2 kW industrial PMSMs and 48 V, 72 V and 96 V mid motors. Check torque, speed and power ratings and download drawings for your drive design.
-- [Permanent Magnet DC Motors (PMDC)](https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/PMDCMotors.html): Compare Mecwin MET, MEC and MEN permanent magnet DC motors for pallet trucks, conveyors, lift systems and powered gates. View dimensions and model ratings.
-- [Industrial Induction Motors](https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/InductionMotors.html): Compare three-phase squirrel cage, slip ring and flameproof induction motors for pumps, conveyors and industrial machinery by voltage, power and starting load.
-- [Custom Wiring Harnesses](https://mecwinindia.com/ProductCatagory/WiringHarness/index.html): Explore custom wiring harnesses for robotics, industrial equipment, vehicles and aerospace. Find assemblies for drives, sensors, actuators and control panels.
+- [Industries](https://mecwinindia.com/industries/): Explore the operating conditions, equipment and documentation that shape each engineering programme.
+- [Aerospace, Space & Defence](https://mecwinindia.com/industries/aerospace-space-defence/): Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aerospace and defence programmes.
+- [Material Handling & Off-Highway](https://mecwinindia.com/industries/material-handling/): Mecwin engineers drives for industrial equipment, from steering and traction to hydraulic pumps and conveyor rollers.
+- [Industrial Motors & Automation](https://mecwinindia.com/industries/industrial/): Mecwin supplies PMDC, BLDC, PMSM and squirrel cage induction motors for machinery, robotics, packaging, pumps, fans and compressors.
+- [Process & Chemical Industries](https://mecwinindia.com/industries/process-chemical/): Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.
+- [Oil & Gas](https://mecwinindia.com/industries/oil-gas/): Mecwin reviews flameproof and explosion-protected motor requirements for refinery, petrochemical, pump and compressor applications.
+- [Agricultural Pumping](https://mecwinindia.com/industries/agriculture/): Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.
 
-## Industries and applications
+## Products
 
-- [Material Handling and Off-Highway Motors](https://mecwinindia.com/ProductCatagory/MaterialHandling/index.html): Compare motors for AGVs, pallet trucks, conveyor systems, scissor lifts and tipping equipment. Review drive torque, lift power and speed for your machine.
-- [Motors and Actuators for Industrial Automation](https://mecwinindia.com/ProductCatagory/IndustrialAutomation/index.html): Select BLDC, PMSM, PMDC and induction motors for industrial automation. Compare drives for conveyors, sorting systems and machinery, plus actuators and wiring.
-- [Aerospace and Defense Motors and Wiring Harnesses](https://mecwinindia.com/ProductCatagory/AerospaceDefence/index.html): Explore UAV propulsion, frameless BLDC motors, cooling fans and build-to-print wiring harnesses for aerospace and defense equipment.
-- [Electric Vehicle Motors](https://mecwinindia.com/ProductCatagory/Automotive/index.html): Explore Mecwin automotive solutions including EV two wheeler motors, EV three wheeler motors, EV four wheeler motors, EV truck motors, steering motors, systems in India.
-- [Agricultural Motors, Pumps and Controllers](https://mecwinindia.com/ProductCatagory/Agriculture/index.html): Explore Mecwin agriculture products including solar DC pumps, solar AC pumps, electric submersible pumps, IoT controllers, EV power tiller motors, EV weeder motors, grass cutter motors, and e-transaxle drive trains.
-- [Internet of Things (IoT) Solutions](https://mecwinindia.com/ProductCatagory/IoT/index.html): Explore Mecwin Internet of Things (IoT) solutions including pump automation, lighting control, lift monitoring, substation monitoring, cloud monitoring, energy management, fault diagnostics, asset tracking, and smart irrigation.
-- [Home Appliance Motors](https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html): Explore Mecwin home appliance motors including washing machine motors and small drain pump motors, engineered for reliable performance, efficiency, and durability.
-- [Medical Applications](https://mecwinindia.com/ProductCatagory/Medical/index.html): Explore Mecwin medical robotics motors designed for precision, reliability, quiet operation, and long service life in healthcare and medical mobility applications.
-- [AI, Machine Learning and Robotics Centers](https://mecwinindia.com/ProductCatagory/AIML/index.html): Mecwin AI/ML solutions: turnkey AI/ML & Robotics Centres of Excellence for government, universities and industry, plus AI-driven energy demand forecasting and trading for DISCOMs, built on Mecwin's own RMS/IoT field data.
+- [Products](https://mecwinindia.com/products/): Select a product family to review integration options, technical information and quotation requirements.
+- [Custom Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
+- [Controllers & Drives](https://mecwinindia.com/products/controllers/): Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.
+- [Electromechanical Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
+- [Wiring Harnesses & Cable Assemblies](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
+- [Drone & UAV Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
 
-## Company and sourcing
+## Motor Technologies
 
-- [About Mecwin Technologies](https://mecwinindia.com/About/index.html): Mecwin Technologies India Pvt. Ltd. manufactures electric motors, pumps, controllers and wiring harnesses in Bengaluru, India. Explore its facilities and markets.
-- [Manufacturing Facilities and Testing](https://mecwinindia.com/About/Mecwin/facilities-and-testing.html): Explore Mecwin’s manufacturing equipment, motor dynamometers, environmental test chambers, vehicle test rigs and engineering software.
-- [Certifications and Awards](https://mecwinindia.com/About/Mecwin/CertificationsAwards.html): View certificates published by Mecwin Technologies India. Check the document scope, issuing body and validity for your project.
-- [Mecwin Sales, Service and Office Contacts](https://mecwinindia.com/contact/company-contacts.html): Contact Mecwin Technologies India for product quotations, sales, service centers and office locations, including its Houston representative.
+- [Motor Technologies](https://mecwinindia.com/technologies/): Compare motor designs by duty cycle, space, supply voltage, speed and torque.
+- [Brushless DC Motors (BLDC)](https://mecwinindia.com/technologies/bldc/): Electronic commutation replaces brushes in a BLDC motor. Mecwin designs brushless drives for conveyors, drones and compact automation.
+- [Permanent Magnet Synchronous Motors (PMSM)](https://mecwinindia.com/technologies/pmsm/): A PMSM uses a permanent magnet rotor that follows the rotating stator field. Mecwin develops synchronous drives for material handling and precision machinery.
+- [Permanent Magnet DC Motors (PMDC)](https://mecwinindia.com/technologies/pmdc/): A brushed PMDC motor uses fixed magnets and a mechanical commutator. It suits compact mechanisms with straightforward DC speed control.
+- [AC Induction Motors (ACI)](https://mecwinindia.com/technologies/ac-induction/): An induction motor develops torque through currents induced in the rotor. Squirrel cage designs drive pumps, fans, compressors and process machinery.
+- [Axial Flux Motors](https://mecwinindia.com/technologies/axial-flux/): In an axial flux machine the magnetic path crosses the air gap parallel to the shaft. The disc geometry suits applications where axial length is limited.
 
-## Additional resources
+## Engineering Services
 
-- [Website sitemap](https://mecwinindia.com/sitemap.xml)
+- [Engineering Services](https://mecwinindia.com/services/): Engage Mecwin for an individual engineering task or take a design through simulation, prototyping and production.
+- [Electrical Engineering & Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin provides outsourced electromagnetic design, winding development and electrical simulation for motors and power electronics.
+- [Mechanical Design Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin develops 3D models, engineering drawings and mechanical assemblies for motors, actuators and industrial equipment.
+- [Rapid Prototyping](https://mecwinindia.com/services/prototyping/): Mecwin builds proof-of-concept hardware, functional electromechanical prototypes and low-volume pilot assemblies.
+- [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin provides CNC turning, milling and grinding for shafts, housings and precision aerospace and industrial components.
+- [PCB Assembly & Testing](https://mecwinindia.com/services/pcb-build-test/): Mecwin supports prototype PCB builds, component sourcing, electronic assembly integration and functional testing.
+- [Drive & Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin engineers power electronics, embedded hardware, control algorithms and firmware for custom motor drives.
+
+## Digital Solutions
+
+- [Digital Solutions](https://mecwinindia.com/digital/): Industrial software, IoT, SCADA and AI development for existing equipment or new electromechanical systems.
+- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin develops embedded firmware, industrial applications and custom software for equipment manufacturers, utilities and plant operators.
+- [Industrial IoT](https://mecwinindia.com/digital/iot/): Mecwin connects field equipment to monitoring applications for data acquisition, operating history and remote diagnostics.
+- [SCADA Engineering](https://mecwinindia.com/digital/scada/): Mecwin develops supervisory control and data acquisition systems for industrial equipment, process plants and utilities.
+- [Industrial AI Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops industrial AI applications for anomaly detection, predictive maintenance, demand forecasting and performance analysis.
+
+## Company
+
+- [Company](https://mecwinindia.com/company/): Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.
+- [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We work with OEMs on motors, actuators, controls, electronics and industrial software.
+- [Manufacturing & Testing](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
+- [Quality & Qualification](https://mecwinindia.com/company/quality/): Quality planning starts with agreement on the drawing revision, acceptance criteria and records required at delivery.
+- [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin supports international OEM enquiries from engineering review through prototype and production planning in Bengaluru, India.
+- [Engineering Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Indian public sector undertakings (PSUs) and utilities can contact Mecwin for engineering, industrial motors, control electronics, software development, SCADA and AI project enquiries.
+
+## Material Handling Applications
+
+- [Material Handling Applications](https://mecwinindia.com/equipment/): Choose the machine or function to review drive sizing and prepare an application-specific enquiry.
+- [Traction Motors](https://mecwinindia.com/equipment/traction/): Size a traction motor for repeated starts and sustained travel on warehouse ramps.
+- [Hydraulic Pump Motors](https://mecwinindia.com/equipment/hydraulic-pumps/): Match an electric drive to the flow and pressure demanded by a hydraulic circuit.
+- [Forklift Motors](https://mecwinindia.com/equipment/forklifts/): Specify travel and lift drives separately for counterbalance forklifts.
+- [Electric Pallet Truck Motors](https://mecwinindia.com/equipment/pallet-trucks/): Compact wheel drives fit the constrained space below a pallet truck tiller.
+- [Stacker Motors](https://mecwinindia.com/equipment/stackers/): Stacker lift motors support repeated pallet placement at different rack heights.
+- [Steering Motors](https://mecwinindia.com/equipment/steering/): Steering assistance requires repeatable torque at low speed and during direction changes.
+- [Lift Motors](https://mecwinindia.com/equipment/lift-drives/): Lift drives convert motor torque into controlled vertical movement on platforms and lifting equipment.
+- [Reach Truck Motors](https://mecwinindia.com/equipment/reach-trucks/): Reach trucks combine narrow-aisle travel, mast lift and horizontal extension.
+- [Automated Guided Vehicle Motors](https://mecwinindia.com/equipment/agv/): AGV drives move loads along defined routes between production and storage stations.
+- [Autonomous Mobile Robot Motors](https://mecwinindia.com/equipment/amr/): AMR wheel drives support variable routes, frequent turns and controlled docking.
+- [Conveyor Drive Motors](https://mecwinindia.com/equipment/conveyors/): Conveyor drives maintain line speed through changing parcel or bulk loads.
+- [Off-Highway Auxiliary Motors](https://mecwinindia.com/equipment/auxiliary/): Auxiliary motors run cooling fans, lubrication pumps and accessory mechanisms on off-highway equipment.
+
+## Engineering Resources
+
+- [Engineering Resources](https://mecwinindia.com/resources/): Download technical catalogues, review motor selection guidance and plan a monitoring pilot.
+- [Choosing a Motor by Duty Cycle](https://mecwinindia.com/resources/motor-selection/): Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.
+- [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): A practical first pilot follows one pump from sensor readings to a maintenance decision. This example describes a proposed design, not a completed installation.

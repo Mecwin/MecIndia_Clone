@@ -1,0 +1,5 @@
+# Publish the static site without build tools or saved browser resources.
+exclude:
+  - _engineering
+  - "Agriculture Products _ Mecwin India_files"
+  - .vscode

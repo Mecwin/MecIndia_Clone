@@ -1,0 +1,35 @@
+# Mecwin website handover
+
+The website serves plain HTML at the domain root. Python 3.10+ builds the pages. No JavaScript framework, package registry or server is required for static deployment.
+
+## Edit and verify
+
+1. Edit the English records in `_engineering/pages.txt`. Each record contains slug, title, image basename, description, technical detail, quotation inputs and related topic keys. Keep slugs stable and omit vertical bars from the copy. Use approved WebP images in `assets`.
+2. Edit the shared templates, related document paths and homepage in `_engineering/build.py`. Keep approved product specification data in `products.json` and the matching technical HTML. The generator refreshes shared navigation and footers on legacy pages while keeping their main content. The legacy URL inventory lives in `_engineering/legacy.xml`. When retiring pages, remove stale generated files and update referring links.
+3. From the checkout root run `python _engineering/build.py`, `python _engineering/check.py` and `git diff --check`. Inspect changes and include both generated pages and source in the release. Run `python -m http.server 8160 --bind 127.0.0.1` for local QA. Check /, /industries/, /services/, /digital/ai-development/, /company/public-sector/ and /rfq/ on mobile and desktop. Static email mode will get a 404 on the optional API status check.
+4. Deploy only public pages, documents and assets. Exclude dotfiles, development sources, server data, saved browser captures and unpublished legacy pages. Use HTTPS, preserve path case and serve directory index files. Keep existing technical URLs. For withdrawn products with no equivalent return 404 or 410 and purge old host/CDN files. Do not redirect every missing URL to the homepage. Keep verification HTML, CNAME, both sitemaps, robots.txt, llms.txt and JSON directories.
+5. After deployment, submit sitemaps in Search Console and check rendered canonical URLs, Google-selected URLs, server logs and CDN bot rules. The general robots rule permits search crawlers including OAI-SearchBot and Claude-SearchBot. Check WAF access separately. The text and JSON directories aid discovery but do not control recommendations. Add reciprocal language alternates only once translated equivalents are published.
+
+## Enquiries
+
+Static mode opens an email draft to marketing@mecwinindia.com. Visitors send it from their email app. Attachments are added manually. No automatic delivery or CRM connection is implied.
+
+Optional server mode requires a separate trusted deployment. Use a dedicated service account and encrypted persistent storage outside the web root. Install the versions in `_engineering/requirements.txt` in an isolated Python environment. For development with synthetic data only, run the following from the root.
+
+```sh
+export MECWIN_INBOX="$(mktemp -d)"
+export MECWIN_ORIGIN=http://127.0.0.1:8160
+python -B -m uvicorn inbox:app --app-dir _engineering --host 127.0.0.1 --port 8161
+```
+
+Proxy only /api/rfq and /api/rfq/status on the site origin to this receiver. Disable caching on both. For production configure MECWIN_ORIGIN as the exact HTTPS origin and MECWIN_INBOX as a dedicated persistent directory with mode 0700. Require TLS, per-client rate limits, a 5050000-byte body cap, request timeouts, anti-spam controls and restricted administrator access at the edge. Run `python -B _engineering/test_inbox.py` with httpx installed for isolated tests.
+
+The receiver records a marketing queue in marketing.sqlite3 with reference, created time, recipient, details JSON, quarantined PDF bytes and state. It does not send mail. Assign an owner for the queue or connect an approved worker to import new rows using reference as the CRM deduplication key. Mark delivered only after acknowledgement. Never expose the database to browsers. File signature checks are not malware scanning. Quarantine all documents, scan before staff access and keep uploads disabled until scanning and data handling are approved. Confirm retention, lawful basis, deletion, privacy wording and transfer arrangements with responsible staff before go-live. Use approved channels for controlled data. Make encrypted backups daily, restrict keys, and test restoration before launch and quarterly.
+
+## Analytics and release checks
+
+Optional Google Tag Manager uses the common existing GTM-MFZN8MT container on opt-in. A second historical container and independent social tracking scripts are not loaded by the shared pages. Verify container ownership, tags, consent settings and GA4 destination before launch. The receiver success event is rfq_recorded with topic only. An email draft is not a submitted lead. Check analytics in a test property and exclude all form data. Retained standalone tools outside the sitemap need a separate privacy review if deployed.
+
+Review engineering ratings and certifications with the product owner before publication. Approve photography and rights, confirm regional contacts, test download crops, and verify the quotation queue with synthetic leads. Confirm keyboard navigation, zoom, screen reader use, real-device layouts, mobile LCP/CLS/INP and security headers on the deployment. No compliance or field-performance certification is asserted.
+
+Monthly, run the crawl, review failed searches and compare qualified enquiries by market. Quarterly, refresh catalogues, validate credentials and contact details, and check backups. Use a reviewed release tag for rollback. Keep customer evidence, leader biographies, project case studies and company news unpublished until approved.

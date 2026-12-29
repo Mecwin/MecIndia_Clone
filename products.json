@@ -619,9 +619,7 @@
       "url": "https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/PMSMMotors.html",
       "summary": "Compare 1.2 kW industrial PMSMs and 48 V, 72 V and 96 V mid motors. Check torque, speed and power ratings and download drawings for your drive design.",
       "documents": [
-        "https://mecwinindia.com/Documents/Material%20Handling%20&%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20(1).pdf",
-        "https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf",
-        "https://mecwinindia.com/Documents/PMSM%20MID%20MOTOR%2048V-3200W.pdf"
+        "https://mecwinindia.com/Documents/Material%20Handling%20&%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20(1).pdf"
       ],
       "specification_tables": [
         {
@@ -2504,11 +2502,11 @@
       "summary": "Explore custom wire harness assemblies for robotic arms, sensors, drives and control cabinets. Specify connector, routing and repeated motion requirements."
     },
     {
-      "name": "Automotive and EV Wiring Harnesses",
+      "name": "Automotive Wiring Harnesses",
       "category": "Wiring harnesses and fiber optics",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/HarnessforAutomotive.html",
-      "summary": "Explore wire harnesses for electric, hybrid and conventional vehicles, including motor, battery, charging, cooling and sensor assemblies."
+      "summary": "Explore wire harnesses for lighting, instrumentation, cooling and sensor assemblies."
     },
     {
       "name": "Aerospace and Defense Wiring Harnesses",
@@ -2576,7 +2574,7 @@
       "url": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/index.html",
       "summary": "Explore UAV propulsion, frameless BLDC motors, cooling fans and build-to-print wiring harnesses for aerospace and defense equipment.",
       "documents": [
-        "https://mecwinindia.com/Documents/Mecwin%20-%20Aerospace%20&%20Defence%20-%20REV%20001%202.pdf"
+        "https://mecwinindia.com/Documents/Mecwin_Defence_Aerospace_Portfolio.pdf"
       ]
     },
     {
@@ -2656,87 +2654,11 @@
       ]
     },
     {
-      "name": "Electric Vehicle Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "summary": "Explore Mecwin automotive solutions including EV two wheeler motors, EV three wheeler motors, EV four wheeler motors, EV truck motors, steering motors, systems in India."
-    },
-    {
-      "name": "Electric Two-Wheeler Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/EVTwoWheelers.html",
-      "summary": "Explore Mecwin Advanced Two Wheeler Motor Solutions with high-performance electric hub motors, controllers, technical specifications, test reports, and certificates for EV two wheelers in India.",
-      "documents": [
-        "https://mecwinindia.com/Documents/mecwin-ev-motors.pdf",
-        "https://mecwinindia.com/Documents/5-36V-250W.pdf",
-        "https://mecwinindia.com/Documents/10inch%20-48V-250-550W.pdf",
-        "https://mecwinindia.com/Documents/10INCH-60V-1000W.pdf",
-        "https://mecwinindia.com/Documents/12INCH-48V-500W.pdf",
-        "https://mecwinindia.com/Documents/12-60V-1500W.pdf",
-        "https://mecwinindia.com/Documents/12inch-72V-1500W.pdf",
-        "https://mecwinindia.com/Documents/14INCH-48V-1500W.pdf",
-        "https://mecwinindia.com/Documents/17-72V-1800W.pdf",
-        "https://mecwinindia.com/Documents/ARAI%20CERTIFICATE%2010%20inch.pdf",
-        "https://mecwinindia.com/Documents/ARAI%20CERTIFICATE%2012inch.pdf",
-        "https://mecwinindia.com/Documents/2%20wheeler%20controller.pdf",
-        "https://mecwinindia.com/Documents/Mecwin%20EV%20Motors%20Catalogue.pdf"
-      ]
-    },
-    {
-      "name": "Electric Three-Wheeler Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/EVThreeWheelers.html",
-      "summary": "Explore Mecwin Advanced Three Wheeler Motor Solutions with high-performance EV motors, L3 and L5 mid-drive systems, motor controllers, and technical specifications for electric three-wheelers in India.",
-      "documents": [
-        "https://mecwinindia.com/Documents/L3%20-%20Test%20Reports%201.pdf",
-        "https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf",
-        "https://mecwinindia.com/Documents/3%20wheeler%20controller.pdf",
-        "https://mecwinindia.com/Documents/Mecwin%20EV%20Motors%20Catalogue.pdf"
-      ]
-    },
-    {
-      "name": "Electric Four-Wheeler Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/EVFourWheelers.html",
-      "summary": "Explore Mecwin Advanced Four Wheeler Motor Solutions for electric vehicles. High-performance EV motors with 15 kW power, 4000 RPM speed, 45 Nm torque, and 96 V operation for reliable four-wheeler applications.",
-      "documents": [
-        "https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf"
-      ]
-    },
-    {
-      "name": "Electric Truck Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/EVtrucks.html",
-      "summary": "Explore Mecwin Advanced EV Motors for Trucks with high torque, 80 kW to 350 kW power output, up to 6 kW/kg power density, 400 V to 800 V compatibility, and advanced hairpin winding technology."
-    },
-    {
-      "name": "Electric Bus Motors",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/BUS.html",
-      "summary": "Compare permanent magnet, ferrite and electrically excited motor options for electric buses by continuous power, peak torque and speed."
-    },
-    {
-      "name": "Electrofit Electric Drive Units",
-      "category": "Electric vehicles",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Automotive/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Automotive/Products/Electrofit.html",
-      "summary": "Electrofit by Mecwin: compact integrated electric drive units for electric vehicles – EFM2 3in1, EFM3 2in1 and EFM3 3in1 combining motor, inverter and reducer, up to 130 kW peak power at 400 Vdc.",
-      "documents": [
-        "https://mecwinindia.com/Documents/Electric%20Mobility%20Solutions%20Catalogue.pdf"
-      ]
-    },
-    {
       "name": "Agricultural Motors, Pumps and Controllers",
       "category": "Agriculture and pumps",
       "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
-      "summary": "Explore Mecwin agriculture products including solar DC pumps, solar AC pumps, electric submersible pumps, IoT controllers, EV power tiller motors, EV weeder motors, grass cutter motors, and e-transaxle drive trains."
+      "summary": "Explore Mecwin agriculture products including solar DC pumps, solar AC pumps, electric submersible pumps, IoT controllers, and grass cutter motors."
     },
     {
       "name": "Solar AC/DC Submersible Pumps",
@@ -2796,27 +2718,6 @@
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-15HP.pdf",
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20REV-001.pdf"
       ]
-    },
-    {
-      "name": "Electric Tractor E-Transaxle and Drivetrain",
-      "category": "Agriculture and pumps",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Agriculture/Products.html/EVtractors.html",
-      "summary": "Review Mecwin electric tractor drivelines, including e-transaxle power, torque and speed ranges for agricultural equipment."
-    },
-    {
-      "name": "Electric Power Tiller Motor",
-      "category": "Agriculture and pumps",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Agriculture/Products.html/EVPowerTiller.html",
-      "summary": "Explore Mecwin EV Power Tiller Motor for agriculture applications. View motor features, specifications, and performance details for electric power tiller systems."
-    },
-    {
-      "name": "Electric Weeder Motors",
-      "category": "Agriculture and pumps",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Agriculture/Products.html/EVVeedermotor.html",
-      "summary": "Explore Mecwin Motors for EV Weeder with high torque, energy efficiency, low maintenance, and rugged performance for electric farming and efficient weed removal."
     },
     {
       "name": "Grass Cutter Motor",
