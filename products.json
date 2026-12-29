@@ -619,7 +619,8 @@
       "url": "https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/PMSMMotors.html",
       "summary": "Compare 1.2 kW industrial PMSMs and 48 V, 72 V and 96 V mid motors. Check torque, speed and power ratings and download drawings for your drive design.",
       "documents": [
-        "https://mecwinindia.com/Documents/Material%20Handling%20&%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20(1).pdf"
+        "https://mecwinindia.com/Documents/Material%20Handling%20&%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20(1).pdf",
+        "https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf"
       ],
       "specification_tables": [
         {
@@ -2346,7 +2347,10 @@
       "category": "Material handling and off-highway",
       "category_url": "https://mecwinindia.com/ProductCatagory/MaterialHandling/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/MaterialHandling/index.html",
-      "summary": "Compare motors for AGVs, pallet trucks, conveyor systems, scissor lifts and tipping equipment. Review drive torque, lift power and speed for your machine."
+      "summary": "Compare motors for AGVs, pallet trucks, conveyor systems, scissor lifts and tipping equipment. Review drive torque, lift power and speed for your machine.",
+      "documents": [
+        "https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation.pdf"
+      ]
     },
     {
       "name": "AGV Drive Motors",
@@ -2574,7 +2578,8 @@
       "url": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/index.html",
       "summary": "Explore UAV propulsion, frameless BLDC motors, cooling fans and build-to-print wiring harnesses for aerospace and defense equipment.",
       "documents": [
-        "https://mecwinindia.com/Documents/Mecwin_Defence_Aerospace_Portfolio.pdf"
+        "https://mecwinindia.com/Documents/Mecwin_Defence_Aerospace_Portfolio.pdf",
+        "https://mecwinindia.com/Documents/Mecwin%20-%20Aerospace%20%26%20Defence%20-%20REV%20001%202.pdf"
       ]
     },
     {
@@ -2716,7 +2721,8 @@
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-7.5HP-10HP.pdf",
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-12HP.pdf",
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-15HP.pdf",
-        "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20REV-001.pdf"
+        "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20REV-001.pdf",
+        "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-%2025HP.pdf"
       ]
     },
     {

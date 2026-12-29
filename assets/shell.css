@@ -76,3 +76,13 @@
 .directory .wrap{width:92%}.directory .columns{grid-template-columns:1fr 1fr;gap:20px}.directory .columns>div:last-child{grid-column:span 2}.directory .foot-links{justify-content:start;gap:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.masthead .mobile-pdf{display:none}
+@media(max-width:1199px){
+.masthead .mobile-pdf{display:block;margin-left:auto;font-weight:700;padding:12px 0}
+.masthead .rfq{margin-left:0}
+}
+@media(max-width:365px){
+.mast-row{gap:8px;padding-inline:3%}
+.masthead img.logo{width:105px}
+.masthead .rfq{padding-inline:8px}
+}

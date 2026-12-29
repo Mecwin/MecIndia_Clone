@@ -20,12 +20,25 @@ class Page(HTMLParser):
         self.file=file
         self.structured=False
         self.links=set()
+        self.pdfs=set()
+        self.ids=set()
+        self.fragments=set()
         self.headings=0
         self.feed(file.read_text())
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs=dict(attrs)
+        if attrs.get('id'):
+            self.ids.add(attrs['id'])
+        if tag=='a' and attrs.get('href'):
+            href=attrs['href']
+            dest=target(href,self.file)
+            anchor=unquote(urlsplit(href).fragment)
+            if dest and dest.suffix.lower()=='.pdf':
+                self.pdfs.add(dest)
+            if dest and dest.suffix=='.html' and anchor:
+                self.fragments.add((dest,anchor))
         if tag=='script':
             self.structured=attrs.get('type')=='application/ld+json'
         if tag=='h1':
@@ -65,6 +78,8 @@ for item in json.loads(Path('products.json').read_text())['entries']:
         assert doc.stat().st_size>0,doc
 for url in re.findall(r'\]\((https://[^)]+)\)',Path('llms.txt').read_text()):
     assert target(url).is_file(),url
+ids={}
+fragments=set()
 seen=set()
 todo={Path('index.html')}
 while todo:
@@ -73,8 +88,19 @@ while todo:
         continue
     seen.add(source)
     page=Page(source)
+    ids[source]=page.ids
+    fragments.update(page.fragments)
+    if source == Path('resources/index.html'):
+        listed={Path(f) for row in Path('_engineering/downloads.txt').read_text().splitlines()
+                if row and not row.startswith('[') for f in row.split('|')[1:]}
+        assert listed == page.pdfs,listed ^ page.pdfs
+        for pdf in listed:
+            with pdf.open('rb') as file:
+                assert file.read(5)==b'%PDF-',pdf
     if source in new:
         assert page.headings==1,source
     todo.update(page.links-seen)
+for source,anchor in fragments:
+    assert anchor in ids[source],(source,anchor)
 assert public==seen,(public-seen,seen-public)
 print(f'{len(seen)} pages reachable. Sitemaps, static links, metadata and document paths passed.')

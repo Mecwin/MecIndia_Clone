@@ -145,3 +145,40 @@ if (bannerIndex) {
     });
   });
 }
+
+const pdfSearch = document.getElementById('find-pdf');
+if (pdfSearch) {
+  const count = document.getElementById('doc-count');
+  const categories = [...document.querySelectorAll('.download-groups section')];
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const groups = categories.map(section => ({
+    section,
+    rows: [...section.querySelectorAll('li')].map(row => ({
+      row, keywords: normalize(section.querySelector('h3').textContent + ' ' +
+        row.textContent + ' ' + decodeURIComponent(row.querySelector('a').pathname))
+    }))
+  }));
+  function filterDocuments() {
+    const words = pdfSearch.value.split(/\s+/).map(normalize).filter(Boolean);
+    let matches = 0;
+    groups.forEach(({section, rows}) => {
+      let active = 0;
+      rows.forEach(({row, keywords}) => {
+        row.hidden = !words.every(word => keywords.includes(word));
+        if (!row.hidden) active++;
+      });
+      section.hidden = active === 0;
+      matches += active;
+    });
+    count.textContent = matches ? matches + (matches === 1 ? ' entry' : ' entries') : 'No results. Try another model or product.';
+  }
+  pdfSearch.closest('.doc-search').hidden = false;
+  pdfSearch.addEventListener('input', filterDocuments);
+  function clearDocumentFilter() {
+    pdfSearch.value = '';
+    filterDocuments();
+  }
+  document.querySelector('.library nav').addEventListener('click', clearDocumentFilter);
+  window.addEventListener('hashchange', clearDocumentFilter);
+  filterDocuments();
+}

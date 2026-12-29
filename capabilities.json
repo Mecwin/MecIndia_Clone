@@ -1,6 +1,27 @@
 {
   "organization": {
     "@type": "Organization",
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "Sales",
+        "areaServed": "GB",
+        "telephone": "+447404031886",
+        "email": "sales@mecwinindia.com"
+      },
+      {
+        "@type": "ContactPoint",
+        "contactType": "US representative",
+        "areaServed": "US",
+        "telephone": "+12814590111",
+        "email": "info@indus-usa.com"
+      },
+      {
+        "@type": "ContactPoint",
+        "contactType": "Customer service",
+        "telephone": "+919741229797"
+      }
+    ],
     "@id": "https://mecwinindia.com/#company",
     "name": "Mecwin Technologies India Pvt. Ltd.",
     "alternateName": "Mecwin",
@@ -66,7 +87,7 @@
     {
       "title": "Engineering Resources",
       "url": "https://mecwinindia.com/resources/",
-      "description": "Download technical catalogues, review motor selection guidance and plan a monitoring pilot.",
+      "description": "Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.",
       "section": "resources"
     },
     {

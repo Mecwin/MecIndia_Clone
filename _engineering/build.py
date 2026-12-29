@@ -26,7 +26,7 @@ intro = {
     'digital':'Industrial software, IoT, SCADA and AI development for existing equipment or new electromechanical systems.',
     'company':'Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.',
     'equipment':'Choose the machine or function to review drive sizing and prepare an application-specific enquiry.',
-    'resources':'Download technical catalogues, review motor selection guidance and plan a monitoring pilot.'
+    'resources':'Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.'
 }
 groups = {g:[] for g in sections}
 pages = {}
@@ -44,7 +44,10 @@ paths = {k:f"/{v['group']}/{k}/" for k,v in pages.items()}
 paths.update({g:f'/{g}/' for g in sections})
 paths.update(home='/',rfq='/rfq/',privacy='/privacy/')
 names = {k:v['title'] for k,v in pages.items()} | sections | dict(home='Home',rfq='Submit RFQ',privacy='Website privacy')
-org = {'@type':'Organization','@id':BASE+'/#company','name':NAME,'alternateName':'Mecwin',
+org = {'@type':'Organization','contactPoint':[
+       {'@type':'ContactPoint','contactType':'Sales','areaServed':'GB','telephone':'+447404031886','email':'sales@mecwinindia.com'},
+       {'@type':'ContactPoint','contactType':'US representative','areaServed':'US','telephone':'+12814590111','email':'info@indus-usa.com'},
+       {'@type':'ContactPoint','contactType':'Customer service','telephone':'+919741229797'}],'@id':BASE+'/#company','name':NAME,'alternateName':'Mecwin',
        'url':BASE+'/', 'email':EMAIL,'telephone':'+916364592495','logo':BASE+'/images/logoC.png',
        'address':{'@type':'PostalAddress','addressLocality':'Bengaluru','addressCountry':'IN'}}
 def link(k,label=None):
@@ -55,17 +58,34 @@ def menu_group(group, title=None):
     links=''.join(link(key) for key in groups[group])
     return f'<div class="menu-group">{link(group,title)}{links}</div>'
 
+# Original category pages hold the full product lists, figures and technical tables.
+ranges={
+    'aerospace-space-defence':('AerospaceDefence','Aerospace & defence'),
+    'industrial':('IndustrialAutomation','Industrial motors'),
+    'material-handling':('MaterialHandling','Material handling & off-highway'),
+    'wiring-harnesses':('WiringHarness','Wiring harnesses'),
+    'agriculture':('Agriculture','Agriculture & solar pumps'),
+    'iot':('IoT','IoT & SCADA'),
+    'ai-development':('AIML','AI & machine learning'),
+    'medical':('Medical','Medical applications'),
+    'appliances':('HomeAppliances','Home appliances')
+}
+original={key:f'/ProductCatagory/{folder}/index.html' for key,(folder,_) in ranges.items()}
+def range_links():
+    return ''.join(f'<a href="{original[k]}">{esc(label)}</a>' for k,(_,label) in ranges.items())
+downloads_link='<a href="/resources/#catalogues">PDF catalogues</a>'
 contact_links='<a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a>'
 shop='''<a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a>'''
 header=f'''<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="utility"><div>{contact_links}</div></div>
+  <div class="utility"><div>{downloads_link}{contact_links}</div></div>
   <div class="mast-row">
     <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
     <nav aria-label="Main navigation" id="nav">
       <details><summary>Products &amp; Solutions</summary>
-        <div class="mega">{menu_group('industries','Markets')}{menu_group('products')}{menu_group('technologies')}
-          <div class="menu-group"><a href="/products.html">Product directory</a>{link('equipment')}{link('resources')}{link('international')}{link('public-sector')}</div>
+        <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a>{range_links()}</div>
+          {menu_group('products')}{menu_group('technologies')}
+          <div class="menu-group">{downloads_link}{link('industries')}{link('equipment')}{link('resources')}{link('international')}{link('public-sector')}</div>
         </div>
       </details>
       <details><summary>Services</summary>
@@ -82,6 +102,7 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
       </form>
       {shop}<div class="mobile-links">{contact_links}</div>
     </nav>
+    <a class="mobile-pdf" href="/resources/#catalogues">PDFs</a>
     <a class="rfq" href="/rfq/">Submit RFQ</a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
   </div>
@@ -90,12 +111,12 @@ footer=f'''<footer class="directory"><div class="wrap">
 <div class="columns">
 <div><strong>Corporate Office</strong><p>2/106, 3rd Floor, Kassia Udyog Bhawan, 17th Cross, Service Road, Vijayanagar, Magadi, Bengaluru 560040, India</p><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><strong>Manufacturing</strong><p>Mecwin Infinity Tech Park, #42/2, opposite Machohalli Lake, K.G. Lakkenahalli Road, Bengaluru North 560091, India</p><a href="/company/capabilities/">Facilities &amp; capabilities</a></div>
-<div><strong>United Kingdom</strong><p>12 Amber Close, Rugby CV22 5GE, United Kingdom</p><a href="tel:+447404031886">+44 74040 31886</a><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><strong>United Kingdom</strong><p>12 Amber Close, Rugby CV22 5GE, United Kingdom</p><a href="tel:+447404031886">+44 74040 31886</a><a href="mailto:sales@mecwinindia.com">sales@mecwinindia.com</a></div>
 <div><strong>US Representative</strong><p>Indus USA Inc, 18510 Green Land Way, Ste E, Houston, TX 77084, USA</p><a href="tel:+12814590111">+1 281 459 0111</a><a href="mailto:info@indus-usa.com">info@indus-usa.com</a></div>
 <div><strong>Sales &amp; Service</strong><a href="tel:+916364592495">Sales +91 6364592495</a><a href="tel:+919741229797">Service +91 9741229797</a><a href="https://wa.me/919606485937">WhatsApp</a>{link('rfq')}{link('public-sector','PSU enquiries')}</div></div>
-<div class="foot-links">{link('industries')}{link('products')}{link('technologies')}{link('services')}{link('digital')}{link('resources')}<a href="/products.html">Technical catalogue</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div>
-<div class="legal">© {NAME} <span>{link('privacy','Privacy')} · <a href="/About/Mecwin/Privacy/index.html">App privacy</a> · <a href="/privacy/#preferences">Cookie settings</a> · <a href="https://www.linkedin.com/company/102040230/">LinkedIn</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
-cutouts = 'actuator motors control harness drone pmsm flame cut motor solar pmdc bldc'.split()
+<div class="foot-links">{link('industries')}{link('products')}{link('technologies')}{link('services')}{link('digital')}{link('resources')}<a href="/products.html">Product directory</a>{downloads_link}<a href="/About/Mecwin/Warranty.html">Warranty terms</a></div>
+<div class="legal">© {NAME} <span>{link('privacy','Privacy')} · <a href="/About/Mecwin/Privacy/index.html">App privacy</a> · <a href="/privacy/#preferences">Cookie settings</a> · <a href="https://www.linkedin.com/company/102040230/">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=61574735027705">Facebook</a> · <a href="/sitemap.xml">Sitemap</a></span></div></div></footer>'''
+cutouts = 'steering automated actuator motors control harness drone pmsm flame cut motor solar pmdc bldc'.split()
 def picture(img,alt='',eager=False):
     return f'<img class="{"studio" if img in cutouts else "photo"}" src="/assets/{img}.webp" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}">'
 def tiles(keys,images=False):
@@ -119,11 +140,14 @@ def contact():
 def home():
     # One still banner at a time. Content stays in the HTML for keyboard and non-script access.
     banners=[
-        ('wire','Engineering Motion. Enabling Innovation.','Custom motors, actuators, wiring harnesses and control systems for OEMs','Products & solutions','/products/'),
-        ('jet','Aerospace, Space & Defence','Frameless motors, precision actuators and cable assemblies','Explore aerospace',paths['aerospace-space-defence']),
-        ('lift','Material Handling & Off-Highway','Drives for warehouse equipment, conveyors and industrial machinery','Find an application',paths['equipment']),
+        ('wire','Engineering Motion. Enabling Innovation.','Custom motors, actuators, wiring harnesses and control systems for OEMs','Explore products','/products.html'),
+        ('jet','Aerospace, Space & Defence','Frameless motors, precision actuators and cable assemblies','Explore aerospace',original['aerospace-space-defence']),
+        ('lift','Material Handling & Off-Highway','Drives for warehouse equipment, conveyors and industrial machinery','Explore material handling',original['material-handling']),
+        ('solar-pumps','Solar Pumps for Agriculture & Industry','AC and DC pumps, controllers and installation manuals','Explore solar pumps',original['agriculture']),
+        ('cables','Industrial Wiring Harnesses','Custom wiring harnesses and cable assemblies for OEMs','Explore wiring harnesses',original['wiring-harnesses']),
+        ('digital','IoT Devices & Solutions','Remote monitoring and control for industrial and agricultural equipment','Explore IoT solutions',original['iot']),
         ('lathe','Engineering & Manufacturing','Electrical and mechanical design, prototyping, CNC machining and PCB testing','Engineering services',paths['services']),
-        ('digital','Industrial Software Development','Embedded software, IoT, SCADA and AI for connected equipment','Digital solutions',paths['digital'])]
+        ('robotics','Industrial Software Development','Embedded software, IoT, SCADA and AI for connected equipment','Digital solutions',paths['digital'])]
     panels=''
     controls=''
     for n,(img,title,subtitle,label,url) in enumerate(banners,1):
@@ -133,31 +157,37 @@ def home():
         {btn(url,label)}</div></div>'''
         controls+=f'<button type="button" aria-controls="banner-{n}" aria-label="{esc(title)}" aria-pressed="{str(n==1).lower()}">{n}</button>'
     def links(keys):
-        return '<div class="quick-links">'+''.join(link(k,label) for k,label in keys)+'</div>'
+        targets = {**paths, **original, **{k:spec[k] for k in groups['technologies'] if k in spec}}
+        return '<div class="quick-links">'+''.join(f'<a href="{targets[k]}">{esc(label)}</a>' for k,label in keys)+'</div>'
     markets=[('aerospace-space-defence','aero','Aerospace, Space & Defence'),('industrial','motors','Industrial Motors'),
              ('material-handling','handling','Material Handling & Off-Highway'),('wiring-harnesses','cables','Wiring Harnesses'),
-             ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas')]
-    grid=''.join(f'<a href="{paths[k]}">{picture(img)}<span>{esc(label)}</span></a>' for k,img,label in markets)
+             ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas'),
+             ('agriculture','agriculture','Agriculture & Solar Pumps'),('iot','digital','IoT & SCADA'),('ai-development','robotics','AI & Machine Learning')]
+    grid=''.join(f'<a href="{original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}</span></a>' for k,img,label in markets)
     return f'''<section class="banners" aria-label="Mecwin capabilities">{panels}
     <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>{controls}</div></section>
-    <section class="wrap guide"><h2>Electric motors and wiring harnesses for OEMs</h2>
+    <section class="wrap guide"><div class="row"><h2>Electric motors and wiring harnesses for OEMs</h2>{btn('/resources/#catalogues','Download PDF catalogues')}</div>
     <p>Mecwin Technologies India Pvt. Ltd. designs and manufactures electromechanical systems in Bengaluru, India. Browse the <a href="/products.html">product directory</a> or select a motor technology below.</p>
     {links([('bldc','BLDC motors'),('pmsm','PMSM motors'),('pmdc','PMDC motors'),('ac-induction','AC induction motors'),('axial-flux','Axial flux motors'),('wiring-harnesses','Wiring harnesses')])}
     <h3>Explore by industry</h3>
     {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</section>
     <section class="wrap markets"><div class="row"><h2>Our Markets</h2>{link('industries','All industries')}</div><div class="market-grid">{grid}</div></section>
-    <section class="group"><div><h2>MECWIN GROUP</h2><p>Our teams bring motor design, electronics, software and manufacturing together, from the first prototype to serial production.</p>
-    <div class="actions">{btn('/About/index.html','About us')}{btn('/WorkWithUs/professional-opportunities.html','Work with us','outline')}</div></div>
-    <img src="/images/Our%20People.webp" alt="Mecwin team in a technical training session" loading="lazy"></section>
+    <section class="group"><div><h2>Mecwin Group</h2><p>Our teams bring motor design, electronics, software and manufacturing together, from the first prototype to serial production. We engineer and manufacture solar water pumps, controllers and drives for renewable energy and industrial applications.</p>
+    <div class="actions">{btn('/company/about/','About Mecwin')}{btn('/About/index.html','Our vision','outline')}{btn('/WorkWithUs/professional-opportunities.html','Work with us','outline')}</div></div>
+    <img src="/assets/mecwin-team.webp" alt="Mecwin team at the Bengaluru manufacturing facility" loading="lazy"></section>
     <section class="wrap disciplines">
     <div><h2>Engineering Services</h2><p>Develop a new assembly or refine an existing design for production.</p>{''.join(link(k) for k in groups['services'])}</div>
     <div><h2>Software &amp; Digital</h2><p>Connect machines, monitor plant operations and analyse equipment data.</p>{''.join(link(k) for k in groups['digital'])}</div>
-    <div><h2>Technical Resources</h2><p>Compare product specifications and prepare an engineering enquiry.</p>{link('resources','Catalogues & datasheets')}{link('motor-selection')}{link('monitoring-pilot')}{link('capabilities')}{link('quality')}</div></section>
-    <section class="wrap global"><h2>Global sales &amp; support</h2>{contact()}<div class="actions">{btn('/contact/company-contacts.html','Find your contact','outline')}{btn('/rfq/','Submit RFQ')}</div></section>'''
+    <div><h2>Technical Resources</h2><p>Compare product specifications and prepare an engineering enquiry.</p>{downloads_link}<a href="/products.html">Product directory</a>{link('motor-selection')}{link('monitoring-pilot')}{link('capabilities')}{link('quality')}</div></section>
+    <section class="wrap news"><div class="row"><h2>Company news</h2></div>
+    <div class="stories"><article>{picture('news')}<div><time datetime="2024-03-03">3 March 2024</time><h3><a href="https://www.indiafilings.com/search/mecwin-green-propulsions-private-limited-cin-U27103KA2024PTC185667">Incorporation of Mecwin Green Propulsions Pvt. Ltd.</a></h3><p>India Filings</p></div></article>
+    <article>{picture('solar-news')}<div><time datetime="2022-04-12">12 April 2022</time><h3>Mecwin’s solar water pumps and controllers featured in Krishi Jagran</h3><p><a href="{original['agriculture']}">Explore solar pumps</a></p></div></article></div></section>
+    <section class="wrap global"><h2>Global sales &amp; support</h2>{contact()}<div class="actions">{btn(paths['international'],'US, UK & European OEMs','outline')}{btn(paths['public-sector'],'Indian PSU enquiries','outline')}{btn('/contact/company-contacts.html','Find your contact','outline')}{btn('/rfq/','Submit RFQ')}</div></section>'''
 docs={
  'aerospace-space-defence':('Defence and aerospace portfolio','Mecwin_Defence_Aerospace_Portfolio.pdf'),
  'material-handling':('Material handling motors','Mecwin Material Handling.pdf'),
  'bldc':('Standard BLDC motor catalogue','Mecwin_Standard_BLDC_Motor_Catalogue 11_compressed.pdf'),
+ 'pmsm':('PMSM mid motor catalogue','PMSM Catalogue.pdf'),
  'pmdc':('PMDC motor catalogue','Mecwin PMDC Catalog 1.pdf'),
  'ac-induction':('Squirrel cage induction motors','INDUCTION SQIRREL-CAGE MOTOR catalogue final 1_compressed.pdf'),
  'process-chemical':('Induction motors for process duty','Mecwin Induction Motors for Process Industry.pdf'),
@@ -172,32 +202,127 @@ def document(k):
     size=Path('Documents',file).stat().st_size
     assert size>0
     return btn('/Documents/'+quote(file),f'{title} (PDF, {size/1048576:.1f} MB)','text')
+# The first file in each entry is the default PDF. Keep older URLs accessible too.
+downloads = {}
+for row in (SRC/'downloads.txt').read_text().splitlines():
+    if row.startswith('['):
+        section_id,heading = row[1:-1].split('|')
+        downloads[section_id] = (heading, [])
+    elif row:
+        title,*files = row.split('|')
+        downloads[section_id][1].append((title,files))
+def pdf_link(title,file):
+    size=Path(file).stat().st_size
+    assert size > 0,file
+    units=f'{size/1048576:.1f} MB' if size>=1048576 else f'{max(1,round(size/1024))} KB'
+    return f'<a class="pdf" href="/{quote(file)}" download><span>{esc(title)}</span><small>PDF · {units}</small></a>'
 def library():
-    return '<section class="library"><h2>Technical downloads</h2>'+''.join(document(k) for k in docs)+btn('/products.html','All specification pages','text')+'</section>'
+    links=''.join(f'<a href="#{key}">{esc(title)}</a>' for key,(title,_) in downloads.items())
+    content=''
+    for key,(heading,entries) in downloads.items():
+        items=''
+        for title,files in entries:
+            variants=''.join(pdf_link(Path(file).name,file) for file in files[1:])
+            more=f'<details><summary>Additional PDF files</summary>{variants}</details>' if variants else ''
+            items+=f'<li>{pdf_link(title,files[0])}{more}</li>'
+        content+=f'<section id="{key}"><h3>{esc(heading)}</h3><ul>{items}</ul></section>'
+    return f'''<section class="library" id="catalogues"><div class="row"><h2>Catalogues, datasheets and manuals</h2>
+    <a href="/products.html">Product specifications</a></div>
+    <div class="doc-search" hidden><label for="find-pdf">Find a PDF</label>
+    <input type="search" id="find-pdf" placeholder="Product or model" autocomplete="off">
+    <span role="status" id="doc-count"></span></div>
+    <nav class="quick-links" aria-label="PDF categories">{links}</nav>
+    <p>Choose a document to download the PDF. For current contact details, see <a href="/contact/company-contacts.html">Sales &amp; Service</a>.</p>
+    <div class="download-groups">{content}</div></section>'''
 catalog=json.loads(Path('products.json').read_text())['entries']
 spec={k:catalog[i]['url'].removeprefix(BASE) for i,k in enumerate(['industrial','bldc','pmsm','pmdc','ac-induction'])}
 spec.update(quality='/About/Mecwin/CertificationsAwards.html',capabilities='/About/Mecwin/facilities-and-testing.html',
             agv='/ProductCatagory/MaterialHandling/Products/AGVs.html',steering='/ProductCatagory/MaterialHandling/Products/Steering%20Motor.html',
             agriculture='/ProductCatagory/Agriculture/index.html',iot='/ProductCatagory/IoT/index.html',
             **{'oil-gas':'/ProductCatagory/IndustrialAutomation/Products/HighVoltageFlameproofMotors.html'})
-def diagram(k):
-    if k not in groups["technologies"]:return ""
-    # Generic topology sketches, not Mecwin manufacturing drawings.
-    axial=k=="axial-flux"
-    labels={
-        "bldc":("Stator winding","Magnet rotor"),
-        "pmsm":("Stator winding","Synchronous rotor"),
-        "ac-induction":("Stator winding","Cage rotor"),
-        "pmdc":("Field magnet","Wound armature"),
-        "axial-flux":("Stator disc","Rotor disc")
-    }
-    outside,inside=labels[k]
-    shapes = ('<rect x="65" y="18" width="38" height="144" rx="4" fill="#1865bd"/><rect x="115" y="23" width="28" height="134" rx="4" fill="#596b81"/><path d="M143 90h36" stroke="#596b81" stroke-width="14"/>' if axial else
-        '<circle cx="96" cy="90" r="67" fill="none" stroke="#1865bd" stroke-width="19"/><circle cx="96" cy="90" r="49" fill="#596b81"/><circle cx="96" cy="90" r="13" fill="white"/>')
-    return f'''<figure><svg role="img" aria-label="{outside} and {inside} schematic" viewBox="0 0 440 180">{shapes}
-    <path d="M85 35h130m-84 80h84" stroke="#081e3b" stroke-width="2"/>
-    <text x="225" y="41">{outside}</text><text x="225" y="121">{inside}</text></svg>
-    <figcaption>Motor principle · schematic section, not to scale</figcaption></figure>'''
+spec.update(original)
+spec.update({'drone-motors':original['aerospace-space-defence'],'scada':original['iot'],
+             'controllers':'/ProductCatagory/Agriculture/Products.html/pumpController.html',
+             'process-chemical':'/ProductCatagory/IndustrialAutomation/Products/InductionMotors.html',
+             'about':'/About/index.html','motors':'/products.html'})
+download_sections={
+    'motors':'motors','industrial':'motors','bldc':'motors','pmsm':'motors','pmdc':'motors',
+    'ac-induction':'motors','oil-gas':'motors','process-chemical':'motors',
+    'material-handling':'handling','actuators':'handling','aerospace-space-defence':'aerospace',
+    'drone-motors':'drones','agriculture':'pumps','controllers':'controllers',
+    'iot':'systems','wiring-harnesses':'systems',**{k:'handling' for k in groups['equipment']}
+}
+# Product, production and software details from the Mecwin company profile.
+technical_notes={
+    'about': ('Company milestones',[
+        ('2017–2019','Mecwin began designing solar pumps for Indian farms and developed controllers for pump installations across India.'),
+        ('2024–2025','The industrial motor division opened in 2024. Development expanded to aerospace, defence and off-highway drives in 2025.'),
+        ('2026','Mecwin integrated manufacturing facilities with dedicated production lines for its product families.')]),
+    'capabilities': ('Inside the factory',[
+        ('Motor components','High-speed stamping produces laminations. Shaft machining includes CNC turning, keyway cutting and gear hobbing.'),
+        ('Assembly','Semi-automated production lines support multiple motor types, with electrical and mechanical checks during assembly.'),
+        ('Validation','Motor dynamometers measure shaft performance. Environmental chambers and salt spray testing support qualification work.')]),
+    'aerospace-space-defence': ('Aerospace components',[
+        ('Motion','Frameless motors, geared drives and electromechanical actuators for integration into larger assemblies.'),
+        ('Air management','Scavenge fan and axial fan motors for ventilation and equipment cooling.'),
+        ('Interconnects','Build-to-print harnesses for instrumentation, sensors, rack equipment and power distribution.')]),
+    'material-handling':('Equipment and duty cycles',[
+        ('Warehouse equipment','Forklifts, pallet trucks and automated guided vehicles combine frequent starts with steering and braking loads.'),
+        ('Lifting systems','Scissor lifts and mobile cranes require lifting and holding loads to be evaluated separately.'),
+        ('Off-highway machinery','For tipping equipment, compactors, concrete mixers and mini excavators, specify the peak load and duration of each cycle.')]),
+    'process-chemical':('Pump and motor selection',[
+        ('Pump types','Diaphragm, dosing, gear, progressive cavity, peristaltic and lobe pumps each impose different shaft loads.'),
+        ('Drive range','Mecwin’s process pump offering covers AC induction and permanent magnet synchronous motors from 0.18 to 110 kW across the range.'),
+        ('Example selection','For 50 Hz duty, the T3A631-2 catalogue entry lists 0.18 kW at 2,850 rpm in a size 63 frame. Confirm the load curve before selection.')]),
+    'oil-gas':('Hazardous-area selection',[
+        ('Low voltage','Choose the frame and rated output from the model data. Confirm the installation voltage, mounting and cooling arrangement.'),
+        ('High voltage','The high-voltage flameproof range covers 160 to 3,150 kW, with 6 kV and 10 kV options.'),
+        ('Approval status','ATEX and PESO approvals are listed as pending in the company profile. Obtain the applicable certificate for the exact motor and site before specifying it.')]),
+    'drone-motors':('Outrunner motor selection',[
+        ('2306','The 1,900 KV data sheet includes the motor outline and performance information for compact aircraft.'),
+        ('2807','Use the 1,300 KV drawing to check shaft dimensions and the mounting pattern against the airframe.'),
+        ('3115','Compare 900, 1,050 and 1,200 KV windings against the intended battery voltage, propeller and controller current limit.')]),
+    'iot':('Mecwin Nethra remote monitoring',[
+        ('Equipment data','View motor and pump operating data, energy use and asset location on mobile, web or desktop.'),
+        ('Control','Schedule pump operation and manage remote start and stop commands within the installation’s control limits.'),
+        ('Support','Fault alerts and service tickets give the maintenance team an equipment history to review before dispatch.')]),
+    'scada':('Monitoring applications',[
+        ('Utilities','Collect substation measurements and present alarms, trends and status in an operator view.'),
+        ('Infrastructure','Monitor lighting, lifts and escalators, with service alerts tied to individual equipment.'),
+        ('Water systems','Combine pump state, electrical data and operating schedules with remote monitoring for irrigation and water supply.')]),
+    'ai-development':('Industrial AI applications',[
+        ('Condition monitoring','Compare motor current, temperature and load against normal operating cycles to flag developing faults.'),
+        ('Energy forecasting','Forecast utility demand and renewable generation using metered history, weather and operating schedules.'),
+        ('Robotics training','Mecwin also develops AI and robotics centres for universities, industry and government training programmes.')]),
+    'public-sector':('Project enquiries for Indian PSUs',[
+        ('Utilities','SCADA integration, substation monitoring and electricity demand forecasting for distribution utilities.'),
+        ('Infrastructure','Pump control, smart irrigation, asset tracking and remote maintenance for distributed equipment.'),
+        ('Procurement','Send the tender reference, technical schedule and required documents for review. Eligibility and approvals are confirmed for each tender.')]),
+    'mechanical-design':('Engineering review',[
+        ('CAD','Check shaft, bearing and housing interfaces against the available envelope and mating parts.'),
+        ('Structural analysis','Use finite element analysis to examine stress and deflection at the critical load cases.'),
+        ('Thermal and flow analysis','Compare cooling paths, airflow and expected temperature rise using simulation and prototype measurements.')])
+}
+def technical_section(k):
+    if k not in technical_notes:return ''
+    heading,rows=technical_notes[k]
+    cells=''.join(f'<div><h3>{esc(label)}</h3><p>{esc(text)}</p></div>' for label,text in rows)
+    return f'<section class="wrap technical"><div class="row"><h2>{esc(heading)}</h2></div><div class="regions">{cells}</div></section>'
+def product_links(k):
+    # Join engineering summaries to the existing comparison tables and model pages.
+    key={'controllers':'agriculture','drone-motors':'aerospace-space-defence',
+         'scada':'iot','ac-induction':'industrial','oil-gas':'industrial',
+         'actuators':'material-handling','process-chemical':'industrial'}.get(k,k)
+    if key not in ranges:return ''
+    filters={'controllers':'pumpController','drone-motors':'Drone|UAV|FPV','oil-gas':'Flameproof',
+             'ac-induction':'Induction','process-chemical':'Induction','actuators':'Tipping|Scissor|Steering'}
+    children=[item for item in catalog if item['url'].startswith(BASE+original[key].removesuffix('index.html'))
+              and not item['url'].endswith('index.html') and re.search(filters.get(k,''),item['url'],re.I)]
+    if not children:return ''
+    items=''.join(f'<a href="{esc(item["url"].removeprefix(BASE))}">{esc(item["name"])}</a>' for item in children)
+    title='Monitoring applications' if key=='iot' else 'Product details and specifications'
+    if k=='scada':title='Explore monitoring systems'
+    return f'<section class="wrap technical"><div class="row"><h2>{title}</h2></div><div class="spec-list">{items}</div></section>'
 def detail(k):
     p=pages[k]
     group=p['group']
@@ -208,20 +333,24 @@ def detail(k):
     if k=='capabilities':
         stages=['Customer requirement','Concept','Engineering design','Simulation','Prototyping','Testing','Qualification','Manufacturing','Lifecycle support']
         extra='<ol class="flow wrap">'+''.join('<li>'+s+'</li>' for s in stages)+'</ol>'
-    extra+=diagram(k)
+    extra=technical_section(k)+product_links(k)+extra
     resources=document(k) if k in docs else ''
     if k in spec:resources+=btn(spec[k],{'quality':'View certificate records','capabilities':'View facilities'}.get(k,'View technical details'),'text')
+    if k in download_sections:
+        group_id=download_sections[k]
+        resources+=btn('/resources/#'+group_id,downloads[group_id][0]+' PDFs','text')
     if k=='axial-flux':resources=btn('/rfq/?topic=axial-flux','Request a project datasheet','text')
     return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}</div>
     <section class="feature lead"><div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p>{btn('/rfq/?topic='+k,'Submit RFQ')}</div>
     {picture(p['img'],eager=True)}</section>
-    <section class="pair"><div><h2>Engineering considerations</h2><p>{esc(p['detail'])}</p>{resources}</div>
-    <div><h2>What to include in a brief</h2><p>{esc(p['inputs'])}</p>{btn('/rfq/?topic='+k,'Prepare a quotation request','text')}</div></section></div>
+    <section class="pair"><div><h2>{'Company overview' if group=='company' else 'Engineering considerations'}</h2><p>{esc(p['detail'])}</p>{resources}</div>
+    <div><h2>{'Contact our team' if group=='company' else 'What to include in a brief'}</h2><p>{esc(p['inputs'])}</p>{btn('/rfq/?topic='+k,'Prepare a quotation request','text')}</div></section></div>
     {extra}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'])}</section>{cta(k)}'''
 def hub(g):
     return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
-    <p class="intro">{esc(intro[g])}</p>{tiles(groups[g],g!='equipment')}
-    {library() if g=='resources' else ''}</section>{cta(g)}'''
+    <p class="intro">{esc(intro[g])}</p>
+    {library() if g=='resources' else ''}{'<div class="quick-links"><a href="/products.html">Product directory</a>'+downloads_link+range_links()+'</div>' if g in ('products','industries') else ''}
+    {tiles(groups[g],g!='equipment')}</section>{cta(g)}'''
 def rfq():
     options=''.join(f'<option value="{k}">{esc(v["title"])}</option>' for k,v in pages.items())
     fields=[('name','Customer name','text'),('company','Company name','text'),('country','Country','text'),('email','Official email','email'),('phone','Contact number','tel'),('industry','Industry','text'),('prototype','Prototype quantity','number'),('annual','Estimated annual volume','number'),('delivery','Target delivery date','date')]
@@ -248,6 +377,11 @@ def render(k,title,description,body,img='factory'):
     listing.append(dict(title=title,url=url,description=description,section=group or k))
     graph=[org,{'@type':'WebSite','@id':BASE+'/#site','url':BASE+'/','name':NAME,'publisher':{'@id':org['@id']}},
            {'@type':'WebPage','name':title,'description':description,'url':url,'inLanguage':'en','isPartOf':{'@id':BASE+'/#site'}}]
+    if k=='resources':
+        graph.append({'@type':'ItemList','name':'Mecwin technical downloads','itemListElement':[
+            {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
+             'url':BASE+'/'+quote(files[0]),'encodingFormat':'application/pdf','publisher':{'@id':org['@id']}}}
+            for i,(label,files) in enumerate((entry for _,entries in downloads.values() for entry in entries),1)]})
     if group:
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(['home',group,k],1)]})
         if group in ('services','digital'):
@@ -268,11 +402,11 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{photo}">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="/assets/shell.css?v=classic1">
-<link rel="stylesheet" href="/assets/site.css?v=classic1">
+<link rel="stylesheet" href="/assets/shell.css?v=classic2">
+<link rel="stylesheet" href="/assets/site.css?v=classic2">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=classic1"></script>
+<script defer src="/assets/site.js?v=classic2"></script>
 </head>
 <body>
 {header}
@@ -282,7 +416,7 @@ def render(k,title,description,body,img='factory'):
 '''
     dest=Path(path.lstrip('/'))/'index.html'
     dest.parent.mkdir(exist_ok=True,parents=True)
-    dest.write_text(content)
+    dest.write_text(re.sub(r'^[ \t]+$', '', content, flags=re.M))
 render('home','Custom Motors, Engineering Services & Industrial Software','Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.',home(),"wire")
 for g in groups:
     render(g,sections[g],intro[g],hub(g),pages[groups[g][0]]['img'])
@@ -308,10 +442,15 @@ ET.indent(tree)
 tree.write('sitemap.xml',encoding='utf-8',xml_declaration=True)
 lines=['# '+NAME,'','> '+listing[0]['description'],'','## Enquiries and technical data','',
        f'- [Contact Mecwin marketing]({BASE}/rfq/): {EMAIL}. International OEMs and Indian public sector undertakings can request an engineering review.',
+       f'- [PDF catalogues, data sheets and manuals]({BASE}/resources/#catalogues)',
        f'- [Capabilities in JSON]({BASE}/capabilities.json)',f'- [Product specification tables and documents]({BASE}/products.json)',f'- [Technical catalogue]({BASE}/products.html)']
 for g in groups:
     lines+=['','## '+sections[g],'']
     lines += [f"- [{p['title']}]({p['url']}): {p['description']}" for p in listing if p['section']==g]
+lines+=['','## Technical PDFs by application']
+for _,(heading,documents) in downloads.items():
+    lines+=['','### '+heading,'']
+    lines+=[f'- [{label}]({BASE}/{quote(files[0])})' for label,files in documents]
 Path('llms.txt').write_text('\n'.join(lines)+'\n')
 print('Generated',len(listing),'pages')
 
@@ -319,8 +458,8 @@ print('Generated',len(listing),'pages')
 # The same navigation is emitted as HTML for readers without JavaScript.
 # The header and footer stylesheet is shared by new and retained pages.
 legacy_head='''<!-- shared navigation -->
-<link rel="stylesheet" href="/assets/shell.css?v=classic1">
-<script src="/assets/site.js?v=classic1" type="module"></script>
+<link rel="stylesheet" href="/assets/shell.css?v=classic2">
+<script src="/assets/site.js?v=classic2" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]

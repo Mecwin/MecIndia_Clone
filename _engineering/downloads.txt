@@ -1,0 +1,56 @@
+[motors|Industrial motors]
+Standard BLDC motor catalogue|Documents/Mecwin_Standard_BLDC_Motor_Catalogue 11_compressed.pdf
+DC brushless motors · 22-page catalogue|Documents/standard BLDC MOTOR CATALOGUE.pdf
+PMSM mid motors · MT-RF series, 1.5–7 kW|Documents/PMSM Catalogue.pdf
+PMDC motor catalogue|Documents/Mecwin PMDC Catalog 1.pdf|Documents/Mecwin PMDC Catalog 1 (2).pdf|ProductCatagory/IndustrialAutomation/Products/Mecwin PMDC Catalog 1 (2).pdf
+Squirrel cage induction motors|Documents/INDUCTION SQIRREL-CAGE MOTOR catalogue final 1_compressed.pdf
+Low-voltage induction motors · YE, YE4 and YE5 series|Documents/low_voltage_squreel_compressed (1).pdf|Documents/YEYE4YE5 SERIES LOW-VOLTAGE SQIRREL-CAGE MOTOR  1 (2).pdf|Documents/Mecwin-LV-Induction-Motors-YE3-YE4-YE5.pdf
+High-voltage squirrel cage induction motors|Documents/high_voltage.pdf
+Three-phase slip ring induction motors|Documents/Slip_ring1_compressed.pdf|Documents/Slip_ring.pdf|Documents/Slip_ring1.pdf|Documents/Mecwin-Slip-Ring-Induction-Motors-MEC60.pdf
+Process pump motors|Documents/Mecwin Induction Motors for Process Industry.pdf
+Explosion-proof low-voltage motors|Documents/Explosion proof low voltage  Squirrel cage motor (1).pdf
+Flameproof high-voltage motors|Documents/flamproof_compressed (1).pdf|Documents/HIGH-EFFICIENCY HIGH-VOLTAGE FLAME-PROOF THREE-PHASE ASYNCHRONOUS MOTOR (1) (1).pdf|Documents/flamproof.pdf|Documents/high_eff.pdf
+[handling|Material handling and automation]
+Material handling and industrial automation|Documents/Material Handling & Industrial Automation.pdf
+PMSM and induction motors for material handling|Documents/Mecwin Material Handling.pdf
+Actuator specifications|Documents/Material Handling & Industrial Automation - Actuators.pdf
+BLDC motor specifications|Documents/Material Handling & Industrial Automation - BLDC MOTORS.pdf
+Outer rotor motors|Documents/Material Handling & Industrial Automation - Outer Rotor Moto.pdf
+Special purpose motors|Documents/Material Handling & Industrial Automation - Spl Purpose mOTOR (1).pdf
+[aerospace|Aerospace and defence]
+Defence and aerospace portfolio|Documents/Mecwin_Defence_Aerospace_Portfolio.pdf
+Aerospace and defence · manufacturing and testing capabilities|Documents/Mecwin - Aerospace & Defence - REV 001 2.pdf
+Frameless BLDC motors · 3 Nm and 15 Nm|Documents/3Nm & 15Nm FRAMLESS BLDC MOTOR- REV - 001 1.pdf
+[drones|Drone and UAV motors]
+Drone motors · Rev 001|Documents/Mecwin Drone Motors - REV 001.pdf
+BLDC and UAV motor solutions|Documents/Mecwin Drones.pdf
+Brushless drone motors · 8-page catalogue|Documents/Drone Motors..pdf
+2306 brushless outrunner · 1900 KV|Documents/2306-1900KV_Brushless Outrunner Motor_Technical Da.pdf
+2807 brushless outrunner · 1300 KV|Documents/2807-1300KV_Brushless Outrunner Motor_Technical Data_REV 01.pdf
+3115 brushless outrunners · 900, 1050 and 1200 KV|Documents/3115-900KV-1050KV-1200KV_Brushless Outrunner Motor_Technical Da.pdf|Documents/3115.pdf
+P60 Pin agricultural UAV motor|Documents/P60 Pin Agricultural UAV Motor.pdf
+[systems|Wiring harnesses and IoT]
+Aerospace wiring harnesses and cable assemblies|Documents/mecwin wiring harness Catalogue.pdf
+Internet of Things solutions|Documents/MECWIN - IOT.pdf
+[pumps|Solar pumps and manuals]
+AC and DC solar pumps|Documents/MECWINAC-DC.pdf
+AC solar pump catalogue|Documents/agriculture/MECWIN AC Catalogue.pdf
+DC solar pump catalogue|Documents/agriculture/MECWIN DC CATALOGUE.pdf
+AC and DC surface pumps|Documents/agriculture/MECWIN AC-DC Surface.pdf
+Submersible pump sets · 50–300 HP|Documents/agriculture/download 50hp t0 300hp.pdf
+Solar pump installation and operation manual|Documents/mecwin-installation-and-operation-manual.pdf|Documents/agriculture/mecwin-installation-and-operation-manual.pdf|Documents/agriculture/mecwin-installation-and-operation-manual (3).pdf
+[controllers|Pump controllers]
+Solar pump MPPT controllers · Rev 001|Documents/Mecwin Controller Catalogue REV-001.pdf
+Solar pump MPPT controllers · 11-page catalogue|Documents/Mecwin Controller Catalogue.pdf|Documents/agriculture/Mecwin Controller Catalogue.pdf
+Pump controllers · 0.5 and 1 HP|Documents/Mecwin Controller Catalogue -0.5HP-1HP.pdf
+Pump controllers · 7.5 and 10 HP|Documents/Mecwin Controller Catalogue -7.5HP-10HP.pdf
+Pump controller · 12 HP|Documents/Mecwin Controller Catalogue -12HP.pdf
+Pump controller · 15 HP|Documents/Mecwin Controller Catalogue -15HP.pdf
+Pump controller · 25 HP|Documents/Mecwin Controller Catalogue - 25HP.pdf
+Submersible pump project · 300 HP|Documents/agriculture/Download 300hp controller details.pdf
+[warranty|Warranty terms]
+Aerospace and defence|Documents/warranty/Aerospace-Defence-Warranty-Terms.pdf
+Drone, UAV and VTOL|Documents/warranty/Drone-UAV-VTOL-Warranty-Terms.pdf
+Industrial motors|Documents/warranty/Industrial-Motors-Warranty-Terms.pdf
+Solar pumps|Documents/warranty/Solar-Pumps-Warranty-Terms.pdf
+Wiring harnesses|Documents/warranty/Wiring-Harness-Warranty-Terms.pdf

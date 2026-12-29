@@ -5,6 +5,7 @@
 ## Enquiries and technical data
 
 - [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. International OEMs and Indian public sector undertakings can request an engineering review.
+- [PDF catalogues, data sheets and manuals](https://mecwinindia.com/resources/#catalogues)
 - [Capabilities in JSON](https://mecwinindia.com/capabilities.json)
 - [Product specification tables and documents](https://mecwinindia.com/products.json)
 - [Technical catalogue](https://mecwinindia.com/products.html)
@@ -82,6 +83,80 @@
 
 ## Engineering Resources
 
-- [Engineering Resources](https://mecwinindia.com/resources/): Download technical catalogues, review motor selection guidance and plan a monitoring pilot.
+- [Engineering Resources](https://mecwinindia.com/resources/): Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.
 - [Choosing a Motor by Duty Cycle](https://mecwinindia.com/resources/motor-selection/): Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.
 - [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): A practical first pilot follows one pump from sensor readings to a maintenance decision. This example describes a proposed design, not a completed installation.
+
+## Technical PDFs by application
+
+### Industrial motors
+
+- [Standard BLDC motor catalogue](https://mecwinindia.com/Documents/Mecwin_Standard_BLDC_Motor_Catalogue%2011_compressed.pdf)
+- [DC brushless motors · 22-page catalogue](https://mecwinindia.com/Documents/standard%20BLDC%20MOTOR%20CATALOGUE.pdf)
+- [PMSM mid motors · MT-RF series, 1.5–7 kW](https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf)
+- [PMDC motor catalogue](https://mecwinindia.com/Documents/Mecwin%20PMDC%20Catalog%201.pdf)
+- [Squirrel cage induction motors](https://mecwinindia.com/Documents/INDUCTION%20SQIRREL-CAGE%20MOTOR%20catalogue%20final%201_compressed.pdf)
+- [Low-voltage induction motors · YE, YE4 and YE5 series](https://mecwinindia.com/Documents/low_voltage_squreel_compressed%20%281%29.pdf)
+- [High-voltage squirrel cage induction motors](https://mecwinindia.com/Documents/high_voltage.pdf)
+- [Three-phase slip ring induction motors](https://mecwinindia.com/Documents/Slip_ring1_compressed.pdf)
+- [Process pump motors](https://mecwinindia.com/Documents/Mecwin%20Induction%20Motors%20for%20Process%20Industry.pdf)
+- [Explosion-proof low-voltage motors](https://mecwinindia.com/Documents/Explosion%20proof%20low%20voltage%20%20Squirrel%20cage%20motor%20%281%29.pdf)
+- [Flameproof high-voltage motors](https://mecwinindia.com/Documents/flamproof_compressed%20%281%29.pdf)
+
+### Material handling and automation
+
+- [Material handling and industrial automation](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation.pdf)
+- [PMSM and induction motors for material handling](https://mecwinindia.com/Documents/Mecwin%20Material%20Handling.pdf)
+- [Actuator specifications](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20Actuators.pdf)
+- [BLDC motor specifications](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20BLDC%20MOTORS.pdf)
+- [Outer rotor motors](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20Outer%20Rotor%20Moto.pdf)
+- [Special purpose motors](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20%281%29.pdf)
+
+### Aerospace and defence
+
+- [Defence and aerospace portfolio](https://mecwinindia.com/Documents/Mecwin_Defence_Aerospace_Portfolio.pdf)
+- [Aerospace and defence · manufacturing and testing capabilities](https://mecwinindia.com/Documents/Mecwin%20-%20Aerospace%20%26%20Defence%20-%20REV%20001%202.pdf)
+- [Frameless BLDC motors · 3 Nm and 15 Nm](https://mecwinindia.com/Documents/3Nm%20%26%2015Nm%20FRAMLESS%20BLDC%20MOTOR-%20REV%20-%20001%201.pdf)
+
+### Drone and UAV motors
+
+- [Drone motors · Rev 001](https://mecwinindia.com/Documents/Mecwin%20Drone%20Motors%20-%20REV%20001.pdf)
+- [BLDC and UAV motor solutions](https://mecwinindia.com/Documents/Mecwin%20Drones.pdf)
+- [Brushless drone motors · 8-page catalogue](https://mecwinindia.com/Documents/Drone%20Motors..pdf)
+- [2306 brushless outrunner · 1900 KV](https://mecwinindia.com/Documents/2306-1900KV_Brushless%20Outrunner%20Motor_Technical%20Da.pdf)
+- [2807 brushless outrunner · 1300 KV](https://mecwinindia.com/Documents/2807-1300KV_Brushless%20Outrunner%20Motor_Technical%20Data_REV%2001.pdf)
+- [3115 brushless outrunners · 900, 1050 and 1200 KV](https://mecwinindia.com/Documents/3115-900KV-1050KV-1200KV_Brushless%20Outrunner%20Motor_Technical%20Da.pdf)
+- [P60 Pin agricultural UAV motor](https://mecwinindia.com/Documents/P60%20Pin%20Agricultural%20UAV%20Motor.pdf)
+
+### Wiring harnesses and IoT
+
+- [Aerospace wiring harnesses and cable assemblies](https://mecwinindia.com/Documents/mecwin%20wiring%20harness%20Catalogue.pdf)
+- [Internet of Things solutions](https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf)
+
+### Solar pumps and manuals
+
+- [AC and DC solar pumps](https://mecwinindia.com/Documents/MECWINAC-DC.pdf)
+- [AC solar pump catalogue](https://mecwinindia.com/Documents/agriculture/MECWIN%20AC%20Catalogue.pdf)
+- [DC solar pump catalogue](https://mecwinindia.com/Documents/agriculture/MECWIN%20DC%20CATALOGUE.pdf)
+- [AC and DC surface pumps](https://mecwinindia.com/Documents/agriculture/MECWIN%20AC-DC%20Surface.pdf)
+- [Submersible pump sets · 50–300 HP](https://mecwinindia.com/Documents/agriculture/download%2050hp%20t0%20300hp.pdf)
+- [Solar pump installation and operation manual](https://mecwinindia.com/Documents/mecwin-installation-and-operation-manual.pdf)
+
+### Pump controllers
+
+- [Solar pump MPPT controllers · Rev 001](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20REV-001.pdf)
+- [Solar pump MPPT controllers · 11-page catalogue](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue.pdf)
+- [Pump controllers · 0.5 and 1 HP](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-0.5HP-1HP.pdf)
+- [Pump controllers · 7.5 and 10 HP](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-7.5HP-10HP.pdf)
+- [Pump controller · 12 HP](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-12HP.pdf)
+- [Pump controller · 15 HP](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-15HP.pdf)
+- [Pump controller · 25 HP](https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-%2025HP.pdf)
+- [Submersible pump project · 300 HP](https://mecwinindia.com/Documents/agriculture/Download%20300hp%20controller%20details.pdf)
+
+### Warranty terms
+
+- [Aerospace and defence](https://mecwinindia.com/Documents/warranty/Aerospace-Defence-Warranty-Terms.pdf)
+- [Drone, UAV and VTOL](https://mecwinindia.com/Documents/warranty/Drone-UAV-VTOL-Warranty-Terms.pdf)
+- [Industrial motors](https://mecwinindia.com/Documents/warranty/Industrial-Motors-Warranty-Terms.pdf)
+- [Solar pumps](https://mecwinindia.com/Documents/warranty/Solar-Pumps-Warranty-Terms.pdf)
+- [Wiring harnesses](https://mecwinindia.com/Documents/warranty/Wiring-Harness-Warranty-Terms.pdf)
