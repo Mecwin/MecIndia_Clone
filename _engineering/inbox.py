@@ -22,7 +22,7 @@ if private.stat().st_mode & 0o077:
 db = private / 'marketing.sqlite3'
 origin = os.environ.get('MECWIN_ORIGIN', 'https://mecwinindia.com')
 fields = {'topic','name','company','email','country','phone','industry','annual','prototype',
-          'delivery','application','requirements','nda'}
+          'delivery','application','requirements','nda','scope'}
 required = {'topic','name','company','country','email','application'}
 topics = {urlsplit(x['url']).path.rstrip('/').split('/')[-1]
           for x in json.loads((root/'capabilities.json').read_text())['pages']} | {'other'}
@@ -60,7 +60,7 @@ async def submit(request: Request):
         data = {}
         for field in fields:
             value = form.get(field,'')
-            limit = 1500 if field in ('application','requirements') else 140
+            limit = 1500 if field in ('application','requirements') else 512 if field=='scope' else 140
             if not isinstance(value,str) or len(value)>limit:
                 raise HTTPException(422)
             data[field] = value.strip()

@@ -1,0 +1,52 @@
+{
+  "public-sector": [
+    ["motors", "Motors, drives & actuators", "Industrial motors, variable-speed drives, controllers, steering and lifting actuators, and drives for material handling equipment.", ["motors", "controllers", "actuators", "equipment"]],
+    ["pumps", "Pumps & energy systems", "Solar water pumps, pump controllers and motors for process plants. For hazardous areas, specify the site classification and required certification.", ["agriculture", "process-chemical", "oil-gas"]],
+    ["aerospace", "Aerospace, defence & wiring", "Frameless motors, drone motors, motorised actuators and cable assemblies for power, signals and instrumentation. Agree on traceability and qualification evidence for each programme.", ["aerospace-space-defence", "drone-motors", "wiring-harnesses"]],
+    ["engineering", "Design & engineering services", "Electrical and mechanical design, electromagnetic and thermal analysis, drive development and functional prototypes for new equipment or a retrofit.", ["electrical-design", "mechanical-design", "drive-development", "prototyping"]],
+    ["production", "Manufacturing & testing", "Precision machining, PCB assembly and testing, pilot builds and production batches. Define the drawing revision, inspection plan and test records for each item.", ["precision-machining", "pcb-build-test", "capabilities"]],
+    ["automation", "IoT, SCADA & automation", "Field instrumentation, remote monitoring, operator screens, alarm management and reporting for utilities, substations, pumping stations and industrial sites.", ["iot", "scada"]],
+    ["software", "Software & AI development", "Public-facing portals, business applications, mobile field tools, document search, computer vision and demand forecasting, with deployment and data handling agreed for the project.", ["embedded-software", "ai-development"]],
+    ["infrastructure", "IT equipment & GPU servers", "Servers, GPU workstations, storage and network equipment. Specify a bill of quantities for supply only, or include installation, software integration, testing and handover.", ["it-equipment", "solution-integration"]]
+  ],
+  "embedded-software": [
+    ["Web and enterprise applications", "Customer portals, procurement workflows, inventory systems, dashboards and integrations with existing ERP and CRM platforms."],
+    ["Mobile and desktop applications", "Android, iOS and desktop tools for customers and field teams. Offline forms can queue updates and flag conflicting changes when users reconnect."],
+    ["Cloud, data and APIs", "Cloud and on-premises applications, databases, reporting pipelines and APIs that exchange records between teams without duplicate entry."],
+    ["Embedded software and firmware", "Device drivers, controller firmware, data logging and equipment interfaces, with tests for power loss, restart and communication faults."],
+    ["Modernisation and migration", "Replace a legacy module in stages. Reconcile record counts and business totals, run users through the new workflow and agree how to roll back a release."],
+    ["Testing and ongoing support", "Functional and integration tests, deployment, documentation, training, maintenance and enhancements. Agree on release ownership and support coverage before handover."]
+  ],
+  "ai-development": [
+    ["Generative AI and document search", "Build assistants that retrieve the relevant passages from approved manuals, tenders or policies. Show sources, respect document permissions and escalate questions when evidence is missing."],
+    ["Computer vision", "Inspect components, read labels and identify visible defects. Test representative images from different shifts, lighting conditions and production lots."],
+    ["Forecasting and planning", "Estimate energy demand, inventory needs or equipment load. Compare forecasts with a simple baseline over the same time horizon and measure errors during peak periods."],
+    ["Predictive maintenance", "Combine sensor history with maintenance records to flag changes in equipment behaviour. Track warning time, missed events and the number of unnecessary inspections."],
+    ["AI deployment and monitoring", "Choose on-site GPU servers, edge hardware or cloud infrastructure around latency and data policy. Monitor input quality, response times and model performance after release."],
+    ["AI and robotics labs", "Plan workstations, GPU capacity, software and practical exercises for university, industry and government training centres. Size the environment for the number of simultaneous learners."]
+  ],
+  "iot": [
+    ["Sensors and gateways", "Connect meters, instruments and controllers. Map the units, sample rates and timestamps for each signal so readings from different sites can be compared."],
+    ["Field connectivity", "Choose wired, cellular or local wireless links to suit coverage and power constraints. Specify buffering, reconnection and how to detect duplicate or missing readings."],
+    ["Dashboards and alerts", "Move from fleet status to a single asset’s history. Route persistent alarms to the responsible team and record acknowledgement, inspection and resolution."],
+    ["Integration and device management", "Connect readings to service, billing or maintenance systems. Define device identity, user permissions, software updates and the process for retiring equipment."]
+  ],
+  "scada": [
+    ["Field connections", "Map registers and tags to engineering units. Check scaling, quality flags and timestamps against known field values."],
+    ["Operator screens", "Organise screens by site and process. Show equipment state, interlocks and command feedback so operators can distinguish requests from confirmed actions."],
+    ["Alarm and event history", "Define priorities, delays and acknowledgement rules. Test the sequence of events through an outage and restoration."],
+    ["Reports and handover", "Agree on historical trends, shift reports, retention and exports. Use simulated signals for factory tests and verify field connections during commissioning."]
+  ],
+  "it-equipment": [
+    ["GPU servers and workstations", "Specify accelerator memory, supported software, expansion slots and cooling. A shared inference server and an individual engineering workstation have different usage patterns."],
+    ["Compute and virtualisation", "Match CPU cores, RAM and storage to application, database or virtual machine workloads. Include expected growth and any redundancy requirements."],
+    ["Storage and networking", "Define usable capacity, backup and recovery targets, network speed and switch ports. Check how quickly datasets must move between storage and compute."],
+    ["Site readiness and acceptance", "Confirm rack space, electrical supply, cooling, operating system and licensing. Agree on configuration checks, warranty coverage, delivery and any workload tests in the quotation."]
+  ],
+  "solution-integration": [
+    ["Define the boundary", "List what Mecwin will supply, what stays in place and who owns each interface. Identify software licences, access approvals and site work before ordering hardware."],
+    ["Build a representative system", "Connect one device, one server and one application workflow. Test with representative data to expose compatibility and performance issues before rollout."],
+    ["Commission and verify", "Check the installation against the agreed equipment list. Demonstrate user permissions, normal operation, error handling and recovery with the site team."],
+    ["Hand over and support", "Agree on the configuration record, application release, backup procedure, training and responsibility for future changes. Separate equipment warranty from software support."]
+  ]
+}

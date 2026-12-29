@@ -10,6 +10,12 @@ The website serves plain HTML at the domain root. Python 3.10+ builds the pages.
 4. Deploy only public pages, documents and assets. Exclude dotfiles, development sources, server data, saved browser captures and unpublished legacy pages. Use HTTPS, preserve path case and serve directory index files. Keep existing technical URLs. For withdrawn products with no equivalent return 404 or 410 and purge old host/CDN files. Do not redirect every missing URL to the homepage. Keep verification HTML, CNAME, both sitemaps, robots.txt, llms.txt and JSON directories.
 5. After deployment, submit sitemaps in Search Console and check rendered canonical URLs, Google-selected URLs, server logs and CDN bot rules. The general robots rule permits search crawlers including OAI-SearchBot and Claude-SearchBot. Check WAF access separately. The text and JSON directories aid discovery but do not control recommendations. Add reciprocal language alternates only once translated equivalents are published.
 
+## Procurement and digital content
+
+Edit the scope descriptions in `_engineering/solutions.json`. Each public-sector entry supplies a stable scope key, label, description and links to existing capability pages. The same entries populate the PSU enquiry form. Keep keys stable so bookmarked requests retain their selections. Other entries contain the heading and body for each digital capability.
+
+After rebuilding, start a request at `/company/public-sector/` with products, engineering and IT selected. Verify that the RFQ and copied email retain all three and that switching topics excludes those selections. Test both supply options at `/digital/it-equipment/`. Update the optional receiver together with the site when enabling online submissions. The receiver saves the scope with the other enquiry details.
+
 ## Maintaining downloads
 
 The download library in `_engineering/downloads.txt` groups entries by section. Use `[anchor|Heading]` for each section and `Title|primary/path.pdf|other/path.pdf` for each document. The first path is the main download. Further paths keep other editions and copies accessible. Use the filename on disk and let the generator encode the URL. Preserve existing paths when revising a catalogue, and update matching records in `products.json` and individual product pages. The build uses this library for the resource page, its structured data and the PDF directory in `llms.txt`. Run the build and check commands above.

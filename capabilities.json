@@ -37,9 +37,9 @@
   },
   "pages": [
     {
-      "title": "Custom Motors, Engineering Services & Industrial Software",
+      "title": "Motors, Engineering, Software & IT Solutions",
       "url": "https://mecwinindia.com/",
-      "description": "Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.",
+      "description": "Mecwin builds motors, actuators, electronics and wiring harnesses in Bengaluru, India. We develop software, AI, IoT and SCADA systems and supply IT equipment and GPU servers.",
       "section": "home"
     },
     {
@@ -67,9 +67,9 @@
       "section": "services"
     },
     {
-      "title": "Digital Solutions",
+      "title": "Software, AI & IT Solutions",
       "url": "https://mecwinindia.com/digital/",
-      "description": "Choose IoT to collect field data, SCADA for operator supervision or AI to analyse patterns in operating history. Custom software connects these systems to your existing equipment and workflows.",
+      "description": "Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.",
       "section": "digital"
     },
     {
@@ -225,25 +225,37 @@
     {
       "title": "Custom Software Development",
       "url": "https://mecwinindia.com/digital/embedded-software/",
-      "description": "Mecwin builds embedded firmware, operator dashboards and custom industrial software that connects equipment to maintenance and reporting systems.",
+      "description": "Mecwin builds web, mobile, desktop and cloud applications, enterprise platforms and embedded software. We develop new products and modernise existing systems.",
       "section": "digital"
     },
     {
-      "title": "Industrial IoT",
-      "url": "https://mecwinindia.com/digital/iot/",
-      "description": "Mecwin connects pumps, motors and field devices to monitoring systems so operators can track energy use, review faults and plan service visits.",
-      "section": "digital"
-    },
-    {
-      "title": "SCADA Engineering",
-      "url": "https://mecwinindia.com/digital/scada/",
-      "description": "Mecwin integrates field signals, operator screens, alarms and historical trends into supervisory control and data acquisition (SCADA) systems for plants and utilities.",
-      "section": "digital"
-    },
-    {
-      "title": "Industrial AI Development",
+      "title": "AI & Machine Learning Development",
       "url": "https://mecwinindia.com/digital/ai-development/",
-      "description": "Mecwin develops industrial AI software for predictive maintenance, anomaly detection and demand forecasting using equipment data and operating history.",
+      "description": "Mecwin develops AI applications for document search, visual inspection, forecasting and predictive maintenance. We integrate models into the software people use to make decisions.",
+      "section": "digital"
+    },
+    {
+      "title": "IoT Development & Remote Monitoring",
+      "url": "https://mecwinindia.com/digital/iot/",
+      "description": "Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.",
+      "section": "digital"
+    },
+    {
+      "title": "SCADA Engineering & Integration",
+      "url": "https://mecwinindia.com/digital/scada/",
+      "description": "Mecwin builds supervisory control and data acquisition systems for plants, utilities and distributed equipment, from PLC and RTU connections to operator screens, alarms and reports.",
+      "section": "digital"
+    },
+    {
+      "title": "IT Equipment & GPU Server Supply",
+      "url": "https://mecwinindia.com/digital/it-equipment/",
+      "description": "Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.",
+      "section": "digital"
+    },
+    {
+      "title": "IT Solutions & Systems Integration",
+      "url": "https://mecwinindia.com/digital/solution-integration/",
+      "description": "Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.",
       "section": "digital"
     },
     {
@@ -321,7 +333,7 @@
     {
       "title": "About Mecwin",
       "url": "https://mecwinindia.com/company/about/",
-      "description": "Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We work with OEMs on motors, actuators, controls, electronics and industrial software.",
+      "description": "Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We develop motors, actuators, controls, electronics and software. We also supply IT equipment and integrate complete systems for businesses and public sector organisations.",
       "section": "company"
     },
     {
@@ -343,9 +355,9 @@
       "section": "company"
     },
     {
-      "title": "Engineering Services for Indian PSUs",
+      "title": "Products & Services for Indian PSUs",
       "url": "https://mecwinindia.com/company/public-sector/",
-      "description": "Mecwin reviews engineering, motor, SCADA and industrial software requirements for Indian public sector undertakings (PSUs) and utilities.",
+      "description": "Mecwin supplies equipment and delivers engineering, manufacturing and IT projects for Indian public sector undertakings (PSUs) and utilities. Enquire about a single item or combine several requirements in one request.",
       "section": "company"
     },
     {
@@ -363,7 +375,7 @@
     {
       "title": "Request a Quotation",
       "url": "https://mecwinindia.com/rfq/",
-      "description": "Contact Mecwin marketing about industrial equipment, engineering services, custom motor design or digital solutions.",
+      "description": "Request a quote for equipment, manufacturing, engineering, software, AI or IT systems. Combine multiple items in one PSU enquiry.",
       "section": "rfq"
     },
     {

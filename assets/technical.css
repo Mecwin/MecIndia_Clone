@@ -33,7 +33,7 @@ body:has(.mw-top){margin:0;overflow-x:clip}
 #main-content .product-top small{color:#526779!important;font-size:14px}
 #main-content .product-top p{margin:0 0 12px}
 #main-content .product-top img,#main-content .range-lead>img,#main-content .contact-intro>img{width:100%;height:clamp(245px,23vw,340px);object-fit:contain;display:block}
-#main-content .range-lead>img[src*="/digital."],#main-content .contact-intro>img{object-fit:cover}
+#main-content .range-lead>img:is([src*="/digital."],[src*="/robotics."]),#main-content .contact-intro>img{object-fit:cover}
 #main-content :is(.range-lead,.product-top) a.uk-button-link{display:flex;gap:8px;align-items:center;padding:9px 0;min-height:38px;width:fit-content;max-width:100%;font-size:15px}
 #main-content .product-top+.uk-section>.uk-container>div:only-child{width:100%;max-width:960px}
 #main-content .range-lead p{margin:14px 0}

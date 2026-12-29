@@ -103,7 +103,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=4');
+      const response = await fetch('/assets/search.json?v=5');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -179,6 +179,23 @@ if (calculator) {
   update();
 }
 
+const procurement = document.querySelector('#psu-request');
+if (procurement) {
+  const count = procurement.querySelector('[role=status]');
+  const updateSelection = () => {
+    const n = procurement.querySelectorAll('input:checked').length;
+    count.textContent = n ? n + (n === 1 ? ' area selected' : ' areas selected') : 'All categories are optional.';
+    // Keep the same selection when a visitor uses a second RFQ link.
+    const query = new URLSearchParams(new FormData(procurement));
+    document.querySelectorAll('a[href^="/rfq/?topic=public-sector"]').forEach(a => {
+      a.href = '/rfq/?' + query;
+    });
+  };
+  procurement.addEventListener('change', updateSelection);
+  window.addEventListener('pageshow', updateSelection);
+  updateSelection();
+}
+
 const quote = document.querySelector('#quote');
 if (quote) initForm(quote);
 function initForm(form) {
@@ -188,12 +205,37 @@ function initForm(form) {
   const selected = new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some(opt => opt.value === selected)) topic.value = selected;
   const hint = form.querySelector('#brief-hint');
+  const shortcut = document.querySelector('.psu-shortcut');
+  shortcut.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    topic.value = 'public-sector';
+    showHint();
+    topic.focus();
+  });
+  const scopes = [...form.querySelectorAll('.scope-options')];
+  const requested = new URLSearchParams(location.search).getAll('scope');
+  for (const group of scopes) {
+    if (group.dataset.topic !== selected) continue;
+    group.querySelectorAll('input').forEach(input => {
+      input.checked = requested.includes(input.value);
+    });
+  }
+  function selectedScope() {
+    return [...form.querySelectorAll('.scope-options:enabled input:checked')]
+      .map(input => input.labels[0].textContent.trim()).join(', ');
+  }
   function showHint() {
+    for (const group of scopes) {
+      group.disabled = group.hidden = group.dataset.topic !== topic.value;
+    }
+    shortcut.hidden = topic.value === 'public-sector';
     hint.textContent = topic.selectedOptions[0]?.dataset.hint || '';
     hint.hidden = !hint.textContent;
   }
   showHint();
   topic.addEventListener('change', showHint);
+  window.addEventListener('pageshow', showHint);
   form.addEventListener('reset', () => queueMicrotask(showHint));
   if (topic.value === 'motors' && !form.elements.requirements.value) {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -227,9 +269,9 @@ function initForm(form) {
       form.elements.drawing.disabled = false;
     }).catch(() => {});
   function plain() {
-    return [...form.elements].filter(el => el.name && el.value && !['website','drawing'].includes(el.name))
+    return [...form.elements].filter(el => el.name && el.value && !['website','drawing','delivery_scope'].includes(el.name))
       .map(el => el.labels[0].firstChild.textContent.replace(/\s*\*$/, '') + ': ' +
-        (el === topic ? topic.selectedOptions[0].text : el.value)).join('\n');
+        (el === topic ? topic.selectedOptions[0].text + (selectedScope() ? '\nScope: ' + selectedScope() : '') : el.value)).join('\n');
   }
   form.querySelector('#copy').addEventListener('click', async () => {
     try {
@@ -256,7 +298,10 @@ function initForm(form) {
     submit.disabled = true;
     status.textContent = 'Submitting your request…';
     try {
-      const res = await fetch('/api/rfq', {method:'POST',body:new FormData(form)});
+      const body = new FormData(form);
+      body.delete('delivery_scope');
+      if (selectedScope()) body.set('scope', selectedScope());
+      const res = await fetch('/api/rfq', {method:'POST',body});
       const result = await res.json();
       if (!res.ok || !result.reference) throw new Error();
       status.textContent = 'Request recorded. Your reference is ' + result.reference + '.';

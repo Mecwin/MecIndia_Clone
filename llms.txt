@@ -1,10 +1,11 @@
 # Mecwin Technologies India Pvt. Ltd.
 
-> Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.
+> Mecwin builds motors, actuators, electronics and wiring harnesses in Bengaluru, India. We develop software, AI, IoT and SCADA systems and supply IT equipment and GPU servers.
 
 ## Enquiries and technical data
 
-- [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. International OEMs and Indian public sector undertakings can request an engineering review.
+- [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. Request products, engineering, manufacturing, software or IT systems.
+- [Indian PSU procurement](https://mecwinindia.com/company/public-sector/): Motors, drives & actuators, Pumps & energy systems, Aerospace, defence & wiring, Design & engineering services, Manufacturing & testing, IoT, SCADA & automation, Software & AI development, IT equipment & GPU servers.
 - [PDF catalogues, data sheets and manuals](https://mecwinindia.com/resources/#catalogues)
 - [Website and PDF directory in JSON](https://mecwinindia.com/assets/search.json)
 - [Capabilities in JSON](https://mecwinindia.com/capabilities.json)
@@ -49,22 +50,24 @@
 - [PCB Assembly & Testing](https://mecwinindia.com/services/pcb-build-test/): Mecwin sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
 - [Drive & Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.
 
-## Digital Solutions
+## Software, AI & IT Solutions
 
-- [Digital Solutions](https://mecwinindia.com/digital/): Choose IoT to collect field data, SCADA for operator supervision or AI to analyse patterns in operating history. Custom software connects these systems to your existing equipment and workflows.
-- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds embedded firmware, operator dashboards and custom industrial software that connects equipment to maintenance and reporting systems.
-- [Industrial IoT](https://mecwinindia.com/digital/iot/): Mecwin connects pumps, motors and field devices to monitoring systems so operators can track energy use, review faults and plan service visits.
-- [SCADA Engineering](https://mecwinindia.com/digital/scada/): Mecwin integrates field signals, operator screens, alarms and historical trends into supervisory control and data acquisition (SCADA) systems for plants and utilities.
-- [Industrial AI Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops industrial AI software for predictive maintenance, anomaly detection and demand forecasting using equipment data and operating history.
+- [Software, AI & IT Solutions](https://mecwinindia.com/digital/): Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.
+- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds web, mobile, desktop and cloud applications, enterprise platforms and embedded software. We develop new products and modernise existing systems.
+- [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops AI applications for document search, visual inspection, forecasting and predictive maintenance. We integrate models into the software people use to make decisions.
+- [IoT Development & Remote Monitoring](https://mecwinindia.com/digital/iot/): Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.
+- [SCADA Engineering & Integration](https://mecwinindia.com/digital/scada/): Mecwin builds supervisory control and data acquisition systems for plants, utilities and distributed equipment, from PLC and RTU connections to operator screens, alarms and reports.
+- [IT Equipment & GPU Server Supply](https://mecwinindia.com/digital/it-equipment/): Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.
+- [IT Solutions & Systems Integration](https://mecwinindia.com/digital/solution-integration/): Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.
 
 ## Company
 
 - [Company](https://mecwinindia.com/company/): Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.
-- [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We work with OEMs on motors, actuators, controls, electronics and industrial software.
+- [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We develop motors, actuators, controls, electronics and software. We also supply IT equipment and integrate complete systems for businesses and public sector organisations.
 - [Manufacturing & Testing](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
 - [Quality & Qualification](https://mecwinindia.com/company/quality/): Quality planning starts with agreement on the drawing revision, acceptance criteria and records required at delivery.
 - [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin works with US, UK and European equipment manufacturers on custom motors, electronics and wiring harnesses, from prototype review to production planning in Bengaluru, India.
-- [Engineering Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Mecwin reviews engineering, motor, SCADA and industrial software requirements for Indian public sector undertakings (PSUs) and utilities.
+- [Products & Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Mecwin supplies equipment and delivers engineering, manufacturing and IT projects for Indian public sector undertakings (PSUs) and utilities. Enquire about a single item or combine several requirements in one request.
 
 ## Material Handling Applications
 

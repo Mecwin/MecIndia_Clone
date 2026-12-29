@@ -276,3 +276,40 @@ h1{overflow-wrap:anywhere;font-size:29px}.flow{grid-template-columns:1fr 1fr}
 .torque-tool:not([hidden]){grid-template-columns:1fr}
 .torque-tool output{margin:0;min-height:36px;padding:4px 0}
 }
+
+/* Procurement and digital service pages */
+.portfolio{margin-bottom:42px}
+.portfolio .row{margin-bottom:14px}
+.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px}
+.scope-grid article{border-top:1px solid #aac2d1;padding:22px 0}
+.scope-grid p{margin:9px 0 0}
+.scope-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px;font-size:14px}
+.scope-links a{display:flex;align-items:center;min-height:36px;color:#005987}
+#psu-request .scope-grid{gap:16px 22px}
+#psu-request article{padding:12px 22px 15px;border:1px solid var(--line);border-radius:3px}
+#psu-request article:has(:checked){background:#f0f8fc;border-color:#08739f}
+#psu-request label,#quote .scope-options label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+#psu-request label:hover,#quote .scope-options label:hover{color:#00618b}
+#psu-request p{margin-top:4px;font-size:15px}
+.scope-submit{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;background:var(--paper);padding:18px 22px}
+.scope-submit span{font-weight:600;color:var(--navy)}
+#quote .scope-options{margin:0;padding:8px 14px 10px;border:1px solid #a9bfce;min-width:0;background:white}
+.scope-options legend{color:var(--navy);padding:0 6px;font-weight:600;font-size:15px;max-width:100%}
+.scope-options div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+#quote .scope-options label{font-size:14px;font-weight:400;padding:6px 0}
+#quote .scope-options label:has(:checked){font-weight:600}
+#psu-request input,#quote .scope-options input{width:19px;height:19px;min-height:0;flex:none;cursor:pointer;accent-color:var(--navy);margin:0;padding:0}
+@media(max-width:760px){
+.scope-grid,.scope-options div{grid-template-columns:1fr}
+.scope-grid article{padding:16px 0}
+#psu-request article{padding:10px 16px}
+#psu-request .scope-grid{gap:12px}
+.scope-links a{min-height:40px}
+.scope-submit{align-items:stretch;flex-direction:column;gap:10px;padding:16px;text-align:center}
+}
+.lead h1,.tiles h3{text-wrap:balance}
+.tiles h3{display:flex;align-items:baseline;gap:8px}
+.tiles h3 svg{flex:none;align-self:center}
+.feature img[src="/assets/plant.webp"],.tiles img[src="/assets/plant.webp"]{object-position:left center}
+.psu-shortcut{display:block;margin-top:8px}
+.psu-shortcut[hidden]{display:none}

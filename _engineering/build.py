@@ -15,7 +15,7 @@ NAME = 'Mecwin Technologies India Pvt. Ltd.'
 ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 sections = {
     'industries':'Industries', 'products':'Products', 'technologies':'Motor Technologies',
-    'services':'Engineering Services', 'digital':'Digital Solutions', 'company':'Company',
+    'services':'Engineering Services', 'digital':'Software, AI & IT Solutions', 'company':'Company',
     'equipment':'Material Handling Applications', 'resources':'Engineering Resources'
 }
 intro = {
@@ -23,7 +23,7 @@ intro = {
     'products':'Select a product family to review integration options, technical information and quotation requirements.',
     'technologies':'Compare motor designs by duty cycle, space, supply voltage, speed and torque.',
     'services':'Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.',
-    'digital':'Choose IoT to collect field data, SCADA for operator supervision or AI to analyse patterns in operating history. Custom software connects these systems to your existing equipment and workflows.',
+    'digital':'Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.',
     'company':'Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.',
     'equipment':'Choose the machine or function to review drive sizing and prepare an application-specific enquiry.',
     'resources':'Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.'
@@ -56,6 +56,7 @@ def btn(url,label,style=''):
     return f'<a class="btn {style}" href="{esc(url)}">{esc(label)} {ARROW}</a>'
 def menu_group(group, title=None):
     links=''.join(link(key) for key in groups[group])
+    if group=='products':links+=link('it-equipment','IT equipment & GPU servers')
     if group=='technologies':links+=link('motor-selection','Selection guide & torque calculator')
     return f'<div class="menu-group">{link(group,title)}{links}</div>'
 
@@ -102,7 +103,7 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
         </div>
       </details>
       <details><summary>Services</summary>
-        <div class="mega services">{menu_group('services')}{menu_group('digital','Software & Digital')}</div>
+        <div class="mega services">{menu_group('services')}{menu_group('digital')}</div>
       </details>
       <details><summary>Company</summary>
         <div class="mega company">{menu_group('company')}<div class="menu-group"><a href="/About/index.html">Mecwin Group</a><a href="/About/Mecwin/CsrActivities.html">Community</a>{contact_links}{link('resources')}</div></div>
@@ -155,9 +156,9 @@ def home():
         ('lift','Material Handling & Off-Highway','Drives for warehouse equipment, conveyors and industrial machinery','Explore material handling',original['material-handling']),
         ('solar-pumps','Solar Pumps for Agriculture & Industry','AC and DC pumps, controllers and installation manuals','Explore solar pumps',original['agriculture']),
         ('cables','Industrial Wiring Harnesses','Custom wiring harnesses and cable assemblies for OEMs','Explore wiring harnesses',original['wiring-harnesses']),
-        ('digital','IoT Devices & Solutions','Remote monitoring and control for industrial and agricultural equipment','Explore IoT solutions',original['iot']),
+        ('digital','IoT Devices & Solutions','Remote monitoring and control for industrial and agricultural equipment','Explore IoT solutions',paths['iot']),
         ('lathe','Engineering & Manufacturing','Electrical and mechanical design, prototyping, CNC machining and PCB testing','Engineering services',paths['services']),
-        ('robotics','Industrial Software Development','Embedded software, IoT, SCADA and AI for connected equipment','Digital solutions',paths['digital'])]
+        ('robotics','Software, AI & IT Solutions','Business applications, connected equipment, GPU servers and systems integration','Explore solutions',paths['digital'])]
     panels=''
     controls=''
     subjects=['Overview','Aerospace','Material handling','Solar pumps','Wiring harnesses','Industrial IoT','Engineering','Software']
@@ -175,14 +176,14 @@ def home():
              ('material-handling','handling','Material Handling & Off-Highway'),('wiring-harnesses','cables','Wiring Harnesses'),
              ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas'),
              ('agriculture','agriculture','Agriculture & Solar Pumps'),('iot','digital','IoT & SCADA'),('ai-development','robotics','AI & Machine Learning')]
-    grid=''.join(f'<a href="{original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}{ARROW}</span></a>' for k,img,label in markets)
+    grid=''.join(f'<a href="{paths[k] if k in ('ai-development','iot') else original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}{ARROW}</span></a>' for k,img,label in markets)
     return f'''<section class="banners" aria-label="Mecwin capabilities">{panels}
     <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>
     <button class="previous" aria-label="Previous banner">{ARROW}</button>{controls}<button class="next" aria-label="Next banner">{ARROW}</button></div></section>
     <section class="wrap guide"><div class="row"><h2>Engineering and manufacturing for OEMs</h2><a href="/products.html">Product directory {ARROW}</a></div>
-    <p>Mecwin designs and manufactures motors, actuators, controllers and wiring harnesses in Bengaluru, India. Our engineers also develop the firmware and monitoring software that connect these systems to your equipment.</p>
+    <p>Mecwin designs and manufactures motors, actuators, controllers and wiring harnesses in Bengaluru, India. We also build business applications, industrial software and AI solutions, and supply IT equipment including GPU servers.</p>
     {links([('bldc','BLDC motors'),('pmsm','PMSM motors'),('pmdc','PMDC motors'),('ac-induction','AC induction motors'),('axial-flux','Axial flux motors'),('wiring-harnesses','Wiring harnesses')])}
-    <div class="buyer-links">{link('motor-selection','Compare motors & calculate torque')}{link('services')}{link('digital','Software, IoT & AI')}</div>
+    <div class="buyer-links">{link('motor-selection','Compare motors & calculate torque')}{link('services')}{link('digital','Software, AI & IT')}{link('public-sector','Indian PSU enquiries')}</div>
     <details class="industry-links"><summary>Browse by industry</summary>
     {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</details></section>
     <section class="wrap markets"><div class="row"><h2>Our Markets</h2>{link('industries','All industries')}</div><div class="market-grid">{grid}</div></section>
@@ -191,7 +192,7 @@ def home():
     <img src="/assets/mecwin-team.webp" alt="Mecwin team at the Bengaluru manufacturing facility" loading="lazy"></section>
     <section class="wrap disciplines">
     <div><h2>Engineering Services</h2><p>Develop a new assembly or refine an existing design for production.</p>{''.join(link(k) for k in groups['services'])}</div>
-    <div><h2>Software &amp; Digital</h2><p>Connect machines, monitor plant operations and analyse equipment data.</p>{''.join(link(k) for k in groups['digital'])}</div>
+    <div><h2>Software, AI &amp; IT</h2><p>Develop an application, connect field equipment or specify a complete IT system.</p>{''.join(link(k) for k in groups['digital'])}</div>
     <div><h2>Technical Resources</h2><p>Compare product specifications and prepare an engineering enquiry.</p>{downloads_link}<a href="/products.html">Product directory</a>{link('motor-selection')}{link('monitoring-pilot')}{link('capabilities')}{link('quality')}</div></section>
     <section class="wrap news"><div class="row"><h2>Company news</h2></div>
     <div class="stories"><article>{picture('news')}<div><time datetime="2024-03-03">3 March 2024</time><h3><a href="https://www.indiafilings.com/search/mecwin-green-propulsions-private-limited-cin-U27103KA2024PTC185667">Incorporation of Mecwin Green Propulsions Pvt. Ltd.</a></h3><p>India Filings</p></div></article>
@@ -304,18 +305,10 @@ technical_notes={
         ('Utilities','Collect substation measurements and present alarms, trends and status in an operator view.'),
         ('Infrastructure','Monitor lighting, lifts and escalators, with service alerts tied to individual equipment.'),
         ('Water systems','Combine pump state, electrical data and operating schedules with remote monitoring for irrigation and water supply.')]),
-    'ai-development':('Industrial AI applications',[
-        ('Condition monitoring','Compare motor current, temperature and load against normal operating cycles to flag developing faults.'),
-        ('Energy forecasting','Forecast utility demand and renewable generation using metered history, weather and operating schedules.'),
-        ('Robotics training','Mecwin also develops AI and robotics centres for universities, industry and government training programmes.')]),
     'international':('Planning an international order',[
         ('Engineering review','For a replacement motor, send the nameplate and mounting drawing. For a new design, give the load cycle and identify interfaces that must stay fixed.'),
         ('Sample approval','Agree which dimensions and operating points need inspection. Identify any witness tests and the evidence your team needs to release the next batch.'),
         ('Software handover','For controls or monitoring software, specify the target hardware, deployment location and ownership of source files. Agree how your team will test a release and receive updates.')]),
-    'public-sector':('Project enquiries for Indian PSUs',[
-        ('Utilities','SCADA integration, substation monitoring and electricity demand forecasting for distribution utilities.'),
-        ('Infrastructure','Pump control, smart irrigation, asset tracking and remote maintenance for distributed equipment.'),
-        ('Procurement','Send the tender reference, technical schedule and required documents for review. Eligibility and approvals are confirmed for each tender.')]),
     'mechanical-design':('Engineering review',[
         ('CAD','Check shaft, bearing and housing interfaces against the available envelope and mating parts.'),
         ('Structural analysis','Use finite element analysis to examine stress and deflection at the critical load cases.'),
@@ -349,12 +342,14 @@ examples={
     'precision-machining': ('A pilot batch of shafts','Please quote 20 ground shafts and a follow-on batch of 500. We need an inspection record for bearing seat diameter, runout and surface finish.'),
     'pcb-build-test': ('Controller board bring-up','We have a PCB layout and parts list for a pump controller. Please quote ten assembled boards with supply rail, communications and sensor input checks before integration.'),
     'drive-development': ('Starting under load','Our pump sometimes stalls at start-up when supply voltage drops. Can you review the inverter current limit, starting sequence and fault recovery with our motor?'),
+    'it-equipment': ('A GPU server for a shared AI lab','We need an on-premises server for 12 researchers. Four people may run vision models at the same time. Please quote the hardware separately from installation, model deployment and a test using our sample workload.'),
+    'solution-integration': ('From inspection to a production record','Our cameras already capture part images. We need a local server and an application that sends flagged parts to a reviewer, records the decision against the batch and updates our quality system.'),
     'embedded-software': ('An offline service application','Our technicians need to read controller faults at sites without coverage. We need a service app that saves readings locally and synchronises the service record when the connection returns.'),
     'iot': ('Pump fleet monitoring','We operate 30 pumps across three sites. Can we track run hours and energy use, recover readings after a network outage and flag pumps that stop reporting?'),
     'scada': ('An operator alarm screen','We want one view of four pumping stations. Operators need to distinguish a communications failure from a pump trip, acknowledge alarms and review the events leading up to a shutdown.'),
     'ai-development': ('Earlier warning of bearing faults','We have vibration readings, speed, load and maintenance records for one production line. Can a pilot detect bearing problems earlier than our current alarm without increasing unnecessary inspections?'),
     'international': ('A US equipment retrofit','We need a replacement for a 60 Hz pump motor with an existing flange and coupling. Please separate sample, tooling and production costs and identify which drawings you need to check interchangeability.'),
-    'public-sector': ('A utility monitoring tender','Our tender covers remote monitoring of substations. Please review the technical schedule, identify deviations and list the supporting test reports available before the clarification deadline.')
+    'public-sector': ('A pumping station upgrade','We need replacement motors and drives for three pumping stations, new control panels and a monitoring application. Please quote equipment, engineering, site integration and acceptance testing separately. Identify any deviations from the technical schedule.')
 }
 
 def example_section(k):
@@ -390,6 +385,58 @@ def selection_guide():
 def buyer_links():
     return f"""<div class="buyer-links">{link('international','US, UK & European OEM sourcing')}{link('public-sector','Indian PSU tender enquiries')}{link('capabilities','Manufacturing & testing')}</div>"""
 
+solutions=json.loads((SRC/'solutions.json').read_text())
+psu_options={key:title for key,title,_,_ in solutions['public-sector']}
+it_options={'supply':'Equipment supply only','integrated':'Equipment, software and integration'}
+solution_headings={
+    'embedded-software':'Software development services',
+    'iot':'From field readings to service visits',
+    'scada':'From field signals to the control room',
+    'ai-development':'AI applications and deployment',
+    'it-equipment':'Choosing the right configuration',
+    'solution-integration':'From system design to handover'
+}
+def selection_fields():
+    # PSU requests can combine disciplines. Hardware buyers choose one delivery scope.
+    html=''
+    for key,options,legend in [
+        ('public-sector',psu_options,'What does your enquiry cover? Select all that apply.'),
+        ('it-equipment',it_options,'What would you like us to quote?')]:
+        attr='type="checkbox"' if key=='public-sector' else 'type="radio" name="delivery_scope"'
+        choices=''.join(f'<label><input {attr} value="{code}">{esc(title)}</label>' for code,title in options.items())
+        html+=f'<fieldset class="wide scope-options" data-topic="{key}" hidden disabled><legend>{legend}</legend><div>{choices}</div></fieldset>'
+    return html
+
+def procurement():
+    links={'motors':'Motor families','controllers':'Controllers','actuators':'Actuators','equipment':'Equipment drives',
+           'agriculture':'Solar pumps','process-chemical':'Process motors','oil-gas':'Flameproof motors',
+           'aerospace-space-defence':'Aerospace','drone-motors':'Drone motors','wiring-harnesses':'Wiring harnesses',
+           'electrical-design':'Electrical','mechanical-design':'Mechanical','drive-development':'Drives',
+           'prototyping':'Prototyping','precision-machining':'Machining','pcb-build-test':'PCB build & test',
+           'capabilities':'Facilities','iot':'IoT','scada':'SCADA','embedded-software':'Software',
+           'ai-development':'AI development','it-equipment':'IT equipment','solution-integration':'Integration'}
+    items=''
+    for code,title,summary,targets in solutions['public-sector']:
+        links_html=''.join(link(t,links[t]) for t in targets)
+        items+=f"""<article><h3><label><input type="checkbox" name="scope" value="{code}">{esc(title)}</label></h3>
+        <p>{esc(summary)}</p><div class="scope-links">{links_html}</div></article>"""
+    return f"""<section class="wrap portfolio" id="scope">
+    <div class="row"><h2>What does your procurement cover?</h2>{downloads_link}</div>
+    <p>Select one or more areas to include in your enquiry. You can change your selection before sending.</p>
+    <form id="psu-request" action="/rfq/" method="get">
+    <input type="hidden" name="topic" value="public-sector">
+    <div class="scope-grid">{items}</div>
+    <div class="scope-submit"><span role="status">All categories are optional.</span><button type="submit" class="btn">Continue to enquiry</button></div></form>
+    </section>"""
+
+def solution_section(k):
+    if k=='public-sector':return procurement()
+    if k not in solution_headings:return ''
+    items=''.join(f'<article><h3>{esc(title)}</h3><p>{esc(text)}</p></article>' for title,text in solutions[k])
+    return f"""<section class="wrap portfolio" id="scope">
+    <div class="row"><h2>{esc(solution_headings[k])}</h2>{btn('#example','Example enquiry','text')}</div>
+    <div class="scope-grid">{items}</div></section>"""
+
 def detail(k):
     p=pages[k]
     group=p['group']
@@ -405,10 +452,15 @@ def detail(k):
         extra+=technical_section('iot')
     if k=='motor-selection':
         extra=selection_guide()
+    if k=='public-sector':
+        extra+=f'''<section class="wrap technical"><div class="row"><h2>Tender documents and eligibility</h2></div>
+        <p>Use the enquiry form for technical clarifications and budgetary quotations. Submit formal bids through the procurement channel specified in the tender. Vendor registration, past performance, local content and certificate requirements need a separate review for each tender.</p>
+        <div class="buyer-links">{link('capabilities','Manufacturing & testing')}{link('quality','Quality planning')}{link('services','Engineering services')}{link('digital')}</div></section>'''
     if group in ('services','digital'):
         extra+='<div class="wrap">'+buyer_links()+'</div>'
     resources=document(k) if k in docs else ''
-    if k in spec and k in examples:resources+=btn(spec[k],'View technical details','text')
+    if k in spec and k in examples:
+        resources+=btn(spec[k],'AI labs and energy forecasting' if k=='ai-development' else 'View monitoring applications','text')
     if k in download_sections:
         group_id=download_sections[k]
         resources+=btn('/resources/#'+group_id,downloads[group_id][0]+' PDFs','text')
@@ -417,22 +469,36 @@ def detail(k):
     if k in examples:secondary=btn('#example','See an example enquiry','text')
     elif k in spec:secondary=btn(spec[k],{'about':'Mecwin Group','quality':'Certificate records','capabilities':'Facilities & testing','motors':'Product directory'}.get(k,'View technical details'),'text')
     actions=btn('/rfq/?topic='+k,'Request a quote')+secondary
+    if group=='digital':actions=btn('/rfq/?topic='+k,'Request a quote')+btn('#scope','Explore capabilities','text')
+    if k=='it-equipment':
+        actions=btn('/rfq/?topic=it-equipment&scope=supply','Quote equipment only')+btn('/rfq/?topic=it-equipment&scope=integrated','Quote a complete system','text')
+    if k=='public-sector':
+        actions=btn('#scope','Select products & services')+btn('/rfq/?topic=public-sector','Start a PSU enquiry','text')
     if k=='motor-selection':actions=btn('#torque','Calculate torque')+btn('#compare','Compare motor types','text')
     if group=='technologies' or k in ('motors','industrial'):
         resources+=btn(paths['motor-selection'],'Motor selection guide & torque calculator','text')
+    headings={
+        'motor-selection':('Checking the duty cycle','What to include in a brief'),
+        'public-sector':('Preparing a tender enquiry','Budgetary quotes and bid deadlines'),
+        'it-equipment':('Sizing a GPU server','What to send')
+    }
+    if k in examples:default=('Project scope','What to send')
+    elif group=='company':default=('Company overview','Contact our team')
+    else:default=('Engineering considerations','What to include in a brief')
+    scope_heading,inputs_heading=headings.get(k,default)
     return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}</div>
     <section class="feature lead"><div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p><div class="actions">{actions}</div></div>
     {picture(p['img'],eager=True)}</section>
-    </div>{extra if k=='motor-selection' else ''}
-    <div class="wrap"><section class="pair"><div><h2>{'Checking the duty cycle' if k=='motor-selection' else 'Project scope' if k in examples else 'Company overview' if group=='company' else 'Engineering considerations'}</h2><p>{esc(p['detail'])}</p>{resources}</div>
-    <div><h2>{'What to send' if k in examples else 'Contact our team' if group=='company' else 'What to include in a brief'}</h2><p>{esc(p['inputs'])}</p></div></section></div>
+    </div>{extra if k=='motor-selection' else solution_section(k)}
+    <div class="wrap"><section class="pair"><div><h2>{scope_heading}</h2><p>{esc(p['detail'])}</p>{resources}</div>
+    <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p></div></section></div>
     {extra if k!='motor-selection' else ''}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'])}</section>{cta(k)}'''
 def hub(g):
     return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
     <p class="intro">{esc(intro[g])}</p>
     {library() if g=='resources' else ''}{'<div class="quick-links"><a href="/products.html">Product directory</a>'+downloads_link+range_links()+'</div>' if g in ('products','industries') else ''}
     {btn(paths['motor-selection'],'Compare motors & calculate torque') if g=='technologies' else ''}
-    {tiles(groups[g],g!='equipment')}{buyer_links() if g in ('services','digital') else ''}</section>{cta(g)}'''
+    {tiles(groups[g]+(['it-equipment'] if g=='products' else []),g!='equipment')}{buyer_links() if g in ('services','digital') else ''}</section>{cta(g)}'''
 def rfq():
     options='<optgroup label="General enquiries">'+''.join(
         f'<option value="{key}">{esc(label)}</option>' for key,label in sections.items())+'</optgroup>'
@@ -441,8 +507,8 @@ def rfq():
         options+=f'<optgroup label="{esc(sections[group])}">'+''.join(
             f'<option value="{k}" data-hint="{esc(pages[k]["inputs"])}">{esc(names[k])}</option>' for k in keys)+'</optgroup>'
     return f'''<div class="wrap quote-layout section">
-    <div class="quote-intro"><div class="label">Engineering enquiries</div><h1>Request a quotation</h1>
-    <p>Tell us what you need and where it will be used. Include the model number if you have one.</p>
+    <div class="quote-intro"><div class="label">Sales and project enquiries</div><h1>Request a quotation</h1>
+    <p>Tell us what you need to buy, build or integrate. <a class="psu-shortcut" href="/rfq/?topic=public-sector">Start a multi-item PSU enquiry</a></p>
     <p class="delivery-note">Review the draft in your email app, attach any non-confidential specifications and send it to Mecwin.</p>
     <div class="quote-contact"><strong>Contact sales directly</strong>
     <a href="mailto:{EMAIL}">{EMAIL}</a><a href="tel:+916364592495">+91 63645 92495</a>
@@ -450,6 +516,7 @@ def rfq():
     <form id="quote"{online} method="post" enctype="multipart/form-data" action="/api/rfq">
     <div class="wide"><h2>Project details</h2><p>Fields marked * are required.</p></div>
     <label class="wide">Product or service *<select name="topic" required><option value="">Select a product or service</option>{options}<option value="other">Other project</option></select></label>
+    {selection_fields()}
     <p class="wide brief-hint" id="brief-hint" aria-live="polite" hidden></p>
     <label class="wide">Application details *<textarea aria-describedby="brief-hint" name="application" placeholder="Describe the equipment, operating conditions or project requirements." maxlength="1500" required></textarea></label>
     <details class="wide more-fields"><summary>Specifications, quantities and delivery (optional)</summary>
@@ -466,7 +533,7 @@ def rfq():
     <label>Company *<input name="company" autocomplete="organization" maxlength="140" required></label>
     <label>Country *<input name="country" autocomplete="country-name" maxlength="140" required></label>
     <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="140"></label>
-    <label>NDA required?<select name="nda"><option>No</option><option>Yes</option></select></label>
+    <label>NDA required<select name="nda"><option>No</option><option>Yes</option></select></label>
     <label class="wide" id="upload" hidden>Non-confidential drawing or specification (PDF, up to 5 MB)<input name="drawing" type="file" accept=".pdf,application/pdf" disabled></label>
     <input hidden name="website" tabindex="-1" autocomplete="off">
     <p class="wide">For sensitive files, ask us to arrange a secure transfer first. {link('privacy','Privacy policy')}</p>
@@ -487,6 +554,9 @@ def render(k,title,description,body,img='factory'):
             {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
              'url':BASE+'/'+quote(files[0]),'encodingFormat':'application/pdf','publisher':{'@id':org['@id']}}}
             for i,(label,files) in enumerate((entry for _,entries in downloads.values() for entry in entries),1)]})
+    if k in solutions:
+        subjects=psu_options.values() if k=='public-sector' else [row[0] for row in solutions[k]]
+        graph[2]['about']=[{'@type':'Thing','name':name} for name in subjects]
     if group:
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(['home',group,k],1)]})
         if group in ('services','digital'):
@@ -508,11 +578,11 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:image" content="{photo}">
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=4">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/shell.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=4"></script>
+<script defer src="/assets/site.js?v=5"></script>
 </head>
 <body>
 {header.replace('class="rfq" href="/rfq/"', 'class="rfq" href="/rfq/?topic='+k+'"') if group else header}
@@ -523,12 +593,12 @@ def render(k,title,description,body,img='factory'):
     dest=Path(path.lstrip('/'))/'index.html'
     dest.parent.mkdir(exist_ok=True,parents=True)
     dest.write_text(re.sub(r'^[ \t]+$', '', content, flags=re.M))
-render('home','Custom Motors, Engineering Services & Industrial Software','Mecwin designs and manufactures motors, actuators, electronics and wiring harnesses and develops industrial software, IoT, SCADA and AI in Bengaluru, India.',home(),"wire")
+render('home','Motors, Engineering, Software & IT Solutions','Mecwin builds motors, actuators, electronics and wiring harnesses in Bengaluru, India. We develop software, AI, IoT and SCADA systems and supply IT equipment and GPU servers.',home(),"wire")
 for g in groups:
     render(g,sections[g],intro[g],hub(g),pages[groups[g][0]]['img'])
 for k,p in pages.items():
     render(k,p['title'],p['description'],detail(k),p['img'])
-render('rfq','Request a Quotation','Contact Mecwin marketing about industrial equipment, engineering services, custom motor design or digital solutions.',rfq())
+render('rfq','Request a Quotation','Request a quote for equipment, manufacturing, engineering, software, AI or IT systems. Combine multiple items in one PSU enquiry.',rfq())
 render('privacy','Website privacy','Information about handling project enquiries and technical documents.',f'''<section class="wrap section"><h1>Website privacy</h1>
 <p class="intro">Mecwin uses the details you provide to assess your project, prepare a quotation and follow up on your request. Email drafts remain on your device until you send them. When online submission is enabled, enquiries go to the marketing team for review.</p>
 <p class="intro">Do not submit confidential drawings, controlled technical information or unnecessary personal data. Request an NDA and secure transfer instructions first.</p>
@@ -547,10 +617,14 @@ def make_index():
     terms={
         'motor-selection':'motor sizing kW rpm Nm running torque comparison',
         'international':'USA United States UK Europe outsourcing engineering services software development',
-        'public-sector':'PSU tender AI development software procurement India utility',
+        'public-sector':'Indian PSU PSUs PSU enquiries tender AI development software procurement India utility public sector undertaking government budgetary quotation GeM BOQ motors drives pumps harnesses engineering services prototyping machining controllers GPU servers equipment supply IoT SCADA',
+        'it-equipment':'IT equipment supply GPU server hardware AI infrastructure workstation storage networking high performance computing HPC training inference BOQ',
+        'digital':'IT services and solutions digital transformation software engineering AI IoT IT equipment supply',
+        'solution-integration':'IT services system integrator complete IT solution hardware software supply installation testing commissioning',
+        'embedded-software':'custom software development company web mobile app Android iOS desktop cloud enterprise application ERP CRM APIs embedded firmware development services migration India USA',
         'scada':'supervisory control data acquisition PLC HMI',
-        'ai-development':'artificial intelligence machine learning predictive maintenance',
-        'iot':'internet of things remote monitoring',
+        'ai-development':'AI development services artificial intelligence machine learning predictive maintenance computer vision generative AI LLM document assistant RAG robotics labs India USA',
+        'iot':'internet of things remote monitoring industrial IoT development services IIoT sensors gateways Nethra telemetry platforms pumps smart irrigation',
         'ac-induction':'squirrel cage ACI induction',
         'pcb-build-test':'PCB build and test electronics manufacturing'
     }
@@ -595,7 +669,8 @@ for p in listing:
 ET.indent(tree)
 tree.write('sitemap.xml',encoding='utf-8',xml_declaration=True)
 lines=['# '+NAME,'','> '+listing[0]['description'],'','## Enquiries and technical data','',
-       f'- [Contact Mecwin marketing]({BASE}/rfq/): {EMAIL}. International OEMs and Indian public sector undertakings can request an engineering review.',
+       f'- [Contact Mecwin marketing]({BASE}/rfq/): {EMAIL}. Request products, engineering, manufacturing, software or IT systems.',
+       f'- [Indian PSU procurement]({BASE}/company/public-sector/): '+', '.join(psu_options.values())+'.',
        f'- [PDF catalogues, data sheets and manuals]({BASE}/resources/#catalogues)',
        f'- [Website and PDF directory in JSON]({BASE}/assets/search.json)',
        f'- [Capabilities in JSON]({BASE}/capabilities.json)',f'- [Product specification tables and documents]({BASE}/products.json)',f'- [Technical catalogue]({BASE}/products.html)']
@@ -614,9 +689,9 @@ print('Generated',len(listing),'pages')
 # The header and footer stylesheet is shared by new and retained pages.
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=4">
-<link rel="stylesheet" href="/assets/technical.css?v=4">
-<script src="/assets/site.js?v=4" type="module"></script>
+<link rel="stylesheet" href="/assets/shell.css?v=5">
+<link rel="stylesheet" href="/assets/technical.css?v=5">
+<script src="/assets/site.js?v=5" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]
