@@ -64,6 +64,8 @@ if (finder && typeof finder.showModal === 'function') {
       let score = 0;
       for (const term of terms) {
         const word = term.length > 4 ? term.replace(/s$/, '') : term;
+        // Short acronyms such as US and AI must not match inside unrelated words.
+        if (/^[a-z]{2,3}$/.test(word) && !item.words.has(word)) { score = 0; break; }
         if (item.name.includes(word)) score += item.name.startsWith(word) ? 20 : 10;
         else if (item.extra.includes(word)) score++;
         else { score = 0; break; }
@@ -101,11 +103,13 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=3');
+      const response = await fetch('/assets/search.json?v=4');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
-        ...item, name:normalize(item.title), extra:normalize(item.kind+' '+item.text+' '+decodeURIComponent(item.path))
+        ...item, name:normalize(item.title), extra:normalize(item.kind+' '+item.text+' '+decodeURIComponent(item.path)),
+        words:new Set((item.title+' '+item.kind+' '+item.text+' '+decodeURIComponent(item.path))
+          .toLowerCase().split(/[^a-z0-9]+/))
       }));
       update();
     } catch {
@@ -146,6 +150,35 @@ if (finder && typeof finder.showModal === 'function') {
   finder.addEventListener('close', () => trigger.focus({preventScroll:true}));
 }
 
+// Use mechanical shaft output, never the electrical input rating.
+function shaftTorque(power, speed) {
+  const torque = power * 60000 / (2 * Math.PI * speed);
+  if (!(power > 0 && speed > 0 && torque > 0 && Number.isFinite(torque))) return '';
+  return torque.toLocaleString('en-US', {maximumSignificantDigits:3}) + ' N·m';
+}
+const calculator = document.querySelector('.torque-tool');
+if (calculator) {
+  const power = calculator.querySelector('#shaft-power');
+  const speed = calculator.querySelector('#shaft-speed');
+  const result = calculator.querySelector('output');
+  const request = calculator.querySelector('a');
+  const destination = request.getAttribute('href');
+  const update = () => {
+    const kw = power.valueAsNumber;
+    const rpm = speed.valueAsNumber;
+    const estimate = shaftTorque(kw, rpm);
+    result.value = estimate || (power.validity.badInput || speed.validity.badInput || kw <= 0 || rpm <= 0 ?
+      'Use positive numbers' : 'Enter power and speed');
+    request.textContent = estimate ? 'Enquire with estimate' : 'Request a motor quote';
+    // Keep the two values in a URL fragment, outside the HTTP request.
+    request.href = destination + (estimate ? '#' + new URLSearchParams({kw, rpm}) : '');
+  };
+  calculator.hidden = false;
+  calculator.addEventListener('input', update);
+  window.addEventListener('pageshow', update);
+  update();
+}
+
 const quote = document.querySelector('#quote');
 if (quote) initForm(quote);
 function initForm(form) {
@@ -154,6 +187,24 @@ function initForm(form) {
   const topic = form.elements.topic;
   const selected = new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some(opt => opt.value === selected)) topic.value = selected;
+  const hint = form.querySelector('#brief-hint');
+  function showHint() {
+    hint.textContent = topic.selectedOptions[0]?.dataset.hint || '';
+    hint.hidden = !hint.textContent;
+  }
+  showHint();
+  topic.addEventListener('change', showHint);
+  form.addEventListener('reset', () => queueMicrotask(showHint));
+  if (topic.value === 'motors' && !form.elements.requirements.value) {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const kw = Number(params.get('kw'));
+    const rpm = Number(params.get('rpm'));
+    const estimate = shaftTorque(kw, rpm);
+    if (estimate) {
+      form.elements.requirements.value = `Shaft output: ${kw} kW at ${rpm} rpm. Estimated running torque: ${estimate}.`;
+      form.querySelector('.more-fields').open = true;
+    }
+  }
   const product = new URLSearchParams(location.search).get('product');
   if (product && !form.elements.application.value) {
     form.elements.application.value = product.slice(0,120).replace(/[\r\n]/g,' ') + ' — ';

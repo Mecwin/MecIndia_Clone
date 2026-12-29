@@ -41,21 +41,21 @@
 
 ## Engineering Services
 
-- [Engineering Services](https://mecwinindia.com/services/): Engage Mecwin for an individual engineering task or take a design through simulation, prototyping and production.
-- [Electrical Engineering & Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin provides outsourced electromagnetic design, winding development and electrical simulation for motors and power electronics.
-- [Mechanical Design Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin develops 3D models, engineering drawings and mechanical assemblies for motors, actuators and industrial equipment.
-- [Rapid Prototyping](https://mecwinindia.com/services/prototyping/): Mecwin builds proof-of-concept hardware, functional electromechanical prototypes and low-volume pilot assemblies.
-- [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin provides CNC turning, milling and grinding for shafts, housings and precision aerospace and industrial components.
-- [PCB Assembly & Testing](https://mecwinindia.com/services/pcb-build-test/): Mecwin supports prototype PCB builds, component sourcing, electronic assembly integration and functional testing.
-- [Drive & Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin engineers power electronics, embedded hardware, control algorithms and firmware for custom motor drives.
+- [Engineering Services](https://mecwinindia.com/services/): Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.
+- [Electrical Engineering & Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.
+- [Mechanical Design Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.
+- [Rapid Prototyping](https://mecwinindia.com/services/prototyping/): Mecwin builds functional prototypes and pilot batches so teams can check fit, motion and temperature before committing to production tooling.
+- [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.
+- [PCB Assembly & Testing](https://mecwinindia.com/services/pcb-build-test/): Mecwin sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
+- [Drive & Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.
 
 ## Digital Solutions
 
-- [Digital Solutions](https://mecwinindia.com/digital/): Industrial software, IoT, SCADA and AI development for existing equipment or new electromechanical systems.
-- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin develops embedded firmware, industrial applications and custom software for equipment manufacturers, utilities and plant operators.
-- [Industrial IoT](https://mecwinindia.com/digital/iot/): Mecwin connects field equipment to monitoring applications for data acquisition, operating history and remote diagnostics.
-- [SCADA Engineering](https://mecwinindia.com/digital/scada/): Mecwin develops supervisory control and data acquisition systems for industrial equipment, process plants and utilities.
-- [Industrial AI Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops industrial AI applications for anomaly detection, predictive maintenance, demand forecasting and performance analysis.
+- [Digital Solutions](https://mecwinindia.com/digital/): Choose IoT to collect field data, SCADA for operator supervision or AI to analyse patterns in operating history. Custom software connects these systems to your existing equipment and workflows.
+- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds embedded firmware, operator dashboards and custom industrial software that connects equipment to maintenance and reporting systems.
+- [Industrial IoT](https://mecwinindia.com/digital/iot/): Mecwin connects pumps, motors and field devices to monitoring systems so operators can track energy use, review faults and plan service visits.
+- [SCADA Engineering](https://mecwinindia.com/digital/scada/): Mecwin integrates field signals, operator screens, alarms and historical trends into supervisory control and data acquisition (SCADA) systems for plants and utilities.
+- [Industrial AI Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops industrial AI software for predictive maintenance, anomaly detection and demand forecasting using equipment data and operating history.
 
 ## Company
 
@@ -63,8 +63,8 @@
 - [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We work with OEMs on motors, actuators, controls, electronics and industrial software.
 - [Manufacturing & Testing](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
 - [Quality & Qualification](https://mecwinindia.com/company/quality/): Quality planning starts with agreement on the drawing revision, acceptance criteria and records required at delivery.
-- [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin supports international OEM enquiries from engineering review through prototype and production planning in Bengaluru, India.
-- [Engineering Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Indian public sector undertakings (PSUs) and utilities can contact Mecwin for engineering, industrial motors, control electronics, software development, SCADA and AI project enquiries.
+- [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin works with US, UK and European equipment manufacturers on custom motors, electronics and wiring harnesses, from prototype review to production planning in Bengaluru, India.
+- [Engineering Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Mecwin reviews engineering, motor, SCADA and industrial software requirements for Indian public sector undertakings (PSUs) and utilities.
 
 ## Material Handling Applications
 
@@ -85,8 +85,8 @@
 ## Engineering Resources
 
 - [Engineering Resources](https://mecwinindia.com/resources/): Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.
-- [Choosing a Motor by Duty Cycle](https://mecwinindia.com/resources/motor-selection/): Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.
-- [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): A practical first pilot follows one pump from sensor readings to a maintenance decision. This example describes a proposed design, not a completed installation.
+- [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
+- [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?
 
 ## Technical PDFs by application
 

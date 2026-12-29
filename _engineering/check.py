@@ -3,7 +3,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, quote, unquote
+from urllib.parse import urljoin, urlsplit, quote, unquote, parse_qs
 from xml.etree import ElementTree
 
 host = 'https://mecwinindia.com/'
@@ -20,6 +20,8 @@ class Page(HTMLParser):
         self.file=file
         self.structured=False
         self.links=set()
+        self.options=set()
+        self.enquiries=set()
         self.pdfs=set()
         self.ids=set()
         self.fragments=set()
@@ -31,9 +33,15 @@ class Page(HTMLParser):
         attrs=dict(attrs)
         if attrs.get('id'):
             self.ids.add(attrs['id'])
+        if tag=='option' and attrs.get('value'):
+            self.options.add(attrs['value'])
         if tag=='a' and attrs.get('href'):
             href=attrs['href']
             dest=target(href,self.file)
+            if 'data-mw-rfq' in attrs or (self.file.parts[0]=='ProductCatagory' and 'model-quote' in attrs.get('class','').split()):
+                assert href.startswith('/rfq/?topic='),(self.file,href)
+            if dest==Path('rfq/index.html'):
+                self.enquiries.update(parse_qs(urlsplit(href).query).get('topic',[]))
             anchor=unquote(urlsplit(href).fragment)
             if dest and dest.suffix.lower()=='.pdf':
                 self.pdfs.add(dest)
@@ -78,6 +86,7 @@ for item in json.loads(Path('products.json').read_text())['entries']:
         assert doc.stat().st_size>0,doc
 for url in re.findall(r'\]\((https://[^)]+)\)',Path('llms.txt').read_text()):
     assert target(url).is_file(),url
+topics=Page(Path('rfq/index.html')).options
 ids={}
 fragments=set()
 seen=set()
@@ -88,6 +97,7 @@ while todo:
         continue
     seen.add(source)
     page=Page(source)
+    assert page.enquiries<=topics,(source,page.enquiries-topics)
     ids[source]=page.ids
     fragments.update(page.fragments)
     if source == Path('resources/index.html'):

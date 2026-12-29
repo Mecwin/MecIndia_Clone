@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Choosing a Motor by Duty Cycle | Mecwin</title>
-<meta name="description" content="Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.">
+<title>Motor Selection Guide &amp; Shaft Torque Calculator | Mecwin</title>
+<meta name="description" content="Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.">
 <link rel="canonical" href="https://mecwinindia.com/resources/motor-selection/">
 <link rel="icon" href="/images/favicon_io/favicon-32x32.png">
-<meta property="og:title" content="Choosing a Motor by Duty Cycle | Mecwin">
-<meta property="og:description" content="Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.">
+<meta property="og:title" content="Motor Selection Guide &amp; Shaft Torque Calculator | Mecwin">
+<meta property="og:description" content="Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.">
 <meta property="og:url" content="https://mecwinindia.com/resources/motor-selection/">
 <meta property="og:image" content="https://mecwinindia.com/assets/cut.webp">
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=3">
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/shell.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -66,8 +66,8 @@
     },
     {
       "@type": "WebPage",
-      "name": "Choosing a Motor by Duty Cycle",
-      "description": "Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.",
+      "name": "Motor Selection Guide & Shaft Torque Calculator",
+      "description": "Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.",
       "url": "https://mecwinindia.com/resources/motor-selection/",
       "inLanguage": "en",
       "isPartOf": {
@@ -92,14 +92,14 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Choosing a Motor by Duty Cycle",
+          "name": "Motor Selection Guide & Shaft Torque Calculator",
           "item": "https://mecwinindia.com/resources/motor-selection/"
         }
       ]
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=3"></script>
+<script defer src="/assets/site.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -111,7 +111,7 @@
     <nav aria-label="Main navigation" id="nav">
       <details><summary>Products &amp; Solutions</summary>
         <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a><a href="/ProductCatagory/AerospaceDefence/index.html">Aerospace &amp; defence</a><a href="/ProductCatagory/IndustrialAutomation/index.html">Industrial motors</a><a href="/ProductCatagory/MaterialHandling/index.html">Material handling &amp; off-highway</a><a href="/ProductCatagory/WiringHarness/index.html">Wiring harnesses</a><a href="/ProductCatagory/Agriculture/index.html">Agriculture &amp; solar pumps</a><a href="/ProductCatagory/IoT/index.html">IoT &amp; SCADA</a><a href="/ProductCatagory/AIML/index.html">AI &amp; machine learning</a><a href="/ProductCatagory/Medical/index.html">Medical applications</a><a href="/ProductCatagory/HomeAppliances/index.html">Home appliances</a></div>
-          <div class="menu-group"><a href="/products/">Products</a><a href="/products/motors/">Custom Electric Motors</a><a href="/products/controllers/">Controllers &amp; Drives</a><a href="/products/actuators/">Electromechanical Actuators</a><a href="/products/wiring-harnesses/">Wiring Harnesses &amp; Cable Assemblies</a><a href="/products/drone-motors/">Drone &amp; UAV Motors</a></div><div class="menu-group"><a href="/technologies/">Motor Technologies</a><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/technologies/pmdc/">Permanent Magnet DC Motors (PMDC)</a><a href="/technologies/ac-induction/">AC Induction Motors (ACI)</a><a href="/technologies/axial-flux/">Axial Flux Motors</a></div>
+          <div class="menu-group"><a href="/products/">Products</a><a href="/products/motors/">Custom Electric Motors</a><a href="/products/controllers/">Controllers &amp; Drives</a><a href="/products/actuators/">Electromechanical Actuators</a><a href="/products/wiring-harnesses/">Wiring Harnesses &amp; Cable Assemblies</a><a href="/products/drone-motors/">Drone &amp; UAV Motors</a></div><div class="menu-group"><a href="/technologies/">Motor Technologies</a><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/technologies/pmdc/">Permanent Magnet DC Motors (PMDC)</a><a href="/technologies/ac-induction/">AC Induction Motors (ACI)</a><a href="/technologies/axial-flux/">Axial Flux Motors</a><a href="/resources/motor-selection/">Selection guide &amp; torque calculator</a></div>
           <div class="menu-group"><a href="/resources/#catalogues">PDF catalogues</a><a href="/industries/">Industries</a><a href="/equipment/">Material Handling Applications</a><a href="/resources/">Engineering Resources</a><a href="/company/international/">US, UK &amp; European OEM Sourcing</a><a href="/company/public-sector/">Engineering Services for Indian PSUs</a></div>
         </div>
       </details>
@@ -141,10 +141,25 @@
   <div class="finder-links"><a href="/products.html">Product directory</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a></div>
 </dialog>
 <main id="main"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/resources/">Engineering Resources</a></div>
-    <section class="feature lead"><div><h1>Choosing a Motor by Duty Cycle</h1><p>Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.</p><a class="btn " href="/rfq/?topic=motor-selection">Submit RFQ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    <section class="feature lead"><div><h1>Motor Selection Guide &amp; Shaft Torque Calculator</h1><p>Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.</p><div class="actions"><a class="btn " href="#torque">Calculate torque <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="#compare">Compare motor types <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
     <img class="studio" src="/assets/cut.webp" alt="" loading="eager" fetchpriority="high"></section>
-    <section class="pair"><div><h2>Engineering considerations</h2><p>At a fixed power, reducing shaft speed by a factor of ten requires roughly ten times the torque. A 1.2 kW shaft at 1,500 rpm delivers about 7.6 Nm by calculation. Use measured performance curves for selection and allow for gearbox losses.</p></div>
-    <div><h2>What to include in a brief</h2><p>Record start, travel, hold and rest times separately. Include the maximum load duration and ambient temperature so the thermal review covers a complete cycle.</p><a class="btn text" href="/rfq/?topic=motor-selection">Prepare a quotation request <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></div>
+    </div><section class="wrap selection" id="compare">
+    <div class="row"><h2>Compare motor technologies</h2><a href="/resources/#catalogues">PDF catalogues</a></div>
+    <p>Start with the load, available power supply and space in the machine. Open a motor family to review its operating limits and design options.</p>
+    <ol><li><h3><a href="/technologies/bldc/">BLDC</a></h3><p>Compact conveyors and electronically controlled fans</p><p>Check the DC bus, starting current and controller feedback.</p></li><li><h3><a href="/technologies/pmsm/">PMSM</a></h3><p>Variable-speed drives with frequent changes in load</p><p>Compare continuous torque and peak duration with the drive current limit.</p></li><li><h3><a href="/technologies/pmdc/">PMDC</a></h3><p>Intermittent mechanisms with simple DC control</p><p>Check brush access, starts per hour and expected service intervals.</p></li><li><h3><a href="/technologies/ac-induction/">AC induction</a></h3><p>Pumps, compressors and fans on an AC supply</p><p>Confirm frequency, frame, starting method and cooling at low speed.</p></li><li><h3><a href="/technologies/axial-flux/">Axial flux</a></h3><p>Assemblies with limited shaft length and room for a wider rotor</p><p>Check diameter, air gap and cooling. Axial flux describes geometry and can also use synchronous control.</p></li></ol></section>
+    <section class="wrap selection" id="torque">
+    <div class="row"><h2>Shaft torque calculator</h2></div>
+    <p>Use mechanical output power and speed at the same shaft. At 3 kW, reducing speed from 1,500 to 150 rpm increases running torque from about 19.1 to 191 N·m.</p>
+    <div class="torque-tool" hidden>
+      <label>Output power (kW)<input id="shaft-power" type="number" inputmode="decimal" step="any" min="0" placeholder="3"></label>
+      <label>Shaft speed (rpm)<input id="shaft-speed" type="number" inputmode="decimal" step="any" min="0" placeholder="1500"></label>
+      <div><strong>Running torque</strong><output for="shaft-power shaft-speed" aria-live="polite">Enter power and speed</output></div>
+      <a class="btn" href="/rfq/?topic=motors">Request a motor quote</a>
+    </div>
+    <p class="formula">Torque (N·m) ≈ 9,549.3 × power (kW) ÷ speed (rpm). Use values from the same operating point. A catalogue may list peak torque and rated speed separately. Check starting loads and gearbox efficiency before choosing a model.</p>
+    </section>
+    <div class="wrap"><section class="pair"><div><h2>Checking the duty cycle</h2><p>Two machines with the same rated power can need different motors. A conveyor may need extra torque for a loaded start. A fan that runs all day needs enough cooling at its normal operating speed. Check both conditions against the motor’s torque–speed curve.</p></div>
+    <div><h2>What to include in a brief</h2><p>List the speed, load and duration of each start, run, hold and rest period. Include the gearbox ratio, supply voltage, ambient temperature and space available for cooling.</p></div></section></div>
     <section class="section wrap"><div class="row"><h2>Related capabilities</h2></div><div class="tiles"><a href="/technologies/pmsm/"><div><h3>Permanent Magnet Synchronous Motors (PMSM) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>A PMSM uses a permanent magnet rotor that follows the rotating stator field. Mecwin develops synchronous drives for material handling and precision machinery.</p></div></a><a href="/technologies/bldc/"><div><h3>Brushless DC Motors (BLDC) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Electronic commutation replaces brushes in a BLDC motor. Mecwin designs brushless drives for conveyors, drones and compact automation.</p></div></a><a href="/technologies/ac-induction/"><div><h3>AC Induction Motors (ACI) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>An induction motor develops torque through currents induced in the rotor. Squirrel cage designs drive pumps, fans, compressors and process machinery.</p></div></a></div></section><section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
     <a class="btn " href="/rfq/?topic=motor-selection">Submit RFQ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></main>
 <footer class="directory"><div class="wrap">

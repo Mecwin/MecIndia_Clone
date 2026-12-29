@@ -63,13 +63,13 @@
     {
       "title": "Engineering Services",
       "url": "https://mecwinindia.com/services/",
-      "description": "Engage Mecwin for an individual engineering task or take a design through simulation, prototyping and production.",
+      "description": "Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.",
       "section": "services"
     },
     {
       "title": "Digital Solutions",
       "url": "https://mecwinindia.com/digital/",
-      "description": "Industrial software, IoT, SCADA and AI development for existing equipment or new electromechanical systems.",
+      "description": "Choose IoT to collect field data, SCADA for operator supervision or AI to analyse patterns in operating history. Custom software connects these systems to your existing equipment and workflows.",
       "section": "digital"
     },
     {
@@ -189,61 +189,61 @@
     {
       "title": "Electrical Engineering & Motor Design",
       "url": "https://mecwinindia.com/services/electrical-design/",
-      "description": "Mecwin provides outsourced electromagnetic design, winding development and electrical simulation for motors and power electronics.",
+      "description": "Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.",
       "section": "services"
     },
     {
       "title": "Mechanical Design Engineering",
       "url": "https://mecwinindia.com/services/mechanical-design/",
-      "description": "Mecwin develops 3D models, engineering drawings and mechanical assemblies for motors, actuators and industrial equipment.",
+      "description": "Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.",
       "section": "services"
     },
     {
       "title": "Rapid Prototyping",
       "url": "https://mecwinindia.com/services/prototyping/",
-      "description": "Mecwin builds proof-of-concept hardware, functional electromechanical prototypes and low-volume pilot assemblies.",
+      "description": "Mecwin builds functional prototypes and pilot batches so teams can check fit, motion and temperature before committing to production tooling.",
       "section": "services"
     },
     {
       "title": "Precision Machining",
       "url": "https://mecwinindia.com/services/precision-machining/",
-      "description": "Mecwin provides CNC turning, milling and grinding for shafts, housings and precision aerospace and industrial components.",
+      "description": "Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.",
       "section": "services"
     },
     {
       "title": "PCB Assembly & Testing",
       "url": "https://mecwinindia.com/services/pcb-build-test/",
-      "description": "Mecwin supports prototype PCB builds, component sourcing, electronic assembly integration and functional testing.",
+      "description": "Mecwin sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.",
       "section": "services"
     },
     {
       "title": "Drive & Controller Development",
       "url": "https://mecwinindia.com/services/drive-development/",
-      "description": "Mecwin engineers power electronics, embedded hardware, control algorithms and firmware for custom motor drives.",
+      "description": "Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.",
       "section": "services"
     },
     {
       "title": "Custom Software Development",
       "url": "https://mecwinindia.com/digital/embedded-software/",
-      "description": "Mecwin develops embedded firmware, industrial applications and custom software for equipment manufacturers, utilities and plant operators.",
+      "description": "Mecwin builds embedded firmware, operator dashboards and custom industrial software that connects equipment to maintenance and reporting systems.",
       "section": "digital"
     },
     {
       "title": "Industrial IoT",
       "url": "https://mecwinindia.com/digital/iot/",
-      "description": "Mecwin connects field equipment to monitoring applications for data acquisition, operating history and remote diagnostics.",
+      "description": "Mecwin connects pumps, motors and field devices to monitoring systems so operators can track energy use, review faults and plan service visits.",
       "section": "digital"
     },
     {
       "title": "SCADA Engineering",
       "url": "https://mecwinindia.com/digital/scada/",
-      "description": "Mecwin develops supervisory control and data acquisition systems for industrial equipment, process plants and utilities.",
+      "description": "Mecwin integrates field signals, operator screens, alarms and historical trends into supervisory control and data acquisition (SCADA) systems for plants and utilities.",
       "section": "digital"
     },
     {
       "title": "Industrial AI Development",
       "url": "https://mecwinindia.com/digital/ai-development/",
-      "description": "Mecwin develops industrial AI applications for anomaly detection, predictive maintenance, demand forecasting and performance analysis.",
+      "description": "Mecwin develops industrial AI software for predictive maintenance, anomaly detection and demand forecasting using equipment data and operating history.",
       "section": "digital"
     },
     {
@@ -339,25 +339,25 @@
     {
       "title": "US, UK & European OEM Sourcing",
       "url": "https://mecwinindia.com/company/international/",
-      "description": "Mecwin supports international OEM enquiries from engineering review through prototype and production planning in Bengaluru, India.",
+      "description": "Mecwin works with US, UK and European equipment manufacturers on custom motors, electronics and wiring harnesses, from prototype review to production planning in Bengaluru, India.",
       "section": "company"
     },
     {
       "title": "Engineering Services for Indian PSUs",
       "url": "https://mecwinindia.com/company/public-sector/",
-      "description": "Indian public sector undertakings (PSUs) and utilities can contact Mecwin for engineering, industrial motors, control electronics, software development, SCADA and AI project enquiries.",
+      "description": "Mecwin reviews engineering, motor, SCADA and industrial software requirements for Indian public sector undertakings (PSUs) and utilities.",
       "section": "company"
     },
     {
-      "title": "Choosing a Motor by Duty Cycle",
+      "title": "Motor Selection Guide & Shaft Torque Calculator",
       "url": "https://mecwinindia.com/resources/motor-selection/",
-      "description": "Two machines with the same rated power can require very different motors. Start with the speed at the driven shaft and the time spent at each load.",
+      "description": "Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.",
       "section": "resources"
     },
     {
       "title": "Planning a Pump Monitoring Pilot",
       "url": "https://mecwinindia.com/resources/monitoring-pilot/",
-      "description": "A practical first pilot follows one pump from sensor readings to a maintenance decision. This example describes a proposed design, not a completed installation.",
+      "description": "Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?",
       "section": "resources"
     },
     {
