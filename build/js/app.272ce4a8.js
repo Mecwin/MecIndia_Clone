@@ -348,7 +348,7 @@
         return regeneratorRuntime.wrap((function(e) {
           for (;;) switch (e.prev = e.next) {
           case 0:
-            if (! (t = document.querySelectorAll(".product-chart")) || ke) {
+            if (!(t = document.querySelectorAll(".product-chart")).length || ke) {
               e.next = 8;
               break
             }
@@ -1908,7 +1908,7 @@
     On = document.getElementById("ENV"),
     jn = On ? JSON.parse(On.textContent) : null,
     Dn = function() {
-      jn.REQUEST_DOCUMENT_ID && (location.href = "/" + jn.REQUEST_DOCUMENT_LOCALE + "/documentdownload/" + jn.REQUEST_DOCUMENT_ID)
+      jn && jn.REQUEST_DOCUMENT_ID && (location.href = "/" + jn.REQUEST_DOCUMENT_LOCALE + "/documentdownload/" + jn.REQUEST_DOCUMENT_ID)
     },
     Hn = function() {
       b.A.util.on(".documentDownloadLink", "click", (function(e) {
