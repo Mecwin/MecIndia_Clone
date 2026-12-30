@@ -191,6 +191,7 @@ def contact():
     <div><h3>United Kingdom &amp; Europe</h3><p>Rugby, UK<br><a href="tel:+447404031886">+44 74040 31886</a></p></div>
     <div><h3>India &amp; global enquiries</h3><p>Bengaluru headquarters<br><a href="tel:+916364592495">+91 6364592495</a></p></div></div>'''
 def home():
+    market_arrow=ARROW.replace('<svg ', '<svg width="20" height="20" ')
     return f'''<section class="flagship"><div class="frame">
       <div class="main-copy"><h1>Electric Motors,<br> Actuators &amp;<br> Wiring Harnesses</h1>
       <p>Design, development and precision manufacturing for aerospace, defence and industrial applications worldwide.</p>
@@ -206,7 +207,7 @@ def home():
       <div class="actions">{btn('/company/capabilities/','Explore Capabilities')}{btn('/company/quality/','Quality & Certifications','text')}</div></div>
     </div></section>
     <section class="frame market-links"><div class="row"><h2>Industries</h2>{link('industries','All industries')}</div>
-    <div class="market-grid">{''.join(f'<a href="{paths[k]}">{picture(img)}<span>{esc(title)}{ARROW}</span></a>' for k,img,title in [('aerospace-space-defence','aero','Aerospace & Defence'),('industrial','motors','Industrial Automation'),('material-handling','handling','Material Handling & Off-Highway')])}</div></section>
+    <div class="market-grid">{''.join(f'<a href="{paths[k]}">{picture(img)}<span>{esc(title)}{market_arrow}</span></a>' for k,img,title in [('aerospace-space-defence','aero','Aerospace & Defence'),('industrial','motors','Industrial Automation'),('material-handling','handling','Material Handling & Off-Highway')])}</div></section>
     <section class="wrap disciplines">
     <div><h2>Engineering Services</h2><p>Develop a new assembly or refine an existing design for production.</p>{''.join(link(k) for k in groups['services'])}</div>
     <div><h2>Software, AI &amp; IT</h2><p>Develop an application, connect field equipment or specify a complete IT system.</p>{''.join(link(k) for k in groups['digital'])}</div>

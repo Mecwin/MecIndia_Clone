@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .market-grid img{width:100%;aspect-ratio:2;object-fit:cover}
 .market-grid .studio{object-fit:contain;padding:12px}
 .market-grid span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;flex:1;background:var(--paper);font-size:17px;line-height:1.35}
-.market-grid svg{flex-shrink:0;color:#0474aa}
+.market-grid svg{flex:none;width:20px;height:20px;color:#0474aa}
 .group{display:grid;grid-template-columns:1fr 1.18fr;align-items:center;margin:68px auto 0}
 .group,.global,.cta{background:linear-gradient(110deg,#003861,#095677);color:white}
 .group>div{padding:50px 12% 50px max(40px,calc((100vw - 1200px)/2))}
