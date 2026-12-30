@@ -234,3 +234,4 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead .mast-row{width:96%;gap:16px}
 .masthead nav{font-size:13px}
 }
+.visual-grid.facilities img:is([src$="/industrial.webp"],[src$="/servo.webp"]){object-fit:contain;background:white;padding-bottom:15%}

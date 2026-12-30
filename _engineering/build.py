@@ -1085,10 +1085,10 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=8">
+<link rel="stylesheet" href="/assets/shell.css?v=9">
 <link rel="stylesheet" href="/assets/explorer.css?v=8">
 <link rel="stylesheet" href="/assets/{'home' if k=='home' else 'site'}.css?v=8">
-<link rel="stylesheet" href="/assets/programmes.css?v=8">
+<link rel="stylesheet" href="/assets/programmes.css?v=9">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
 <script defer src="/assets/site.js?v=8"></script>
@@ -1207,7 +1207,7 @@ print('Generated',len(listing),'pages')
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=8">
+<link rel="stylesheet" href="/assets/shell.css?v=9">
 <link rel="stylesheet" href="/assets/explorer.css?v=8">
 <link rel="stylesheet" href="/assets/technical.css?v=8">
 <script src="/assets/site.js?v=8" type="module"></script>

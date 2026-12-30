@@ -170,3 +170,4 @@
 .records .on-request>div>svg{display:none}
 .records .on-request h3{font-size:17px}
 }
+.feature img[src$="/works/servo.webp"]{object-fit:contain;background:#f3f6fa;mix-blend-mode:multiply;padding:14px}
