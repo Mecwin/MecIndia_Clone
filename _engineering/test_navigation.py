@@ -1,0 +1,95 @@
+"""Browser smoke tests for the local build. Run with Python Playwright and Chromium."""
+import os
+import shutil
+from playwright.sync_api import sync_playwright, expect
+
+SITE='http://127.0.0.1:8160'
+TECHNOLOGIES=['bldc','pmsm','pmdc','ac-induction','axial-flux','eesm']
+FAMILIES=['motors','drone-motors','actuators','wiring-harnesses']
+
+def exercise(page, width):
+    page.set_viewport_size(dict(width=width,height=860))
+    page.goto(SITE+'/')
+    panel=page.locator('#explorer')
+    for n,k in enumerate(FAMILIES):
+        page.locator('.pin').nth(n).click()
+        expect(panel).to_be_visible()
+        expect(panel.locator('.child')).to_have_count(6 if k=='motors' else 5)
+        expect(panel.locator('.bottom .btn')).to_have_attribute('href',f'/rfq/?topic={k}')
+        page.keyboard.press('Escape')
+        expect(panel).not_to_be_visible()
+        expect(page.locator('.pin').nth(n)).to_be_focused()
+
+    if width<1200:
+        page.click('.menu')
+    first=page.locator('#nav summary').first
+    if width>=1200:
+        first.hover()
+        expect(page.locator('.division-menu')).to_be_visible()
+    first.click()
+    page.locator('.division-title').first.click()
+    panel.locator('[data-mode=technology]').click()
+    for i,k in enumerate(TECHNOLOGIES):
+        panel.locator(f'[data-tech="{k}"]').click()
+        expect(panel.locator('.bottom .btn')).to_have_attribute('href',f'/rfq/?topic={k}')
+        expect(panel.locator('.operating-points')).to_have_count(1 if i<4 else 0)
+        assert panel.evaluate('dialog => dialog.scrollWidth <= dialog.clientWidth'),(width,k)
+        panel.locator('.prev').click()
+        expect(panel.locator(f'[data-tech="{k}"]')).to_be_focused()
+    panel.locator('.close').click()
+
+    for i in [1,2,3,0]:
+        page.locator('#stages summary').nth(i).click()
+        current=page.locator('#stages details[open]')
+        expect(current).to_have_count(1)
+        expect(page.locator('#story-image')).to_have_attribute('src',current.get_attribute('data-image'))
+    page.click('.find')
+    for term,slug in [('GPU server','it-equipment'),('IoT','iot'),('EESM','eesm'),('AI','ai-development')]:
+        page.fill('#finder input',term)
+        expect(page.locator(f'.matches a[href$="/{slug}/"]').first).to_be_visible()
+    page.keyboard.press('Escape')
+
+    page.click('.products [data-family=motors]')
+    panel.locator('[data-mode=technology]').click()
+    panel.locator('[data-tech=bldc]').click()
+    panel.locator('.bottom .btn').click()
+    expect(page.locator('select[name=topic]')).to_have_value('bldc')
+
+    page.goto(SITE+'/products/motors/')
+    for k in TECHNOLOGIES+['all']:
+        page.click(f'.choices [data-motor="{k}"]')
+        expect(page.locator('.motor-results .technology-grid a:visible')).to_have_count(6 if k=='all' else 1)
+        if k!='all':
+            expect(page.locator('[data-matches]:visible .actions a')).to_have_attribute('href',f'/rfq/?topic={k}')
+    page.goto(SITE+'/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html')
+    if width<1200:
+        page.click('.menu')
+    summary=page.locator('#nav summary').nth(1)
+    summary.focus()
+    page.keyboard.press('Enter')
+    page.keyboard.press('Tab')
+    page.keyboard.press('Enter')
+    expect(panel.locator('.rating')).to_be_visible()
+    page.keyboard.press('Escape')
+    assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
+    print(f'Navigation, search, services, technology filters and RFQ passed at {width}px.')
+
+def main():
+    with sync_playwright() as driver:
+        browser=driver.chromium.launch(executable_path=os.environ.get('CHROMIUM') or shutil.which('chromium'))
+        page=browser.new_page()
+        page.set_default_timeout(12000)
+        page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(SITE+'/') else r.abort())
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        for width in [1440,390,320,1200,768]:
+            exercise(page,width)
+        page.route('**/assets/explorer.json*',lambda r:r.abort())
+        page.goto(SITE+'/')
+        page.locator('.card').first.click()
+        page.wait_for_url(SITE+'/products/motors/')
+        assert not errors,errors
+        print('Direct product navigation works if the quick view fails to load.')
+
+if __name__=='__main__':
+    main()

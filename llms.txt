@@ -15,12 +15,15 @@
 ## Industries
 
 - [Industries](https://mecwinindia.com/industries/): Explore the operating conditions, equipment and documentation that shape each engineering programme.
-- [Aerospace, Space & Defence](https://mecwinindia.com/industries/aerospace-space-defence/): Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aerospace and defence programmes.
-- [Material Handling & Off-Highway](https://mecwinindia.com/industries/material-handling/): Mecwin engineers drives for industrial equipment, from steering and traction to hydraulic pumps and conveyor rollers.
-- [Industrial Motors & Automation](https://mecwinindia.com/industries/industrial/): Mecwin supplies PMDC, BLDC, PMSM and squirrel cage induction motors for machinery, robotics, packaging, pumps, fans and compressors.
-- [Process & Chemical Industries](https://mecwinindia.com/industries/process-chemical/): Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.
-- [Oil & Gas](https://mecwinindia.com/industries/oil-gas/): Mecwin reviews flameproof and explosion-protected motor requirements for refinery, petrochemical, pump and compressor applications.
-- [Agricultural Pumping](https://mecwinindia.com/industries/agriculture/): Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.
+- [Aerospace & Space](https://mecwinindia.com/industries/aerospace-space-defence/): Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aircraft systems and space development programmes.
+- [Defence](https://mecwinindia.com/industries/defence/): Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.
+- [Drones & UAVs](https://mecwinindia.com/industries/drones-uavs/): Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.
+- [Industrial Automation](https://mecwinindia.com/industries/industrial/): Mecwin supplies induction motors, BLDC and PMSM drives, frameless motors and actuators for automated machinery. PMDC motors are also available for compact drives.
+- [Material Handling](https://mecwinindia.com/industries/material-handling/): Mecwin develops traction, lifting, steering and geared motors for warehouse equipment, conveyors and automated material handling.
+- [Off-Highway Equipment](https://mecwinindia.com/industries/off-highway/): Mecwin develops high-torque drives, hydraulic pump motors, actuators and wiring harnesses for construction and mobile equipment.
+- [Process & Chemical](https://mecwinindia.com/industries/process-chemical/): Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.
+- [Oil & Gas](https://mecwinindia.com/industries/oil-gas/): Mecwin supports industrial motor selection and custom flameproof motor development for refinery pumps, petrochemical equipment and compressor auxiliaries.
+- [Agricultural Motors & Solar Pumping](https://mecwinindia.com/industries/agriculture/): Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.
 
 ## Products
 
@@ -65,16 +68,16 @@
 ## Engineering Services
 
 - [Engineering Services](https://mecwinindia.com/services/): Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.
-- [Electrical Engineering & Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.
-- [Mechanical Design Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.
+- [Electric Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.
+- [Mechanical Design & Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.
 - [Rapid Prototyping](https://mecwinindia.com/services/prototyping/): Mecwin builds functional prototypes and pilot batches so teams can check fit, motion and temperature before committing to production tooling.
+- [Motor Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.
 - [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.
-- [PCB Assembly & Testing](https://mecwinindia.com/services/pcb-build-test/): Mecwin sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
-- [Drive & Controller Development](https://mecwinindia.com/services/drive-development/): Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.
+- [PCB Design & Development](https://mecwinindia.com/services/pcb-build-test/): Mecwin designs circuits and PCB layouts, sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
 
-## Software, AI & IT Solutions
+## Software, IoT & AI Solutions
 
-- [Software, AI & IT Solutions](https://mecwinindia.com/digital/): Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.
+- [Software, IoT & AI Solutions](https://mecwinindia.com/digital/): Mecwin builds custom software, connects industrial equipment and deploys AI on cloud or on-site infrastructure. Start with one application or bring us the complete system, from sensors to GPU servers.
 - [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds web, mobile, desktop and cloud applications, enterprise platforms and embedded software. We develop new products and modernise existing systems.
 - [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops AI applications for document search, visual inspection, forecasting and predictive maintenance. We integrate models into the software people use to make decisions.
 - [IoT Development & Remote Monitoring](https://mecwinindia.com/digital/iot/): Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.
@@ -82,12 +85,23 @@
 - [IT Equipment & GPU Server Supply](https://mecwinindia.com/digital/it-equipment/): Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.
 - [IT Solutions & Systems Integration](https://mecwinindia.com/digital/solution-integration/): Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.
 
+## Capabilities & Facilities
+
+- [Research & Development](https://mecwinindia.com/facilities/research-development/): Our Bengaluru engineering teams work across electromagnetics, mechanics, thermal design and electronics. A prototype links each design decision to a measurable result.
+- [Motor Manufacturing](https://mecwinindia.com/facilities/motor-manufacturing/): Mecwin manufactures motor components and assembles complete motors in Bengaluru, from lamination stamping and winding through to end-of-line testing.
+- [Actuator Manufacturing](https://mecwinindia.com/facilities/actuator-manufacturing/): A motor, transmission and feedback device have to work together within the actuator envelope. Mecwin supports linear and rotary electromechanical assemblies.
+- [Wiring Harness Manufacturing](https://mecwinindia.com/facilities/harness-manufacturing/): Mecwin builds cable assemblies and branched wiring harnesses to customer drawings for aerospace, defence and industrial equipment.
+- [Precision Machining Facilities](https://mecwinindia.com/facilities/cnc-machining/): Our machining equipment supports shafts, end covers and motor housings. Critical fits connect component inspection to final assembly performance.
+- [Casting & Foundry](https://mecwinindia.com/facilities/casting-foundry/): Gravity die casting (GDC) and high-pressure die casting (HPDC) are options for aluminium motor housings. Confirm the foundry, tooling and finishing route for each part.
+- [Electronics & Assembly](https://mecwinindia.com/facilities/electronics-assembly/): Mecwin integrates control electronics, power stages and firmware with motors and industrial equipment.
+- [Testing & Validation](https://mecwinindia.com/facilities/testing-validation/): Mecwin uses motor dynamometers, thrust stands, balancing equipment and environmental test rigs to compare assemblies with their operating requirements.
+
 ## Company
 
 - [Company](https://mecwinindia.com/company/): Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.
 - [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We develop motors, actuators, controls, electronics and software. We also supply IT equipment and integrate complete systems for businesses and public sector organisations.
-- [Manufacturing & Testing](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
-- [Quality & Qualification](https://mecwinindia.com/company/quality/): Quality planning starts with agreement on the drawing revision, acceptance criteria and records required at delivery.
+- [Capabilities & Facilities](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
+- [Quality & Certifications](https://mecwinindia.com/company/quality/): At Mecwin, quality planning covers design, development, manufacturing, testing and delivery. Explore the records and acceptance requirements for aerospace, defence and industrial programmes worldwide.
 - [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin works with US, UK and European equipment manufacturers on custom motors, electronics and wiring harnesses, from prototype review to production planning in Bengaluru, India.
 - [Products & Services for Indian PSUs](https://mecwinindia.com/company/public-sector/): Mecwin supplies equipment and delivers engineering, manufacturing and IT projects for Indian public sector undertakings (PSUs) and utilities. Enquire about a single item or combine several requirements in one request.
 

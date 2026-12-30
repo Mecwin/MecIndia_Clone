@@ -40,17 +40,6 @@ for (const item of nav.querySelectorAll('details')) {
 }
 hoverMenu.addEventListener('change',closeMenu);
 
-// Keep all four divisions within reach on phones. Full lists remain available without JS.
-for (const button of nav.querySelectorAll('.range-toggle')) {
-  button.setAttribute('aria-expanded', 'false');
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-  });
-  button.closest('details').addEventListener('toggle', event => {
-    if (!event.target.open) button.setAttribute('aria-expanded', 'false');
-  });
-}
 menu.addEventListener('click', () => {
   if (nav.classList.contains('open')) closeMenu();
   else {
@@ -61,7 +50,9 @@ menu.addEventListener('click', () => {
   }
 });
 nav.addEventListener('click', event => {
-  if (event.target.matches('summary')) {
+  const link = event.target.closest('.areas a');
+  if (link && link.pathname === location.pathname && link.hash) closeMenu();
+  if (event.target.closest('summary')) {
     nav.querySelectorAll('details[open]').forEach(item => {
       if (!item.contains(event.target)) item.open = false;
     });
@@ -77,7 +68,7 @@ document.addEventListener('click', event => {
   if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
     const target = nav.classList.contains('open') ? menu : nav.querySelector('details[open] summary');
     closeMenu();
     target?.focus();
@@ -148,7 +139,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=6');
+      const response = await fetch('/assets/search.json?v=7');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -247,11 +238,11 @@ function initForm(form) {
   const submit = form.querySelector('[type=submit]');
   const status = form.querySelector('#status');
   const topic = form.elements.topic;
-  const selected = new URLSearchParams(location.search).get('topic');
+  const selected = topic.options.length === 1 ? topic.value : new URLSearchParams(location.search).get('topic');
   if ([...topic.options].some(opt => opt.value === selected)) topic.value = selected;
   const hint = form.querySelector('#brief-hint');
   const shortcut = document.querySelector('.psu-shortcut');
-  shortcut.addEventListener('click', event => {
+  if (topic.options.length > 1) shortcut.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     topic.value = 'public-sector';
@@ -452,3 +443,124 @@ function selectFilter(selected) {
 }
 selectFilter(document.getElementById('filter-all'));
 filters.forEach(button => button.addEventListener('click', () => selectFilter(button)));
+
+// Keep the current example visible until a different stage is selected.
+for (const group of document.querySelectorAll('.scenarios, .trace')) {
+  const stages = [...group.querySelectorAll('details')];
+  const select = current => {
+    for (const stage of stages) {
+      const active = stage === current;
+      stage.open = active;
+      stage.querySelector('summary').setAttribute('aria-disabled', String(active));
+    }
+  };
+  select(stages.find(stage => stage.open) || stages[0]);
+  for (const stage of stages) {
+    stage.querySelector('summary').addEventListener('click', event => {
+      event.preventDefault();
+      select(stage);
+    });
+  }
+}
+
+// The full category, technology and catalogue links remain functional without quick view.
+for (const chapter of document.querySelectorAll('#stages .step')) {
+  chapter.addEventListener('toggle', () => {
+    if (!chapter.open) return;
+    document.querySelector('#story-image').src = chapter.dataset.image;
+    document.querySelector('.story span').textContent = chapter.dataset.caption;
+  });
+}
+
+if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  const selector = 'a[data-family],a[data-tech]';
+  const viewer = document.createElement('dialog');
+  viewer.id = 'explorer';
+  viewer.setAttribute('aria-labelledby', 'explorer-label');
+  viewer.innerHTML = `<div class="bar">
+    <button type="button" class="text prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>Back</button>
+    <span id="explorer-label"></span>
+    <button type="button" class="icon close" aria-label="Close product finder"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div><div class="panel"></div>`;
+  document.body.append(viewer);
+  const panel = viewer.querySelector('.panel');
+  const back = viewer.querySelector('.prev');
+  const dismiss = viewer.querySelector('.close');
+  let content, request, origin, previous, pending = 0;
+
+  // Load the small build-generated collection only for interested visitors.
+  function loadViews() {
+    if (!request) {
+      request = fetch('/assets/explorer.json?v=7').then(response => {
+        if (!response.ok) throw new Error('Quick view unavailable');
+        return response.json();
+      }).then(views => content = views).catch(() => { request = null; });
+    }
+    return request;
+  }
+  function warmUp(event) {
+    if (event.target.closest(selector)) loadViews();
+  }
+  document.addEventListener('focusin', warmUp);
+  document.addEventListener('pointerover', warmUp);
+  function selectMode(mode) {
+    for (const option of panel.querySelectorAll('[data-mode]')) {
+      option.setAttribute('aria-pressed', String(mode === option.dataset.mode));
+    }
+    for (const choices of panel.querySelectorAll('[data-options]')) {
+      choices.hidden = choices.dataset.options !== mode;
+    }
+  }
+  function show(key, isTech) {
+    // HTML comes exclusively from the static site generator, never from a query or form.
+    panel.innerHTML = content[key];
+    back.hidden = !isTech;
+    viewer.querySelector('#explorer-label').textContent = isTech ? 'Motor technologies' : 'Product finder';
+    if (!viewer.open) viewer.showModal();
+    viewer.scrollTop = 0;
+    dismiss.focus({preventScroll:true});
+  }
+  document.addEventListener('click', async event => {
+    const link = event.target.closest(selector);
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const key = link.dataset.family || link.dataset.tech;
+    const token = ++pending;
+    if (!content) await loadViews();
+    if (token !== pending) return;
+    if (!content?.[key]) {
+      window.location.assign(link.href);
+      return;
+    }
+    if (!viewer.open) {
+      origin = nav.contains(link) ? (nav.classList.contains('open') ? menu : link.closest('details').querySelector('summary')) : link;
+      closeMenu();
+      previous = null;
+    } else {
+      previous = {key, scroll:viewer.scrollTop};
+    }
+    show(key, Boolean(link.dataset.tech));
+  });
+  panel.addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (button) selectMode(button.dataset.mode);
+  });
+  back.addEventListener('click', () => {
+    show('motors', false);
+    selectMode('technology');
+    if (previous) {
+      viewer.scrollTop = previous.scroll;
+      panel.querySelector('[data-tech="' + previous.key + '"]')?.focus({preventScroll:true});
+    }
+  });
+  dismiss.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    panel.replaceChildren();
+    origin?.focus({preventScroll:true});
+  });
+}

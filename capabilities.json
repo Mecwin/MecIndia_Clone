@@ -67,9 +67,9 @@
       "section": "services"
     },
     {
-      "title": "Software, AI & IT Solutions",
+      "title": "Software, IoT & AI Solutions",
       "url": "https://mecwinindia.com/digital/",
-      "description": "Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.",
+      "description": "Mecwin builds custom software, connects industrial equipment and deploys AI on cloud or on-site infrastructure. Start with one application or bring us the complete system, from sensors to GPU servers.",
       "section": "digital"
     },
     {
@@ -91,25 +91,43 @@
       "section": "resources"
     },
     {
-      "title": "Aerospace, Space & Defence",
+      "title": "Aerospace & Space",
       "url": "https://mecwinindia.com/industries/aerospace-space-defence/",
-      "description": "Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aerospace and defence programmes.",
+      "description": "Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aircraft systems and space development programmes.",
       "section": "industries"
     },
     {
-      "title": "Material Handling & Off-Highway",
-      "url": "https://mecwinindia.com/industries/material-handling/",
-      "description": "Mecwin engineers drives for industrial equipment, from steering and traction to hydraulic pumps and conveyor rollers.",
+      "title": "Defence",
+      "url": "https://mecwinindia.com/industries/defence/",
+      "description": "Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.",
       "section": "industries"
     },
     {
-      "title": "Industrial Motors & Automation",
+      "title": "Drones & UAVs",
+      "url": "https://mecwinindia.com/industries/drones-uavs/",
+      "description": "Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.",
+      "section": "industries"
+    },
+    {
+      "title": "Industrial Automation",
       "url": "https://mecwinindia.com/industries/industrial/",
-      "description": "Mecwin supplies PMDC, BLDC, PMSM and squirrel cage induction motors for machinery, robotics, packaging, pumps, fans and compressors.",
+      "description": "Mecwin supplies induction motors, BLDC and PMSM drives, frameless motors and actuators for automated machinery. PMDC motors are also available for compact drives.",
       "section": "industries"
     },
     {
-      "title": "Process & Chemical Industries",
+      "title": "Material Handling",
+      "url": "https://mecwinindia.com/industries/material-handling/",
+      "description": "Mecwin develops traction, lifting, steering and geared motors for warehouse equipment, conveyors and automated material handling.",
+      "section": "industries"
+    },
+    {
+      "title": "Off-Highway Equipment",
+      "url": "https://mecwinindia.com/industries/off-highway/",
+      "description": "Mecwin develops high-torque drives, hydraulic pump motors, actuators and wiring harnesses for construction and mobile equipment.",
+      "section": "industries"
+    },
+    {
+      "title": "Process & Chemical",
       "url": "https://mecwinindia.com/industries/process-chemical/",
       "description": "Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.",
       "section": "industries"
@@ -117,11 +135,11 @@
     {
       "title": "Oil & Gas",
       "url": "https://mecwinindia.com/industries/oil-gas/",
-      "description": "Mecwin reviews flameproof and explosion-protected motor requirements for refinery, petrochemical, pump and compressor applications.",
+      "description": "Mecwin supports industrial motor selection and custom flameproof motor development for refinery pumps, petrochemical equipment and compressor auxiliaries.",
       "section": "industries"
     },
     {
-      "title": "Agricultural Pumping",
+      "title": "Agricultural Motors & Solar Pumping",
       "url": "https://mecwinindia.com/industries/agriculture/",
       "description": "Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.",
       "section": "industries"
@@ -193,13 +211,13 @@
       "section": "technologies"
     },
     {
-      "title": "Electrical Engineering & Motor Design",
+      "title": "Electric Motor Design",
       "url": "https://mecwinindia.com/services/electrical-design/",
       "description": "Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.",
       "section": "services"
     },
     {
-      "title": "Mechanical Design Engineering",
+      "title": "Mechanical Design & Engineering",
       "url": "https://mecwinindia.com/services/mechanical-design/",
       "description": "Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.",
       "section": "services"
@@ -211,21 +229,21 @@
       "section": "services"
     },
     {
+      "title": "Motor Controller Development",
+      "url": "https://mecwinindia.com/services/drive-development/",
+      "description": "Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.",
+      "section": "services"
+    },
+    {
       "title": "Precision Machining",
       "url": "https://mecwinindia.com/services/precision-machining/",
       "description": "Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.",
       "section": "services"
     },
     {
-      "title": "PCB Assembly & Testing",
+      "title": "PCB Design & Development",
       "url": "https://mecwinindia.com/services/pcb-build-test/",
-      "description": "Mecwin sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.",
-      "section": "services"
-    },
-    {
-      "title": "Drive & Controller Development",
-      "url": "https://mecwinindia.com/services/drive-development/",
-      "description": "Mecwin develops motor drives, power electronics and embedded firmware for starting, regulating speed and managing changes in load.",
+      "description": "Mecwin designs circuits and PCB layouts, sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.",
       "section": "services"
     },
     {
@@ -343,15 +361,15 @@
       "section": "company"
     },
     {
-      "title": "Manufacturing & Testing",
+      "title": "Capabilities & Facilities",
       "url": "https://mecwinindia.com/company/capabilities/",
       "description": "Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.",
       "section": "company"
     },
     {
-      "title": "Quality & Qualification",
+      "title": "Quality & Certifications",
       "url": "https://mecwinindia.com/company/quality/",
-      "description": "Quality planning starts with agreement on the drawing revision, acceptance criteria and records required at delivery.",
+      "description": "At Mecwin, quality planning covers design, development, manufacturing, testing and delivery. Explore the records and acceptance requirements for aerospace, defence and industrial programmes worldwide.",
       "section": "company"
     },
     {
@@ -377,6 +395,54 @@
       "url": "https://mecwinindia.com/resources/monitoring-pilot/",
       "description": "Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?",
       "section": "resources"
+    },
+    {
+      "title": "Research & Development",
+      "url": "https://mecwinindia.com/facilities/research-development/",
+      "description": "Our Bengaluru engineering teams work across electromagnetics, mechanics, thermal design and electronics. A prototype links each design decision to a measurable result.",
+      "section": "facilities"
+    },
+    {
+      "title": "Motor Manufacturing",
+      "url": "https://mecwinindia.com/facilities/motor-manufacturing/",
+      "description": "Mecwin manufactures motor components and assembles complete motors in Bengaluru, from lamination stamping and winding through to end-of-line testing.",
+      "section": "facilities"
+    },
+    {
+      "title": "Actuator Manufacturing",
+      "url": "https://mecwinindia.com/facilities/actuator-manufacturing/",
+      "description": "A motor, transmission and feedback device have to work together within the actuator envelope. Mecwin supports linear and rotary electromechanical assemblies.",
+      "section": "facilities"
+    },
+    {
+      "title": "Wiring Harness Manufacturing",
+      "url": "https://mecwinindia.com/facilities/harness-manufacturing/",
+      "description": "Mecwin builds cable assemblies and branched wiring harnesses to customer drawings for aerospace, defence and industrial equipment.",
+      "section": "facilities"
+    },
+    {
+      "title": "Precision Machining Facilities",
+      "url": "https://mecwinindia.com/facilities/cnc-machining/",
+      "description": "Our machining equipment supports shafts, end covers and motor housings. Critical fits connect component inspection to final assembly performance.",
+      "section": "facilities"
+    },
+    {
+      "title": "Casting & Foundry",
+      "url": "https://mecwinindia.com/facilities/casting-foundry/",
+      "description": "Gravity die casting (GDC) and high-pressure die casting (HPDC) are options for aluminium motor housings. Confirm the foundry, tooling and finishing route for each part.",
+      "section": "facilities"
+    },
+    {
+      "title": "Electronics & Assembly",
+      "url": "https://mecwinindia.com/facilities/electronics-assembly/",
+      "description": "Mecwin integrates control electronics, power stages and firmware with motors and industrial equipment.",
+      "section": "facilities"
+    },
+    {
+      "title": "Testing & Validation",
+      "url": "https://mecwinindia.com/facilities/testing-validation/",
+      "description": "Mecwin uses motor dynamometers, thrust stands, balancing equipment and environmental test rigs to compare assemblies with their operating requirements.",
+      "section": "facilities"
     },
     {
       "title": "Industrial Motors",

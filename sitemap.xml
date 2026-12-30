@@ -244,10 +244,19 @@
     <loc>https://mecwinindia.com/industries/aerospace-space-defence/</loc>
   </url>
   <url>
-    <loc>https://mecwinindia.com/industries/material-handling/</loc>
+    <loc>https://mecwinindia.com/industries/defence/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/industries/drones-uavs/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/industries/industrial/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/industries/material-handling/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/industries/off-highway/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/industries/process-chemical/</loc>
@@ -301,13 +310,13 @@
     <loc>https://mecwinindia.com/services/prototyping/</loc>
   </url>
   <url>
+    <loc>https://mecwinindia.com/services/drive-development/</loc>
+  </url>
+  <url>
     <loc>https://mecwinindia.com/services/precision-machining/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/services/pcb-build-test/</loc>
-  </url>
-  <url>
-    <loc>https://mecwinindia.com/services/drive-development/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/digital/embedded-software/</loc>
@@ -383,6 +392,30 @@
   </url>
   <url>
     <loc>https://mecwinindia.com/resources/monitoring-pilot/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/research-development/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/motor-manufacturing/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/actuator-manufacturing/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/harness-manufacturing/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/cnc-machining/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/casting-foundry/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/electronics-assembly/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/facilities/testing-validation/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/products/industrial-motors/</loc>

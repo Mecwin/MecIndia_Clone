@@ -154,3 +154,56 @@ motor_page=Path('products/motors/index.html').read_text()
 for key in tech:
     assert f'data-motor="{key}"' in motor_page and f'data-matches="{key}"' in motor_page,key
 print('Four divisions, 21 categories and six technologies verified.')
+
+# The browser fetches these fragments only when a visitor explores a product.
+# Validate the static fallback and the optional view against the same inventory.
+quick=json.loads(Path('assets/explorer.json').read_text())
+assert set(quick)==set(divisions)|tech
+for key,fragment in quick.items():
+    view=Page(Path('index.html'))
+    view.links.clear()
+    view.pdfs.clear()
+    view.enquiries.clear()
+    view.fragments.clear()
+    view.feed(fragment)
+    view.close()
+    assert view.links<=public,(key,view.links-public)
+    assert view.enquiries=={key},(key,view.enquiries)
+    assert view.pdfs<=listed,(key,view.pdfs-listed)
+    assert all(anchor in ids[source] for source,anchor in view.fragments),key
+    if key in divisions:
+        assert all(target(f'/products/{child}/') in view.links for child in divisions[key]),key
+    else:
+        assert target(f'/technologies/{key}/') in view.links,key
+        assert ('class="operating-points"' in fragment)==(key not in {'eesm','axial-flux'}),key
+    assert '<script' not in fragment and 'data:image/' not in fragment,key
+home=Path('index.html').read_text()
+assert home.count('class="pin"')==home.count('class="card"')==4
+assert home.count('name="service"')==4
+assert 'Design preview' not in home
+for path in re.findall('data-image="([^"]+)"',home):
+    assert target(path).is_file(),path
+print('Product finder links, specification tables and service photography verified.')
+
+# Keep the new application, service and facility routes tied to the shared navigation.
+programmes=json.loads(Path('_engineering/programmes.json').read_text())
+for section,expected in [('industries',8),('services',6),('digital',6),('facilities',8)]:
+    assert len(programmes[section])==expected
+    for slug in programmes[section]:
+        url=f'/{section}/{slug}/'
+        assert target(url) in public and f'href="{url}"' in home,url
+        html=target(url).read_text()
+        if section in ('services','digital'):
+            assert html.count('id="quote"')==1 and f'option selected value="{slug}"' in html,url
+        if section=='industries':
+            assert 'id="discuss"' in html and 'id="options"' in html,url
+assert '/industries/agriculture/' not in home.split('<footer')[0]
+quality=target('/company/quality/').read_text()
+for pdf in Path('assets/records').glob('*.pdf'):
+    assert f'href="/{pdf}" download' in quality,pdf
+    with pdf.open('rb') as file:
+        assert file.read(5)==b'%PDF-',pdf
+assert len(re.findall('class="record"',quality))==6
+assert len(re.findall('class="on-request"',quality))==4
+assert 'id="traceability"' in quality and 'id="approvals"' in quality
+print('Industry routes, facility pages, 12 scoped forms and quality records verified.')

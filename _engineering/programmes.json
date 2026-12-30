@@ -1,0 +1,124 @@
+{
+  "industries": {
+    "aerospace-space-defence": [
+      "aerospace-motors frameless-motors electromechanical-actuators aerospace-wiring-harnesses",
+      "Cabin ventilation · Instrument positioning · Rack and sensor interconnects · Space mechanism development",
+      "Choose the motor envelope around a shared shaft, then evaluate bearing loads, winding losses and heat rejection at the mission duty points.",
+      "Plan prototype fit checks, actuator travel, harness pin mapping and environmental tests. Agree on specialist testing for altitude or vacuum.",
+      "Specify first article inspection, configuration records and any AS9100D requirement. Flight or space qualification applies to a defined part and programme.",
+      "research-development harness-manufacturing testing-validation"
+    ],
+    "defence": [
+      "defence-motors custom-actuators defence-wiring-harnesses custom-motors",
+      "Equipment ventilation · Ground vehicle auxiliaries · Enclosure actuation · Power and signal distribution",
+      "For a form-fit-function replacement, agree which interfaces must stay fixed and how a prototype will be assessed against the original assembly.",
+      "Review material traceability, ingress protection, cable strain relief and environmental test evidence with the manufacturing team.",
+      "Identify the customer inspection authority, required standards, record retention and permitted sources. Verify compliance for the specific build.",
+      "actuator-manufacturing harness-manufacturing testing-validation"
+    ],
+    "drones-uavs": [
+      "multirotor-motors heavy-lift-drone-motors fpv-drone-motors fixed-wing-uav-motors custom-uav-motors",
+      "Surveying and mapping · Infrastructure inspection · Heavy-lift platforms · Fixed-wing propulsion",
+      "Select motor speed constant, winding and rotor geometry together. Set test points for the intended propeller, battery and electronic speed controller.",
+      "Compare thrust stand results for each configuration. Check rotor balance, current draw and winding temperature before a pilot build.",
+      "Record the propeller, controller firmware, supply voltage and ambient conditions alongside each thrust curve. Agree on serial identification and flight release responsibilities.",
+      "research-development motor-manufacturing testing-validation"
+    ],
+    "industrial": [
+      "industrial-motors bldc pmsm ac-induction frameless-motors actuators",
+      "Robot joints · Packaging machines · Indexing tables · Continuous conveyors",
+      "Match acceleration and holding torque to the motion profile. Review encoder resolution, drive interfaces and cooling at low speed.",
+      "Check runout, torque ripple and settling time on the assembled axis. Agree a repeatable cycle for end-of-line testing.",
+      "Reference applicable IEC motor requirements, electrical safety tests and the machine builder’s acceptance plan in the order.",
+      "motor-manufacturing electronics-assembly testing-validation"
+    ],
+    "material-handling": [
+      "traction lift-drives steering geared-motors hydraulic-pumps",
+      "Forklifts and reach trucks · Pallet trucks · Automated guided vehicles · Conveyor systems",
+      "Translate payload, wheel diameter and ramp grade into torque points. Compare the steering and lifting loads during the busiest shift.",
+      "Review shaft fits, controller settings, braking interfaces and temperature rise over repeated lifting and travel cycles.",
+      "Agree on load test records, component identification and machine-level safety responsibilities before releasing a batch.",
+      "cnc-machining motor-manufacturing testing-validation"
+    ],
+    "off-highway": [
+      "custom-motors hydraulic-pumps actuators industrial-wiring-harnesses",
+      "Excavator auxiliaries · Mobile hydraulic power packs · Tipping equipment · Compactors",
+      "Review starting torque after a cold soak, voltage drop across the machine and the hose or cable clearances across the full stroke.",
+      "Confirm fits and seal details on machined interfaces. Plan loaded pump starts, vibration checks and dust or water exposure tests.",
+      "Identify ingress requirements, temperature limits and vibration profiles in the drawing. Request results for the actual mounting arrangement.",
+      "cnc-machining actuator-manufacturing harness-manufacturing"
+    ],
+    "process-chemical": [
+      "industrial-motors ac-induction pmsm custom-motors",
+      "Transfer pumps · Dosing systems · Agitators and mixers · Process ventilation",
+      "For a mixer, size for starting viscosity as well as running load. Review shaft loading, lubrication, cooling and compatibility with the site environment.",
+      "Plan shaft and flange inspection, insulation tests, run-up and thermal measurements under the specified duty.",
+      "Confirm applicable IEC or IS requirements, efficiency class, enclosure and any hazardous-area restrictions for the installation.",
+      "motor-manufacturing casting-foundry testing-validation"
+    ],
+    "oil-gas": [
+      "industrial-motors ac-induction custom-motors electrical-design",
+      "Refinery pumping · Compressor auxiliaries · Utility systems · Flameproof motor development",
+      "Review the site classification, supply and starting method before finalising the motor specification. Evaluate cable entries, enclosure and cooling together.",
+      "Define witness points and required laboratory reports with the purchaser. Development tests alone do not authorise use in a hazardous area.",
+      "Only specify equipment after checking the exact model, protection marking, approval conditions and jurisdiction against an issued certificate.",
+      "research-development motor-manufacturing testing-validation"
+    ]
+  },
+  "services": {
+    "electrical-design": [
+      "Motor sizing, electromagnetic simulation and winding design",
+      "Motor sizing and load analysis|Magnetic circuit simulation and optimisation|Winding layout and copper losses|Torque, efficiency and speed mapping|Thermal modelling|Design for manufacture",
+      "A shortlist of motor geometries, predicted operating points and a prototype test matrix.",
+      "research-development"
+    ],
+    "mechanical-design": [
+      "3D models, tolerance analysis and thermal engineering",
+      "Concept and 3D assembly design|Shaft, bearing and housing interfaces|Structural and thermal FEA|Tolerance stacks and GD&T|Design for manufacture and assembly (DFMA)|Production drawings and revision records",
+      "A reviewed CAD assembly, critical dimension drawings and a record of load cases and assumptions.",
+      "research-development"
+    ],
+    "prototyping": [
+      "Functional builds, test fixtures and pilot batches",
+      "Proof of concept|Prototype tooling and fixtures|Motor and actuator samples|Electromechanical assembly|Functional validation|Pilot batch manufacture",
+      "A working sample, findings against agreed test points and drawing changes for the next build.",
+      "testing-validation"
+    ],
+    "drive-development": [
+      "Power electronics, control algorithms and firmware",
+      "Controller architecture|Power stage and sensing circuits|Embedded hardware and firmware|Motor control algorithms|Communications, protection and diagnostics|Motor and controller integration tests",
+      "A bench-tested controller prototype with an interface definition, firmware revision and fault response results.",
+      "electronics-assembly"
+    ],
+    "precision-machining": [
+      "CNC machining, component finishing and inspection",
+      "CNC turning and milling|Precision grinding|Complex shafts, housings and end covers|Aluminium and alloy components|Finishing and surface treatment planning|Dimensional inspection reports",
+      "A first-off component checked against the agreed drawing, followed by batch pricing and inspection records. Confirm specialist treatments and their source at quotation.",
+      "cnc-machining"
+    ],
+    "pcb-build-test": [
+      "Schematics, multilayer layout, assembly and testing",
+      "Circuit design and schematics|Multilayer PCB layout|Component selection and BOM review|Fabrication planning and prototype assembly|Functional testing and debugging|Design for manufacture and test",
+      "A reviewed schematic, layout files, bill of materials, assembled prototype and test results to the agreed scope.",
+      "electronics-assembly"
+    ]
+  },
+  "facilities": {
+    "research-development": ["Electromagnetic and mechanical simulation tools, CAD workstations and prototype test equipment.", "Confirm model resolution, thermal boundary conditions and the bench measurements available for correlation.", "Agree on design reviews, prototype iterations and test slots.", "Compare predicted losses and temperatures against bench results using the same load points.", "works/engineering","Motor development laboratory"],
+    "motor-manufacturing": ["High-speed press line, automatic coil winding, magnet assembly and balancing machines.", "Confirm lamination geometry, winding type, rotor dimensions and the insulation class for the proposed line.", "Plan tooling, sample approval and monthly call-offs by motor family.", "Specify winding resistance, rotor balance, insulation and end-of-line checks by revision.", "works/stator","Magnet assembly equipment"],
+    "actuator-manufacturing": ["Machining equipment, assembly fixtures and application-specific test setups.", "Review stroke, force, speed, side loads, positioning error and the allowable temperature rise.", "Confirm fixture lead time and test duration per assembly before reserving a batch.", "Agree on checks for travel limits, repeatability, feedback and current under load.", "works/servo","Actuator example from the aerospace portfolio"],
+    "harness-manufacturing": ["Crimp tooling, pull-test equipment and electrical test fixtures selected for the connector family.", "Confirm cable types, termination range, shielding, bend radius and the specified workmanship class.", "Plan quantities by harness variant and connector availability.", "Define pull-test sampling, point-to-point continuity, insulation checks and lot records.", "works/joint","Terminated cable assembly"],
+    "cnc-machining": ["CNC turning and vertical machining centres, gear hobbing, keyway and grinding equipment.", "Review workpiece travel, clamping, material condition and achievable tolerances against each drawing.", "Confirm setup count, cycle time, inspection frequency and the batch schedule.", "Define critical features, gauges, surface finish and the first-off report.", "works/gear","Gear hobbing equipment"],
+    "casting-foundry": ["Gravity or high-pressure die tooling, followed by CNC finishing. Confirm the casting site and any external operations at quotation.", "Check alloy, wall thickness, porosity limits, machining stock and leak-test criteria.", "Confirm die lead time, cavity count and lot size with the proposed source.", "Agree on material certificates, first-off dimensional checks and any non-destructive testing.", "lathe","CNC finishing equipment in Bengaluru"],
+    "electronics-assembly": ["Power electronics assemblies, programming interfaces and functional test equipment.", "Confirm board size, voltage, load current, test access and component restrictions.", "Review component lead times, external PCB fabrication and test time per unit.", "Agree on firmware checks, polarity, safe power-up, protection and communications tests.", "works/testing","Electrical test equipment"],
+    "testing-validation": ["Dynamometer, thrust stand, thermal and dust chambers, salt spray, vibration and endurance equipment.", "Confirm torque and speed together with the coupling, instrumentation, cooling and duration. Verify the equipment rating before booking.", "Agree on rig availability, sample count, soak times and external laboratory slots.", "Define calibration records, measurement uncertainty, pass criteria, witness points and report format.", "alignment","Motor test equipment"]
+  },
+  "digital": {
+    "embedded-software":"Web, mobile, enterprise and embedded applications",
+    "ai-development":"Computer vision, forecasting and AI applications",
+    "iot":"Device connectivity, telemetry and field service",
+    "scada":"Operator displays, alarm management and historian data",
+    "it-equipment":"GPU compute, storage, networking and installation",
+    "solution-integration":"APIs, cloud infrastructure and system handover"
+  }
+}

@@ -14,9 +14,17 @@ The website serves plain HTML at the domain root. Python 3.10+ builds the pages.
 
 The four product divisions use the main records in `pages.txt`. Each group in `divisions.txt` lists its subcategories in menu order. The eight fields are slug, name, image basename in `assets/ranges`, overview, selection notes, enquiry inputs, related slugs and space-separated technical paths. Use the encoded paths following `/ProductCatagory/` in `products.json`. The builder checks these references when producing the category pages.
 
-Technology pages use the overview, rating notes and enquiry inputs in `pages.txt` together with the menu title, full name, operating principle, advantages, applications, custom engineering notes and related links in `technologies.json`. Update `motor_records` in the builder for model references. Leave unverified ratings out of the public copy. Test the menu with hover, click and keyboard. On phones the arrows expand individual product lists. Check each motor filter at `/products/motors/#by-technology` through to RFQ.
+Technology pages use the overview, rating notes and enquiry inputs in `pages.txt` together with the menu title, full name, operating principle, advantages, applications, custom engineering notes and related links in `technologies.json`. Update `motor_records` in the builder for model references. Leave unverified ratings out of the public copy. Test the menu with hover, click and keyboard. On phones the division photos open the product finder. The navigation, category cards and technology illustrations keep normal page URLs as a fallback. Check each motor filter at `/products/motors/#by-technology` through to RFQ.
 
 The homepage group composition in `assets/portfolio.webp` is generated from Mecwin reference imagery. The product division photos come from the original site. The motor sections in `assets/sections` are conceptual 3D illustrations. Use approved model photographs and dimensional drawings for contractual specifications.
+
+## Visual components and testing
+
+The generator in `_engineering/build.py` renders the home sections, product image markers, shared header and footer. The interactive finder uses `assets/explorer.json`, generated from the same category records, catalogue paths and published operating points as the corresponding pages. Keep sample ratings in `operating_points` aligned with the technical table for each model. Update the download references in `explorer()` if the order of the PDF library changes. Never insert visitor input into generated HTML fragments.
+
+The shared navigation and type are in `assets/shell.css`. The homepage, finder, engineering pages and original technical pages use `home.css`, `explorer.css`, `site.css` and `technical.css` respectively. Manrope ships locally with the license in `assets/fonts/Manrope-LICENSE.txt`. Bump the CSS, script and finder data versions together when releasing incompatible changes.
+
+Run `python _engineering/check.py` after each build. For browser checks install Python Playwright and Chromium, start the local server on port 8160 and run `python -B _engineering/test_navigation.py`. Set `CHROMIUM` if your browser executable is outside PATH. The tests use the local server only. They exercise keyboard access, the product finder, filters, service images, search and RFQ preselection without sending enquiries.
 
 ## Procurement and digital content
 
@@ -51,3 +59,13 @@ Optional Google Tag Manager uses the common existing GTM-MFZN8MT container on op
 Review engineering ratings and certifications with the product owner before publication. Approve photography and rights, confirm regional contacts, test download crops, and verify the quotation queue with synthetic leads. Confirm keyboard navigation, zoom, screen reader use, real-device layouts, mobile LCP/CLS/INP and security headers on the deployment. No compliance or field-performance certification is asserted.
 
 Monthly, run the crawl, review failed searches and compare qualified enquiries by market. Quarterly, refresh catalogues, validate credentials and contact details, and check backups. Use a reviewed release tag for rollback. Keep customer evidence, leader biographies, project case studies and company news unpublished until approved.
+
+## Industry, service and facility pages
+
+The application links, service deliverables and plant details come from `programmes.json`. Its order determines the eight primary markets. Keep agriculture available through Additional Markets and retain the original aerospace URL for incoming links. The facility pages use the existing `/company/capabilities/` landing page. Each software and engineering page embeds a quotation form with a fixed service topic. Run `python -B _engineering/test_programmes.py` against the same local server as the navigation test. It uses sample input and reads a temporary browser clipboard. It sends no messages.
+
+The factory photo tour is a silent, 63-second sequence of original photographs, with a text description in the page. Facility evidence includes the supplied company profile, the aerospace portfolio (pages 2, 10, 11 and 13), the harness catalogue (pages 3 and 13), and original machinery images. The housing methods in the profile do not establish which site performs casting. Obtain current confirmation before publishing specific site areas, machine ratings or output commitments. Photography for the tour and facility pages is separate from the illustrative application scenes in `assets/markets/scene-*` and the conceptual engineering graphics in `assets/design/`. The defence image comes from the Mecwin aerospace and defence presentation. The simulated current trends in the IoT example are sample data only.
+
+## Quality evidence
+
+The five ISO records and the UK Global compliance record are PDF facsimiles of existing public scans. The issuer, printed expiry and site are transcribed in `certificates()`. The quoted years do not establish surveillance or current certification. Obtain Quality Head confirmation for updated scopes, policies, product approvals or replacement documents. Keep the two other-entity registrations separate. The older Level 5 scan also refers to Level 3 in its assessment paragraph. Keep that scan out of the gallery pending clarification. Refer buyers to documentation requests for any outstanding evidence. The IPC reference applies to workmanship. Treat ATEX and PESO as pending until the exact model approvals are supplied.
