@@ -22,9 +22,12 @@ DIAGRAMS = {
 def check_layout(page, width):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (page.url, width)
-    assert page.locator("main img").evaluate_all(
-        "images => images.every(img => img.complete && img.naturalWidth > 0)"
-    ), page.url
+    # Navigation can finish before Chromium decodes the cutaway.
+    # A missing or unreadable image rejects decode() and fails the test.
+    images = page.locator("main img")
+    assert images.count(), page.url
+    images.evaluate_all("rows => Promise.all(rows.map(image => image.decode()))")
+    assert images.evaluate_all("rows => rows.every(r => r.complete && r.naturalWidth > 0)"), page.url
 
 
 def check_guides(page, width):
