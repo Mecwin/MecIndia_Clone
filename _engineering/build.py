@@ -125,15 +125,16 @@ def division_menu():
     cards=''
     for k,items in divisions.items():
         cards+=f'''<div><a class="division-title" href="{paths[k]}">
-        <img src="/assets/{pages[k]['img']}.webp" alt="" loading="lazy" width="360" height="190"><strong>{esc(names[k])}</strong></a>
+        <span class="product-photo"><img src="/assets/{pages[k]['img']}.webp" alt="" loading="lazy" width="360" height="190"></span><strong>{esc(names[k])}</strong></a>
         <div class="range-contents" id="nav-{k}">{''.join(link(t) for t in items)}
         <a class="view-all" data-family="{k}" aria-label="Quick view of {esc(names[k])}" href="{paths[k]}">Quick view {icon('plus')}</a></div></div>'''
     return f'<div class="division-menu">{cards}</div>'
 
 def technology_grid(quick=True):
+    action=f'<span>Explore Technology {ARROW}</span>' if quick else ''
     return '<div class="technology-grid">'+''.join(
         f"""<a {f'data-tech="{k}" ' if quick else ''}href="{paths[k]}"><img src="/assets/sections/{k}.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>{esc(tech['finder'])}</strong><small>{esc(tech['subtitle'])}</small><span>Explore Technology {ARROW}</span></span></a>"""
+        <span><strong>{esc(tech['finder'])}</strong><small>{esc(tech['subtitle'])}</small>{action}</span>{'' if quick else ARROW}</a>"""
         for k,tech in technologies.items())+'</div>'
 def dropdown(title,content,style='links',bottom=''):
     return f'<details><summary>{title}</summary><div class="mega {style}"><div class="mega-inner">{content}</div>{bottom}</div></details>'
@@ -234,7 +235,10 @@ resources_menu=dropdown('Resources',
 company_menu=dropdown('Company','<div class="menu-group">'+link('company')+link('about')+link('international')+
     link('public-sector','Indian public sector')+'<a href="/About/Mecwin/CsrActivities.html">Community</a></div>'+
     '<div class="menu-group">'+contact_links+'<a href="/resources/#catalogues">Manuals &amp; catalogues</a>'+
-    '<a href="/company/public-sector/#scope">IT &amp; project procurement</a>'+shop+'</div>')
+    '<a href="/company/public-sector/#scope">IT &amp; project procurement</a>'+shop+'</div>'+
+    f'''<a class="team-link" href="/company/capabilities/#tour">
+    <img src="/images/Our%20People.webp" width="1024" height="500" alt="" loading="lazy">
+    <span>Inside Mecwin <small>Bengaluru factory tour</small></span>{icon("play")}</a>''','links company-menu')
 phone_icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4Q2 3 3 8q3 10 13 13 5 1 5-1v-4l-5-2-2 2Q10 14 8 10l2-2Z"/></svg>'
 mail_icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>'
 header=f'''<a class="skip" href="#main">Skip to content</a>
@@ -387,12 +391,71 @@ def motor_cutaway():
     <a class="text" href="/technologies/#compare">Compare motor designs {ARROW}</a></div></div>
     </dialog>'''
 
+def workshop_notes():
+    # Both descriptions and links remain usable in the absence of scripting.
+    steps=[
+        ('Design', '/images/Our%20People.webp', 'Mecwin colleagues discussing a machined component',
+         'It starts with your machine',
+         'What does it move? How often does it start? How much room is there for the motor? These are the questions we ask before we draw the first part.',
+         'Bring a sketch or a finished drawing. We can work through the load, the mounting points and the controller together.',
+         'oem-manufacturing', 'Plan a build'),
+        ('Machining', '/assets/works/turning.webp', 'CNC turning equipment on the Mecwin factory floor',
+         'Where the shaft meets the bearing',
+         'A few dimensions on a shaft drawing tell us how the bearing will sit and how the motor will connect to your machine.',
+         'We check the fit, tolerances and surface finish on the drawing before we plan the machining and inspection steps.',
+         'cnc-machining', 'See CNC machining'),
+        ('Testing', '/assets/works/testing.webp', 'Motor test equipment at Mecwin in Bengaluru',
+         'What happens under load?',
+         'A motor can spin freely on a bench and still struggle to start your conveyor. The load at start-up matters as much as the running speed.',
+         'Tell us how the load changes over a shift. We can agree which operating points to test and what to record.',
+         'testing-validation', 'Explore testing')
+    ]
+    controls=stories=''
+    for index,(label,image,alt,title,lead,detail,key,action) in enumerate(steps,1):
+        controls+=f'<button type="button" aria-pressed="{str(index==1).lower()}" aria-controls="build-{index}">{label}</button>'
+        stories+=f'''<article id="build-{index}" class="factory-story">
+        <figure><img loading="lazy" src="{image}" alt="">
+        <figcaption>{esc(alt)}<span aria-hidden="true">0{index} / 03</span></figcaption></figure>
+        <div><h3>{esc(title)}</h3><p>{esc(lead)}</p><p>{esc(detail)}</p>
+        <div class="actions">{btn(paths[key],action)}
+        <a class="text" href="/company/capabilities/#tour">Tour the factory {icon('ne')}</a></div></div>
+        </article>'''
+    return f'''<section class="people"><div class="wrap">
+        <div class="heading"><div><div class="eyebrow">Bengaluru, India</div><h2>Inside Mecwin</h2></div>
+        <div class="steps" role="group" aria-label="Stages of a build" hidden>{controls}</div></div>
+        {stories}</div></section>'''
+
+def harness_drawing():
+    """A sample drawing only. The controls, paths and text share the pin map."""
+    paths=controls=description=''
+    for pin,destination in enumerate((3,1,2),1):
+        start,end=pin*50, destination*50
+        label=f'A{pin} → B{destination}'
+        description+=f'A{pin} to B{destination}. '
+        route=f'M100 {start} C260 {start} 220 {end} 380 {end}'
+        paths+=f'''<g id="wire-{pin}" class="wire">
+        <path class="sleeve" d="{route}"/><path class="core" pathLength="1" d="{route}"/>
+        <circle cx="100" cy="{start}" r="9"/><circle cx="380" cy="{end}" r="9"/>
+        <text x="59" y="{start+6}">A{pin}</text><text x="421" y="{end+6}">B{destination}</text></g>'''
+        controls+=f'<button type="button" aria-pressed="false" aria-controls="wire-{pin}">{label}</button>'
+    return f'''<figure class="pin-map">
+        <figcaption>Harness drawing <span>Illustrative pinout</span></figcaption>
+        <svg viewBox="0 0 480 200" role="img" aria-label="Example connections. {description.strip()}">
+        <defs><g id="socket">
+            <path d="M31 19H93L101 27V173L93 181H31Z M39 27H84V173H39Z M18 48H31M18 53H31M18 98H31M18 103H31M18 148H31M18 153H31M39 75H84M39 125H84"/>
+            <path d="M44 19V10H79V19M44 181V190H79V181M17 34V166M24 33V167"/>
+        </g></defs>
+        <use href="#socket"/><use href="#socket" transform="translate(480 0) scale(-1 1)"/>
+        {paths}</svg>
+        <div role="group" aria-label="Trace a wire" hidden>{controls}</div>
+        </figure>'''
+
 def home():
     cards=''
     for key in divisions:
         title=esc(names[key])
         cards+=f'''<article class="product-preview">
-        <a class="card" href="{paths[key]}"><h3>{title} {icon('ne')}</h3>{picture(pages[key]['img'])}</a>
+        <a class="card" href="{paths[key]}"><div class="plate">{picture(pages[key]['img'])}</div><h3>{title} {icon('ne')}</h3></a>
         <a class="pin" data-family="{key}" href="{paths[key]}" aria-label="Quick view of {title}" title="Quick view">{icon('plus')}<span>Quick view</span></a></article>'''
     featured=['aerospace-space-defence','industrial','material-handling','defence','drones-uavs','off-highway']
     markets=''
@@ -405,11 +468,14 @@ def home():
     <div class="story" data-story>
         <img class="hero-photo" src="/assets/motor-detail.webp" width="1942" height="809" fetchpriority="high" alt="Illustration of the copper windings and shaft inside an electric motor">
         <div class="wrap"><div class="eyebrow">Mecwin Technologies India</div>
-        <h1>Electric motors,<br>actuators <span>&amp;</span><br>wiring harnesses<span>.</span></h1>
+        <h1>Electric motors,<br>actuators <span class="copper">&amp;</span><br>wiring harnesses.</h1>
         <p>Our Bengaluru team designs, builds and tests motion systems for equipment manufacturers worldwide.</p>
         <div class="actions">{btn(paths['products'],'Explore products')}
-        <a class="btn ghost" href="/company/capabilities/#tour">{icon('play')} Factory tour</a></div></div>
-        <div class="wrap inspect"><button hidden type="button" aria-haspopup="dialog" aria-controls="cutaway">{icon('plus')} Inside the motor</button></div>
+        <a class="tour-link" href="/company/capabilities/#tour"><span class="film">{icon('play')}</span>
+        <span>Factory tour<small>Bengaluru · 1:03</small></span></a></div></div>
+        <div class="wrap inspect"><button hidden type="button" aria-haspopup="dialog" aria-controls="cutaway">
+        <svg class="leader" aria-hidden="true" viewBox="0 0 160 100"><path d="M160 90H95L21 16"/><circle cx="21" cy="16" r="12"/><circle cx="21" cy="16" r="5"/></svg>
+        {icon('plus')} Inside the motor</button></div>
     </div>
     <div class="story" data-story hidden>
         {picture('markets/scene-0')}
@@ -426,12 +492,23 @@ def home():
         <div class="actions">{btn('/digital/iot/#demo','Try the demo')}{btn(paths['digital'],'IT services','ghost')}</div></div>
     </div>
     <div class="story-controls wrap" hidden>
-        <button type="button" aria-label="Previous highlight">{icon('arrow')}</button>
-        <button type="button" aria-label="Next highlight">{icon('arrow')}</button>
-        <span class="position" aria-hidden="true"><b>01</b><i></i>03</span>
+        <div class="chapters" role="group" aria-label="Choose a highlight">
+        <button type="button" aria-pressed="true"><b aria-hidden="true">01</b>Motion<span> systems</span></button>
+        <button type="button" aria-pressed="false"><b aria-hidden="true">02</b>Aerospace</button>
+        <button type="button" aria-pressed="false"><b aria-hidden="true">03</b>Software<span> &amp; IoT</span></button>
+        </div>
+        <button class="prev-story" type="button" aria-label="Previous highlight">{icon('arrow')}</button>
+        <button class="next-story" type="button" aria-label="Next highlight">{icon('arrow')}</button>
         <span class="story-status" aria-live="polite" aria-atomic="true"></span>
     </div></section>
     {motor_cutaway()}
+    <dialog class="tour-viewer" aria-labelledby="tour-title">
+        <div class="cutaway-top"><h2 id="tour-title">Inside our Bengaluru factory</h2>
+        <form method="dialog"><button aria-label="Close factory tour" autofocus>{icon('plus')}</button></form></div>
+        <video playsinline controls muted preload="none" aria-label="Silent factory photo tour" aria-describedby="tour-summary" src="/assets/works/bengaluru.mp4"></video>
+        <div><p id="tour-summary">A silent photo tour from press tooling and shaft machining to motor assembly, balancing and electrical testing.</p>
+        <a class="text" href="/company/capabilities/#tour">View facilities {ARROW}</a></div>
+    </dialog>
     <section class="wrap product-range" id="products">
         <div class="heading"><h2>Product families</h2><a class="text" href="/products/">All products {icon('arrow')}</a></div>
         <div class="products">{cards}</div>
@@ -453,16 +530,7 @@ def home():
         <div class="industry-index"><div class="sector-photos">{spotlights}</div>
         <nav class="markets" aria-label="Featured industries">{markets}</nav></div>
     </div></section>
-    <section class="people"><div class="wrap factory-story">
-        <figure><img loading="lazy" src="/images/Our%20People.webp" width="1024" height="500" alt="Mecwin colleagues discussing a machined component during a team session">
-        <figcaption>Inside Mecwin <span>Bengaluru, India</span></figcaption></figure>
-        <div><div class="eyebrow">OEM manufacturing</div>
-        <h2>It starts with your machine</h2>
-        <p>What does it move? How often does it start? How much space do we have? These are the questions our engineers ask before we draw the first part.</p>
-        <p>Bring a sketch or a finished drawing. We can design the motor, machine the housing, develop the controller and test the assembly under load.</p>
-        <div class="actions">{btn(paths['oem-manufacturing'],'Plan a build')}
-        {btn('/company/capabilities/#tour','Tour the factory','text')}</div></div>
-    </div></section>
+    {workshop_notes()}
     <div class="wrap" id="engineering">{service_directory(on_home=True)}</div>
     <section class="connected" id="digital">{picture('digital')}
         <div class="wrap"><div class="eyebrow">IT services &amp; infrastructure</div>
@@ -472,7 +540,7 @@ def home():
         {btn('/rfq/?topic=digital','Request a proposal','ghost')}</div></div>
     </section>
     <section class="wrap bench">
-        <figure>{picture('works/production','Assembly stations on the Mecwin production floor')}</figure>
+        {harness_drawing()}
         <div><div class="eyebrow">On the shop floor</div>
         <h2>Where does each wire go?</h2>
         <p>A cable can look right and still be wired to the wrong pin. We check the path from each connector to its destination against the harness drawing.</p>
@@ -1515,7 +1583,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if k in ('services','digital','home'):
         guide_css='\n<link rel="stylesheet" href="/assets/services.css?v=2">'
     if k=='home':
-        guide_css+='\n<script defer src="/assets/home.js?v=1"></script>'
+        guide_css+='\n<script defer src="/assets/home.js?v=2"></script>'
     if k in motor_catalogues.META:
         guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=4"></script>'
         if k=='wiring-harnesses':
@@ -1525,7 +1593,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         guide_css='\n<link rel="stylesheet" href="/assets/industrial-motors.css?v=1">'
         graph[2].update({'@type':'CollectionPage', 'mainEntity':industrial_list()})
     if k in ('products','industries','technologies'):
-        guide_css='\n<link rel="stylesheet" href="/assets/discovery.css?v=2">\n<script defer src="/assets/discovery.js?v=2"></script>'
+        guide_css='\n<link rel="stylesheet" href="/assets/discovery.css?v=3">\n<script defer src="/assets/discovery.js?v=2"></script>'
         graph.append({'@type':'BreadcrumbList','itemListElement':[
             {'@type':'ListItem','position':1,'name':'Home','item':BASE+'/'},
             {'@type':'ListItem','position':2,'name':title,'item':url}]})
@@ -1573,9 +1641,9 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=15">
+<link rel="stylesheet" href="/assets/shell.css?v=16">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/{'home.css?v=13' if k=='home' else 'site.css?v=12'}">
+<link rel="stylesheet" href="/assets/{'home.css?v=14' if k=='home' else 'site.css?v=12'}">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
@@ -1774,7 +1842,7 @@ print('Generated',len(listing),'pages')
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=15">
+<link rel="stylesheet" href="/assets/shell.css?v=16">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/technical.css?v=10">
 <script src="/assets/site.js?v=15" type="module"></script>

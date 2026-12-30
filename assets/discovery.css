@@ -3,7 +3,7 @@
 .range-banner .wrap,.range-index,.compare-band .wrap{width:min(89%,1360px);max-width:none}
 .range-banner>img,.range-banner:after{position:absolute;inset:0 0 0 auto;height:100%;width:58%;z-index:-2;object-fit:cover;object-position:center 48%}
 .range-banner:after{content:"";width:100%;background:linear-gradient(90deg,#041931 42%,#041931e3 48%,#04193100 72%)}
-.range-products>img,.range-technologies>img{width:min(53%,970px);right:max(2%,calc(50% - 760px));object-fit:contain;mask-image:linear-gradient(90deg,transparent,black 18%,black 88%,transparent)}
+.range-products>img,.range-technologies>img{width:auto;max-width:min(53%,970px);left:47%;right:2%;margin-inline:auto;object-fit:contain}
 .range-banner .wrap{padding-block:28px clamp(42px,4.3vw,72px)}
 .range-banner nav,.range-banner nav a{font:600 14px/1.5 var(--font);color:#cbdeef;text-decoration:none;display:flex;gap:10px}
 .range-banner nav a:hover{text-decoration:underline;color:white}
@@ -95,7 +95,7 @@
  .range-banner .btn svg{width:15px}
  .range-banner>img,.range-banner:after{inset:auto 0 0;width:100%;height:clamp(179px,45vw,269px);mask-image:none}
  .range-banner:after{background:linear-gradient(#041931,transparent 24%)}
- .range-products>img,.range-technologies>img{width:min(100%,420px);margin:auto;mask-image:linear-gradient(90deg,transparent,black 21%,black 79%,transparent)}
+ .range-products>img,.range-technologies>img{width:auto;max-width:100%}
  .range-industries:after{background:linear-gradient(#041931,transparent 38%)}
  .range-index{margin:34px auto}
  .range-bar{gap:14px}
@@ -124,7 +124,19 @@
 
 /* Each index has its own reading order, with common controls and spacing. */
 .range-products:before,.range-technologies:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(stator.svg) 61% center / min(58vw,860px) auto no-repeat;mask-image:linear-gradient(90deg,transparent 22%,black 43%,transparent 64%);opacity:.28}
-.range-banner h1{font-weight:720;letter-spacing:-.046em}
+.range-banner h1{font-weight:685;letter-spacing:-.046em}
+.range-banner nav:before{content:"";width:42px;background:url(winding.svg) center/contain no-repeat;margin-right:4px}
+.range-technologies>img,.range-products>img{mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent),linear-gradient(0deg,transparent,black 6%,black 95%,transparent);mask-composite:intersect}
+@media(min-width:981px){
+ .range-technologies>img,.range-products>img{height:95%;top:2.5%;right:max(0px,calc(50% - 760px))}
+ .sector-grid .range-image{height:clamp(200px,17.2vw,265px)}
+ .guide-grid .range-image{height:clamp(198px,16vw,242px)}
+}
+.guide-grid .range-image,.sector-grid .range-image{position:relative}
+.guide-grid .range-image:after,.sector-grid .range-image:after{content:"";position:absolute;bottom:0;left:22px;width:42px;height:3px;background:#c27139}
+.sector-grid .range-image:after{background:#ffac70}
+.guide-grid .range-image img{transition:transform .28s}
+.guide-grid .range-link:is(:hover,:focus-visible) img{transform:scale(1.045)}
 .range-banner .btn{border-radius:5px}
 .range-filter select,.compare-tool select{border-radius:5px;border-color:#9db3c8}
 .range-filter select:hover,.compare-tool select:hover{border-color:var(--accent)}
@@ -154,6 +166,7 @@
  .range-index.filtered.single .sector-grid .range-links{margin-top:0}
 }
 .range-cards .range-image{background:var(--studio)}
+.product-grid .range-image{background:var(--instrument)}
 .range-cards>article,.guide-grid li{border-radius:7px;transition:box-shadow .25s,border-color .25s}
 .range-cards>article:is(:hover,:focus-within),.guide-grid li:is(:hover,:focus-within){box-shadow:0 10px 30px #19375b10;border-color:#93bede}
 .range-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}

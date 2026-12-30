@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 -115 360 230" fill="none" stroke="#4d7f9d">
+  <g opacity=".20" stroke-width=".8">
+    <circle r="96"/><circle r="87" stroke-dasharray="26 4 2 4"/>
+    <path d="M-144 0H144M0-109V109" stroke-dasharray="24 5 3 5"/>
+    <circle r="101" stroke-width="8" stroke-dasharray="1 25.44"/>
+  </g>
+  <path d="M-114-70l12 7m-7 1 7-1-2-7M114 70l-12-7m7-1-7 1 2 7M-110 63l11-6M110-63l-11 6" opacity=".45"/>
+</svg>

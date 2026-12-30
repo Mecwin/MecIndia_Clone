@@ -365,3 +365,37 @@ main :is(.btn,.text):not(.ghost):hover svg:last-child{transform:translateX(3px)}
 @media(max-width:760px){
  main .cta:before,main .contact:before{opacity:.23;background-position:left 18vw center}
 }
+
+/* Fine scale behind catalogue photography, also used in the product menu. */
+:root{--instrument:url(dial.svg) center/cover no-repeat,var(--studio)}
+.masthead .team-link{display:flex;position:relative;isolation:isolate;align-items:end;justify-content:space-between;gap:16px;overflow:hidden;min-height:192px;color:white;background:#071f3a;padding:18px 22px;font-size:20px;font-weight:720;line-height:1.3;border-radius:5px}
+.masthead .team-link img,.masthead .team-link:before{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;z-index:-2}
+.masthead .team-link:before{content:"";background:linear-gradient(0deg,#02162cf7,#02162caa 29%,transparent 72%);z-index:-1}
+.masthead .team-link small{display:block;font-size:14px;margin-top:5px;font-weight:550}
+.masthead .team-link svg{width:36px;height:36px;stroke-width:1.25}
+.masthead .team-link:hover{color:white}
+.masthead .technology-grid a>svg{margin-left:auto;color:var(--accent);transition:transform .2s}
+@media(max-width:380px){.masthead .technology-grid a>svg{display:none}}
+.masthead .links.company-menu .mega-inner{max-width:1200px;gap:5%;grid-template-columns:1fr 1fr 1.45fr}
+@media(min-width:1200px){
+ .masthead .company-menu .menu-group a{min-height:39px}
+ .masthead .product-photo{display:block;background:var(--instrument);border-radius:5px;margin-bottom:15px}
+ .masthead .division-menu .division-title img{display:block;padding:8px 10px;object-position:center;height:clamp(114px,9vw,142px);mix-blend-mode:multiply;margin:0}
+ .masthead .division-menu .division-title strong{font-size:19px}
+ .masthead .division-menu{gap:2.5%}
+ .masthead .menu-group a:first-child,.masthead .cap-title a,.masthead .mega .area-title{font-weight:740;font-size:19px;letter-spacing:-.027em}
+ .masthead .visual-grid.digital strong{color:var(--navy)}
+ .masthead .visual-grid.digital a:hover strong{color:var(--accent)}
+ .masthead .technology-grid a{padding:10px 16px 10px 0;border-top:1px solid var(--line)}
+ .masthead .technology-grid a:hover>svg{transform:translateX(4px)}
+ .masthead nav:before{content:"";position:fixed;inset:var(--head) 0 0;background:#0019306b;pointer-events:none;opacity:0;z-index:-1}
+ .masthead nav:has(details[open]):before{opacity:1}
+}
+@media(max-width:1199px){
+ .masthead .links.company-menu .mega-inner{gap:16px;grid-template-columns:1fr 1fr}
+ .masthead .team-link{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .masthead .links.company-menu .mega-inner{grid-template-columns:1fr}
+ .masthead .team-link{min-height:162px;font-size:18px}
+}
