@@ -20,15 +20,15 @@
 .utility a:hover{color:white;text-decoration:underline}
 .masthead .rfq{background:var(--blue);color:white;border-radius:4px;padding:10px 17px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:12px;white-space:nowrap;font-size:14px;font-weight:750;line-height:1.3}
 .masthead .rfq:hover{color:white;background:#005cae;text-decoration:none}
-.masthead svg,.finder svg,.technology-grid svg,.division-row svg,.flagship svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
+.masthead svg,.finder svg,.technology-grid svg,.flagship svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
 .masthead .utility svg{width:16px;height:16px}
 .masthead .utility .find svg{width:17px;height:17px}
 .mast-row{height:82px;justify-content:space-between;gap:clamp(16px,2.3vw,45px)}
 .masthead .brand{display:flex;align-items:center;flex-direction:column;white-space:nowrap;flex:none}
 .masthead .brand:hover{text-decoration:none}
-.masthead .brand span{display:block;overflow:hidden;height:45px}
+.masthead .brand span{display:block;overflow:hidden}
 .masthead img.logo{width:141px;height:auto;display:block;margin:0;padding:0;position:static}
-.masthead .brand small{letter-spacing:-.014em;font:700 9.7px/1.5 var(--font);color:var(--deep);margin-top:3px}
+
 .masthead nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex:auto;height:100%;font:730 clamp(13px,1vw,16px)/1.4 var(--font);color:#092b49;white-space:nowrap}
 .masthead summary{display:flex;align-items:center;gap:7px;list-style:none}
 .masthead summary::-webkit-details-marker{display:none}
@@ -56,13 +56,13 @@
 .technology-grid img{width:42%;height:auto}
 .technology-grid strong{font:700 17px/1.4 var(--font)}
 .technology-grid small{display:block;color:var(--ink);margin:4px 0 9px;font:400 14px/1.42 var(--font)}
-.technology-grid span>span,.division-row span{display:flex;gap:8px;align-items:center;color:var(--accent);font:600 14px/1.45 var(--font)}
+.technology-grid span>span{display:flex;gap:8px;align-items:center;color:var(--accent);font:600 14px/1.45 var(--font)}
 .masthead .menu,.masthead .mobile-links,.fallback-links{display:none}
 @media(min-width:1200px) and (max-width:1399px){
 .mast-row,.utility>div{width:96%;gap:18px}
 .masthead nav{font-size:12.5px;gap:9px}
-.masthead .brand small{font-size:8.5px}
-.masthead .brand span{height:40px}.masthead img.logo{width:125px}
+
+.masthead img.logo{width:125px}
 .masthead .rfq{padding-inline:12px;font-size:13px;gap:6px}
 }
 @media(max-width:1199px){
@@ -73,8 +73,8 @@
 .masthead .utility .find{justify-content:center;width:40px;height:44px;color:var(--navy)}
 .masthead .utility .find svg{width:20px;height:20px}
 .masthead .brand{order:-1;margin-right:auto}
-.masthead .brand small{font-size:9px}
-.masthead .brand span{height:39px}.masthead img.logo{width:121px}
+
+.masthead img.logo{width:121px}
 .masthead .menu{order:1;display:grid;place-items:center;background:none;color:var(--navy);border:none;padding:0;width:42px;height:44px}
 .masthead .menu[aria-expanded=true] svg{display:none}
 .masthead .menu[aria-expanded=true]:before{content:"×";font:34px/1 var(--font)}
@@ -104,7 +104,7 @@
 .masthead{gap:6px}
 .masthead .menu,.masthead .utility .find{width:36px}
 .masthead .rfq{font-size:13px;padding:10px 12px;min-height:42px}
-.masthead .brand span{height:38px}.masthead img.logo{width:117px}
+.masthead img.logo{width:117px}
 .masthead .links .mega-inner,.technology-grid{grid-template-columns:1fr;gap:6px}
 .division-menu{grid-template-columns:1fr;gap:0}
 .division-menu>div+div{border-top:1px solid var(--line)}
@@ -116,8 +116,8 @@
 }
 @media(max-width:379px){
 .masthead{gap:3px}
-.masthead .brand small{font-size:8px}
-.masthead .brand span{height:34px}.masthead img.logo{width:105px}
+
+.masthead img.logo{width:105px}
 .masthead .rfq{font-size:12px;padding:9px 8px}
 .masthead .menu,.masthead .utility .find{width:30px}
 }
@@ -146,9 +146,9 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .finder-links{font-size:13px;gap:12px}
 .finder .matches a{font-size:14px;padding:11px 4px}
 }
-.directory{padding:36px 0 22px;color:var(--ink);background:white;border-top:1px solid var(--line)}
+.directory{padding:8px 0 22px;color:var(--ink);background:white;border-top:1px solid var(--line)}
 .directory .wrap{max-width:1380px;width:89%;margin:0 auto}
-.directory .columns{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:10px 0 30px;font-size:13px}
+.directory .columns{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding:26px 0 30px;font-size:13px}
 .directory .columns>div{min-width:0;overflow-wrap:anywhere}
 .directory .columns strong{display:block;font-size:15px;color:var(--navy);margin-bottom:10px}
 .directory .columns p{font:inherit;margin:0 0 8px;color:inherit}
@@ -258,9 +258,29 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
   .masthead .consult a{min-height:40px}
 }
 @media(max-width:359px){
-  .masthead .brand small{display:none}
-  .masthead .brand span{height:auto}
-  .masthead img.logo{width:92px}
+
+    .masthead img.logo{width:92px}
   .masthead .menu,.masthead .utility .find{flex:none;width:34px}
   .masthead{padding-inline:8px}
+}
+
+/* Shared masthead and regional contacts */
+.masthead .ranges .area-title{display:inline-flex;gap:12px;align-items:center;font-size:19px;font-weight:750;margin-bottom:16px}
+.masthead .utility{background:#061f38}
+.directory .footer-intro,.directory .footer-intro>div,.directory .footer-intro a{display:flex;align-items:center;flex-wrap:wrap;gap:16px 28px}
+.directory .footer-intro{justify-content:space-between;border-bottom:1px solid var(--line);padding:24px 0}
+.directory .footer-intro img{display:block;width:126px;height:auto}
+.directory .footer-intro a{font-weight:730;gap:8px}
+.footer-intro svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.directory .footer-intro a:last-child{color:var(--accent)}
+@media(min-width:1200px){
+  .masthead nav{max-width:1170px;font-size:clamp(13px,1.01vw,16px)}
+  .masthead .mast-row{gap:clamp(16px,2.25vw,44px)}
+  .masthead .utility>div,.masthead .mast-row{width:min(92%,1540px)}
+  .masthead img.logo{width:132px}
+}
+@media(min-width:1200px) and (max-width:1399px){
+  .masthead .mast-row,.masthead .utility>div{width:95%;gap:16px}
+  .masthead img.logo{width:114px}
+  .masthead summary{gap:6px}
 }

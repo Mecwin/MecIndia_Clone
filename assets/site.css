@@ -247,13 +247,6 @@ h1{overflow-wrap:anywhere;font-size:clamp(31px,8.1vw,41px)}.flow{grid-template-c
 .psu-shortcut[hidden]{display:none}
 [hidden]{display:none!important}
 .frame{width:min(90%,1380px);margin:auto}
-.division-row{display:grid;grid-template-columns:repeat(4,1fr);padding-block:clamp(34px,3vw,52px)}
-.division-row a{color:var(--deep);text-align:center;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding-inline:12px}
-.division-row{gap:16px}.division-row a{border:1px solid var(--line);border-radius:7px;background:linear-gradient(140deg,#fafcfd,#eaf1f6);padding-block:18px} .division-row img{mix-blend-mode:multiply}
-.division-row h2{font-size:clamp(17px,1.45vw,23px);letter-spacing:-.02em;margin-top:10px;font-weight:700;color:inherit}
-.division-row img{width:84%;height:clamp(130px,11.3vw,184px);object-fit:contain}
-.division-row a:hover span{text-decoration:underline}
-.division-row a:hover h2{color:var(--accent)}
 .families,.motor-browser{padding-bottom:48px}
 .sample{margin:0;text-align:center}
 .sample figcaption{font-size:13px;color:#4c6172;margin-top:8px}
@@ -266,9 +259,6 @@ h1{overflow-wrap:anywhere;font-size:clamp(31px,8.1vw,41px)}.flow{grid-template-c
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .choices button{border:1px solid #afc1ce;padding:10px 18px;color:var(--navy);min-height:44px;font-weight:600;border-radius:2px}
 .choices button:hover,.choices [aria-pressed=true]{color:white;background:var(--navy)}
-.directory-hub{padding-bottom:50px}
-.directory-hub .buyer-links{margin-bottom:0}
-.directory-hub .technology-grid{margin-block:36px}
 .feature img[src*="/assets/ranges/"],.feature img[src*="/assets/sections/"]{object-fit:contain}
 .engineering>div:last-child{text-align:center}
 .engineering small{color:#4c6172}
@@ -289,10 +279,10 @@ main .breadcrumbs a:hover{text-decoration:underline}
 .choices button,.buyer-links a,.pdf,.spec-list a,.scope-links a{font-family:var(--font);font-weight:700}
 .choices button{border-radius:4px}
 .choices button:hover,.choices [aria-pressed=true]{background:var(--accent)}
-.directory-hub .technology-grid a,.motor-results:not(.filtered) .technology-grid a{border-radius:7px;background:var(--paper);padding:18px;gap:6%}
-.directory-hub .technology-grid a:hover,.motor-results .technology-grid a:hover{box-shadow:inset 0 0 0 1px #8bbede}
-.directory-hub .technology-grid img,.motor-results .technology-grid img{mix-blend-mode:multiply}
-.directory-hub .technology-grid strong,.motor-results .technology-grid strong{font-weight:760;font-size:19px}
+.motor-results:not(.filtered) .technology-grid a{border-radius:7px;background:var(--paper);padding:18px;gap:6%}
+.motor-results .technology-grid a:hover{box-shadow:inset 0 0 0 1px #8bbede}
+.motor-results .technology-grid img{mix-blend-mode:multiply}
+.motor-results .technology-grid strong{font-weight:760;font-size:19px}
 .motor-results.filtered{border-radius:7px}
 .scope-grid h3,.tiles h3{font-size:21px;line-height:1.3}
 #psu-request article,.download-groups h3,.doc-search,.scope-submit,.torque-tool{border-radius:6px}
@@ -300,7 +290,6 @@ main .breadcrumbs a:hover{text-decoration:underline}
 #quote label,.more-fields summary,.scope-options legend,#copy,.scope-submit{font-family:var(--font);font-weight:680}
 .choices,.library nav,.row,.quote-actions{row-gap:12px}
 @media(max-width:1050px){
-.division-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tiles .studio,.feature .studio{padding:16px}
 .scope-grid h3,.tiles h3{font-size:19px}
 }
@@ -309,11 +298,6 @@ main .breadcrumbs a:hover{text-decoration:underline}
 .tiles a div{padding:16px 18px 20px}
 main .kicker,.quote-intro .label{font-size:10px;margin-bottom:12px}
 .feature .sample figcaption,.engineering small{font-size:12px}
-.division-row{gap:12px;padding-block:20px}
-.division-row a{padding:12px 6px;gap:6px}
-.division-row img{height:clamp(90px,22vw,122px);width:94%}
-.division-row h2{font-size:16px;margin:0}
-.division-row span{font-size:12px;gap:4px}
 .cta{padding-block:38px}
 .cta h2{font-size:26px}
 .tiles a>div{min-height:0}

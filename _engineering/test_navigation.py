@@ -27,7 +27,12 @@ def exercise(page, width):
         first.hover()
         expect(page.locator('.division-menu')).to_be_visible()
     first.click()
-    page.locator('.division-title').first.click()
+    expect(page.locator('.division-title').first).to_have_attribute('href','/products/motors/')
+    if width >= 1200:
+        page.locator('.division-menu .view-all').first.click()
+    else:
+        page.click('.menu')
+        page.locator('.pin').first.click()
     panel.locator('[data-mode=technology]').click()
     for i,k in enumerate(TECHNOLOGIES):
         panel.locator(f'[data-tech="{k}"]').click()
@@ -70,15 +75,15 @@ def exercise(page, width):
     page.goto(SITE+'/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html')
     if width<1200:
         page.click('.menu')
-    summary=page.locator('#nav summary',has_text='Resources')
+    summary=page.locator('#nav summary',has_text='Technologies')
     summary.focus()
     page.keyboard.press('Enter')
     page.keyboard.press('Tab')
     expect(page.locator('#nav .tech .area-title')).to_be_focused()
     page.keyboard.press('Tab')
     page.keyboard.press('Enter')
-    expect(panel.locator('.rating')).to_be_visible()
-    page.keyboard.press('Escape')
+    page.wait_for_url(SITE+'/technologies/bldc/')
+    expect(page.get_by_role('table',name='Six-step switching')).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth===innerWidth')
     print(f'Navigation, search, services, technology filters and RFQ passed at {width}px.')
 
@@ -94,7 +99,7 @@ def main():
             exercise(page,width)
         page.route('**/assets/explorer.json*',lambda r:r.abort())
         page.goto(SITE+'/')
-        page.locator('.card').first.click()
+        page.locator('.pin').first.click()
         page.wait_for_url(SITE+'/products/motors/')
         page.locator('.motor-results [data-tech=bldc]').click()
         page.wait_for_url(SITE+'/technologies/bldc/')

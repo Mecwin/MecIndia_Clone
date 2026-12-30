@@ -17,7 +17,7 @@
       "actuator-manufacturing harness-manufacturing testing-validation"
     ],
     "drones-uavs": [
-      "multirotor-motors heavy-lift-drone-motors fpv-drone-motors fixed-wing-uav-motors custom-uav-motors",
+      "multirotor-motors heavy-lift-drone-motors fpv-drone-motors fixed-wing-uav-motors custom-uav-motors controllers",
       "Surveying and mapping · Infrastructure inspection · Heavy-lift platforms · Fixed-wing propulsion",
       "Select motor speed constant, winding and rotor geometry together. Set test points for the intended propeller, battery and electronic speed controller.",
       "Compare thrust stand results for each configuration. Check rotor balance, current draw and winding temperature before a pilot build.",
@@ -25,7 +25,7 @@
       "research-development motor-manufacturing testing-validation"
     ],
     "industrial": [
-      "industrial-motors bldc pmsm ac-induction frameless-motors actuators",
+      "industrial-motors frameless-motors actuators industrial-wiring-harnesses controllers",
       "Robot joints · Packaging machines · Indexing tables · Continuous conveyors",
       "Match acceleration and holding torque to the motion profile. Review encoder resolution, drive interfaces and cooling at low speed.",
       "Check runout, torque ripple and settling time on the assembled axis. Agree a repeatable cycle for end-of-line testing.",
@@ -33,7 +33,7 @@
       "motor-manufacturing electronics-assembly testing-validation"
     ],
     "material-handling": [
-      "traction lift-drives steering geared-motors hydraulic-pumps",
+      "traction lift-drives steering geared-motors hydraulic-pumps actuators",
       "Forklifts and reach trucks · Pallet trucks · Automated guided vehicles · Conveyor systems",
       "Translate payload, wheel diameter and ramp grade into torque points. Compare the steering and lifting loads during the busiest shift.",
       "Review shaft fits, controller settings, braking interfaces and temperature rise over repeated lifting and travel cycles.",
@@ -49,7 +49,7 @@
       "cnc-machining actuator-manufacturing harness-manufacturing"
     ],
     "process-chemical": [
-      "industrial-motors ac-induction pmsm custom-motors",
+      "industrial-motors custom-motors",
       "Transfer pumps · Dosing systems · Agitators and mixers · Process ventilation",
       "For a mixer, size for starting viscosity as well as running load. Review shaft loading, lubrication, cooling and compatibility with the site environment.",
       "Plan shaft and flange inspection, insulation tests, run-up and thermal measurements under the specified duty.",
@@ -57,7 +57,7 @@
       "motor-manufacturing casting-foundry testing-validation"
     ],
     "oil-gas": [
-      "industrial-motors ac-induction custom-motors electrical-design",
+      "industrial-motors custom-motors",
       "Refinery pumping · Compressor auxiliaries · Utility systems · Flameproof motor development",
       "Review the site classification, supply and starting method before finalising the motor specification. Evaluate cable entries, enclosure and cooling together.",
       "Define witness points and required laboratory reports with the purchaser. Development tests alone do not authorise use in a hazardous area.",

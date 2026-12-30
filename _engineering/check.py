@@ -28,7 +28,7 @@ class Page(HTMLParser):
         self.fragments=set()
         self.headings=0
         html=file.read_text()
-        assert html.count('Motors • Actuators • Wiring Harnesses')==1,file
+        assert html.count('class="brand"')==1 and html.count('class="footer-intro"')==1,file
         assert html.count('class="division-title"')==4,file
         assert html.count('class="range-contents"')==4,file
         assert not re.search(r'\b(medical|home[ -]?appliances?|EV motors?)\b',html,re.I),file
@@ -181,10 +181,16 @@ for key,fragment in quick.items():
     assert '<script' not in fragment and 'data:image/' not in fragment,key
 home=Path('index.html').read_text()
 assert home.count('class="pin"')==home.count('class="card"')==4
+assert home.count(' data-story')==3
 assert 'Design preview' not in home
+for section,keys in [('products',list(divisions)+sum(divisions.values(),[])),('technologies',tech)]:
+    main=target('/'+section+'/').read_text().split('<main id="main">')[1].split('</main>')[0]
+    for key in keys:
+        assert f'href="/{section}/{key}/"' in main,key
 programmes=json.loads(Path('_engineering/programmes.json').read_text())
 hub=target('/services/').read_text()
-for surface in [navigation, home.split('<div class="offer-index service-list">')[1].split('</section>')[0],
+for surface in [navigation.split('class="visual-grid services">')[1].split('</div>')[0],
+                home.split('<div class="offer-index service-list">')[1].split('</section>')[0],
                 hub.split('<div class="offer-index service-list">')[1].split('</section>')[0]]:
     assert re.findall(r'href="/services/([a-z-]+)/"',surface)==list(programmes['services'])
     for slug,item in programmes['services'].items():
@@ -205,7 +211,7 @@ for section,expected in [('industries',8),('services',6),('digital',8),('facilit
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
 assert re.findall('<summary>(.*?)</summary>', navigation)==[
-    'Products','Industries','Engineering','Software, IoT &amp; AI/ML','Manufacturing &amp; Quality','Resources','Company']
+    'Products','Technologies','Industries','Engineering','Software, IoT &amp; AI/ML','Manufacturing','Resources','Company']
 assert '/industries/agriculture/' in navigation and '/products/controllers/' in navigation
 assert 'href="/digital/"' in home.split('<main',1)[1].split('</main>',1)[0]
 digital_hub=target('/digital/').read_text()

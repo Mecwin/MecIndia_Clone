@@ -4,21 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Motor Technologies | Mecwin</title>
-<meta name="description" content="Compare motor designs by duty cycle, space, supply voltage, speed and torque.">
+<meta name="description" content="Compare six motor designs by operating principle, power supply and control method. See how each works and what to check before specifying a motor.">
 <link rel="canonical" href="https://mecwinindia.com/technologies/">
 <link rel="icon" href="/images/favicon_io/favicon-32x32.png">
 <meta property="og:title" content="Motor Technologies | Mecwin">
-<meta property="og:description" content="Compare motor designs by duty cycle, space, supply voltage, speed and torque.">
+<meta property="og:description" content="Compare six motor designs by operating principle, power supply and control method. See how each works and what to check before specifying a motor.">
 <meta property="og:url" content="https://mecwinindia.com/technologies/">
-<meta property="og:image" content="https://mecwinindia.com/assets/sections/bldc.webp">
+<meta property="og:image" content="https://mecwinindia.com/assets/design/assembly.webp">
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=12">
+<link rel="stylesheet" href="/assets/shell.css?v=13">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 <link rel="stylesheet" href="/assets/programmes.css?v=10">
-<link rel="stylesheet" href="/assets/technologies.css?v=1">
+<link rel="stylesheet" href="/assets/discovery.css?v=1">
+<script defer src="/assets/discovery.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -71,7 +72,7 @@
     {
       "@type": "CollectionPage",
       "name": "Motor Technologies",
-      "description": "Compare motor designs by duty cycle, space, supply voltage, speed and torque.",
+      "description": "Compare six motor designs by operating principle, power supply and control method. See how each works and what to check before specifying a motor.",
       "url": "https://mecwinindia.com/technologies/",
       "inLanguage": "en",
       "isPartOf": {
@@ -85,44 +86,73 @@
             "@type": "ListItem",
             "position": 1,
             "name": "Brushless DC Motors (BLDC)",
-            "url": "https://mecwinindia.com/technologies/bldc/"
+            "url": "https://mecwinindia.com/technologies/bldc/",
+            "description": "Electronic switching for variable-speed drives",
+            "image": "https://mecwinindia.com/assets/sections/bldc.webp"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Permanent Magnet Synchronous Motors (PMSM)",
-            "url": "https://mecwinindia.com/technologies/pmsm/"
+            "url": "https://mecwinindia.com/technologies/pmsm/",
+            "description": "Smooth torque for controlled motion",
+            "image": "https://mecwinindia.com/assets/sections/pmsm.webp"
           },
           {
             "@type": "ListItem",
             "position": 3,
             "name": "Permanent Magnet DC Motors (PMDC)",
-            "url": "https://mecwinindia.com/technologies/pmdc/"
+            "url": "https://mecwinindia.com/technologies/pmdc/",
+            "description": "Simple two-wire operation for intermittent motion",
+            "image": "https://mecwinindia.com/assets/sections/pmdc.webp"
           },
           {
             "@type": "ListItem",
             "position": 4,
             "name": "AC Induction Motors",
-            "url": "https://mecwinindia.com/technologies/ac-induction/"
+            "url": "https://mecwinindia.com/technologies/ac-induction/",
+            "description": "Continuous rotation for industrial equipment",
+            "image": "https://mecwinindia.com/assets/sections/ac-induction.webp"
           },
           {
             "@type": "ListItem",
             "position": 5,
             "name": "Axial Flux Motors",
-            "url": "https://mecwinindia.com/technologies/axial-flux/"
+            "url": "https://mecwinindia.com/technologies/axial-flux/",
+            "description": "A disc-shaped motor for shallow spaces",
+            "image": "https://mecwinindia.com/assets/sections/axial-flux.webp"
           },
           {
             "@type": "ListItem",
             "position": 6,
             "name": "Electrically Excited Synchronous Motors (EESM)",
-            "url": "https://mecwinindia.com/technologies/eesm/"
+            "url": "https://mecwinindia.com/technologies/eesm/",
+            "description": "Adjustable rotor magnetism for industrial drives",
+            "image": "https://mecwinindia.com/assets/sections/eesm.webp"
           }
         ]
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mecwinindia.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Motor Technologies",
+          "item": "https://mecwinindia.com/technologies/"
+        }
+      ]
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=12"></script>
+<script defer src="/assets/site.js?v=13"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -132,37 +162,42 @@
     <a class="email-line" href="mailto:marketing@mecwinindia.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>marketing@mecwinindia.com</a>
     <a class="global-link" href="/company/international/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Global sales</a>
     <a href="/contact/company-contacts.html">Contact us</a>
-    <a class="pdf-link" href="/resources/#catalogues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>PDF Catalogues</a>
+    <a class="pdf-link" href="/resources/#catalogues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>Catalogues</a>
     <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></a>
   </div></div>
   <div class="mast-row">
-    <a href="/" class="brand"><span><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin"></span><small>Motors • Actuators • Wiring Harnesses</small></a>
+    <a href="/" class="brand"><span><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin"></span></a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav aria-label="Main navigation" id="nav">
-      <details><summary>Products</summary><div class="mega ranges"><div class="mega-inner"><div class="division-menu"><div><a class="division-title" data-family="motors" href="/products/motors/"><img src="/assets/ranges/electric.webp" alt="" loading="lazy" width="360" height="190"><strong>Electric Motors</strong></a>
-            <div class="range-contents" id="nav-motors"><a href="/products/industrial-motors/">Industrial Motors</a><a href="/products/aerospace-motors/">Aerospace Motors</a><a href="/products/defence-motors/">Defence Motors</a><a href="/products/frameless-motors/">Frameless Motors</a><a href="/products/geared-motors/">Geared Motors</a><a href="/products/custom-motors/">Custom Motors</a>
-            <a class="view-all" aria-label="View all Electric Motors" href="/products/motors/">View All <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div><a class="division-title" data-family="drone-motors" href="/products/drone-motors/"><img src="/assets/ranges/drone.webp" alt="" loading="lazy" width="360" height="190"><strong>Drone Motors</strong></a>
-            <div class="range-contents" id="nav-drone-motors"><a href="/products/multirotor-motors/">Multirotor Motors</a><a href="/products/heavy-lift-drone-motors/">Heavy-Lift Drone Motors</a><a href="/products/fpv-drone-motors/">FPV Drone Motors</a><a href="/products/fixed-wing-uav-motors/">Fixed-Wing UAV Motors</a><a href="/products/custom-uav-motors/">Custom UAV Motors</a>
-            <a class="view-all" aria-label="View all Drone Motors" href="/products/drone-motors/">View All <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div><a class="division-title" data-family="actuators" href="/products/actuators/"><img src="/assets/ranges/actuator.webp" alt="" loading="lazy" width="360" height="190"><strong>Motorised Actuators</strong></a>
-            <div class="range-contents" id="nav-actuators"><a href="/products/linear-actuators/">Linear Actuators</a><a href="/products/rotary-actuators/">Rotary Actuators</a><a href="/products/electromechanical-actuators/">Electromechanical Actuators</a><a href="/products/integrated-servo-actuators/">Integrated Servo Actuators</a><a href="/products/custom-actuators/">Custom Actuators</a>
-            <a class="view-all" aria-label="View all Motorised Actuators" href="/products/actuators/">View All <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div><a class="division-title" data-family="wiring-harnesses" href="/products/wiring-harnesses/"><img src="/assets/ranges/harness.webp" alt="" loading="lazy" width="360" height="190"><strong>Wiring Harnesses</strong></a>
-            <div class="range-contents" id="nav-wiring-harnesses"><a href="/products/aerospace-wiring-harnesses/">Aerospace Wiring Harnesses</a><a href="/products/defence-wiring-harnesses/">Defence Wiring Harnesses</a><a href="/products/industrial-wiring-harnesses/">Industrial Wiring Harnesses</a><a href="/products/custom-cable-assemblies/">Custom Cable Assemblies</a><a href="/products/control-panel-wiring/">Control Panel Wiring</a>
-            <a class="view-all" aria-label="View all Wiring Harnesses" href="/products/wiring-harnesses/">View All <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></div></div><div class="consult"><a href="/products/">All products</a><a href="/products/controllers/">Controllers &amp; Drives</a><a href="/industries/agriculture/">Solar pumps</a><a href="/industries/material-handling/">Drive wheels</a><a href="/products.html">Technical index</a></div></div></details>
+      <details><summary>Products</summary><div class="mega ranges"><div class="mega-inner"><a class="area-title" href="/products/">All products <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="division-menu"><div><a class="division-title" href="/products/motors/">
+        <img src="/assets/ranges/electric.webp" alt="" loading="lazy" width="360" height="190"><strong>Electric Motors</strong></a>
+        <div class="range-contents" id="nav-motors"><a href="/products/industrial-motors/">Industrial Motors</a><a href="/products/aerospace-motors/">Aerospace Motors</a><a href="/products/defence-motors/">Defence Motors</a><a href="/products/frameless-motors/">Frameless Motors</a><a href="/products/geared-motors/">Geared Motors</a><a href="/products/custom-motors/">Custom Motors</a>
+        <a class="view-all" data-family="motors" aria-label="Quick view of Electric Motors" href="/products/motors/">Quick view <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></div></div><div><a class="division-title" href="/products/drone-motors/">
+        <img src="/assets/ranges/drone.webp" alt="" loading="lazy" width="360" height="190"><strong>Drone Motors</strong></a>
+        <div class="range-contents" id="nav-drone-motors"><a href="/products/multirotor-motors/">Multirotor Motors</a><a href="/products/heavy-lift-drone-motors/">Heavy-Lift Drone Motors</a><a href="/products/fpv-drone-motors/">FPV Drone Motors</a><a href="/products/fixed-wing-uav-motors/">Fixed-Wing UAV Motors</a><a href="/products/custom-uav-motors/">Custom UAV Motors</a>
+        <a class="view-all" data-family="drone-motors" aria-label="Quick view of Drone Motors" href="/products/drone-motors/">Quick view <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></div></div><div><a class="division-title" href="/products/actuators/">
+        <img src="/assets/ranges/actuator.webp" alt="" loading="lazy" width="360" height="190"><strong>Motorised Actuators</strong></a>
+        <div class="range-contents" id="nav-actuators"><a href="/products/linear-actuators/">Linear Actuators</a><a href="/products/rotary-actuators/">Rotary Actuators</a><a href="/products/electromechanical-actuators/">Electromechanical Actuators</a><a href="/products/integrated-servo-actuators/">Integrated Servo Actuators</a><a href="/products/custom-actuators/">Custom Actuators</a>
+        <a class="view-all" data-family="actuators" aria-label="Quick view of Motorised Actuators" href="/products/actuators/">Quick view <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></div></div><div><a class="division-title" href="/products/wiring-harnesses/">
+        <img src="/assets/ranges/harness.webp" alt="" loading="lazy" width="360" height="190"><strong>Wiring Harnesses</strong></a>
+        <div class="range-contents" id="nav-wiring-harnesses"><a href="/products/aerospace-wiring-harnesses/">Aerospace Wiring Harnesses</a><a href="/products/defence-wiring-harnesses/">Defence Wiring Harnesses</a><a href="/products/industrial-wiring-harnesses/">Industrial Wiring Harnesses</a><a href="/products/custom-cable-assemblies/">Custom Cable Assemblies</a><a href="/products/control-panel-wiring/">Control Panel Wiring</a>
+        <a class="view-all" data-family="wiring-harnesses" aria-label="Quick view of Wiring Harnesses" href="/products/wiring-harnesses/">Quick view <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></div></div></div></div><div class="consult"><a href="/products/controllers/">Controllers &amp; Drives</a><a href="/industries/agriculture/">Solar pumps</a><a href="/industries/material-handling/">Drive wheels</a><a href="/products.html">Technical index</a></div></div></details>
+      <details><summary>Technologies</summary><div class="mega tech"><div class="mega-inner"><a class="area-title" href="/technologies/">Motor technologies <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="technology-grid"><a href="/technologies/bldc/"><img src="/assets/sections/bldc.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>BLDC Motors</strong><small>Brushless DC Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a href="/technologies/pmsm/"><img src="/assets/sections/pmsm.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>PMSM Motors</strong><small>Permanent Magnet Synchronous Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a href="/technologies/pmdc/"><img src="/assets/sections/pmdc.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>PMDC Motors</strong><small>Permanent Magnet DC Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a href="/technologies/ac-induction/"><img src="/assets/sections/ac-induction.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>AC Induction Motors</strong><small>Asynchronous Induction Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a href="/technologies/axial-flux/"><img src="/assets/sections/axial-flux.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>Axial Flux Motors</strong><small>Axial Flux Motor Technology</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a href="/technologies/eesm/"><img src="/assets/sections/eesm.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>EESM Motors</strong><small>Electrically Excited Synchronous Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a></div></div><div class="consult"><a href="/technologies/#compare">Compare two motors</a><a href="/resources/motor-selection/#torque">Torque calculator</a><a href="/services/electrical-design/">Motor design</a></div></div></details>
       <details><summary>Industries</summary><div class="mega areas"><div class="mega-inner"><a class="area-title" href="/industries/">Industries <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="visual-grid industries"><a href="/industries/aerospace-space-defence/"><img loading="lazy" src="/assets/markets/scene-0.webp" alt=""><span>Aerospace &amp; Space</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/defence/"><img loading="lazy" src="/assets/markets/defence.webp" alt=""><span>Defence</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/drones-uavs/"><img loading="lazy" src="/assets/markets/scene-1.webp" alt=""><span>Drones &amp; UAVs</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/industrial/"><img loading="lazy" src="/assets/robotics.webp" alt=""><span>Industrial Automation</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/material-handling/"><img loading="lazy" src="/assets/lift.webp" alt=""><span>Material Handling</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/off-highway/"><img loading="lazy" src="/assets/markets/scene-2.webp" alt=""><span>Off-Highway Equipment</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/process-chemical/"><img loading="lazy" src="/assets/pump.webp" alt=""><span>Process &amp; Chemical</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/industries/oil-gas/"><img loading="lazy" src="/assets/markets/scene-3.webp" alt=""><span>Oil &amp; Gas</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div class="consult"><a href="/industries/agriculture/">Agriculture &amp; solar pumping</a><a href="/equipment/">Equipment selection</a><a href="/company/international/">International sourcing</a></div></div></details>
       <details><summary>Engineering</summary><div class="mega areas"><div class="mega-inner"><a class="area-title" href="/services/">Engineering Services <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="visual-grid services"><a href="/services/electrical-design/"><img src="/assets/services/electrical-design.webp" width="512" height="512" alt="" loading="lazy"><span><strong>Motor design</strong><small>We optimise magnetic circuits and windings for your torque, speed and efficiency targets.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/services/mechanical-design/"><img src="/assets/services/mechanical-design.webp" width="512" height="512" alt="" loading="lazy"><span><strong>Mechanical design</strong><small>We model parts in 3D, analyse stress and heat flow, and prepare manufacturing drawings.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/services/prototyping/"><img src="/assets/services/prototyping.webp" width="512" height="512" alt="" loading="lazy"><span><strong>Rapid prototyping</strong><small>We build and test functional prototypes to check fit and performance.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/services/drive-development/"><img src="/assets/services/drive-development.webp" width="512" height="512" alt="" loading="lazy"><span><strong>Controller development</strong><small>We develop power electronics and firmware to control motor speed and torque.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/services/precision-machining/"><img src="/assets/services/precision-machining.webp" width="512" height="512" alt="" loading="lazy"><span><strong>Precision machining</strong><small>We CNC mill and turn parts, then check dimensions against your drawings.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/services/pcb-build-test/"><img src="/assets/services/pcb-build-test.webp" width="512" height="512" alt="" loading="lazy"><span><strong>PCB design and development</strong><small>We design schematics, lay out circuit boards and test assembled prototypes.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div class="consult"><a href="/resources/engineering-records/">Sample inspection records</a><a href="/facilities/testing-validation/">Testing &amp; validation</a><a href="/company/oem-manufacturing/">OEM manufacturing</a><a href="/rfq/?topic=services">Discuss a project</a></div></div></details>
       <details><summary>Software, IoT &amp; AI/ML</summary><div class="mega areas"><div class="mega-inner"><a class="area-title" href="/digital/">Software, IoT &amp; AI/ML <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="visual-grid digital"><a href="/digital/embedded-software/"><img src="/assets/software.webp" alt="" loading="lazy"><span><strong>Custom software development</strong><small>Web, mobile and desktop apps for business and field teams.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/ai-development/"><img src="/assets/design/pcb.webp" alt="" loading="lazy"><span><strong>AI &amp; machine learning</strong><small>Visual inspection, forecasting and search across technical documents.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/iot/"><img src="/assets/digital.webp" alt="" loading="lazy"><span><strong>Industrial IoT</strong><small>Remote monitoring, alerts and service records for field equipment.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/scada/"><img src="/assets/substation.webp" alt="" loading="lazy"><span><strong>SCADA engineering</strong><small>Operator screens, alarms and historical trends for plants and utilities.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/it-equipment/"><img src="/assets/design/servers.webp" alt="" loading="lazy"><span><strong>IT equipment &amp; GPU servers</strong><small>Workstations, servers, storage and networks sized for your workload.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/solution-integration/"><img src="/assets/integration.webp" alt="" loading="lazy"><span><strong>Systems integration</strong><small>Connect devices, applications and existing business systems.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/skill-development/"><img src="/assets/robotics.webp" alt="" loading="lazy"><span><strong>Skill development &amp; training</strong><small>Learning platforms, practical assessments and training labs.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/defence-psu-software/"><img src="/assets/markets/defence.webp" alt="" loading="lazy"><span><strong>Defence &amp; PSU software</strong><small>Maintenance, inventory and approvals for public sector teams.</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><div class="consult"><a href="/digital/iot/#demo">Pump monitoring demo</a><a href="/ProductCatagory/AIML/index.html">AI &amp; robotics labs</a><a href="/company/public-sector/">PSU procurement</a><a href="/rfq/?topic=digital">Request a proposal</a></div></div></details>
-      <details><summary>Manufacturing &amp; Quality</summary><div class="mega links"><div class="mega-inner"><div class="menu-group"><a href="/company/capabilities/">Manufacturing facilities</a><a href="/facilities/research-development/">Research &amp; Development</a><a href="/facilities/motor-manufacturing/">Motor Manufacturing</a><a href="/facilities/actuator-manufacturing/">Actuator Manufacturing</a><a href="/facilities/harness-manufacturing/">Wiring Harness Manufacturing</a><a href="/facilities/cnc-machining/">Precision machining</a><a href="/facilities/casting-foundry/">Casting &amp; Foundry</a><a href="/facilities/electronics-assembly/">Electronics &amp; Assembly</a><a href="/facilities/testing-validation/">Testing &amp; Validation</a></div><div class="menu-group"><a href="/company/quality/">Quality &amp; Certifications</a><a href="/company/quality/#management">Quality management</a><a href="/company/quality/#certifications">Certifications &amp; approvals</a><a href="/company/quality/#aerospace">Aerospace quality</a><a href="/company/quality/#inspection">Inspection &amp; metrology</a><a href="/company/quality/#traceability">Traceability &amp; documentation</a><a href="/company/quality/#environment">Environment, health &amp; safety</a><a href="/company/quality/#documents">Quality documents</a><a href="/company/quality/#security">Customer IP protection</a></div></div><div class="consult"><a href="/company/oem-manufacturing/">OEM &amp; Contract Manufacturing</a><a href="/company/capabilities/#tour">Factory tour</a><a href="/rfq/?topic=quality&amp;product=Supplier%20audit">Request a supplier audit</a></div></div></details>
-      <details><summary>Resources</summary><div class="mega tech"><div class="mega-inner"><a class="area-title" href="/technologies/">Motor technologies <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><div class="technology-grid"><a data-tech="bldc" href="/technologies/bldc/"><img src="/assets/sections/bldc.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>BLDC Motors</strong><small>Brushless DC Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a data-tech="pmsm" href="/technologies/pmsm/"><img src="/assets/sections/pmsm.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>PMSM Motors</strong><small>Permanent Magnet Synchronous Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a data-tech="pmdc" href="/technologies/pmdc/"><img src="/assets/sections/pmdc.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>PMDC Motors</strong><small>Permanent Magnet DC Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a data-tech="ac-induction" href="/technologies/ac-induction/"><img src="/assets/sections/ac-induction.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>AC Induction Motors</strong><small>Asynchronous Induction Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a data-tech="axial-flux" href="/technologies/axial-flux/"><img src="/assets/sections/axial-flux.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>Axial Flux Motors</strong><small>Axial Flux Motor Technology</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a><a data-tech="eesm" href="/technologies/eesm/"><img src="/assets/sections/eesm.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>EESM Motors</strong><small>Electrically Excited Synchronous Motors</small><span>Explore Technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></span></a></div></div><div class="consult"><a href="/resources/">All resources</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/resources/motor-selection/">Motor selection &amp; torque</a><a href="/resources/engineering-records/">Engineering records</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div></details>
-      <details><summary>Company</summary><div class="mega links"><div class="mega-inner"><div class="menu-group"><a href="/company/">Company</a><a href="/company/about/">About Mecwin</a><a href="/company/international/">US, UK &amp; European OEM Sourcing</a><a href="/company/public-sector/">Indian public sector</a><a href="/About/Mecwin/CsrActivities.html">Community</a></div><div class="menu-group"><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="/resources/#catalogues">Manuals &amp; catalogues</a><a href="/company/public-sector/#scope">IT &amp; project procurement</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Shop Here</a></div></div></div></details>
+      <details><summary>Manufacturing</summary><div class="mega links"><div class="mega-inner"><div class="menu-group"><a href="/company/capabilities/">Manufacturing facilities</a><a href="/facilities/research-development/">Research &amp; Development</a><a href="/facilities/motor-manufacturing/">Motor Manufacturing</a><a href="/facilities/actuator-manufacturing/">Actuator Manufacturing</a><a href="/facilities/harness-manufacturing/">Wiring Harness Manufacturing</a><a href="/facilities/cnc-machining/">Precision machining</a><a href="/facilities/casting-foundry/">Casting &amp; Foundry</a><a href="/facilities/electronics-assembly/">Electronics &amp; Assembly</a><a href="/facilities/testing-validation/">Testing &amp; Validation</a></div><div class="menu-group"><a href="/company/quality/">Quality &amp; Certifications</a><a href="/company/quality/#management">Quality management</a><a href="/company/quality/#certifications">Certifications &amp; approvals</a><a href="/company/quality/#aerospace">Aerospace quality</a><a href="/company/quality/#inspection">Inspection &amp; metrology</a><a href="/company/quality/#traceability">Traceability &amp; documentation</a><a href="/company/quality/#environment">Environment, health &amp; safety</a><a href="/company/quality/#documents">Quality documents</a><a href="/company/quality/#security">Customer IP protection</a></div></div><div class="consult"><a href="/company/oem-manufacturing/">OEM &amp; Contract Manufacturing</a><a href="/company/capabilities/#tour">Factory tour</a><a href="/rfq/?topic=quality&amp;product=Supplier%20audit">Request a supplier audit</a></div></div></details>
+      <details><summary>Resources</summary><div class="mega links"><div class="mega-inner"><div class="menu-group"><a href="/resources/">Technical resources</a><a href="/products.html">Model index</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/resources/motor-selection/">Motor selection guide</a><a href="/resources/motor-selection/#torque">Shaft torque calculator</a></div><div class="menu-group"><a href="/resources/engineering-records/">Engineering records</a><a href="/resources/application-examples/">Engineering Application Examples</a><a href="/company/quality/">Quality &amp; certification records</a><a href="/resources/monitoring-pilot/">Planning a Pump Monitoring Pilot</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div><div class="consult"><a href="/company/international/">International enquiries</a><a href="/contact/company-contacts.html">Service &amp; support</a></div></div></details>
+      <details><summary>Company</summary><div class="mega links"><div class="mega-inner"><div class="menu-group"><a href="/company/">Company</a><a href="/company/about/">About Mecwin</a><a href="/company/international/">US, UK &amp; European OEM Sourcing</a><a href="/company/public-sector/">Indian public sector</a><a href="/About/Mecwin/CsrActivities.html">Community</a></div><div class="menu-group"><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a><a href="/resources/#catalogues">Manuals &amp; catalogues</a><a href="/company/public-sector/#scope">IT &amp; project procurement</a><a href="https://www.mecwinstore.com/" class="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3 13h13l2-9H6M9 20a1 1 0 1 0 0 .1M19 20a1 1 0 1 0 0 .1"/></svg>Mecwin store</a></div></div></div></details>
       <div class="mobile-links"><a href="/contact/company-contacts.html">Contact us</a><a href="/company/international/">Global sales</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/company/public-sector/">PSU enquiries</a><a href="tel:+916364592495">Sales +91 63645 92495</a></div>
     </nav>
-    <a class="rfq" href="/rfq/">Request a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="rfq" href="/rfq/?topic=technologies">Request a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
   <noscript><div class="fallback-links"><a href="/products/">Products</a><a href="/technologies/">Motor Technologies</a><a href="/services/">Engineering Services</a><a href="/digital/">Software, IoT &amp; AI/ML</a><a href="/contact/company-contacts.html">Contact us</a><a href="/WorkWithUs/professional-opportunities.html">Work with us</a></div></noscript>
 </header><dialog class="finder" id="finder" aria-labelledby="search-title">
@@ -175,40 +210,56 @@
   <div class="matches"></div>
   <div class="finder-links"><a href="/products.html">Technical index</a><a href="/company/quality/">Quality &amp; Certifications</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a></div>
 </dialog>
-<main id="main"><section class="wrap motor-index">
-    <div class="breadcrumbs"><a href="/">Home</a> / Motor Technologies</div>
-    <h1>Motor Technologies</h1>
-    <p class="intro">Compare motor designs by duty cycle, space, supply voltage, speed and torque.</p>
-    <ol><li><a href="/technologies/bldc/">
-        <img src="/assets/sections/bldc.webp" alt="" width="760" height="550">
-        <div><span>01 / BLDC</span>
-        <h2>Brushless DC Motors</h2>
-        <p>Electronic switching for variable-speed drives</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="/technologies/pmsm/">
-        <img src="/assets/sections/pmsm.webp" alt="" width="760" height="550">
-        <div><span>02 / PMSM</span>
-        <h2>Permanent Magnet Synchronous Motors</h2>
-        <p>Smooth torque for controlled motion</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="/technologies/pmdc/">
-        <img src="/assets/sections/pmdc.webp" alt="" width="760" height="550">
-        <div><span>03 / PMDC</span>
-        <h2>Permanent Magnet DC Motors</h2>
-        <p>Simple two-wire operation for intermittent motion</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="/technologies/ac-induction/">
-        <img src="/assets/sections/ac-induction.webp" alt="" width="760" height="550">
-        <div><span>04 / Induction</span>
-        <h2>AC Induction Motors</h2>
-        <p>Continuous rotation for industrial equipment</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="/technologies/axial-flux/">
-        <img src="/assets/sections/axial-flux.webp" alt="" width="760" height="550">
-        <div><span>05 / Axial flux</span>
-        <h2>Axial Flux Motors</h2>
-        <p>A disc-shaped motor for shallow spaces</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li><li><a href="/technologies/eesm/">
-        <img src="/assets/sections/eesm.webp" alt="" width="760" height="550">
-        <div><span>06 / EESM</span>
-        <h2>Electrically Excited Synchronous Motors</h2>
-        <p>Adjustable rotor magnetism for industrial drives</p></div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></li></ol>
-    <div class="actions"><a class="btn " href="/resources/motor-selection/">Compare motors &amp; calculate torque <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    <a class="btn text" href="/products/motors/#by-technology">Find a motor by technology <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-    </section><section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
-    <a class="btn " href="/rfq/?topic=technologies">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></main>
+<main id="main"><header class="range-banner range-technologies">
+        <img src="/assets/design/assembly.webp" alt="" fetchpriority="high">
+        <div class="wrap"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Motor Technologies</nav>
+        <h1>Motor Technologies</h1><p>Compare six motor designs by operating principle, power supply and control method. See how each works and what to check before specifying a motor.</p>
+        <div class="actions"><a class="btn " href="#compare">Compare technologies <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn outline" href="/resources/motor-selection/#torque">Calculate torque <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></header><section class="wrap range-index"><div class="range-bar"><h2>Motor design guides</h2>
+        <a href="/products/motors/">View motor families<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <ol class="range-cards guide-grid"><li><a class="range-link" href="/technologies/bldc/">
+            <div class="range-image"><img src="/assets/sections/bldc.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>Brushless DC Motors (BLDC)<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Electronic switching for variable-speed drives</p></a></li><li><a class="range-link" href="/technologies/pmsm/">
+            <div class="range-image"><img src="/assets/sections/pmsm.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>Permanent Magnet Synchronous Motors (PMSM)<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Smooth torque for controlled motion</p></a></li><li><a class="range-link" href="/technologies/pmdc/">
+            <div class="range-image"><img src="/assets/sections/pmdc.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>Permanent Magnet DC Motors (PMDC)<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Simple two-wire operation for intermittent motion</p></a></li><li><a class="range-link" href="/technologies/ac-induction/">
+            <div class="range-image"><img src="/assets/sections/ac-induction.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>AC Induction Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Continuous rotation for industrial equipment</p></a></li><li><a class="range-link" href="/technologies/axial-flux/">
+            <div class="range-image"><img src="/assets/sections/axial-flux.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>Axial Flux Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>A disc-shaped motor for shallow spaces</p></a></li><li><a class="range-link" href="/technologies/eesm/">
+            <div class="range-image"><img src="/assets/sections/eesm.webp" alt="" width="760" height="550" loading="lazy"></div>
+            <h3>Electrically Excited Synchronous Motors (EESM)<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><p>Adjustable rotor magnetism for industrial drives</p></a></li></ol></section>
+        <section class="compare-band" id="compare"><div class="wrap">
+        <h2>Compare motor technologies</h2>
+        <p>These terms can overlap. For example, an axial flux motor can also be a PMSM. Confirm the motor and controller together at your required operating point.</p>
+        <template id="facts-bldc"><strong>Brushless DC Motors (BLDC)</strong>
+            <span>Electronic commutation, often six-step</span><span>DC source with an electronic speed controller</span><span>Drone propellers · Cooling fans · Compact circulation pumps</span><span>Check how the controller detects rotor position during a loaded start.</span>
+            <a href="/technologies/bldc/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><template id="facts-pmsm"><strong>Permanent Magnet Synchronous Motors (PMSM)</strong>
+            <span>Synchronous permanent-magnet rotor</span><span>Three-phase inverter, often with field-oriented control</span><span>Robot joints · Machine tool feed axes · Servo actuators</span><span>Match the feedback, current limits and voltage waveform to the drive.</span>
+            <a href="/technologies/pmsm/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><template id="facts-pmdc"><strong>Permanent Magnet DC Motors (PMDC)</strong>
+            <span>Brushes and mechanical commutation</span><span>DC supply, with a reversing circuit if needed</span><span>Valve actuators · Metering pumps · Instrument positioning drives</span><span>Check brush life, access for service and current at stall.</span>
+            <a href="/technologies/pmdc/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><template id="facts-ac-induction"><strong>AC Induction Motors</strong>
+            <span>Rotor currents induced by the stator field</span><span>AC mains or a variable-frequency drive</span><span>Conveyors · Process pumps · Industrial fans</span><span>Check starting torque, supply current and cooling at low speed.</span>
+            <a href="/technologies/ac-induction/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><template id="facts-axial-flux"><strong>Axial Flux Motors</strong>
+            <span>Disc geometry with flux parallel to the shaft</span><span>Depends on the design. A permanent-magnet version can use a synchronous drive.</span><span>Marine propulsors · Underwater thrusters · Compact direct-drive machinery</span><span>Check diameter, cooling and the air gap under load.</span>
+            <a href="/technologies/axial-flux/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><template id="facts-eesm"><strong>Electrically Excited Synchronous Motors (EESM)</strong>
+            <span>Synchronous rotor with a field winding</span><span>AC stator supply and a separate DC excitation system</span><span>Large compressors · Process pumps · Rolling mill drives</span><span>Confirm the excitation method, rotor heat loss and starting arrangement.</span>
+            <a href="/technologies/eesm/">Read guide<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></template><div class="compare-tool" hidden>
+        <table aria-label="Side-by-side motor comparison"><thead>
+        <tr><th scope="col">Technology</th>
+        <th scope="col"><select aria-label="First motor technology"><option value="bldc">BLDC</option><option value="pmsm">PMSM</option><option value="pmdc">PMDC</option><option value="ac-induction">Induction</option><option value="axial-flux">Axial flux</option><option value="eesm">EESM</option></select><div></div></th>
+        <th scope="col"><select aria-label="Second motor technology"><option value="bldc">BLDC</option><option value="pmsm">PMSM</option><option value="pmdc">PMDC</option><option value="ac-induction">Induction</option><option value="axial-flux">Axial flux</option><option value="eesm">EESM</option></select><div></div></th></tr></thead>
+        <tbody><tr><th scope="row">Operating principle</th><td></td><td></td></tr><tr><th scope="row">Supply & control</th><td></td><td></td></tr><tr><th scope="row">Typical uses</th><td></td><td></td></tr><tr><th scope="row">Selection check</th><td></td><td></td></tr><tr><th scope="row">Details</th><td></td><td></td></tr></tbody></table>
+        <span class="comparison-status" role="status"></span>
+        <a class="btn" href="/rfq/?topic=motors">Discuss this comparison <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <noscript><a href="/resources/motor-selection/">View the selection guide and compare all six designs<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></noscript>
+        </div></section>
+    <nav class="wrap buyer-links" aria-label="Related resources"><a href="/products/industrial-motors/">Industrial Motors</a><a href="/services/electrical-design/">Motor design</a><a href="/products/controllers/">Controllers &amp; Drives</a></nav>
+    <section class="cta"><div class="wrap row"><div><h2>Need help selecting a motor?</h2><p>Include supply voltage, speed, continuous torque and how long the peak load lasts.</p></div>
+    <a class="btn " href="/rfq/?topic=technologies">Discuss your application <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></main>
 <footer class="directory"><div class="wrap">
+<div class="footer-intro"><a href="/"><img src="/images/logoC.png" width="133" height="53" loading="lazy" alt="Mecwin home"></a>
+<div><a href="/company/international/">International sales</a><a href="/contact/company-contacts.html">Contact us</a><a href="/rfq/">Request a quote <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div></div>
 <div class="columns">
 <div><strong>Corporate Office</strong><p>2/106, 3rd Floor, Kassia Udyog Bhawan, 17th Cross, Service Road, Vijayanagar, Magadi, Bengaluru 560040, India</p><a href="mailto:marketing@mecwinindia.com">marketing@mecwinindia.com</a></div>
 <div><strong>Manufacturing</strong><p>Mecwin Infinity Tech Park, #42/2, opposite Machohalli Lake, K.G. Lakkenahalli Road, Bengaluru North 560091, India</p><a href="/company/capabilities/">Facilities &amp; capabilities</a></div>

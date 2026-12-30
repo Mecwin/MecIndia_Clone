@@ -139,7 +139,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=11');
+      const response = await fetch('/assets/search.json?v=12');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -647,4 +647,23 @@ if (modelQuery) {
   modelQuery.addEventListener('input', filterIndex);
   window.addEventListener('pageshow', filterIndex);
   filterIndex();
+}
+
+// Manual controls keep a story in place while someone reads it.
+const highlights = document.querySelector('.story-controls');
+if (highlights) {
+  const slides = [...document.querySelectorAll('[data-story]')];
+  let active = 0;
+  function showHighlight(step) {
+    active = (active + step + slides.length) % slides.length;
+    slides.forEach((slide, index) => { slide.hidden = index !== active; });
+    highlights.querySelector('b').textContent = String(active + 1).padStart(2, '0');
+    highlights.style.setProperty('--offset', active * 100 + '%');
+    const heading = slides[active].querySelector('h1,h2').innerText.replaceAll('\n', ' ');
+    highlights.querySelector('.story-status').textContent = (active + 1) + ' of ' + slides.length + '. ' + heading;
+  }
+  const [previous, next] = highlights.querySelectorAll('button');
+  previous.addEventListener('click', () => showHighlight(-1));
+  next.addEventListener('click', () => showHighlight(1));
+  highlights.hidden = false;
 }

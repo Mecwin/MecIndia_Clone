@@ -15,7 +15,7 @@ def open_local(page, path):
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path
     expect(page.locator('#nav summary')).to_have_text([
-        'Products', 'Industries', 'Engineering', 'Software, IoT & AI/ML', 'Manufacturing & Quality', 'Resources', 'Company'
+        'Products', 'Technologies', 'Industries', 'Engineering', 'Software, IoT & AI/ML', 'Manufacturing', 'Resources', 'Company'
     ])
 
 
@@ -41,6 +41,45 @@ def check_quote(page, link, topic, context):
     expect(page.locator('[name=topic]')).to_have_value(topic)
     assert page.input_value('[name=application]').startswith(context)
     expect(page.locator('#quote [type=submit]')).to_have_text('Prepare email')
+
+
+def check_directories(page):
+    open_local(page, '/')
+    page.get_by_role('button',name='Previous highlight').click()
+    expect(page.locator('[data-story]:visible')).to_contain_text('Software, IoT & AI/ML')
+    page.get_by_role('button',name='Next highlight').click()
+    page.locator('.hero a[href="/products/"]').click()
+    expect(page).to_have_url(SITE+'/products/')
+    select = page.locator('#directory-filter')
+    cards = page.locator('article[data-in]:visible')
+    expect(cards).to_have_count(7)
+    for option in select.locator('option').all():
+        select.select_option(option.get_attribute('value'))
+        assert cards.count() and cards.evaluate_all('rows=>rows.every(item=>item.scrollWidth<=item.clientWidth)')
+    select.select_option('aerospace-space-defence')
+    expect(cards).to_have_count(3)
+    expect(page.locator('.product-grid .range-links a:visible')).to_have_text([
+        'Aerospace Motors','Frameless Motors','Electromechanical Actuators','Aerospace Wiring Harnesses'])
+    select.select_option('')
+    expect(page.locator('.product-grid .range-links a:visible')).to_have_count(21)
+    open_local(page, '/industries/')
+    expect(cards).to_have_count(9)
+    select.select_option('drone-motors')
+    expect(cards).to_have_count(1)
+    cards.locator('.range-link').click()
+    expect(page).to_have_url(SITE+'/industries/drones-uavs/')
+    open_local(page, '/technologies/?motor=pmdc#compare')
+    pair = page.locator('.compare-tool select')
+    expect(pair.first).to_have_value('pmdc')
+    for key in ['eesm','axial-flux','bldc','ac-induction']:
+        pair.last.select_option(key)
+        expect(page.locator('tbody tr:last-child td:last-child a')).to_have_attribute('href',f'/technologies/{key}/')
+        expect(pair.first.locator('option:disabled')).to_have_attribute('value',key)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.reload()
+    expect(pair.first).to_have_value('pmdc')
+    expect(pair.last).to_have_value('ac-induction')
+    check_quote(page,page.locator('.compare-tool .btn'),'motors','Compare PMDC and Induction motors')
 
 
 def check_buyer_paths(page):
@@ -89,6 +128,7 @@ if __name__ == '__main__':
             if scripted:
                 for width in (390, 1440):
                     page.set_viewport_size({'width': width, 'height': 880})
+                    check_directories(page)
                     check_index(page)
                     check_buyer_paths(page)
                     print('Technical search, contextual quotes and equipment selector passed at', width)
@@ -96,7 +136,12 @@ if __name__ == '__main__':
                 page.goto(SITE + '/products.html')
                 expect(page.locator('#model-query')).to_be_hidden()
                 expect(page.locator('.model-directory a:visible')).to_have_count(len(CATALOG) + 2)
-                print('Technical links remain available without scripts.')
+                for path,selector,count in [('/products/','.product-grid .range-links a',21),
+                                            ('/industries/','.range-link',9),
+                                            ('/technologies/','.range-link',6)]:
+                    page.goto(SITE + path)
+                    expect(page.locator(selector+':visible')).to_have_count(count)
+                print('Technical links and all three catalogues work without scripts.')
             page.close()
         browser.close()
         assert not errors, errors

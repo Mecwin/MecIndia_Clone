@@ -22,11 +22,14 @@ DIAGRAMS = {
 def check_layout(page, width):
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (page.url, width)
-    # Navigation can finish before Chromium decodes the cutaway.
-    # A missing or unreadable image rejects decode() and fails the test.
+    # Phone layouts can put the last guide beyond the lazy-load threshold.
+    # Request every cutaway before checking that Chromium can decode it.
     images = page.locator("main img")
     assert images.count(), page.url
-    images.evaluate_all("rows => Promise.all(rows.map(image => image.decode()))")
+    images.evaluate_all("""rows => Promise.all(rows.map(image => {
+        image.loading = 'eager';
+        return image.decode();
+    }))""")
     assert images.evaluate_all("rows => rows.every(r => r.complete && r.naturalWidth > 0)"), page.url
 
 

@@ -14,7 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 SITE = 'http://127.0.0.1:8160'
 BASELINE = Path(__file__).with_name('visual-baseline.json')
 WIDTHS = (320, 390, 768, 1440)
-VISUAL = ['/', '/products.html', '/resources/', '/industries/material-handling/',
+VISUAL = ['/', '/products/', '/technologies/', '/industries/', '/products.html', '/resources/', '/industries/material-handling/',
           '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/', '/digital/iot/', '/rfq/']
 AUDIT = VISUAL + ['/digital/skill-development/', '/digital/defence-psu-software/',
                   '/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html',
@@ -31,7 +31,7 @@ def check_width(page, route, width):
         const issues = [];
         if (document.documentElement.scrollWidth > innerWidth) issues.push('page overflow');
         if (document.querySelectorAll('main h1').length !== 1) issues.push('main heading');
-        if (document.querySelectorAll('#nav summary').length !== 7) issues.push('navigation');
+        if (document.querySelectorAll('#nav summary').length !== 8) issues.push('navigation');
         let right = 0;
         for (const link of document.querySelectorAll('.masthead .menu, .masthead .rfq, .masthead .brand, #nav>details>summary')) {
             const rect = link.getBoundingClientRect();

@@ -1,6 +1,6 @@
 # Mecwin Technologies India Pvt. Ltd.
 
-> Mecwin designs, builds and tests electric motors, actuators and wiring harnesses in Bengaluru, India for industrial, aerospace and defence OEMs worldwide.
+> Mecwin designs and manufactures electric motors, actuators, wiring harnesses and control systems in Bengaluru, India for OEMs worldwide.
 
 ## Enquiries and technical data
 
@@ -16,7 +16,7 @@
 
 ## Industries
 
-- [Industries](https://mecwinindia.com/industries/): Explore the operating conditions, equipment and documentation that shape each engineering programme.
+- [Industries](https://mecwinindia.com/industries/): Find motors, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.
 - [Aerospace & Space](https://mecwinindia.com/industries/aerospace-space-defence/): Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aircraft systems and space development programmes.
 - [Defence](https://mecwinindia.com/industries/defence/): Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.
 - [Drones & UAVs](https://mecwinindia.com/industries/drones-uavs/): Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.
@@ -29,7 +29,7 @@
 
 ## Products
 
-- [Products](https://mecwinindia.com/products/): Choose a motor, actuator or wiring harness by application. For pumps and controllers, start with the equipment and supply. Use the technical index for existing model numbers.
+- [Products](https://mecwinindia.com/products/): Explore electric motors, actuators, wiring harnesses and drive systems. Filter by industry or look up a model you already use.
 - [Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
 - [Controllers & Drives](https://mecwinindia.com/products/controllers/): Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.
 - [Motorised Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
@@ -59,7 +59,7 @@
 
 ## Motor Technologies
 
-- [Motor Technologies](https://mecwinindia.com/technologies/): Compare motor designs by duty cycle, space, supply voltage, speed and torque.
+- [Motor Technologies](https://mecwinindia.com/technologies/): Compare six motor designs by operating principle, power supply and control method. See how each works and what to check before specifying a motor.
 - [Brushless DC Motors (BLDC)](https://mecwinindia.com/technologies/bldc/): Electronic commutation replaces brushes in a BLDC motor. Mecwin designs brushless drives for conveyors, drones and compact automation.
 - [Permanent Magnet Synchronous Motors (PMSM)](https://mecwinindia.com/technologies/pmsm/): A PMSM uses a permanent magnet rotor that follows the rotating stator field. Mecwin develops synchronous drives for material handling and precision machinery.
 - [Permanent Magnet DC Motors (PMDC)](https://mecwinindia.com/technologies/pmdc/): A brushed PMDC motor uses fixed magnets and a mechanical commutator. It suits compact mechanisms with straightforward DC speed control.
