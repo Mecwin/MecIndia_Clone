@@ -162,11 +162,13 @@
     "testing-validation": ["Dynamometer, thrust stand, thermal and dust chambers, salt spray, vibration and endurance equipment.", "Confirm torque and speed together with the coupling, instrumentation, cooling and duration. Verify the equipment rating before booking.", "Agree on rig availability, sample count, soak times and external laboratory slots.", "Define calibration records, measurement uncertainty, pass criteria, witness points and report format.", "alignment","Motor test equipment"]
   },
   "digital": {
-    "embedded-software":"Web, mobile, enterprise and embedded applications",
-    "ai-development":"Computer vision, forecasting and AI applications",
-    "iot":"Device connectivity, telemetry and field service",
-    "scada":"Operator displays, alarm management and historian data",
-    "it-equipment":"GPU compute, storage, networking and installation",
-    "solution-integration":"APIs, cloud infrastructure and system handover"
+    "embedded-software": {"label": "Custom software development", "summary": "Web, mobile and desktop apps for business and field teams.", "kicker": "Web, mobile & desktop"},
+    "ai-development": {"label": "AI & machine learning", "summary": "Visual inspection, forecasting and search across technical documents.", "kicker": "Inspection, forecasting & search"},
+    "iot": {"label": "Industrial IoT", "summary": "Remote monitoring, alerts and service records for field equipment.", "kicker": "Connected equipment"},
+    "scada": {"label": "SCADA engineering", "summary": "Operator screens, alarms and historical trends for plants and utilities.", "kicker": "Plant automation"},
+    "it-equipment": {"label": "IT equipment & GPU servers", "summary": "Workstations, servers, storage and networks sized for your workload.", "kicker": "IT infrastructure"},
+    "solution-integration": {"label": "Systems integration", "summary": "Connect devices, applications and existing business systems.", "kicker": "Applications & equipment"},
+    "skill-development": {"label": "Skill development & training", "summary": "Learning platforms, practical assessments and training labs.", "kicker": "Learning platforms & labs"},
+    "defence-psu-software": {"label": "Defence & PSU software", "summary": "Maintenance, inventory and approvals for public sector teams.", "kicker": "Public sector applications"}
   }
 }

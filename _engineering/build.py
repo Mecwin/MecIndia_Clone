@@ -20,7 +20,7 @@ NAME = 'Mecwin Technologies India Pvt. Ltd.'
 ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
 sections = {
     'industries':'Industries', 'products':'Products', 'technologies':'Motor Technologies',
-    'services':'Engineering Services', 'digital':'Connected Equipment', 'facilities':'Capabilities & Facilities', 'company':'Company',
+    'services':'Engineering Services', 'digital':'Software, IoT & AI/ML', 'facilities':'Capabilities & Facilities', 'company':'Company',
     'equipment':'Material Handling Applications', 'resources':'Engineering Resources'
 }
 intro = {
@@ -28,7 +28,7 @@ intro = {
     'products':'Choose a motor, actuator or wiring harness by application. For pumps and controllers, start with the equipment and supply. Use the technical index for existing model numbers.',
     'technologies':'Compare motor designs by duty cycle, space, supply voltage, speed and torque.',
     'services':'Explore Mecwin engineering services for OEMs, from motor and mechanical design to rapid prototyping, controllers, CNC machining and PCB development.',
-    'digital':'Connect pumps, drives and field equipment to the teams that operate and maintain them. Choose remote monitoring for distributed assets or SCADA for plant supervision.',
+    'digital':'Mecwin builds custom software, connects industrial equipment and develops AI applications. We also supply IT equipment and set up training labs.',
     'company':'Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.',
     'equipment':'Choose the machine or function to review drive sizing and prepare an application-specific enquiry.',
     'resources':'Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.'
@@ -147,6 +147,7 @@ product_menu=dropdown('Products',divisions_html(True),'ranges',shortcuts(
 programmes=json.loads((SRC/'programmes.json').read_text())
 primary_markets=list(programmes['industries'])
 engineering=programmes['services']
+digital=programmes['digital']
 service_intro='OEMs can choose a single service or work with Mecwin from design through prototype testing.'
 assert set(primary_markets)==set(groups['industries'])-{'agriculture'}
 for area in ['services','digital','facilities']:
@@ -157,20 +158,25 @@ quality_areas=[
     ('aerospace','Aerospace quality'), ('inspection','Inspection & metrology'),
     ('traceability','Traceability & documentation'), ('environment','Environment, health & safety')
 ]
+def service_asset(key):
+    return 'services/'+key if key in engineering else pages[key]['img']
+
 def service_image(key, lazy):
     loading=' loading="lazy"' if lazy else ''
-    return f'<img src="/assets/services/{key}.webp" width="512" height="512" alt=""{loading}>'
+    size=' width="512" height="512"' if key in engineering else ''
+    return f'<img src="/assets/{service_asset(key)}.webp"{size} alt=""{loading}>'
 
 def visual_grid(group):
     keys=primary_markets if group=='industries' else groups[group]
     html=''
     for key in keys:
-        img=f'<img loading="lazy" src="/assets/{pages[key]["img"]}.webp" alt="">'
-        label=esc('Precision Machining' if key=='cnc-machining' else names[key])
-        if group=='services':
-            item=engineering[key]
+        if group in ('services','digital'):
+            item=programmes[group][key]
             img=service_image(key, lazy=True)
             label=f'<strong>{esc(item["label"])}</strong><small>{esc(item["summary"])}</small>'
+        else:
+            img=f'<img loading="lazy" src="/assets/{pages[key]["img"]}.webp" alt="">'
+            label=esc('Precision Machining' if key=='cnc-machining' else names[key])
         html+=f'<a href="{paths[key]}">{img}<span>{label}</span>{ARROW}</a>'
     return f'<div class="visual-grid {group}">{html}</div>'
 
@@ -185,7 +191,12 @@ industries_menu=area_menu('industries','Industries',shortcuts(
     link('agriculture','Agriculture & solar pumping'),link('equipment','Equipment selection'),
     link('international','International sourcing')))
 services_menu=area_menu('services','Engineering',shortcuts(
-    link('digital'),link('iot','Industrial IoT'),link('scada','SCADA'),link('monitoring-pilot','Monitoring pilot')))
+    link('engineering-records','Sample inspection records'),link('testing-validation','Testing & validation'),
+    link('oem-manufacturing','OEM manufacturing'),'<a href="/rfq/?topic=services">Discuss a project</a>'))
+digital_menu=area_menu('digital',esc(names['digital']),shortcuts(
+    '<a href="/digital/iot/#demo">Pump monitoring demo</a>',
+    '<a href="/ProductCatagory/AIML/index.html">AI &amp; robotics labs</a>',
+    link('public-sector','PSU procurement'),'<a href="/rfq/?topic=digital">Request a proposal</a>'))
 standards=''.join(f'<a href="{paths["quality"]}#{anchor}">{esc(label)}</a>'
                   for anchor,label in quality_areas)
 manufacturing_menu=dropdown('Manufacturing &amp; Quality',
@@ -222,6 +233,7 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
       {product_menu}
       {industries_menu}
       {services_menu}
+      {digital_menu}
       {manufacturing_menu}
       {resources_menu}
       {company_menu}
@@ -286,19 +298,21 @@ def contact():
     return '''<div class="regions"><div><h3>United States</h3><p>Houston representative<br><a href="tel:+12814590111">+1 281 459 0111</a></p></div>
     <div><h3>United Kingdom &amp; Europe</h3><p>Rugby, UK<br><a href="tel:+447404031886">+44 74040 31886</a></p></div>
     <div><h3>India &amp; global enquiries</h3><p>Bengaluru headquarters<br><a href="tel:+916364592495">+91 6364592495</a></p></div></div>'''
-def service_directory(on_home=False):
-    # The two entry points share the same six services and reading order.
-    heading,subheading=('h2','h3') if on_home else ('h1','h2')
-    action=f'<a href="{paths["services"]}">Explore all services {ARROW}</a>' if on_home else btn('/rfq/?topic=services','Request a quote')
+def service_cards(records,subheading,lazy=True):
     rows=[]
-    for key,item in engineering.items():
-        rows.append(f'''<a href="{paths[key]}">{service_image(key, lazy=on_home)}
+    for key,item in records.items():
+        rows.append(f'''<a href="{paths[key]}">{service_image(key, lazy)}
             <div><{subheading}>{esc(item['label'])}</{subheading}>
             <p>{esc(item['summary'])}</p>{icon('ne')}</div></a>''')
+    return '<div class="offer-index service-list">'+''.join(rows)+'</div>'
+
+def service_directory(on_home=False):
+    heading,subheading=('h2','h3') if on_home else ('h1','h2')
+    action=f'<a href="{paths["services"]}">Explore all services {ARROW}</a>' if on_home else btn('/rfq/?topic=services','Request a quote')
     return f'''<section class="service-directory" aria-labelledby="services-title">
         <div class="service-heading"><{heading} id="services-title">Engineering Services</{heading}>{action}</div>
         <p class="service-lead">{esc(service_intro)}</p>
-        <div class="offer-index service-list">{''.join(rows)}</div>
+        {service_cards(engineering,subheading,lazy=on_home)}
     </section>'''
 
 def engineering_hub():
@@ -306,7 +320,7 @@ def engineering_hub():
         {service_directory()}
         <section class="pair"><div><h2>Connect existing equipment</h2>
         <p>Bring pump readings to a service team or integrate machine alarms with a plant control room.</p>
-        {link('digital','Industrial IoT & SCADA')}</div>
+        {link('digital')}</div>
         <div><h2>Move from prototype to production</h2>
         <p>Plan tooling, first article inspection and pilot quantities for a drawing-based order.</p>
         {link('oem-manufacturing')}</div></section></div>
@@ -360,8 +374,15 @@ def home():
         <div class="heading"><h2>Explore by industry</h2><a class="text" href="/industries/">All industries {icon('arrow')}</a></div>
         <div class="markets">{markets}</div>
     </div></section>
-    <div class="wrap" id="engineering">{service_directory(on_home=True)}
-        <div class="actions"><a class="text" href="/digital/">Remote monitoring &amp; SCADA {icon('arrow')}</a></div></div>
+    <div class="wrap" id="engineering">{service_directory(on_home=True)}</div>
+    <section class="wrap factory-story" id="digital">
+        <figure>{picture('design/servers','Servers in a data centre')}</figure>
+        <div><div class="eyebrow">IT services &amp; infrastructure</div>
+        <h2>{esc(names['digital'])}</h2>
+        <p>Build a field service app, monitor equipment across sites or equip a training centre. Mecwin delivers software and hardware for industry, defence, public sector organisations and technical institutes.</p>
+        <div class="actions">{btn(paths['digital'],'Explore IT services')}
+        {btn('/rfq/?topic=digital','Request a proposal','text')}</div></div>
+    </section>
     <section class="shopfloor"><div class="wrap factory-story">
         <div><div class="eyebrow">Inside the factory</div>
         <h2>How a wiring harness is checked</h2>
@@ -535,6 +556,8 @@ examples={
     'precision-machining': ('A pilot batch of shafts','Please quote 20 ground shafts and a follow-on batch of 500. We need an inspection record for bearing seat diameter, runout and surface finish.'),
     'pcb-build-test': ('Controller board bring-up','We have a PCB layout and parts list for a pump controller. Please quote ten assembled boards with supply rail, communications and sensor input checks before integration.'),
     'drive-development': ('Starting under load','Our pump sometimes stalls at start-up when supply voltage drops. Can you review the inverter current limit, starting sequence and fault recovery with our motor?'),
+    'skill-development': ('A lab for two training centres','We run two centres with 24 learners per batch. We need an online course portal, practical AI exercises and instructor reports. Can you quote the software, workstations and instructor training separately?'),
+    'defence-psu-software': ('A maintenance portal for a PSU','We are preparing a budget estimate for an on-premises workshop application. Can you separate development, migration, user training and annual support costs, and outline how we would test the approval process?'),
     'it-equipment': ('A GPU server for a shared AI lab','We need an on-premises server for 12 researchers. Four people may run vision models at the same time. Please quote the hardware separately from installation, model deployment and a test using our sample workload.'),
     'solution-integration': ('From inspection to a production record','Our cameras already capture part images. We need a local server and an application that sends flagged parts to a reviewer, records the decision against the batch and updates our quality system.'),
     'embedded-software': ('An offline service application','Our technicians need to read controller faults at sites without coverage. We need a service app that saves readings locally and synchronises the service record when the connection returns.'),
@@ -581,6 +604,8 @@ psu_options={key:title for key,title,_,_ in solutions['public-sector']}
 it_options={'supply':'Equipment supply only','integrated':'Equipment, software and integration'}
 solution_headings={
     'embedded-software':'Software development services',
+    'skill-development':'Software and equipment for training centres',
+    'defence-psu-software':'Applications and procurement requirements',
     'iot':'From field readings to service visits',
     'scada':'From field signals to the control room',
     'ai-development':'AI applications and deployment',
@@ -592,6 +617,7 @@ def selection_fields(focus=None):
     html=''
     for key,options,legend in [
         ('services',{k:v['label'] for k,v in engineering.items()},'Which engineering services do you need? Select all that apply.'),
+        ('digital',{k:v['label'] for k,v in digital.items()},'Which software and IT services do you need? Select all that apply.'),
         ('public-sector',psu_options,'What does your enquiry cover? Select all that apply.'),
         ('it-equipment',it_options,'What would you like us to quote?')]:
         if focus and key!=focus:continue
@@ -607,6 +633,7 @@ def procurement():
            'electrical-design':'Electrical','mechanical-design':'Mechanical','drive-development':'Drives',
            'prototyping':'Prototyping','precision-machining':'Machining','pcb-build-test':'PCB design & development',
            'capabilities':'Facilities','iot':'IoT','scada':'SCADA','embedded-software':'Software',
+           'skill-development':'Training systems','defence-psu-software':'Defence & PSU software',
            'ai-development':'AI development','it-equipment':'IT equipment','solution-integration':'Integration'}
     items=''
     for code,title,summary,targets in solutions['public-sector']:
@@ -921,6 +948,7 @@ def industry_page(k):
     if k in download_sections:
         category=download_sections[k]
         more+=btn('/resources/#'+category,downloads[category][0]+' PDFs','text')
+    if k=='defence':more+=btn(paths['defence-psu-software'],'Defence & PSU software','text')
     if k=='industrial':more+=btn(paths['motor-selection'],'Motor selection guide','text')
     if k=='oil-gas':more+=btn('/company/quality/#approvals','Approval enquiries','text')
     related=technical_section(k)+product_links(k)
@@ -1025,23 +1053,30 @@ def industries_hub():
     <div class="buyer-links">{link('agriculture')}{link('equipment')}{link('application-examples')}</div></section>
     </div>{cta('industries')}'''
 
-def connected_equipment():
-    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link('services')}</div>
-    <section class="feature lead"><div><div class="kicker">Engineering</div>
-    <h1>Connected Equipment</h1><p>{esc(intro['digital'])}</p>
-    <div class="actions">{btn('/digital/iot/#demo','Try the pump example')}{btn(paths['monitoring-pilot'],'Plan a pilot','text')}</div>
-    </div>{picture('digital',eager=True)}</section>
+def digital_hub():
+    lab_project=request('digital','Training platform and lab equipment')+'&scope=skill-development&scope=it-equipment'
+    return f'''<div class="wrap engineering-hub"><div class="breadcrumbs">{link('home')} / {esc(names['digital'])}</div>
+    <section class="feature lead"><div><div class="kicker">IT services &amp; infrastructure</div>
+    <h1>{esc(names['digital'])}</h1><p>{esc(intro['digital'])}</p>
+    <div class="actions">{btn('#services','Explore services')}{btn('/rfq/?topic=digital','Request a proposal','text')}</div>
+    </div>{picture('digital','Monitoring factory equipment on a tablet',eager=True)}</section>
+    <section class="service-directory section" id="services" aria-labelledby="digital-title">
+        <div class="service-heading"><h2 id="digital-title">Software and IT services</h2>
+        <a href="{paths['public-sector']}">Public sector procurement {ARROW}</a></div>
+        <p class="service-lead">Choose one service or combine software, equipment and installation in a single enquiry.</p>
+        {service_cards(digital,'h3')}
+    </section>
     <section class="pair" id="demo">
-    <div><h2>Remote equipment monitoring</h2><p>Which site needs a service visit? Track a pump, compare its readings with recent operation and pass a fault to the maintenance team.</p>
-    {link('iot','Explore industrial IoT')}</div>
-    <div><h2>Plant and utility supervision</h2><p>Which alarm needs an operator’s attention? Bring PLC and RTU signals to a control room with alarm history, acknowledgements and shift reports.</p>
-    {link('scada','Explore SCADA integration')}</div></section>
-    <section class="section"><h2>Connecting a controller to a service team</h2>
-    <p>Define which signals the controller publishes, how the gateway handles gaps in coverage and who owns each service ticket. Agree the acceptance tests and handover before deployment.</p>
-    <div class="buyer-links">{link('drive-development','Controller firmware')}{link('embedded-software','Field service apps')}
-    {link('solution-integration','Systems integration')}{link('ai-development','AI inspection pilots')}</div>
-    <p>For hardware procurement, see {link('it-equipment','IT equipment')} or {link('public-sector','Indian public sector projects')}.</p></section></div>
-    {cta('digital')}'''
+        <div><h2>Monitor a fleet of pumps</h2>
+        <p>Use sample readings to distinguish a pump fault from a lost connection. See which site needs a service visit and what the technician should check.</p>
+        {btn('/digital/iot/#demo','Try the monitoring demo','text')}{link('monitoring-pilot','Plan a pilot')}</div>
+        <div><h2>Set up a training centre</h2>
+        <p>Start with a practical exercise and the number of learners per session. Include the course portal, lab workstations and instructor training in one proposal.</p>
+        {btn(lab_project,'Request a training proposal','text')}<a href="/ProductCatagory/AIML/index.html">Explore AI and robotics labs</a></div>
+    </section></div>
+    <section class="cta"><div class="wrap row"><div><h2>Discuss your software or IT project</h2>
+    <p>Describe the task, who will use the system and what you already have in place.</p></div>
+    {btn('/rfq/?topic=digital','Request a proposal')}</div></section>'''
 
 # Source scans were already public on the original Certifications & Awards page.
 # Printed expiry is metadata only. No inference of current accreditation or site coverage.
@@ -1171,6 +1206,8 @@ def detail(k):
         extra+=next_steps(['engineering-records','oem-manufacturing'])
 
     resources=document(k) if k in docs else ''
+    if k=='skill-development':resources+=btn(original['ai-development'],'Explore AI and robotics labs','text')
+    if k=='defence-psu-software':resources+=btn(paths['public-sector']+'#scope','Plan a PSU enquiry','text')
     if k in spec and k in examples:
         resources+=btn(spec[k],'Training lab procurement' if k=='ai-development' else 'View monitoring applications','text')
     if k in download_sections:
@@ -1224,6 +1261,7 @@ def detail(k):
     if k in examples:default=('Project scope','What to send')
     else:default=('Engineering considerations','What to include in a brief')
     scope_heading,inputs_heading=headings.get(k,default)
+    kicker=digital[k]['kicker'] if group=='digital' else names[family.get(k,group)]
     visual=picture(p['img'],eager=True)
     if k in family:
         caption = 'Illustrative motor · Confirm the model drawing' if family[k]=='drone-motors' else 'Representative product · '+names[family[k]]
@@ -1232,8 +1270,8 @@ def detail(k):
         visual=picture(p['img'],names[k],True)
     if visual.startswith('<img class="studio"'):
         visual=f'<figure class="sample">{visual}</figure>'
-    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link('services')+' / ' if group=='digital' else ''}{link(group)}{' / '+link(family[k]) if k in family else ''}</div>
-    <section class="feature lead"><div><div class="kicker">{esc(names[family.get(k,group)])}</div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p><div class="actions">{actions}</div></div>
+    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}{' / '+link(family[k]) if k in family else ''}</div>
+    <section class="feature lead"><div><div class="kicker">{esc(kicker)}</div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p><div class="actions">{actions}</div></div>
     {visual}</section>
     </div>{prefix}{extra if k=='motor-selection' else solution_section(k)}
     <div class="wrap"><section class="pair"><div><h2>{scope_heading}</h2><p>{esc(p['detail'])}</p>{resources}</div>
@@ -1241,7 +1279,7 @@ def detail(k):
     {extra if k!='motor-selection' else ''}{next_steps(p['related']) if group!='equipment' else ''}{rfq(k) if group in ('services','digital') else cta(k)}'''
 def hub(g):
     if g=='services':return engineering_hub()
-    if g=='digital':return connected_equipment()
+    if g=='digital':return digital_hub()
     if g=='industries':return industries_hub()
     if g=='equipment':
         return f'''<div class="wrap catalog"><div class="breadcrumbs">{link('home')} / {link('material-handling')}</div>
@@ -1261,8 +1299,10 @@ def hub(g):
     {('<div class="buyer-links">'+link('technologies')+link('motor-selection','Torque calculator')+downloads_link+'</div>') if g=='resources' else ''}
     {tiles(groups[g],True)}{library() if g=='resources' else ''}</section>{cta(g)}'''
 def topic_choices():
+    hints={'digital':'Describe the task, number of users or sites, existing systems and target date. Use only non-sensitive information. For a tender, include the public reference and response deadline.'}
     options='<optgroup label="General enquiries">'+''.join(
-        f'<option value="{key}">{esc(label)}</option>' for key,label in sections.items() if key!='facilities')+'</optgroup>'
+        f'<option value="{key}" data-hint="{esc(hints.get(key,""))}">{esc(label)}</option>'
+        for key,label in sections.items() if key!='facilities')+'</optgroup>'
     for category,keys in [*divisions.items(),*groups.items()]:
         options+=f'<optgroup label="{esc(names[category])}">'+''.join(
             f'<option value="{k}" data-hint="{esc(pages[k]["inputs"])}">{esc(names[k])}</option>' for k in keys)+'</optgroup>'
@@ -1326,7 +1366,6 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
            {'@type':'WebPage','name':title,'description':description,'url':url,'inLanguage':'en','isPartOf':{'@id':BASE+'/#site'}}]
     entries=divisions.get(k) or groups.get(k)
     if k=='industries':entries=primary_markets+['agriculture']
-    if k=='digital':entries=['iot','scada','monitoring-pilot']
     if k in ('home','products'):entries=list(divisions)+['controllers','agriculture','material-handling']
     if k=='capabilities':entries=groups['facilities']
     if entries and k!='resources':
@@ -1339,9 +1378,9 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         graph.append({'@type':'Service','name':title,'url':url,'description':description,'provider':{'@id':org['@id']}})
     if k in ('engineering-records','application-examples'):
         graph[2]['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'author':{'@id':org['@id']},'url':url}
-    if k=='services':
-        for entry,(key,service) in zip(graph[2]['mainEntity']['itemListElement'],engineering.items()):
-            entry.update(name=service['label'],description=service['summary'],image=BASE+f'/assets/services/{key}.webp')
+    if k in ('services','digital'):
+        for entry,(key,service) in zip(graph[2]['mainEntity']['itemListElement'],programmes[k].items(),strict=True):
+            entry.update(name=service['label'],description=service['summary'],image=BASE+f'/assets/{service_asset(key)}.webp')
     if k=='resources':
         graph.append({'@type':'ItemList','name':'Mecwin technical downloads','itemListElement':[
             {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
@@ -1355,7 +1394,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         subjects=psu_options.values() if k=='public-sector' else [row[0] for row in solutions[k]]
         graph[2]['about']=[{'@type':'Thing','name':name} for name in subjects]
     if group:
-        crumbs=['home']+(['services'] if group=='digital' else [])+[group]
+        crumbs=['home',group]
         crumbs+=([family[k]] if k in family else [])+[k]
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(crumbs,1)]})
         if k in family:
@@ -1365,7 +1404,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
             graph.append({'@type':'Service','name':title,'description':description,'url':url,
                           'provider':{'@id':org['@id']},'serviceType':topics})
     guide_css=''
-    if k in ('services','home'):
+    if k in ('services','digital','home'):
         guide_css='\n<link rel="stylesheet" href="/assets/services.css?v=1">'
     if k in motor_catalogues.META:
         guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=4"></script>'
@@ -1395,7 +1434,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
                 for i,item in enumerate(catalog,1)]}
         if topic:
             graph[2]['about']={'@type':'Thing','name':names[topic],'url':BASE+paths[topic]}
-    quote_key=topic or (k if group else None)
+    quote_key=topic or (k if group or k=='digital' else None)
     page_header=header.replace('class="rfq" href="/rfq/"', f'class="rfq" href="/rfq/?topic={quote_key}"') if quote_key else header
     if k in ('optical-component','optical-range','cutter','training-labs'):
         purpose = ('FTTH / ' if k.startswith('optical') else '') + title
@@ -1419,13 +1458,13 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=11">
+<link rel="stylesheet" href="/assets/shell.css?v=12">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/{'home.css?v=10' if k=='home' else 'site.css?v=10'}">
+<link rel="stylesheet" href="/assets/{'home.css?v=11' if k=='home' else 'site.css?v=10'}">
 <link rel="stylesheet" href="/assets/programmes.css?v=10">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=11"></script>
+<script defer src="/assets/site.js?v=12"></script>
 </head>
 <body>
 {page_header}
@@ -1476,11 +1515,13 @@ def make_index():
         'application-examples':'process pump T3A631-2 T3A632-4 project control panel layout',
         'public-sector':'Indian PSU PSUs PSU enquiries tender AI development software procurement India utility public sector undertaking government budgetary quotation GeM BOQ motors drives pumps harnesses engineering services prototyping machining controllers GPU servers equipment supply IoT SCADA',
         'it-equipment':'IT equipment supply GPU server hardware AI infrastructure workstation storage networking high performance computing HPC training inference BOQ',
-        'digital':'IT services and solutions digital transformation software engineering AI IoT IT equipment supply',
+        'digital':'IT services and solutions custom software development AI ML AIML IoT IT equipment supply system integration',
+        'skill-development':'LMS learning management system e-learning training centre skill development software vocational training lab equipment AI robotics education institute',
+        'defence-psu-software':'defense defence software PSU PSUs government public sector undertaking tender maintenance stores inventory India',
         'solution-integration':'IT services system integrator complete IT solution hardware software supply installation testing commissioning',
         'embedded-software':'custom software development company web mobile app Android iOS desktop cloud enterprise application ERP CRM APIs embedded firmware development services migration India USA',
         'scada':'supervisory control data acquisition PLC HMI',
-        'ai-development':'AI development services artificial intelligence machine learning predictive maintenance computer vision generative AI LLM document assistant RAG robotics labs India USA',
+        'ai-development':'AI ML AIML development services artificial intelligence machine learning predictive maintenance computer vision generative AI LLM document assistant RAG robotics labs India USA',
         'iot':'internet of things remote monitoring industrial IoT development services IIoT sensors gateways Nethra telemetry platforms pumps smart irrigation',
         'ac-induction':'squirrel cage ACI induction',
         'eesm':'EESM electrically excited synchronous motor wound rotor field excitation',
@@ -1600,8 +1641,6 @@ lines=['# '+NAME,'','> '+listing[0]['description'],'','## Enquiries and technica
        f'- [Capabilities in JSON]({BASE}/capabilities.json)',f'- [Product specification tables and documents]({BASE}/products.json)',f'- [Technical catalogue]({BASE}/products.html)']
 for g in groups:
     lines+=['','## '+sections[g],'']
-    if g=='digital':
-        lines += [f'Engineering services include [connected equipment]({BASE}{paths[g]}), industrial IoT and SCADA. Other software and procurement services are listed below.', '']
     lines += [f"- [{p['title']}]({p['url']}): {p['description']}" for p in listing if p['section']==g]
 lines+=['','## Specialist equipment and support','',
         f'- [Fibre optic component selection]({BASE}{specialist.OPTICS}telecom.html)',
@@ -1620,10 +1659,10 @@ print('Generated',len(listing),'pages')
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=11">
+<link rel="stylesheet" href="/assets/shell.css?v=12">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/technical.css?v=10">
-<script src="/assets/site.js?v=11" type="module"></script>
+<script src="/assets/site.js?v=12" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 generated_paths={Path(unquote(path.lstrip('/'))) for path in retained}

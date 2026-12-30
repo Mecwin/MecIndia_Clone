@@ -186,13 +186,13 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a:before{content:"";background:linear-gradient(8deg,#02172efc 0%,#06223cc9 24%,#0b2f551e 72%);z-index:-1}
 .visual-grid:is(.industries,.facilities) a:hover img{transform:scale(1.045)}
 .visual-grid:is(.industries,.facilities) svg{margin-bottom:2px}
-.visual-grid.services{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
-.visual-grid.services a{padding:12px 9px}
-.visual-grid.services a:hover{color:var(--accent);background:var(--paper)}
+.visual-grid:is(.services,.digital){grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
+.visual-grid:is(.services,.digital) a{padding:12px 9px}
+.visual-grid:is(.services,.digital) a:hover{color:var(--accent);background:var(--paper)}
 .visual-grid small{display:block;font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--ink);margin-top:6px}
-.visual-grid.services img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
-.visual-grid.services img[src*="sections/"]{object-fit:contain}
-.visual-grid.services svg{margin-left:auto;color:var(--accent)}
+.visual-grid:is(.services,.digital) img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
+.visual-grid:is(.services,.digital) img[src*="sections/"]{object-fit:contain}
+.visual-grid:is(.services,.digital) svg{margin-left:auto;color:var(--accent)}
 @media(min-width:1200px){
 .mast-row{gap:clamp(12px,1.35vw,24px)}
 .masthead nav{gap:9px;font-size:clamp(12.5px,.95vw,15px)}
@@ -204,7 +204,7 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead summary{gap:4px}
 }
 @media(max-width:1199px){
-.visual-grid,.visual-grid.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.visual-grid,.visual-grid:is(.services,.digital){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .visual-grid:is(.industries,.facilities) a{aspect-ratio:2.1}
 .masthead .areas .consult a{min-height:42px}
 }
@@ -214,9 +214,9 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a,.masthead .visual-grid:is(.industries,.facilities) a{aspect-ratio:auto;min-height:120px;font-size:15px;padding:12px;gap:5px}
 .visual-grid:is(.industries,.facilities) a:before{background:linear-gradient(0deg,#031834f5,#062443b8 34%,transparent)}
 .visual-grid:is(.industries,.facilities) svg{display:none}
-.visual-grid.services{grid-template-columns:1fr;gap:8px}
-.visual-grid.services a{padding:6px 0;font-size:15px}
-.visual-grid.services img{width:22%;height:65px}
+.visual-grid:is(.services,.digital){grid-template-columns:1fr;gap:8px}
+.visual-grid:is(.services,.digital) a{padding:6px 0;font-size:15px}
+.visual-grid:is(.services,.digital) img{width:22%;height:65px}
 .visual-grid small{font-size:13px}
 .masthead .visual-grid small{display:none}
 }
@@ -230,18 +230,18 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 }
 .visual-grid.facilities img:is([src$="/industrial.webp"],[src$="/servo.webp"]){object-fit:contain;background:white;padding-bottom:15%}
 
-/* Engineering services use the same images and reading order as /services/. */
-.masthead .visual-grid.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4%}
-.masthead .visual-grid.services a{padding:10px;gap:18px}
-.masthead .visual-grid.services img{width:clamp(78px,6.6vw,98px);height:auto;aspect-ratio:1;flex:none}
-.masthead .visual-grid.services strong{font:750 18px/1.27 var(--font);letter-spacing:-.025em;color:var(--accent)}
+/* Both service menus follow their own directory images and reading order. */
+.masthead .visual-grid:is(.services,.digital){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4%}
+.masthead .visual-grid:is(.services,.digital) a{padding:10px;gap:18px}
+.masthead .visual-grid:is(.services,.digital) img{width:clamp(78px,6.6vw,98px);height:auto;aspect-ratio:1;flex:none}
+.masthead .visual-grid:is(.services,.digital) strong{font:750 18px/1.27 var(--font);letter-spacing:-.025em;color:var(--accent)}
 @media(max-width:850px){
-  .masthead .visual-grid.services{grid-template-columns:1fr}
-  .masthead .visual-grid.services a{gap:14px;padding:7px 0}
+  .masthead .visual-grid:is(.services,.digital){grid-template-columns:1fr}
+  .masthead .visual-grid:is(.services,.digital) a{gap:14px;padding:7px 0}
 }
 @media(max-width:660px){
-  .masthead .visual-grid.services img{width:54px}
-  .masthead .visual-grid.services strong{font-size:15px}
+  .masthead .visual-grid:is(.services,.digital) img{width:54px}
+  .masthead .visual-grid:is(.services,.digital) strong{font-size:15px}
 }
 
 /* Navigation shared by the catalogue and engineering templates. */
@@ -249,8 +249,9 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead .consult a{min-height:32px;font-size:15px}
 .masthead .tech .area-title{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:750;margin-bottom:15px}
 @media(min-width:1200px){
-  .masthead nav{font-size:clamp(14px,1vw,16px);max-width:960px;gap:12px}
-  .masthead .mast-row{gap:clamp(24px,3vw,64px)}
+  .masthead nav{font-size:clamp(13px,1vw,16px);max-width:1120px;gap:10px}
+  .masthead .mast-row{gap:clamp(14px,1.7vw,38px)}
+  .masthead .visual-grid.digital img{width:clamp(66px,5vw,78px)}
 }
 @media(max-width:760px){
   .masthead .consult{padding:14px 18px;gap:4px}

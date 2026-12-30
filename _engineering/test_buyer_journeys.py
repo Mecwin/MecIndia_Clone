@@ -15,7 +15,7 @@ def open_local(page, path):
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path
     expect(page.locator('#nav summary')).to_have_text([
-        'Products', 'Industries', 'Engineering', 'Manufacturing & Quality', 'Resources', 'Company'
+        'Products', 'Industries', 'Engineering', 'Software, IoT & AI/ML', 'Manufacturing & Quality', 'Resources', 'Company'
     ])
 
 

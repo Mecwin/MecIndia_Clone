@@ -77,17 +77,17 @@
 - [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.
 - [PCB Design & Development](https://mecwinindia.com/services/pcb-build-test/): Mecwin designs circuits and PCB layouts, sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
 
-## Connected Equipment
+## Software, IoT & AI/ML
 
-Engineering services include [connected equipment](https://mecwinindia.com/digital/), industrial IoT and SCADA. Other software and procurement services are listed below.
-
-- [Connected Equipment](https://mecwinindia.com/digital/): Connect pumps, drives and field equipment to the teams that operate and maintain them. Choose remote monitoring for distributed assets or SCADA for plant supervision.
-- [Field Service & Enterprise Software](https://mecwinindia.com/digital/embedded-software/): Mecwin develops field service apps and enterprise software for equipment operators, including offline work orders, asset histories and connections to existing business systems.
-- [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Evaluate visual inspection, fault detection and document search against a defined baseline. Start with a pilot that measures errors and identifies when a person needs to review the result.
+- [Software, IoT & AI/ML](https://mecwinindia.com/digital/): Mecwin builds custom software, connects industrial equipment and develops AI applications. We also supply IT equipment and set up training labs.
+- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds web, mobile and desktop applications for business operations, field service and training. We connect new software to the systems your teams already use.
+- [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops custom AI and machine learning applications for inspection, forecasting and document search. We test a pilot against your current process before you decide on a wider rollout.
 - [Industrial IoT & Remote Monitoring](https://mecwinindia.com/digital/iot/): Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.
 - [SCADA Engineering & Integration](https://mecwinindia.com/digital/scada/): Mecwin builds supervisory control and data acquisition systems for plants, utilities and distributed equipment, from PLC and RTU connections to operator screens, alarms and reports.
-- [IT Equipment & GPU Server Supply](https://mecwinindia.com/digital/it-equipment/): Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.
-- [IT Solutions & Systems Integration](https://mecwinindia.com/digital/solution-integration/): Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.
+- [IT Equipment & GPU Server Supply](https://mecwinindia.com/digital/it-equipment/): Mecwin supplies workstations, GPU servers, storage and network equipment for offices, training labs and AI workloads. Request equipment alone or include installation and software.
+- [Systems Integration](https://mecwinindia.com/digital/solution-integration/): Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.
+- [Skill Development & Training Systems](https://mecwinindia.com/digital/skill-development/): Mecwin builds learning management software and equips practical training labs for technical institutes, employers and skill development programmes.
+- [Software for Defence & PSUs](https://mecwinindia.com/digital/defence-psu-software/): Mecwin develops administrative, maintenance and training software for defence organisations and public sector undertakings (PSUs) in India.
 
 ## Capabilities & Facilities
 

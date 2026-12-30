@@ -82,7 +82,8 @@ def sitemap(name):
     return {target(url) for url in items}
 
 public=sitemap('sitemap.xml')
-assert sitemap('sitemap-oem.xml')<=public
+oem=sitemap('sitemap-oem.xml')
+assert oem<=public
 new={target(i['url']) for i in json.loads(Path('capabilities.json').read_text())['pages']}
 assert new<=public
 for item in json.loads(Path('products.json').read_text())['entries']:
@@ -192,7 +193,7 @@ for surface in [navigation, home.split('<div class="offer-index service-list">')
 print('Product finder links, specification tables and six engineering service entries verified.')
 
 # Keep the new application, service and facility routes tied to the shared navigation.
-for section,expected in [('industries',8),('services',6),('digital',6),('facilities',8)]:
+for section,expected in [('industries',8),('services',6),('digital',8),('facilities',8)]:
     assert len(programmes[section])==expected
     for slug in programmes[section]:
         url=f'/{section}/{slug}/'
@@ -204,9 +205,30 @@ for section,expected in [('industries',8),('services',6),('digital',6),('facilit
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
 assert re.findall('<summary>(.*?)</summary>', navigation)==[
-    'Products','Industries','Engineering','Manufacturing &amp; Quality','Resources','Company']
+    'Products','Industries','Engineering','Software, IoT &amp; AI/ML','Manufacturing &amp; Quality','Resources','Company']
 assert '/industries/agriculture/' in navigation and '/products/controllers/' in navigation
-assert '/digital/it-equipment/' not in navigation and 'GPU' not in home
+assert 'href="/digital/"' in home.split('<main',1)[1].split('</main>',1)[0]
+digital_hub=target('/digital/').read_text()
+for surface in (navigation.split('class="visual-grid digital">')[1].split('</div>')[0],
+                digital_hub.split('class="offer-index service-list">')[1].split('</section>')[0]):
+    assert re.findall(r'href="/digital/([a-z-]+)/"',surface)==list(programmes['digital'])
+    for entry in programmes['digital'].values():
+        assert escape(entry['label']) in surface and escape(entry['summary']) in surface
+def schema_node(html,kind):
+    raw=html.split('<script type="application/ld+json">',1)[1].split('</script>',1)[0]
+    return next(node for node in json.loads(raw)['@graph'] if node['@type']==kind)
+
+entries=schema_node(digital_hub,'CollectionPage')['mainEntity']['itemListElement']
+assert target('/digital/') in oem
+for entry,(slug,service) in zip(entries,programmes['digital'].items(),strict=True):
+    url=host+'digital/'+slug+'/'
+    assert target(url) in oem and entry['url']==url
+    assert entry['name']==service['label'] and entry['description']==service['summary']
+    html=target(url).read_text()
+    assert schema_node(html,'Service')['url']==url
+    crumbs=schema_node(html,'BreadcrumbList')['itemListElement']
+    assert [crumb['item'] for crumb in crumbs]==[host,host+'digital/',url]
+assert digital_hub.count('id="demo"')==1
 assert 'id="demo"' in target('/digital/iot/').read_text()
 for path in ['/','/digital/']:
     assert 'class="scenarios"' not in target(path).read_text()
@@ -221,7 +243,7 @@ for pdf in Path('assets/records').glob('*.pdf'):
 assert len(re.findall('class="record"',quality))==6
 assert len(re.findall('class="on-request"',quality))==4
 assert 'id="traceability"' in quality and 'id="approvals"' in quality
-print('Industry routes, facility pages, 12 scoped forms and quality records verified.')
+print('Industry routes, facility pages, 14 scoped forms and quality records verified.')
 
 # The legacy directories and new comparison guides must remain usable without JS.
 for source in public:

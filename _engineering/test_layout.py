@@ -15,8 +15,9 @@ SITE = 'http://127.0.0.1:8160'
 BASELINE = Path(__file__).with_name('visual-baseline.json')
 WIDTHS = (320, 390, 768, 1440)
 VISUAL = ['/', '/products.html', '/resources/', '/industries/material-handling/',
-          '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/iot/', '/rfq/']
-AUDIT = VISUAL + ['/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html',
+          '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/', '/digital/iot/', '/rfq/']
+AUDIT = VISUAL + ['/digital/skill-development/', '/digital/defence-psu-software/',
+                  '/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html',
                   '/ProductCatagory/AIML/index.html', '/About/Mecwin/Privacy/index.html',
                   '/About/Mecwin/Privacy/Nethra4G.html', '/equipment/stackers/',
                   '/ProductCatagory/WiringHarness/Products/telecom.html',
@@ -30,9 +31,14 @@ def check_width(page, route, width):
         const issues = [];
         if (document.documentElement.scrollWidth > innerWidth) issues.push('page overflow');
         if (document.querySelectorAll('main h1').length !== 1) issues.push('main heading');
-        if (document.querySelectorAll('#nav summary').length !== 6) issues.push('navigation');
+        if (document.querySelectorAll('#nav summary').length !== 7) issues.push('navigation');
+        let right = 0;
         for (const link of document.querySelectorAll('.masthead .menu, .masthead .rfq, .masthead .brand, #nav>details>summary')) {
             const rect = link.getBoundingClientRect();
+            if (innerWidth >= 1200 && rect.width) {
+                if (rect.left < right) issues.push('header overlap');
+                right = rect.right;
+            }
             if (rect.width && (rect.right > innerWidth + 0.25 || rect.left < -0.25)) issues.push('header overflow');
         }
         return issues;
@@ -75,6 +81,9 @@ def run(page, args):
                 images.forEach(img => img.loading='eager');
                 await Promise.all(images.map(img => img.decode()));
             }""")
+        if path in ('/', '/digital/', '/products.html'):
+            for width in (1200, 1291, 1400):
+                check_width(page,path,width)
         for width in WIDTHS:
             check_width(page,path,width)
             if path in VISUAL:

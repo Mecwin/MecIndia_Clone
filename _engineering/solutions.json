@@ -6,12 +6,13 @@
     ["engineering", "Design & engineering services", "Electrical and mechanical design, electromagnetic and thermal analysis, drive development and functional prototypes for new equipment or a retrofit.", ["electrical-design", "mechanical-design", "drive-development", "prototyping"]],
     ["production", "Manufacturing & testing", "Precision machining, PCB assembly and testing, pilot builds and production batches. Define the drawing revision, inspection plan and test records for each item.", ["precision-machining", "pcb-build-test", "capabilities"]],
     ["automation", "IoT, SCADA & automation", "Field instrumentation, remote monitoring, operator screens, alarm management and reporting for utilities, substations, pumping stations and industrial sites.", ["iot", "scada"]],
-    ["software", "Software & AI development", "Public-facing portals, business applications, mobile field tools, document search, computer vision and demand forecasting, with deployment and data handling agreed for the project.", ["embedded-software", "ai-development"]],
+    ["software", "Software & AI development", "Public-facing portals, business applications, mobile field tools, document search, computer vision and demand forecasting, with deployment and data handling agreed for the project.", ["embedded-software", "ai-development", "defence-psu-software", "skill-development"]],
     ["infrastructure", "IT equipment & GPU servers", "Servers, GPU workstations, storage and network equipment. Specify a bill of quantities for supply only, or include installation, software integration, testing and handover.", ["it-equipment", "solution-integration"]]
   ],
   "embedded-software": [
     ["Web and enterprise applications", "Customer portals, procurement workflows, inventory systems, dashboards and integrations with existing ERP and CRM platforms."],
     ["Mobile and desktop applications", "Android, iOS and desktop tools for customers and field teams. Offline forms can queue updates and flag conflicting changes when users reconnect."],
+    ["User experience and accessibility", "Prototype a complete task with the people who do it. Check keyboard access, language needs, error messages and the time it takes to finish on their devices."],
     ["Cloud, data and APIs", "Cloud and on-premises applications, databases, reporting pipelines and APIs that exchange records between teams without duplicate entry."],
     ["Modernisation and migration", "Replace a legacy module in stages. Reconcile record counts and business totals, run users through the new workflow and agree how to roll back a release."],
     ["Testing and ongoing support", "Functional and integration tests, deployment, documentation, training, maintenance and enhancements. Agree on release ownership and support coverage before handover."]
@@ -38,6 +39,8 @@
   ],
   "it-equipment": [
     ["GPU servers and workstations", "Specify accelerator memory, supported software, expansion slots and cooling. A shared inference server and an individual engineering workstation have different usage patterns."],
+    ["Teaching labs and classrooms", "Plan learner PCs, instructor workstations and shared servers around the exercises in each course. Check software licensing, peripherals and the number of learners working at once."],
+    ["Installation across sites", "List the quantities and delivery address for each centre. Agree on a standard software image, asset register, installation checklist and a sample exercise to run at handover."],
     ["Compute and virtualisation", "Match CPU cores, RAM and storage to application, database or virtual machine workloads. Include expected growth and any redundancy requirements."],
     ["Storage and networking", "Define usable capacity, backup and recovery targets, network speed and switch ports. Check how quickly datasets must move between storage and compute."],
     ["Site readiness and acceptance", "Confirm rack space, electrical supply, cooling, operating system and licensing. Agree on configuration checks, warranty coverage, delivery and any workload tests in the quotation."]
@@ -47,5 +50,21 @@
     ["Build a representative system", "Connect one device, one server and one application workflow. Test with representative data to expose compatibility and performance issues before rollout."],
     ["Commission and verify", "Check the installation against the agreed equipment list. Demonstrate user permissions, normal operation, error handling and recovery with the site team."],
     ["Hand over and support", "Agree on the configuration record, application release, backup procedure, training and responsibility for future changes. Separate equipment warranty from software support."]
+  ],
+  "skill-development": [
+    ["Learning management system (LMS)", "Organise courses, enrol learners in batches, assign instructors and track attendance and module completion across training centres."],
+    ["Practical assessments", "Let trainers record observed skills, score tasks against a rubric and schedule a second attempt. Keep a history of feedback for each learner."],
+    ["Training lab equipment", "Match computers, servers, network equipment and AI or robotics kits to the course exercises. Check how many learners can work at the same time."],
+    ["Reporting for programme managers", "Compare attendance, completion and assessment results by centre, course and batch. Agree which reports each coordinator can view or export."],
+    ["Integration with existing systems", "Connect an existing student portal or HR system to the training platform. Match learner identifiers and check that transfers between batches preserve progress."],
+    ["Instructor training and rollout", "Run one course with a pilot group. Walk instructors through setting up a batch, running the lab and reviewing results before opening additional centres."]
+  ],
+  "defence-psu-software": [
+    ["Maintenance and asset records", "Schedule inspections, assign work orders and record service history. Identify the reports supervisors need to review outstanding work."],
+    ["Stores and approvals", "Track requests, approvals, receipts and issues. Reconcile stock movements with existing purchasing and finance systems."],
+    ["Training administration", "Plan courses, record attendance and track qualifications due for renewal. Give instructors and administrators separate permissions."],
+    ["Deployment and data handling", "Agree on the permitted hosting environment, access roles, retention rules and review process. Specify any on-premises installation requirements in the procurement documents."],
+    ["Acceptance and handover", "Map each requirement to a demonstration or test using synthetic data. Agree on user manuals, administrator training and the process for recording acceptance."],
+    ["Tender review", "Identify mandatory eligibility criteria, milestones and support commitments before a bid. Use the designated procurement channel for formal submissions."]
   ]
 }

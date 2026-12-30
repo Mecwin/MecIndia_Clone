@@ -48,7 +48,9 @@ def exercise(page, width):
     expect(directory.locator('h3')).to_have_text(['Motor design','Mechanical design','Rapid prototyping',
         'Controller development','Precision machining','PCB design and development'])
     page.click('.find')
-    for term,slug in [('GPU server','it-equipment'),('IoT','iot'),('EESM','eesm'),('AI','ai-development')]:
+    for term,slug in [('GPU server','it-equipment'),('IoT','iot'),('EESM','eesm'),('AI','ai-development'),
+                      ('LMS','skill-development'),('defense software','defence-psu-software'),
+                      ('custom software','embedded-software'),('AIML','ai-development')]:
         page.fill('#finder input',term)
         expect(page.locator(f'.matches a[href$="/{slug}/"]').first).to_be_visible()
     page.keyboard.press('Escape')

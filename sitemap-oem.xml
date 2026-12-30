@@ -88,10 +88,31 @@
     <loc>https://mecwinindia.com/services/</loc>
   </url>
   <url>
+    <loc>https://mecwinindia.com/digital/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/embedded-software/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/ai-development/</loc>
+  </url>
+  <url>
     <loc>https://mecwinindia.com/digital/iot/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/digital/scada/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/it-equipment/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/solution-integration/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/skill-development/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/digital/defence-psu-software/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/industries/material-handling/</loc>

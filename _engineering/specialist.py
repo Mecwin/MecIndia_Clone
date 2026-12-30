@@ -73,6 +73,7 @@ def labs():
     <dt>Run a practical session</dt><dd>Have a learner capture a reading, plot speed against time and identify a missing sample.</dd>
     <dt id="faq-heading">Confirm handover</dt><dd>Repeat the exercise at the agreed class size. Record issues, reset the workstations and have the instructor sign off the exercise.</dd></dl></section>
     <div class="buyer-links"><a href="/rfq/?topic=public-sector&amp;scope=software&amp;scope=infrastructure&amp;product=AI%20and%20robotics%20training%20lab">Request a lab proposal</a>
+    <a href="/digital/skill-development/">Training software and labs</a>
     <a href="/company/public-sector/">Tender planning</a><a href="/digital/it-equipment/">Workstations and servers</a>
     <a id="energy-heading" href="/digital/ai-development/#scope">Demand forecasting for utilities</a></div>'''
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 SITE = os.getenv("MECWIN_TEST_SITE", "http://127.0.0.1:8160").rstrip("/")
-MENUS = {"industries":8, "services":6}
+MENUS = {"industries":8, "services":6, "digital":8}
 
 
 def check_menus(page, width):
@@ -80,12 +80,45 @@ def check_engineering(page, width):
     print('Engineering service links and combined quotes passed', width)
 
 
+def check_digital(page, width):
+    # Enter from the older technical template and follow a combined project into the RFQ.
+    page.set_viewport_size(dict(width=width, height=800))
+    page.goto(SITE + '/ProductCatagory/AIML/index.html')
+    if width < 1200:
+        page.click('.menu')
+    page.locator('#nav summary',has_text='Software, IoT & AI/ML').click()
+    page.locator('#nav details[open] .area-title').click()
+    expect(page).to_have_url(SITE + '/digital/')
+    expect(page.locator('h1')).to_have_text('Software, IoT & AI/ML')
+    expect(page.locator('.masthead .rfq')).to_have_attribute('href','/rfq/?topic=digital')
+    cards = page.locator('main .service-list a')
+    assert cards.evaluate_all('a=>a.map(e=>e.href)') == page.locator('#nav .digital a').evaluate_all('a=>a.map(e=>e.href)')
+    cards.locator('img').evaluate_all("images=>Promise.all(images.map(i=>{i.loading='eager';return i.decode()}))")
+    page.locator('#demo a[href^="/rfq/"]').click()
+    expect(page.locator('select[name=topic]')).to_have_value('digital')
+    expect(page.locator('textarea[name=application]')).to_have_value('Training platform and lab equipment — ')
+    choice = page.locator('.scope-options[data-topic=digital]')
+    expect(choice.locator('input')).to_have_count(8)
+    expect(choice.locator('input:checked')).to_have_count(2)
+    choice.locator('input[value=solution-integration]').check()
+    page.click('#copy')
+    expect(page.locator('#status')).to_contain_text('Copied')
+    draft = page.evaluate('navigator.clipboard.readText()')
+    assert 'Scope: IT equipment & GPU servers, Systems integration, Skill development & training' in draft
+    assert 'Defence & PSU software' not in draft
+    page.select_option('select[name=topic]', 'defence-psu-software')
+    expect(choice).to_be_hidden()
+    expect(page.locator('#brief-hint')).to_contain_text('Do not send restricted documents')
+    page.click('#copy')
+    page.wait_for_function("async () => !(await navigator.clipboard.readText()).includes('Scope:')")
+    print('Digital menu, training proposal and topic switch passed', width)
+
+
 def check_projects(page):
     for area in ("services", "digital"):
         page.goto(SITE + "/" + area + "/")
-        selector = '.offer-index a' if area=='services' else 'main a[href^="/digital/"]'
-        urls = sorted(set(page.locator(selector).evaluate_all('links=>links.map(a=>a.pathname)')))
-        assert len(set(urls)) == 6
+        urls = page.locator('main .service-list a').evaluate_all('links=>links.map(a=>a.pathname)')
+        assert len(set(urls)) == MENUS[area]
         for path in urls:
             page.goto(SITE + path)
             key = path.strip("/").split("/")[-1]
@@ -96,7 +129,7 @@ def check_projects(page):
             expect(page.locator('#status')).to_contain_text('Copied')
             copy = page.evaluate("navigator.clipboard.readText()")
             assert page.inner_text('h1') in copy and 'Example application' in copy, path
-    print("All 12 service forms passed. No messages sent.")
+    print("All 14 service forms passed. No messages sent.")
 
 
 def check_media(page):
@@ -124,6 +157,7 @@ if __name__ == "__main__":
         for width in [390, 1440]:
             check_menus(page, width)
             check_engineering(page, width)
+            check_digital(page, width)
         check_projects(page)
         check_media(page)
         assert not errors, errors

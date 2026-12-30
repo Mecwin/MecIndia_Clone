@@ -23,8 +23,11 @@ with tempfile.TemporaryDirectory() as directory:
     assert send(data | dict(topic='public-sector',scope='X'*513)).status_code==422
     assert send(data | dict(topic='public-sector',scope='Motors, engineering, IT equipment')).status_code==201
     assert send(data | dict(topic='it-equipment',scope='Equipment supply only')).status_code==201
+    assert send(data | dict(topic='digital', scope='IT equipment & GPU servers, Skill development & training')).status_code==201
+    assert send(data | dict(topic='skill-development')).status_code==201
+    assert send(data | dict(topic='defence-psu-software')).status_code==201
     assert send(data).status_code==201
     assert send(data,b'%PDF-1.4\n%%EOF').status_code==201
     with sqlite3.connect(inbox.db) as conn:
-        assert conn.execute('select count(*),count(quarantined_pdf) from enquiries').fetchone()==(4,1)
+        assert conn.execute('select count(*),count(quarantined_pdf) from enquiries').fetchone()==(7,1)
     print('RFQ tests passed')

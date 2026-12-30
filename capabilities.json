@@ -67,9 +67,9 @@
       "section": "services"
     },
     {
-      "title": "Connected Equipment",
+      "title": "Software, IoT & AI/ML",
       "url": "https://mecwinindia.com/digital/",
-      "description": "Connect pumps, drives and field equipment to the teams that operate and maintain them. Choose remote monitoring for distributed assets or SCADA for plant supervision.",
+      "description": "Mecwin builds custom software, connects industrial equipment and develops AI applications. We also supply IT equipment and set up training labs.",
       "section": "digital"
     },
     {
@@ -247,15 +247,15 @@
       "section": "services"
     },
     {
-      "title": "Field Service & Enterprise Software",
+      "title": "Custom Software Development",
       "url": "https://mecwinindia.com/digital/embedded-software/",
-      "description": "Mecwin develops field service apps and enterprise software for equipment operators, including offline work orders, asset histories and connections to existing business systems.",
+      "description": "Mecwin builds web, mobile and desktop applications for business operations, field service and training. We connect new software to the systems your teams already use.",
       "section": "digital"
     },
     {
       "title": "AI & Machine Learning Development",
       "url": "https://mecwinindia.com/digital/ai-development/",
-      "description": "Evaluate visual inspection, fault detection and document search against a defined baseline. Start with a pilot that measures errors and identifies when a person needs to review the result.",
+      "description": "Mecwin develops custom AI and machine learning applications for inspection, forecasting and document search. We test a pilot against your current process before you decide on a wider rollout.",
       "section": "digital"
     },
     {
@@ -273,13 +273,25 @@
     {
       "title": "IT Equipment & GPU Server Supply",
       "url": "https://mecwinindia.com/digital/it-equipment/",
-      "description": "Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.",
+      "description": "Mecwin supplies workstations, GPU servers, storage and network equipment for offices, training labs and AI workloads. Request equipment alone or include installation and software.",
       "section": "digital"
     },
     {
-      "title": "IT Solutions & Systems Integration",
+      "title": "Systems Integration",
       "url": "https://mecwinindia.com/digital/solution-integration/",
       "description": "Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.",
+      "section": "digital"
+    },
+    {
+      "title": "Skill Development & Training Systems",
+      "url": "https://mecwinindia.com/digital/skill-development/",
+      "description": "Mecwin builds learning management software and equips practical training labs for technical institutes, employers and skill development programmes.",
+      "section": "digital"
+    },
+    {
+      "title": "Software for Defence & PSUs",
+      "url": "https://mecwinindia.com/digital/defence-psu-software/",
+      "description": "Mecwin develops administrative, maintenance and training software for defence organisations and public sector undertakings (PSUs) in India.",
       "section": "digital"
     },
     {
