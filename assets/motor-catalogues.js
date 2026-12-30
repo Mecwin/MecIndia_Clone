@@ -58,7 +58,8 @@
   label.className = 'family-select';
   label.append('Product family', familySelect);
   get('.model-fields').prepend(label);
-  let family = families[0];
+  const requestedFamily = new URLSearchParams(location.search).get('family');
+  let family = families.find(button => button.value === requestedFamily) || families[0];
   familySelect.addEventListener('change', () => {
     family = families[familySelect.selectedIndex];
     filter();

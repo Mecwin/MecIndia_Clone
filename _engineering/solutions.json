@@ -13,7 +13,6 @@
     ["Web and enterprise applications", "Customer portals, procurement workflows, inventory systems, dashboards and integrations with existing ERP and CRM platforms."],
     ["Mobile and desktop applications", "Android, iOS and desktop tools for customers and field teams. Offline forms can queue updates and flag conflicting changes when users reconnect."],
     ["Cloud, data and APIs", "Cloud and on-premises applications, databases, reporting pipelines and APIs that exchange records between teams without duplicate entry."],
-    ["Embedded software and firmware", "Device drivers, controller firmware, data logging and equipment interfaces, with tests for power loss, restart and communication faults."],
     ["Modernisation and migration", "Replace a legacy module in stages. Reconcile record counts and business totals, run users through the new workflow and agree how to roll back a release."],
     ["Testing and ongoing support", "Functional and integration tests, deployment, documentation, training, maintenance and enhancements. Agree on release ownership and support coverage before handover."]
   ],

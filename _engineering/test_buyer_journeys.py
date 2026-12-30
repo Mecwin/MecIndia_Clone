@@ -1,0 +1,88 @@
+"""Exercise the local buyer journeys without sending enquiries or loading remote pages."""
+import json
+import os
+from pathlib import Path
+import shutil
+from playwright.sync_api import expect, sync_playwright
+
+SITE = 'http://127.0.0.1:8160'
+CATALOG = json.loads(Path('products.json').read_text())['entries']
+
+
+def open_local(page, path):
+    result = page.goto(SITE + path, wait_until='domcontentloaded')
+    assert result.status == 200, path
+    page.evaluate('document.fonts.ready')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path
+    expect(page.locator('#nav summary')).to_have_text([
+        'Products', 'Industries', 'Engineering', 'Manufacturing & Quality', 'Resources', 'Company'
+    ])
+
+
+def check_index(page):
+    open_local(page, '/products.html')
+    search = page.locator('#model-query')
+    entries = page.locator('.model-directory a:visible')
+    expect(entries).to_have_count(len(CATALOG) + 2)
+    for code, target in [('31MET046-2460', 'PMDCMotors.html'), ('mt-rf-1.5', 'PMSMMotors.html'),
+                         ('MTH180-25-001', '/industries/material-handling/')]:
+        search.fill(code)
+        expect(entries).to_have_count(1)
+        assert entries.first.get_attribute('href').endswith(target)
+    search.fill('not-an-existing-model')
+    expect(entries).to_have_count(0)
+    expect(page.locator('#model-count')).to_contain_text('No matches')
+    search.fill('')
+    expect(entries).to_have_count(len(CATALOG) + 2)
+
+
+def check_quote(page, link, topic, context):
+    link.click()
+    expect(page.locator('[name=topic]')).to_have_value(topic)
+    assert page.input_value('[name=application]').startswith(context)
+    expect(page.locator('#quote [type=submit]')).to_have_text('Prepare email')
+
+
+def check_buyer_paths(page):
+    open_local(page, '/')
+    page.locator('.factory-story a[href="/company/oem-manufacturing/"]').click()
+    check_quote(page, page.get_by_text('Request a drawing review', exact=True),
+                'oem-manufacturing', 'Build to drawing')
+    open_local(page, '/resources/engineering-records/#harness')
+    check_quote(page, page.locator('#harness a'), 'engineering-records', 'Harness inspection records')
+    open_local(page, '/company/international/')
+    markets = page.locator('#destinations a')
+    expect(markets).to_have_count(4)
+    check_quote(page, markets.nth(2), 'international', 'EU sourcing')
+    open_local(page, '/equipment/agv/')
+    page.locator('main a[href*="?family="]').click()
+    expect(page.locator('.family-tabs [aria-pressed=true]')).to_contain_text('AGV & hub drives')
+    visible = page.locator('.model-table tbody tr:visible')
+    assert visible.count() and visible.evaluate_all("rows=>rows.every(r=>r.dataset.family==='AGV & hub drives')")
+    page.locator('.reset-models').click()
+    expect(visible).to_have_count(28)
+
+
+if __name__ == '__main__':
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'))
+        errors = []
+        for scripted in (True, False):
+            page = browser.new_page(java_script_enabled=scripted, reduced_motion='reduce')
+            page.set_default_timeout(18000)
+            page.on('pageerror', lambda err: errors.append(str(err)))
+            page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(SITE + '/') else route.abort())
+            if scripted:
+                for width in (390, 1440):
+                    page.set_viewport_size({'width': width, 'height': 880})
+                    check_index(page)
+                    check_buyer_paths(page)
+                    print('Technical search, contextual quotes and equipment selector passed at', width)
+            else:
+                page.goto(SITE + '/products.html')
+                expect(page.locator('#model-query')).to_be_hidden()
+                expect(page.locator('.model-directory a:visible')).to_have_count(len(CATALOG) + 2)
+                print('Technical links remain available without scripts.')
+            page.close()
+        browser.close()
+        assert not errors, errors

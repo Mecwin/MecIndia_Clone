@@ -39,7 +39,7 @@
     {
       "title": "Electric Motors, Actuators & Wiring Harnesses",
       "url": "https://mecwinindia.com/",
-      "description": "Mecwin designs and manufactures electric motors, drone motors, motorised actuators and wiring harnesses in Bengaluru, India for aerospace, defence and industrial applications worldwide.",
+      "description": "Mecwin designs, builds and tests electric motors, actuators and wiring harnesses in Bengaluru, India for industrial, aerospace and defence OEMs worldwide.",
       "section": "home"
     },
     {
@@ -51,7 +51,7 @@
     {
       "title": "Products",
       "url": "https://mecwinindia.com/products/",
-      "description": "Explore electric motors, drone motors, motorised actuators and wiring harnesses by application. Each division includes technical references and options for custom engineering.",
+      "description": "Choose a motor, actuator or wiring harness by application. For pumps and controllers, start with the equipment and supply. Use the technical index for existing model numbers.",
       "section": "products"
     },
     {
@@ -67,9 +67,9 @@
       "section": "services"
     },
     {
-      "title": "Software, IoT & AI Solutions",
+      "title": "Connected Equipment",
       "url": "https://mecwinindia.com/digital/",
-      "description": "Mecwin builds custom software, connects industrial equipment and deploys AI on cloud or on-site infrastructure. Start with one application or bring us the complete system, from sensors to GPU servers.",
+      "description": "Connect pumps, drives and field equipment to the teams that operate and maintain them. Choose remote monitoring for distributed assets or SCADA for plant supervision.",
       "section": "digital"
     },
     {
@@ -247,19 +247,19 @@
       "section": "services"
     },
     {
-      "title": "Custom Software Development",
+      "title": "Field Service & Enterprise Software",
       "url": "https://mecwinindia.com/digital/embedded-software/",
-      "description": "Mecwin builds web, mobile, desktop and cloud applications, enterprise platforms and embedded software. We develop new products and modernise existing systems.",
+      "description": "Mecwin develops field service apps and enterprise software for equipment operators, including offline work orders, asset histories and connections to existing business systems.",
       "section": "digital"
     },
     {
       "title": "AI & Machine Learning Development",
       "url": "https://mecwinindia.com/digital/ai-development/",
-      "description": "Mecwin develops AI applications for document search, visual inspection, forecasting and predictive maintenance. We integrate models into the software people use to make decisions.",
+      "description": "Evaluate visual inspection, fault detection and document search against a defined baseline. Start with a pilot that measures errors and identifies when a person needs to review the result.",
       "section": "digital"
     },
     {
-      "title": "IoT Development & Remote Monitoring",
+      "title": "Industrial IoT & Remote Monitoring",
       "url": "https://mecwinindia.com/digital/iot/",
       "description": "Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.",
       "section": "digital"
@@ -355,9 +355,15 @@
       "section": "equipment"
     },
     {
+      "title": "OEM & Contract Manufacturing",
+      "url": "https://mecwinindia.com/company/oem-manufacturing/",
+      "description": "Mecwin builds motors, actuators and wiring harnesses in Bengaluru. Start with a released drawing, a prototype that needs production planning or a new design brief.",
+      "section": "company"
+    },
+    {
       "title": "About Mecwin",
       "url": "https://mecwinindia.com/company/about/",
-      "description": "Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We develop motors, actuators, controls, electronics and software. We also supply IT equipment and integrate complete systems for businesses and public sector organisations.",
+      "description": "Mecwin Technologies India Pvt. Ltd. designs and manufactures electric motors, actuators and wiring harnesses in Bengaluru, India. Our teams work with equipment manufacturers from prototype review through serial supply.",
       "section": "company"
     },
     {
@@ -383,6 +389,18 @@
       "url": "https://mecwinindia.com/company/public-sector/",
       "description": "Mecwin supplies equipment and delivers engineering, manufacturing and IT projects for Indian public sector undertakings (PSUs) and utilities. Enquire about a single item or combine several requirements in one request.",
       "section": "company"
+    },
+    {
+      "title": "Engineering Records & Inspection Checklists",
+      "url": "https://mecwinindia.com/resources/engineering-records/",
+      "description": "Review a motor test plan, a wiring harness inspection checklist and the records to request with a first article or a production batch.",
+      "section": "resources"
+    },
+    {
+      "title": "Engineering Application Examples",
+      "url": "https://mecwinindia.com/resources/application-examples/",
+      "description": "Explore a process pump motor comparison and a pump control panel drawing set. Trace each example to the published engineering reference.",
+      "section": "resources"
     },
     {
       "title": "Motor Selection Guide & Shaft Torque Calculator",

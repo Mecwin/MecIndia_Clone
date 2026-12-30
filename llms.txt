@@ -1,10 +1,12 @@
 # Mecwin Technologies India Pvt. Ltd.
 
-> Mecwin designs and manufactures electric motors, drone motors, motorised actuators and wiring harnesses in Bengaluru, India for aerospace, defence and industrial applications worldwide.
+> Mecwin designs, builds and tests electric motors, actuators and wiring harnesses in Bengaluru, India for industrial, aerospace and defence OEMs worldwide.
 
 ## Enquiries and technical data
 
-- [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. Request products, engineering, manufacturing, software or IT systems.
+- [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. Request a product, engineering review or manufacturing quotation.
+- [International OEM sourcing](https://mecwinindia.com/company/international/)
+- [OEM and contract manufacturing](https://mecwinindia.com/company/oem-manufacturing/)
 - [Indian PSU procurement](https://mecwinindia.com/company/public-sector/): Motors, drives & actuators, Pumps & energy systems, Aerospace, defence & wiring, Design & engineering services, Manufacturing & testing, IoT, SCADA & automation, Software & AI development, IT equipment & GPU servers.
 - [PDF catalogues, data sheets and manuals](https://mecwinindia.com/resources/#catalogues)
 - [Website and PDF directory in JSON](https://mecwinindia.com/assets/search.json)
@@ -27,7 +29,7 @@
 
 ## Products
 
-- [Products](https://mecwinindia.com/products/): Explore electric motors, drone motors, motorised actuators and wiring harnesses by application. Each division includes technical references and options for custom engineering.
+- [Products](https://mecwinindia.com/products/): Choose a motor, actuator or wiring harness by application. For pumps and controllers, start with the equipment and supply. Use the technical index for existing model numbers.
 - [Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
 - [Controllers & Drives](https://mecwinindia.com/products/controllers/): Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.
 - [Motorised Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
@@ -75,12 +77,14 @@
 - [Precision Machining](https://mecwinindia.com/services/precision-machining/): Mecwin machines shafts, housings and precision components for industrial and aerospace assemblies using CNC turning, milling and grinding.
 - [PCB Design & Development](https://mecwinindia.com/services/pcb-build-test/): Mecwin designs circuits and PCB layouts, sources components, assembles prototype printed circuit boards and tests power supplies, signals and interfaces before the board goes into a machine.
 
-## Software, IoT & AI Solutions
+## Connected Equipment
 
-- [Software, IoT & AI Solutions](https://mecwinindia.com/digital/): Mecwin builds custom software, connects industrial equipment and deploys AI on cloud or on-site infrastructure. Start with one application or bring us the complete system, from sensors to GPU servers.
-- [Custom Software Development](https://mecwinindia.com/digital/embedded-software/): Mecwin builds web, mobile, desktop and cloud applications, enterprise platforms and embedded software. We develop new products and modernise existing systems.
-- [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Mecwin develops AI applications for document search, visual inspection, forecasting and predictive maintenance. We integrate models into the software people use to make decisions.
-- [IoT Development & Remote Monitoring](https://mecwinindia.com/digital/iot/): Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.
+Engineering services include [connected equipment](https://mecwinindia.com/digital/), industrial IoT and SCADA. Other software and procurement services are listed below.
+
+- [Connected Equipment](https://mecwinindia.com/digital/): Connect pumps, drives and field equipment to the teams that operate and maintain them. Choose remote monitoring for distributed assets or SCADA for plant supervision.
+- [Field Service & Enterprise Software](https://mecwinindia.com/digital/embedded-software/): Mecwin develops field service apps and enterprise software for equipment operators, including offline work orders, asset histories and connections to existing business systems.
+- [AI & Machine Learning Development](https://mecwinindia.com/digital/ai-development/): Evaluate visual inspection, fault detection and document search against a defined baseline. Start with a pilot that measures errors and identifies when a person needs to review the result.
+- [Industrial IoT & Remote Monitoring](https://mecwinindia.com/digital/iot/): Mecwin connects machines, sensors and field assets to web and mobile applications. Teams can see operating history, investigate faults and coordinate maintenance across sites.
 - [SCADA Engineering & Integration](https://mecwinindia.com/digital/scada/): Mecwin builds supervisory control and data acquisition systems for plants, utilities and distributed equipment, from PLC and RTU connections to operator screens, alarms and reports.
 - [IT Equipment & GPU Server Supply](https://mecwinindia.com/digital/it-equipment/): Mecwin supplies GPU servers, workstations, general-purpose servers, storage and networking equipment. Request a hardware quotation or a complete system with software and integration.
 - [IT Solutions & Systems Integration](https://mecwinindia.com/digital/solution-integration/): Mecwin brings hardware, software and existing systems together. We can supply infrastructure, develop applications, connect devices and test the complete workflow at your site.
@@ -99,7 +103,8 @@
 ## Company
 
 - [Company](https://mecwinindia.com/company/): Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.
-- [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. is an engineering and manufacturing company based in Bengaluru, India. We develop motors, actuators, controls, electronics and software. We also supply IT equipment and integrate complete systems for businesses and public sector organisations.
+- [OEM & Contract Manufacturing](https://mecwinindia.com/company/oem-manufacturing/): Mecwin builds motors, actuators and wiring harnesses in Bengaluru. Start with a released drawing, a prototype that needs production planning or a new design brief.
+- [About Mecwin](https://mecwinindia.com/company/about/): Mecwin Technologies India Pvt. Ltd. designs and manufactures electric motors, actuators and wiring harnesses in Bengaluru, India. Our teams work with equipment manufacturers from prototype review through serial supply.
 - [Capabilities & Facilities](https://mecwinindia.com/company/capabilities/): Mecwin brings motor design, precision machining, winding, actuator assembly, electronics and harness production together with performance testing.
 - [Quality & Certifications](https://mecwinindia.com/company/quality/): At Mecwin, quality planning covers design, development, manufacturing, testing and delivery. Explore the records and acceptance requirements for aerospace, defence and industrial programmes worldwide.
 - [US, UK & European OEM Sourcing](https://mecwinindia.com/company/international/): Mecwin works with US, UK and European equipment manufacturers on custom motors, electronics and wiring harnesses, from prototype review to production planning in Bengaluru, India.
@@ -124,6 +129,8 @@
 ## Engineering Resources
 
 - [Engineering Resources](https://mecwinindia.com/resources/): Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.
+- [Engineering Records & Inspection Checklists](https://mecwinindia.com/resources/engineering-records/): Review a motor test plan, a wiring harness inspection checklist and the records to request with a first article or a production batch.
+- [Engineering Application Examples](https://mecwinindia.com/resources/application-examples/): Explore a process pump motor comparison and a pump control panel drawing set. Trace each example to the published engineering reference.
 - [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
 - [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?
 
@@ -131,7 +138,7 @@
 
 ### Industrial motors
 
-- [Standard BLDC motor catalogue](https://mecwinindia.com/Documents/Mecwin_Standard_BLDC_Motor_Catalogue%2011_compressed.pdf)
+- [Standard and geared BLDC motors · 59-page catalogue](https://mecwinindia.com/Documents/Mecwin_Standard_BLDC_Motor_Catalogue%2011_compressed.pdf)
 - [DC brushless motors · 22-page catalogue](https://mecwinindia.com/Documents/standard%20BLDC%20MOTOR%20CATALOGUE.pdf)
 - [PMSM mid motors · MT-RF series, 1.5–7 kW](https://mecwinindia.com/Documents/PMSM%20Catalogue.pdf)
 - [PMDC motor catalogue](https://mecwinindia.com/Documents/Mecwin%20PMDC%20Catalog%201.pdf)

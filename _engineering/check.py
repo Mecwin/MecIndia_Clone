@@ -196,13 +196,23 @@ for section,expected in [('industries',8),('services',6),('digital',6),('facilit
     assert len(programmes[section])==expected
     for slug in programmes[section]:
         url=f'/{section}/{slug}/'
-        assert target(url) in public and f'href="{url}"' in home,url
+        parent = target('/digital/').read_text() if section=='digital' else home
+        assert target(url) in public and f'href="{url}"' in parent,url
         html=target(url).read_text()
         if section in ('services','digital'):
             assert html.count('id="quote"')==1 and f'option selected value="{slug}"' in html,url
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
-assert '/industries/agriculture/' not in home.split('<footer')[0]
+assert re.findall('<summary>(.*?)</summary>', navigation)==[
+    'Products','Industries','Engineering','Manufacturing &amp; Quality','Resources','Company']
+assert '/industries/agriculture/' in navigation and '/products/controllers/' in navigation
+assert '/digital/it-equipment/' not in navigation and 'GPU' not in home
+assert 'id="demo"' in target('/digital/iot/').read_text()
+for path in ['/','/digital/']:
+    assert 'class="scenarios"' not in target(path).read_text()
+for path in ['/company/oem-manufacturing/', '/resources/engineering-records/', '/resources/application-examples/']:
+    assert target(path) in new
+    assert path in target('/company/' if path.startswith('/company') else '/resources/').read_text()
 quality=target('/company/quality/').read_text()
 for pdf in Path('assets/records').glob('*.pdf'):
     assert f'href="/{pdf}" download' in quality,pdf
@@ -212,3 +222,18 @@ assert len(re.findall('class="record"',quality))==6
 assert len(re.findall('class="on-request"',quality))==4
 assert 'id="traceability"' in quality and 'id="approvals"' in quality
 print('Industry routes, facility pages, 12 scoped forms and quality records verified.')
+
+# The legacy directories and new comparison guides must remain usable without JS.
+for source in public:
+    body=source.read_text()
+    header=body.split('<nav aria-label="Main navigation" id="nav">',1)[1].split('</nav>',1)[0]
+    assert header==navigation.split(' id="nav">',1)[1],source
+directory=Path('products.html').read_text()
+for item in json.loads(Path('products.json').read_text())['entries']:
+    assert 'href="'+escape(item['url'].removeprefix(host[:-1]))+'"' in directory,item['url']
+for code in ['31MET046-2460','MT-RF-1.5','MTH180-25-001']:
+    assert code in directory,code
+    assert any(code in row['text'] for row in index),code
+for path in ['/company/oem-manufacturing/', '/resources/engineering-records/', '/resources/application-examples/']:
+    assert target(path) in sitemap('sitemap-oem.xml')
+print('Uniform navigation, technical model lookup and OEM discovery routes passed.')

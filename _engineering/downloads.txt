@@ -1,15 +1,15 @@
 [motors|Industrial motors]
-Standard BLDC motor catalogue|Documents/Mecwin_Standard_BLDC_Motor_Catalogue 11_compressed.pdf
+Standard and geared BLDC motors · 59-page catalogue|Documents/Mecwin_Standard_BLDC_Motor_Catalogue 11_compressed.pdf
 DC brushless motors · 22-page catalogue|Documents/standard BLDC MOTOR CATALOGUE.pdf
 PMSM mid motors · MT-RF series, 1.5–7 kW|Documents/PMSM Catalogue.pdf
 PMDC motor catalogue|Documents/Mecwin PMDC Catalog 1.pdf|Documents/Mecwin PMDC Catalog 1 (2).pdf|ProductCatagory/IndustrialAutomation/Products/Mecwin PMDC Catalog 1 (2).pdf
 Squirrel cage induction motors|Documents/INDUCTION SQIRREL-CAGE MOTOR catalogue final 1_compressed.pdf
-Low-voltage induction motors · YE, YE4 and YE5 series|Documents/low_voltage_squreel_compressed (1).pdf|Documents/YEYE4YE5 SERIES LOW-VOLTAGE SQIRREL-CAGE MOTOR  1 (2).pdf|Documents/Mecwin-LV-Induction-Motors-YE3-YE4-YE5.pdf
+Low-voltage induction motors · YE, YE4 and YE5 series|Documents/low_voltage_squreel_compressed (1).pdf|Documents/YEYE4YE5 SERIES LOW-VOLTAGE SQIRREL-CAGE MOTOR  1 (2).pdf
 High-voltage squirrel cage induction motors|Documents/high_voltage.pdf
-Three-phase slip ring induction motors|Documents/Slip_ring1_compressed.pdf|Documents/Slip_ring.pdf|Documents/Slip_ring1.pdf|Documents/Mecwin-Slip-Ring-Induction-Motors-MEC60.pdf
+Three-phase slip ring induction motors|Documents/Slip_ring1_compressed.pdf|Documents/Slip_ring.pdf|Documents/Slip_ring1.pdf
 Process pump motors|Documents/Mecwin Induction Motors for Process Industry.pdf
 Explosion-proof low-voltage motors|Documents/Explosion proof low voltage  Squirrel cage motor (1).pdf
-Flameproof high-voltage motors|Documents/flamproof_compressed (1).pdf|Documents/HIGH-EFFICIENCY HIGH-VOLTAGE FLAME-PROOF THREE-PHASE ASYNCHRONOUS MOTOR (1) (1).pdf|Documents/flamproof.pdf|Documents/high_eff.pdf
+Flameproof high-voltage motors|Documents/flamproof_compressed (1).pdf|Documents/HIGH-EFFICIENCY HIGH-VOLTAGE FLAME-PROOF THREE-PHASE ASYNCHRONOUS MOTOR (1) (1).pdf
 [handling|Material handling and automation]
 Material handling and industrial automation|Documents/Material Handling & Industrial Automation.pdf
 PMSM and induction motors for material handling|Documents/Mecwin Material Handling.pdf
@@ -42,7 +42,7 @@ Submersible pump sets · 50–300 HP|Documents/agriculture/download 50hp t0 300h
 Solar pump installation and operation manual|Documents/mecwin-installation-and-operation-manual.pdf|Documents/agriculture/mecwin-installation-and-operation-manual.pdf|Documents/agriculture/mecwin-installation-and-operation-manual (3).pdf
 [controllers|Pump controllers]
 Solar pump MPPT controllers · Rev 001|Documents/Mecwin Controller Catalogue REV-001.pdf
-Solar pump MPPT controllers · 11-page catalogue|Documents/Mecwin Controller Catalogue.pdf|Documents/agriculture/Mecwin Controller Catalogue.pdf
+Solar pump MPPT controllers · 11-page catalogue|Documents/Mecwin Controller Catalogue.pdf
 Pump controllers · 0.5 and 1 HP|Documents/Mecwin Controller Catalogue -0.5HP-1HP.pdf
 Pump controllers · 7.5 and 10 HP|Documents/Mecwin Controller Catalogue -7.5HP-10HP.pdf
 Pump controller · 12 HP|Documents/Mecwin Controller Catalogue -12HP.pdf

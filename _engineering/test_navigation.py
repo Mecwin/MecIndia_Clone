@@ -38,7 +38,7 @@ def exercise(page, width):
         expect(panel.locator(f'[data-tech="{k}"]')).to_be_focused()
     panel.locator('.close').click()
 
-    page.locator('.hero a[href="#engineering"]').click()
+    page.locator('.product-paths a[href="#engineering"]').click()
     directory=page.locator('#engineering .service-list')
     expect(directory).to_be_in_viewport()
     expect(directory.locator('a')).to_have_count(6)
@@ -68,9 +68,11 @@ def exercise(page, width):
     page.goto(SITE+'/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html')
     if width<1200:
         page.click('.menu')
-    summary=page.locator('#nav summary').nth(1)
+    summary=page.locator('#nav summary',has_text='Resources')
     summary.focus()
     page.keyboard.press('Enter')
+    page.keyboard.press('Tab')
+    expect(page.locator('#nav .tech .area-title')).to_be_focused()
     page.keyboard.press('Tab')
     page.keyboard.press('Enter')
     expect(panel.locator('.rating')).to_be_visible()

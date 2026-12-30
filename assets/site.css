@@ -331,3 +331,48 @@ main .kicker,.quote-intro .label{font-size:10px;margin-bottom:12px}
   .tiles a:has(>img) img{width:74px;height:70px}
   .tiles a:has(>img) h3{overflow-wrap:anywhere;gap:3px}
 }
+
+/* Buyer guides, technical indexes and next steps */
+.wrap.buyer-links{margin:18px auto 40px}
+.buyer-links a{color:var(--accent)}
+.buyer-links a.btn.text:after{display:none}
+.milestones,.equipment-index,.markets-list{margin-bottom:44px}
+.milestones ol,.markets-list,.equipment-index{display:grid;gap:24px 32px;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin-top:24px}
+.milestones ol{list-style:none;counter-reset:step}
+.milestones li,.markets-list>div,.equipment-index>div{border-top:1px solid var(--line);padding-top:20px}
+.milestones li{padding-left:44px;position:relative;counter-increment:step}
+.milestones li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;color:var(--accent);font:800 19px/1.2 var(--font)}
+.milestones p,.markets-list p,.record-plan p{max-width:62ch}
+.equipment-index{grid-template-columns:repeat(3,minmax(0,1fr))}
+.equipment-index h3{margin-bottom:8px}
+.equipment-index a{display:block;padding:9px 0;text-decoration:none;color:var(--accent)}
+.equipment-index a:hover{text-decoration:underline}
+.record-plan{display:grid;grid-template-columns:2fr 3fr;gap:40px;border-top:1px solid var(--line);padding-block:42px}
+.record-plan dl{margin:0}
+.record-plan dt{font:750 18px/1.35 var(--font);color:var(--navy)}
+.record-plan dd{margin:5px 0 17px}
+.record-plan table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+.record-plan caption{text-align:left;margin:0 0 12px;font-weight:700}
+.record-plan :is(th,td){padding:10px 12px;border-bottom:1px solid var(--line)}
+.record-plan thead{background:var(--deep);color:white}
+.record-plan .kicker{margin-bottom:14px}
+@media(max-width:760px){
+  .record-plan,.milestones ol,.equipment-index,.markets-list{grid-template-columns:1fr;gap:16px}
+  .record-plan{padding-block:26px}
+  .record-plan table{font-size:14px}
+  .record-plan :is(th,td){padding:9px 4px}
+  .milestones li{padding-left:37px}
+}
+@media print{
+  .masthead,.directory,.cta,.btn,.buyer-links,.quick-links,.skip,.breadcrumbs{display:none!important}
+  .record-plan{break-inside:avoid;display:block;padding-block:14px}
+  .record-plan h2{margin-bottom:14px}
+}
+.model-directory,.community-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-block:28px}
+.model-directory h2,.community-list h2{font-size:20px;margin:10px 0}
+.model-directory section,.community-list article{border-top:1px solid var(--line);padding-block:12px}
+.model-directory a{display:block;color:var(--accent);padding:7px 0;font-size:15px;text-decoration:none}
+.model-directory a:hover{text-decoration:underline}
+.community-list img{width:100%;aspect-ratio:1.5;object-fit:contain;background:var(--paper);margin-bottom:16px}
+@media(max-width:1020px){.model-directory,.community-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.model-directory,.community-list{grid-template-columns:1fr;gap:12px}}

@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 SITE = os.getenv("MECWIN_TEST_SITE", "http://127.0.0.1:8160").rstrip("/")
-MENUS = {"industries":8, "services":6, "digital":6, "facilities":8, "standards":6}
+MENUS = {"industries":8, "services":6}
 
 
 def check_menus(page, width):
@@ -22,6 +22,10 @@ def check_menus(page, width):
         assert panel.evaluate("el=>el.scrollWidth<=el.clientWidth"), (group, width)
         assert not panel.locator('a[href*="/agriculture/"]').count()
         expect(page.locator("#nav details[open]")).to_have_count(1)
+    page.locator('#nav summary',has_text='Manufacturing').click()
+    panel=page.locator('#nav details[open]')
+    expect(panel.locator('a[href^="/facilities/"]')).to_have_count(8)
+    expect(panel.locator('a[href^="/company/quality/#"]')).to_have_count(8)
     panel.locator('a[href$="#traceability"]').click()
     page.wait_for_url(SITE + "/company/quality/#traceability")
     expect(page.locator("#nav details[open]")).to_have_count(0)
@@ -33,7 +37,9 @@ def check_menus(page, width):
     page.locator('#documents a').first.click()
     expect(page.locator('[name=topic]')).to_have_value("quality")
     assert page.input_value('[name=application]').startswith("Quality policy")
-    page.goto(SITE + "/digital/#demo")
+    page.goto(SITE + "/digital/")
+    page.locator('main a[href="/digital/iot/#demo"]').click()
+    page.wait_for_url(SITE + "/digital/iot/#demo")
     for index, value in [(1, '72 A'), (2, '31 A'), (0, '32 A')]:
         page.locator(".scenarios summary").nth(index).click()
         expect(page.locator(".scenarios [open] .telemetry strong")).to_have_text(value)
@@ -77,7 +83,8 @@ def check_engineering(page, width):
 def check_projects(page):
     for area in ("services", "digital"):
         page.goto(SITE + "/" + area + "/")
-        urls = page.locator(".offer-index a").evaluate_all("links=>links.map(a=>a.pathname)")
+        selector = '.offer-index a' if area=='services' else 'main a[href^="/digital/"]'
+        urls = sorted(set(page.locator(selector).evaluate_all('links=>links.map(a=>a.pathname)')))
         assert len(set(urls)) == 6
         for path in urls:
             page.goto(SITE + path)

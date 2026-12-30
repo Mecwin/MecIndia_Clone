@@ -186,21 +186,17 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a:before{content:"";background:linear-gradient(8deg,#02172efc 0%,#06223cc9 24%,#0b2f551e 72%);z-index:-1}
 .visual-grid:is(.industries,.facilities) a:hover img{transform:scale(1.045)}
 .visual-grid:is(.industries,.facilities) svg{margin-bottom:2px}
-.visual-grid:is(.services,.digital,.standards){grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
-.visual-grid:is(.services,.digital,.standards) a{padding:12px 9px}
-.visual-grid:is(.services,.digital,.standards) a:hover{color:var(--accent);background:var(--paper)}
+.visual-grid.services{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
+.visual-grid.services a{padding:12px 9px}
+.visual-grid.services a:hover{color:var(--accent);background:var(--paper)}
 .visual-grid small{display:block;font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--ink);margin-top:6px}
-.visual-grid:is(.services,.digital) img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
+.visual-grid.services img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
 .visual-grid.services img[src*="sections/"]{object-fit:contain}
-.visual-grid:is(.services,.digital) svg{margin-left:auto;color:var(--accent)}
-.masthead .visual-grid.standards svg{width:34px;height:34px;stroke-width:1.35;color:var(--accent)}
+.visual-grid.services svg{margin-left:auto;color:var(--accent)}
 @media(min-width:1200px){
 .mast-row{gap:clamp(12px,1.35vw,24px)}
 .masthead nav{gap:9px;font-size:clamp(12.5px,.95vw,15px)}
 .masthead summary{gap:6px}
-}
-@media(min-width:1200px) and (max-width:1399px){
-.masthead .long-title{display:none}
 }
 @media(min-width:1200px) and (max-width:1290px){
 .mast-row{width:97%;gap:10px}
@@ -208,7 +204,7 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead summary{gap:4px}
 }
 @media(max-width:1199px){
-.visual-grid,.visual-grid:is(.services,.digital,.standards){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.visual-grid,.visual-grid.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .visual-grid:is(.industries,.facilities) a{aspect-ratio:2.1}
 .masthead .areas .consult a{min-height:42px}
 }
@@ -218,13 +214,11 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a,.masthead .visual-grid:is(.industries,.facilities) a{aspect-ratio:auto;min-height:120px;font-size:15px;padding:12px;gap:5px}
 .visual-grid:is(.industries,.facilities) a:before{background:linear-gradient(0deg,#031834f5,#062443b8 34%,transparent)}
 .visual-grid:is(.industries,.facilities) svg{display:none}
-.visual-grid:is(.services,.digital,.standards){grid-template-columns:1fr;gap:8px}
-.visual-grid:is(.services,.digital,.standards) a{padding:6px 0;font-size:15px}
-.visual-grid:is(.services,.digital) img{width:22%;height:65px}
+.visual-grid.services{grid-template-columns:1fr;gap:8px}
+.visual-grid.services a{padding:6px 0;font-size:15px}
+.visual-grid.services img{width:22%;height:65px}
 .visual-grid small{font-size:13px}
 .masthead .visual-grid small{display:none}
-.masthead .visual-grid.standards a{min-height:44px}
-.masthead .visual-grid.standards svg{width:25px;height:25px}
 }
 @media(max-width:360px){
 .visual-grid:is(.industries,.facilities) a,.masthead .visual-grid:is(.industries,.facilities) a{font-size:14px;padding:8px}
@@ -248,4 +242,24 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 @media(max-width:660px){
   .masthead .visual-grid.services img{width:54px}
   .masthead .visual-grid.services strong{font-size:15px}
+}
+
+/* Navigation shared by the catalogue and engineering templates. */
+.masthead .consult{flex-wrap:wrap;gap:10px 32px}
+.masthead .consult a{min-height:32px;font-size:15px}
+.masthead .tech .area-title{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:750;margin-bottom:15px}
+@media(min-width:1200px){
+  .masthead nav{font-size:clamp(14px,1vw,16px);max-width:960px;gap:12px}
+  .masthead .mast-row{gap:clamp(24px,3vw,64px)}
+}
+@media(max-width:760px){
+  .masthead .consult{padding:14px 18px;gap:4px}
+  .masthead .consult a{min-height:40px}
+}
+@media(max-width:359px){
+  .masthead .brand small{display:none}
+  .masthead .brand span{height:auto}
+  .masthead img.logo{width:92px}
+  .masthead .menu,.masthead .utility .find{flex:none;width:34px}
+  .masthead{padding-inline:8px}
 }

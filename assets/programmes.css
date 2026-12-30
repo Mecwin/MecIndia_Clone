@@ -1,20 +1,6 @@
 /* Buyer routes share the typography and visual hierarchy of the product pages. */
-.assurances{display:grid;grid-template-columns:repeat(6,1fr) 1.2fr;padding-block:24px;gap:12px;margin-top:40px;border-block:1px solid var(--line)}
-.assurances a{padding-right:10px;font-size:13px;color:var(--dim);display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
-.assurances strong{display:block;font-size:clamp(15px,1.3vw,20px);font-weight:800;letter-spacing:-.035em;color:var(--navy)}
-.assurances a:last-child{border:none;padding:0;font-size:14px;font-weight:740;color:var(--accent);flex-direction:row;align-items:center;gap:8px}
-.assurances a:hover{text-decoration:underline;text-underline-offset:4px}
-.digital-promo,.offering,.deliverables,.process-view,.tour{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:60px}
-.digital-promo p{margin:20px 0}
-.digital-promo>a{border-radius:8px}
+.offering,.deliverables,.process-view,.tour{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:60px}
 .offer-index{padding-bottom:42px}
-.offer-index .visual-grid:is(.services,.digital){gap:30px}
-.offer-index .visual-grid:is(.services,.digital) a{flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line);padding:0 0 24px;font-size:20px;gap:21px;border-radius:5px 5px 0 0}
-.offer-index .visual-grid:is(.services,.digital) img{width:100%;height:190px}
-.offer-index .visual-grid:is(.services,.digital) span{padding:0 28px 0 2px}
-.offer-index .visual-grid:is(.services,.digital) small{margin-top:10px;font-size:15px}
-.offer-index .visual-grid:is(.services,.digital) svg{position:absolute;right:5px;top:214px}
-.offer-index .visual-grid:is(.services,.digital) a:hover{background:white;border-color:var(--accent)}
 .kicker{color:var(--accent);font:800 12px/1.4 var(--font);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .offering p,.deliverables p{margin:18px 0}
 .offering .actions{flex-direction:column;align-items:start;gap:3px}
@@ -112,9 +98,6 @@
 .document-links a{border-top:1px solid var(--line);font-size:15px;padding-block:16px}
 @media(max-width:1100px){
 .records{grid-template-columns:repeat(3,minmax(0,1fr))}
-.assurances{grid-template-columns:repeat(3,1fr);gap:18px}
-.assurances a:nth-child(3n){border:0}
-.assurances a:last-child{grid-column:1/-1;justify-content:start}
 .reviews{gap:22px}.trace{gap:10px}
 }
 @media(max-width:850px){
@@ -136,17 +119,8 @@
 .checklist,.demo,.ip{padding-block:34px}
 .checklist li{padding-block:12px}
 .checklist li:before{top:21px}
-.offer-index .visual-grid:is(.services,.digital){gap:4px}
-.offer-index .visual-grid:is(.services,.digital) a{flex-direction:row;align-items:center;gap:14px;font-size:16px;padding:14px 0}
-.offer-index .visual-grid:is(.services,.digital) span{padding:0}
-.offer-index .visual-grid:is(.services,.digital) small{font-size:13px;margin-top:5px}
-.offer-index .visual-grid:is(.services,.digital) svg{display:none}
-.offer-index .visual-grid:is(.services,.digital) img{width:26%;height:86px}
 .jump-grid{padding-inline:12px}.jump-grid a{font-size:15px;gap:12px}.jump-grid img{width:60px;height:48px}
 .metrics strong{font-size:19px}.metrics .wrap{gap:22px 10px}
-.assurances{margin-top:24px;gap:16px 8px;padding-block:16px}
-.assurances a{font-size:11px;padding-right:3px}.assurances strong{font-size:14px}
-.digital-promo h2{font-size:29px}
 .records{grid-template-columns:1fr;gap:12px}
 .records article{flex-direction:row;align-items:stretch}
 .records .record{width:32%;padding:12px 8px;text-align:center;justify-content:center;font-size:13px}
@@ -156,8 +130,6 @@
 .monitor-top span,.monitor-foot{font-size:12px}
 }
 @media(max-width:375px){
-.assurances{grid-template-columns:repeat(2,minmax(0,1fr))}
-.assurances a:nth-child(n){border:0}
 .metrics strong{font-size:16px}
 .monitor-top{font-size:14px}
 }

@@ -50,7 +50,7 @@ menu.addEventListener('click', () => {
   }
 });
 nav.addEventListener('click', event => {
-  const link = event.target.closest('.areas a');
+  const link = event.target.closest('a');
   if (link && link.pathname === location.pathname && link.hash) closeMenu();
   if (event.target.closest('summary')) {
     nav.querySelectorAll('details[open]').forEach(item => {
@@ -139,7 +139,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=8');
+      const response = await fetch('/assets/search.json?v=9');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -482,7 +482,7 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
   // Load the small build-generated collection only for interested visitors.
   function loadViews() {
     if (!request) {
-      request = fetch('/assets/explorer.json?v=7').then(response => {
+      request = fetch('/assets/explorer.json?v=8').then(response => {
         if (!response.ok) throw new Error('Quick view unavailable');
         return response.json();
       }).then(views => content = views).catch(() => { request = null; });
@@ -554,4 +554,33 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
     panel.replaceChildren();
     origin?.focus({preventScroll:true});
   });
+}
+
+// The technical index stays a complete list of links without JavaScript.
+const modelQuery = document.querySelector('#model-query');
+if (modelQuery) {
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const groups = [...document.querySelectorAll('.model-directory section')];
+  const entries = groups.flatMap(section => {
+    const heading = section.querySelector('h2').textContent;
+    return [...section.querySelectorAll('a')].map(link => ({
+      link, terms: normalize(heading + ' ' + link.textContent + ' ' + link.dataset.terms)
+    }));
+  });
+  const filterIndex = () => {
+    const terms = modelQuery.value.trim().split(/\s+/).map(normalize);
+    let count = 0;
+    for (const entry of entries) {
+      const matches = terms.every(term => entry.terms.includes(term));
+      entry.link.hidden = !matches;
+      if (matches) count++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('a:not([hidden])');
+    document.querySelector('#model-count').textContent = count ?
+      count + (count === 1 ? ' result' : ' results') : 'No matches. Try a series or equipment name.';
+  };
+  modelQuery.closest('.doc-search').hidden = false;
+  modelQuery.addEventListener('input', filterIndex);
+  window.addEventListener('pageshow', filterIndex);
+  filterIndex();
 }

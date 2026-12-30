@@ -2715,7 +2715,7 @@
       "category": "Agriculture and pumps",
       "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/Agriculture/Products.html/pumpController.html",
-      "summary": "Explore Mecwin IoT Controller solutions for solar pump systems with MPPT technology, RS485 and MODBUS RTU communication, IP67 protection, and reliable smart control.",
+      "summary": "Compare solar pump MPPT controllers by pump rating, array input and communication interface. Confirm monitoring options for the selected controller.",
       "documents": [
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-0.5HP-1HP.pdf",
         "https://mecwinindia.com/Documents/Mecwin%20Controller%20Catalogue%20-7.5HP-10HP.pdf",
@@ -2740,18 +2740,18 @@
       "summary": "Review steering motor specifications for agricultural machinery, including operating voltage, torque and speed."
     },
     {
-      "name": "Internet of Things (IoT) Solutions",
+      "name": "Equipment monitoring applications",
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
-      "summary": "Explore Mecwin Internet of Things (IoT) solutions including pump automation, lighting control, lift monitoring, substation monitoring, cloud monitoring, energy management, fault diagnostics, asset tracking, and smart irrigation."
+      "summary": "Choose a monitoring brief for a pump, field asset or utility installation and identify the readings and service records to discuss with Mecwin."
     },
     {
       "name": "Asset Tracking and Management",
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Asset%20Tracking%20and%20Management.html",
-      "summary": "Explore asset tracking with IoT, RFID and GPS for monitoring equipment location and use.",
+      "summary": "Identify field equipment, link service visits to each asset and decide when a location update should trigger a review.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2761,7 +2761,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Cloud-Based%20Monitoring%20and%20Control.html",
-      "summary": "Explore Mecwin's cloud-based monitoring and control IoT solutions for real-time visibility, remote management, analytics, and scalable automation across industrial and smart infrastructure applications.",
+      "summary": "Compare hosting and site reporting for remote equipment, including how the service team handles interruptions in network coverage.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2771,7 +2771,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Energy%20Management%20System.html",
-      "summary": "Explore Mecwin's Energy Management System for real-time monitoring, control, and optimization of energy consumption across industrial facilities, buildings, and smart infrastructure.",
+      "summary": "Plan meter readings and a production baseline to compare energy consumption across shifts or sites.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2781,7 +2781,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Fault%20Detection%20and%20Diagnostics.html",
-      "summary": "Mecwin Fault Detection and Diagnostics uses sensors, IoT, and data analytics to identify, diagnose, and predict faults in equipment and systems for improved reliability and reduced downtime.",
+      "summary": "Use equipment trends and maintenance records to distinguish a service request from an isolated sensor reading.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2791,7 +2791,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Lift%20and%20Escalator%20Monitoring%20and%20Control.html",
-      "summary": "Discuss lift and escalator monitoring with Mecwin. Identify equipment, available controller signals and site reporting requirements.",
+      "summary": "Discuss a potential lift monitoring application with the equipment supplier and Mecwin before specifying an integration.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2801,7 +2801,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Lighting%20Control%20(Platform%20and%20Street%20Lighting).html",
-      "summary": "Mecwin Lighting Control for platform and street lighting uses smart automation, IoT monitoring, and energy-efficient controls to improve safety, visibility, and operational efficiency.",
+      "summary": "Plan schedule reporting, circuit feedback and operator handover for a platform or street lighting project.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2811,7 +2811,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Pump%20Automation%20and%20Monitoring.html",
-      "summary": "Mecwin Pump Automation and Monitoring uses advanced IoT, sensors, and analytics to control, optimize, and monitor pump systems for better efficiency, reliability, and performance.",
+      "summary": "Connect pump status, flow and motor current to a maintenance workflow for distributed installations.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2821,7 +2821,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Smart%20Irrigation%20Control.html",
-      "summary": "Mecwin Smart Irrigation Control uses IoT, sensors, and automation to optimize water usage for agriculture and green spaces, improving irrigation efficiency, reducing waste, and supporting sustainable farming.",
+      "summary": "Compare an irrigation schedule with pump activity and delivered water before adjusting the next cycle.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2831,7 +2831,7 @@
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Substation%20Monitoring.html",
-      "summary": "Mecwin Substation Monitoring uses IoT, sensors, and automation to monitor and manage electrical substations for reliable power distribution, operational efficiency, and grid safety.",
+      "summary": "Plan operator reporting for substation measurements and event history, with agreed responsibilities for review and handover.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
