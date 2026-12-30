@@ -20,7 +20,7 @@ sections = {
 }
 intro = {
     'industries':'Explore the operating conditions, equipment and documentation that shape each engineering programme.',
-    'products':'Select a product family to review integration options, technical information and quotation requirements.',
+    'products':'Explore electric motors, drone motors, motorised actuators and wiring harnesses by application. Each division includes technical references and options for custom engineering.',
     'technologies':'Compare motor designs by duty cycle, space, supply voltage, speed and torque.',
     'services':'Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.',
     'digital':'Mecwin develops software, connects equipment and supplies IT infrastructure. Bring us a business workflow, a field installation or a server specification. We can deliver individual components or build and test the complete system.',
@@ -40,6 +40,26 @@ for line in (SRC/'pages.txt').read_text().splitlines():
     assert key not in pages and Path('assets',img+'.webp').exists()
     groups[group].append(key)
     pages[key] = dict(group=group,title=title,img=img,description=summary,detail=detail,inputs=inputs,related=related.split())
+technologies=json.loads((SRC/'technologies.json').read_text())
+divisions={}
+family={}
+records={}
+for row in (SRC/'divisions.txt').read_text().splitlines():
+    if not row or row.startswith('#'):continue
+    if row.startswith('['):
+        parent=row[1:-1]
+        divisions[parent]=[]
+        continue
+    k,title,photo,description,detail,inputs,related,items=row.split('|')
+    assert k not in pages and Path(f'assets/ranges/{photo}.webp').exists(),k
+    pages[k]=dict(group='products',title=title,img='ranges/'+photo,description=description,detail=detail,inputs=inputs,related=related.split())
+    divisions[parent].append(k)
+    family[k]=parent
+    records[k]=items.split()
+assert set(technologies)==set(groups['technologies'])
+for k in technologies:
+    pages[k]['img']='sections/'+k
+    pages[k]['related']=technologies[k][-1]
 paths = {k:f"/{v['group']}/{k}/" for k,v in pages.items()}
 paths.update({g:f'/{g}/' for g in sections})
 paths.update(home='/',rfq='/rfq/',privacy='/privacy/')
@@ -56,8 +76,6 @@ def btn(url,label,style=''):
     return f'<a class="btn {style}" href="{esc(url)}">{esc(label)} {ARROW}</a>'
 def menu_group(group, title=None):
     links=''.join(link(key) for key in groups[group])
-    if group=='products':links+=link('it-equipment','IT equipment & GPU servers')
-    if group=='technologies':links+=link('motor-selection','Selection guide & torque calculator')
     return f'<div class="menu-group">{link(group,title)}{links}</div>'
 
 # Original category pages hold the full product lists, figures and technical tables.
@@ -69,8 +87,6 @@ ranges={
     'agriculture':('Agriculture','Agriculture & solar pumps'),
     'iot':('IoT','IoT & SCADA'),
     'ai-development':('AIML','AI & machine learning'),
-    'medical':('Medical','Medical applications'),
-    'appliances':('HomeAppliances','Home appliances')
 }
 original={key:f'/ProductCatagory/{folder}/index.html' for key,(folder,_) in ranges.items()}
 def range_links():
@@ -89,34 +105,60 @@ search_panel=f'''<dialog class="finder" id="finder" aria-labelledby="search-titl
   <div class="matches"></div>
   <div class="finder-links"><a href="/products.html">Product directory</a>{downloads_link}<a href="/contact/company-contacts.html">Contact us</a></div>
 </dialog>'''
+def divisions_html(menu=False):
+    cards=''
+    for k,items in divisions.items():
+        title=esc(names[k])
+        image=f'<img src="/assets/{pages[k]["img"]}.webp" alt="" loading="lazy" width="360" height="190">'
+        if menu:
+            cards+=f"""<div><a class="division-title" href="{paths[k]}">{image}<strong>{title}</strong></a>
+            <button type="button" class="range-toggle" aria-label="{title} categories" aria-controls="nav-{k}"></button>
+            <div class="range-contents" id="nav-{k}">{''.join(link(t) for t in items)}
+            <a class="view-all" aria-label="View all {title}" href="{paths[k]}">View All {ARROW}</a></div></div>"""
+        else:
+            cards+=f"""<a href="{paths[k]}">{image}<h2>{title}</h2><span>Explore Products {ARROW}</span></a>"""
+    return f'<div class="{"division-menu" if menu else "division-row"}">{cards}</div>'
+def technology_grid():
+    return '<div class="technology-grid">'+''.join(
+        f"""<a href="{paths[k]}"><img src="/assets/sections/{k}.webp" width="174" height="126" loading="lazy" alt="">
+        <span><strong>{tech[0]}</strong><small>{tech[1]}</small><span>Explore Technology {ARROW}</span></span></a>"""
+        for k,tech in technologies.items())+'</div>'
+def strip(question,action,key):
+    return f'<div class="consult">{question} <a href="/rfq/?topic={key}">{action} {ARROW}</a></div>'
+def dropdown(title,content,style='links',bottom=''):
+    return f'<details><summary>{title}</summary><div class="mega {style}"><div class="mega-inner">{content}</div>{bottom}</div></details>'
+product_menu=dropdown('Products',divisions_html(True),'ranges',strip('Looking for a customised engineering solution?','Discuss Your Requirements','products'))
+tech_menu=dropdown('Technologies',technology_grid(),'tech',strip('Need help selecting the right motor technology?','Talk to Our Engineers','technologies'))
+industries_menu=dropdown('Industries',menu_group('industries')+f"""<div class="menu-group">{link('equipment')}{''.join(link(t) for t in ['forklifts','pallet-trucks','agv','amr','lift-drives','conveyors'])}</div>""")
+services_menu=dropdown('Engineering Services',menu_group('services')+menu_group('digital'))
+company_menu=dropdown('Company',menu_group('company')+f"""<div class="menu-group">{link('resources')}{downloads_link}{link('motor-selection','Motor selection guide')}{link('monitoring-pilot')}<a href="/About/Mecwin/CsrActivities.html">Community</a><a href="/WorkWithUs/professional-opportunities.html">Careers</a>{shop}</div>""")
+phone_icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4Q2 3 3 8q3 10 13 13 5 1 5-1v-4l-5-2-2 2Q10 14 8 10l2-2Z"/></svg>'
+mail_icon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>'
 header=f'''<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <div class="utility"><div><a class="sales-line" href="tel:+916364592495">Sales &nbsp; +91 63645 92495</a>{downloads_link}{contact_links}{shop}</div></div>
+  <div class="utility"><div>
+    <a class="sales-line" href="tel:+916364592495">{phone_icon}+91 63645 92495</a>
+    <a class="email-line" href="mailto:{EMAIL}">{mail_icon}{EMAIL}</a>
+    <a class="pdf-link" href="/resources/#catalogues">PDF Catalogues</a>
+    <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog">{search_icon}<span>Search</span></a>
+    <a class="rfq" href="/rfq/">Submit RFQ {ARROW}</a>
+  </div></div>
   <div class="mast-row">
-    <a href="/" class="brand"><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin home"></a>
+    <a href="/" class="brand"><span><img class="logo" src="/images/logoC.png" width="150" height="60" alt="Mecwin"></span><small>Motors • Actuators • Wiring Harnesses</small></a>
     <button type="button" class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     <nav aria-label="Main navigation" id="nav">
-      <details><summary>Products &amp; Solutions</summary>
-        <div class="mega"><div class="menu-group"><a href="/products.html">Product directory</a>{range_links()}</div>
-          {menu_group('products')}{menu_group('technologies')}
-          <div class="menu-group">{downloads_link}{link('industries')}{link('equipment')}{link('resources')}{link('international')}{link('public-sector')}</div>
-        </div>
-      </details>
-      <details><summary>Services</summary>
-        <div class="mega services">{menu_group('services')}{menu_group('digital')}</div>
-      </details>
-      <details><summary>Company</summary>
-        <div class="mega company">{menu_group('company')}<div class="menu-group"><a href="/About/index.html">Mecwin Group</a><a href="/About/Mecwin/CsrActivities.html">Community</a>{contact_links}{link('resources')}</div></div>
-      </details>
-      <a href="/About/Mecwin/facilities-and-testing.html">Facilities &amp; Testing</a>
-      <a href="/About/Mecwin/CertificationsAwards.html">Certifications &amp; Awards</a>
-      <div class="mobile-links">{downloads_link}{contact_links}{shop}<a href="tel:+916364592495">Sales +91 63645 92495</a></div>
+      {product_menu}
+      {tech_menu}
+      {industries_menu}
+      {services_menu}
+      <a href="/company/capabilities/">Capabilities</a>
+      <a href="/company/quality/">Quality &amp; Certifications</a>
+      {company_menu}
+      <a href="/contact/company-contacts.html" class="contact-link">Contact Us</a>
+      <div class="mobile-links">{downloads_link}{link('public-sector','PSU enquiries')}<a href="tel:+916364592495">Sales +91 63645 92495</a></div>
     </nav>
-    <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog">{search_icon}<span>Search</span></a>
-    <a class="mobile-pdf" href="/resources/#catalogues">PDFs</a>
-    <a class="rfq" href="/rfq/">Submit RFQ</a>
   </div>
-  <noscript><div class="fallback-links"><a href="/products.html">Products</a>{link('services')}{link('digital')}{contact_links}</div></noscript>
+  <noscript><div class="fallback-links">{link('products')}{link('technologies')}{link('services')}{link('digital')}{contact_links}</div></noscript>
 </header>{search_panel}'''
 footer=f'''<footer class="directory"><div class="wrap">
 <div class="columns">
@@ -149,54 +191,26 @@ def contact():
     <div><h3>United Kingdom &amp; Europe</h3><p>Rugby, UK<br><a href="tel:+447404031886">+44 74040 31886</a></p></div>
     <div><h3>India &amp; global enquiries</h3><p>Bengaluru headquarters<br><a href="tel:+916364592495">+91 6364592495</a></p></div></div>'''
 def home():
-    # One still banner at a time. Content stays in the HTML for keyboard and non-script access.
-    banners=[
-        ('wire','Engineering Motion. Enabling Innovation.','Custom motors, controls and industrial software for equipment manufacturers','Explore products','/products.html'),
-        ('jet','Aerospace, Space & Defence','Frameless motors, precision actuators and cable assemblies','Explore aerospace',original['aerospace-space-defence']),
-        ('lift','Material Handling & Off-Highway','Drives for warehouse equipment, conveyors and industrial machinery','Explore material handling',original['material-handling']),
-        ('solar-pumps','Solar Pumps for Agriculture & Industry','AC and DC pumps, controllers and installation manuals','Explore solar pumps',original['agriculture']),
-        ('cables','Industrial Wiring Harnesses','Custom wiring harnesses and cable assemblies for OEMs','Explore wiring harnesses',original['wiring-harnesses']),
-        ('digital','IoT Devices & Solutions','Remote monitoring and control for industrial and agricultural equipment','Explore IoT solutions',paths['iot']),
-        ('lathe','Engineering & Manufacturing','Electrical and mechanical design, prototyping, CNC machining and PCB testing','Engineering services',paths['services']),
-        ('robotics','Software, AI & IT Solutions','Business applications, connected equipment, GPU servers and systems integration','Explore solutions',paths['digital'])]
-    panels=''
-    controls=''
-    subjects=['Overview','Aerospace','Material handling','Solar pumps','Wiring harnesses','Industrial IoT','Engineering','Software']
-    for n,(img,title,subtitle,label,url) in enumerate(banners,1):
-        tag='h1' if n==1 else 'h2'
-        action=btn('/resources/#catalogues','PDF catalogues','outline') if n==1 else ''
-        panels+=f'''<div class="banner" id="banner-{n}" {'hidden' if n!=1 else ''}>
-        {picture(img,eager=n==1)}<div class="wrap"><div class="eyebrow">Mecwin Technologies India</div><{tag}>{esc(title)}</{tag}><p>{esc(subtitle)}</p>
-        <div class="actions">{btn(url,label)}{action}</div></div></div>'''
-        controls+=f'<button type="button" aria-controls="banner-{n}" aria-label="{esc(title)}" aria-pressed="{str(n==1).lower()}"> <span>{n:02}</span> {subjects[n-1]}</button>'
-    def links(keys):
-        targets = {**paths, **original, **{k:spec[k] for k in groups['technologies'] if k in spec}}
-        return '<div class="quick-links">'+''.join(f'<a href="{targets[k]}">{esc(label)}</a>' for k,label in keys)+'</div>'
-    markets=[('aerospace-space-defence','aero','Aerospace, Space & Defence'),('industrial','motors','Industrial Motors'),
-             ('material-handling','handling','Material Handling & Off-Highway'),('wiring-harnesses','cables','Wiring Harnesses'),
-             ('process-chemical','pump','Process & Chemical'),('oil-gas','flame','Oil & Gas'),
-             ('agriculture','agriculture','Agriculture & Solar Pumps'),('iot','digital','IoT & SCADA'),('ai-development','robotics','AI & Machine Learning')]
-    grid=''.join(f'<a href="{paths[k] if k in ('ai-development','iot') else original.get(k, paths[k])}">{picture(img)}<span>{esc(label)}{ARROW}</span></a>' for k,img,label in markets)
-    return f'''<section class="banners" aria-label="Mecwin capabilities">{panels}
-    <div class="wrap banner-index" role="group" aria-label="Select a banner" hidden>
-    <button class="previous" aria-label="Previous banner">{ARROW}</button>{controls}<button class="next" aria-label="Next banner">{ARROW}</button></div></section>
-    <section class="wrap guide"><div class="row"><h2>Engineering and manufacturing for OEMs</h2><a href="/products.html">Product directory {ARROW}</a></div>
-    <p>Mecwin designs and manufactures motors, actuators, controllers and wiring harnesses in Bengaluru, India. We also build business applications, industrial software and AI solutions, and supply IT equipment including GPU servers.</p>
-    {links([('bldc','BLDC motors'),('pmsm','PMSM motors'),('pmdc','PMDC motors'),('ac-induction','AC induction motors'),('axial-flux','Axial flux motors'),('wiring-harnesses','Wiring harnesses')])}
-    <div class="buyer-links">{link('motor-selection','Compare motors & calculate torque')}{link('services')}{link('digital','Software, AI & IT')}{link('public-sector','Indian PSU enquiries')}</div>
-    <details class="industry-links"><summary>Browse by industry</summary>
-    {links([('aerospace-space-defence','Aerospace & defence'),('material-handling','Material handling & off-highway'),('industrial','Industrial automation'),('process-chemical','Process & chemical'),('oil-gas','Oil & gas')])}</details></section>
-    <section class="wrap markets"><div class="row"><h2>Our Markets</h2>{link('industries','All industries')}</div><div class="market-grid">{grid}</div></section>
-    <section class="group"><div><h2>Mecwin Group</h2><p>Our teams bring motor design, electronics, software and manufacturing together, from the first prototype to serial production. We engineer and manufacture solar water pumps, controllers and drives for renewable energy and industrial applications.</p>
-    <div class="actions">{btn('/company/about/','About Mecwin')}{btn('/About/index.html','Our vision','outline')}{btn('/WorkWithUs/professional-opportunities.html','Work with us','outline')}</div></div>
-    <img src="/assets/mecwin-team.webp" alt="Mecwin team at the Bengaluru manufacturing facility" loading="lazy"></section>
+    return f'''<section class="flagship"><div class="frame">
+      <div class="main-copy"><h1>Electric Motors,<br> Actuators &amp;<br> Wiring Harnesses</h1>
+      <p>Design, development and precision manufacturing for aerospace, defence and industrial applications worldwide.</p>
+      <div class="actions">{btn('#products','Explore Products')}{btn('/services/','Engineering Services','outline')}</div></div>
+      <img class="studio-hero" src="/assets/portfolio.webp" width="1536" height="1024" fetchpriority="high" alt="Mecwin industrial motor, motorised actuator, drone motor and aerospace wiring harness">
+    </div></section>
+    <section class="frame" id="products" aria-label="Product divisions">{divisions_html()}</section>
+    <section class="workbench"><div class="frame">
+      {picture('testbench','Mecwin motor testing facility')}
+      <div><div class="kicker">Engineering capabilities</div>
+      <h2>From motor design to production testing</h2>
+      <p>Our Bengaluru teams design windings, machine shafts and housings, assemble electronics and test complete drives. Bring us a drawing, an existing assembly or the duty cycle for a new design.</p>
+      <div class="actions">{btn('/company/capabilities/','Explore Capabilities')}{btn('/company/quality/','Quality & Certifications','text')}</div></div>
+    </div></section>
+    <section class="frame market-links"><div class="row"><h2>Industries</h2>{link('industries','All industries')}</div>
+    <div class="market-grid">{''.join(f'<a href="{paths[k]}">{picture(img)}<span>{esc(title)}{ARROW}</span></a>' for k,img,title in [('aerospace-space-defence','aero','Aerospace & Defence'),('industrial','motors','Industrial Automation'),('material-handling','handling','Material Handling & Off-Highway')])}</div></section>
     <section class="wrap disciplines">
     <div><h2>Engineering Services</h2><p>Develop a new assembly or refine an existing design for production.</p>{''.join(link(k) for k in groups['services'])}</div>
     <div><h2>Software, AI &amp; IT</h2><p>Develop an application, connect field equipment or specify a complete IT system.</p>{''.join(link(k) for k in groups['digital'])}</div>
     <div><h2>Technical Resources</h2><p>Compare product specifications and prepare an engineering enquiry.</p>{downloads_link}<a href="/products.html">Product directory</a>{link('motor-selection')}{link('monitoring-pilot')}{link('capabilities')}{link('quality')}</div></section>
-    <section class="wrap news"><div class="row"><h2>Company news</h2></div>
-    <div class="stories"><article>{picture('news')}<div><time datetime="2024-03-03">3 March 2024</time><h3><a href="https://www.indiafilings.com/search/mecwin-green-propulsions-private-limited-cin-U27103KA2024PTC185667">Incorporation of Mecwin Green Propulsions Pvt. Ltd.</a></h3><p>India Filings</p></div></article>
-    <article>{picture('solar-news')}<div><time datetime="2022-04-12">12 April 2022</time><h3>Mecwin’s solar water pumps and controllers featured in Krishi Jagran</h3><p><a href="{original['agriculture']}">Explore solar pumps</a></p></div></article></div></section>
     <section class="wrap global"><h2>Global sales &amp; support</h2>{contact()}<div class="actions">{btn(paths['international'],'US, UK & European OEMs','outline')}{btn(paths['public-sector'],'Indian PSU enquiries','outline')}{btn('/contact/company-contacts.html','Find your contact','outline')}{btn('/rfq/','Submit RFQ')}</div></section>'''
 docs={
  'aerospace-space-defence':('Defence and aerospace portfolio','Mecwin_Defence_Aerospace_Portfolio.pdf'),
@@ -250,7 +264,16 @@ def library():
     <p>Choose a document to download the PDF. For current contact details, see <a href="/contact/company-contacts.html">Sales &amp; Service</a>.</p>
     <div class="download-groups">{content}</div></section>'''
 catalog=json.loads(Path('products.json').read_text())['entries']
-spec={k:catalog[i]['url'].removeprefix(BASE) for i,k in enumerate(['industrial','bldc','pmsm','pmdc','ac-induction'])}
+by_path={item['url'].removeprefix(BASE+'/ProductCatagory/'):item for item in catalog}
+motor_records={
+    'bldc':['IndustrialAutomation/Products/BLDCMotors.html','AerospaceDefence/Products/Frameless%20BLDC%20Motor.html'],
+    'pmsm':['IndustrialAutomation/Products/PMSMMotors.html'],
+    'pmdc':['IndustrialAutomation/Products/PMDCMotors.html'],
+    'ac-induction':[f'IndustrialAutomation/Products/{name}.html' for name in (
+        'InductionMotors','LowVoltageInductionMotors','HighVoltageInductionMotors',
+        'SlipRingInductionMotors','LowVoltageFlameproofInductionMotors','HighVoltageFlameproofMotors')]
+}
+spec={k:by_path[paths_for_type[0]]['url'].removeprefix(BASE) for k,paths_for_type in motor_records.items()}
 spec.update(quality='/About/Mecwin/CertificationsAwards.html',capabilities='/About/Mecwin/facilities-and-testing.html',
             agv='/ProductCatagory/MaterialHandling/Products/AGVs.html',steering='/ProductCatagory/MaterialHandling/Products/Steering%20Motor.html',
             agriculture='/ProductCatagory/Agriculture/index.html',iot='/ProductCatagory/IoT/index.html',
@@ -365,6 +388,7 @@ def selection_guide():
         ('pmdc','PMDC','Intermittent mechanisms with simple DC control','Check brush access, starts per hour and expected service intervals.'),
         ('ac-induction','AC induction','Pumps, compressors and fans on an AC supply','Confirm frequency, frame, starting method and cooling at low speed.'),
         ('axial-flux','Axial flux','Assemblies with limited shaft length and room for a wider rotor','Check diameter, air gap and cooling. Axial flux describes geometry and can also use synchronous control.')]
+    options.append(('eesm','EESM','Synchronous drives with adjustable rotor excitation','Review excitation current, rotor cooling and the starting sequence with the drive designer.'))
     rows=''.join(f"""<li><h3>{link(k,title)}</h3><p>{esc(use)}</p><p>{esc(check)}</p></li>""" for k,title,use,check in options)
     return f"""<section class="wrap selection" id="compare">
     <div class="row"><h2>Compare motor technologies</h2>{downloads_link}</div>
@@ -437,16 +461,67 @@ def solution_section(k):
     <div class="row"><h2>{esc(solution_headings[k])}</h2>{btn('#example','Example enquiry','text')}</div>
     <div class="scope-grid">{items}</div></section>"""
 
+def related_specs(k):
+    items=[by_path[path] for path in records[k]]
+    links=''.join(btn(item['url'].removeprefix(BASE),item['name'],'text') for item in items)
+    group={'motors':'motors','actuators':'handling','wiring-harnesses':'systems','drone-motors':'drones'}[family[k]]
+    return links+btn('/resources/#'+group,'Catalogues and technical PDFs','text')
+
+def motor_result(k):
+    matches=[by_path[path] for path in motor_records.get(k,[])]
+    links=''.join(f'<a href="{esc(item["url"].removeprefix(BASE))}">{esc(item["name"])}</a>' for item in matches)
+    heading='Models and specifications' if matches else 'Custom motor design'
+    if not matches:
+        links=link('custom-motors')+link('electrical-design')
+    return f"""<div data-matches="{k}" hidden><h3>{heading}</h3>
+        <p>{esc(pages[k]['detail'])}</p><div class="spec-list">{links}</div>
+        <div class="actions">{btn('/rfq/?topic='+k,'Technical enquiry' if matches else 'Request a design review')}</div></div>"""
+
+def product_families(k):
+    content=''
+    if k=='motors':
+        controls=''.join(f'<button type="button" data-motor="{key}" aria-pressed="false">{tech[0].removesuffix(" Motors")}</button>' for key,tech in technologies.items())
+        content=f"""<section class="wrap motor-browser" id="by-technology">
+        <div class="row"><h2>Find a motor by technology</h2>{link('motor-selection','Compare technologies & calculate torque')}</div>
+        <div class="choices" role="group" aria-label="Motor technology" hidden><button type="button" data-motor="all" aria-pressed="true">All</button>{controls}</div>
+        <div class="motor-results" aria-live="polite">{technology_grid()}
+        {''.join(motor_result(key) for key in technologies)}</div>
+        </section>"""
+    return f"""<section class="wrap families" id="families"><div class="row"><h2>{esc(names[k])} by application</h2>{downloads_link}</div>
+    {tiles(divisions[k])}</section>"""+content
+
+def technology_page(k):
+    p=pages[k]
+    title,subtitle,principle,advantages,applications,development,related=technologies[k]
+    technical=document(k) if k in docs else ''
+    if k in spec:technical+=btn(spec[k],'Model specifications','text')
+    else:technical+=btn('/rfq/?topic='+k,'Request a design review','text')
+    return f"""<div class="wrap"><div class="breadcrumbs">{link('home')} / {link('technologies')}</div>
+    <section class="feature lead engineering"><div><div class="kicker">Motor technology</div>
+    <h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p>
+    <div class="actions">{btn('/rfq/?topic='+k,'Technical enquiry')}{btn('#ratings','Operating range','text')}</div></div>
+    <div>{picture(p['img'],title+' cutaway illustration',True)}<small>Illustrative section · Configuration varies by design</small></div></section>
+    <section class="scope-grid principles"><article><h2>Construction &amp; working principle</h2><p>{esc(principle)}</p></article>
+    <article><h2>Engineering advantages</h2><p>{esc(advantages)}</p></article></section>
+    <section class="pair" id="ratings"><div><h2>Specifications &amp; operating range</h2><p>{esc(p['detail'])}</p>{technical}</div>
+    <div><h2>Typical applications</h2><p>{esc(applications)}</p>{btn(paths['motor-selection'],'Compare motors & calculate torque','text')}</div></section>
+    <section class="families"><div class="row"><h2>Related products &amp; services</h2>{link('motors','All electric motors')}</div>{tiles(related)}</section>
+    <section class="pair"><div><h2>Custom design &amp; development</h2><p>{esc(development)}</p></div>
+    <div><h2>Technical enquiry</h2><p>{esc(p['inputs'])}</p>{btn('/rfq/?topic='+k,'Talk to Our Engineers')}</div></section></div>"""
+
 def detail(k):
+    if k in technologies:return technology_page(k)
     p=pages[k]
     group=p['group']
     extra=''
     if k=='material-handling':extra=section('equipment','12 equipment applications',True)
-    if k=='motors':extra=section('technologies',shade=True)
+    if k in divisions:extra=product_families(k)
     if k=='international':extra='<div class="wrap">'+contact()+'</div>'
     if k=='capabilities':
         stages=['Customer requirement','Concept','Engineering design','Simulation','Prototyping','Testing','Qualification','Manufacturing','Lifecycle support']
         extra='<ol class="flow wrap">'+''.join('<li>'+s+'</li>' for s in stages)+'</ol>'
+    prefix=extra if k in divisions else ''
+    if prefix:extra=''
     extra=(example_section(k) if k in examples else '')+technical_section(k)+product_links(k)+extra
     if k=='monitoring-pilot':
         extra+=technical_section('iot')
@@ -464,7 +539,7 @@ def detail(k):
     if k in download_sections:
         group_id=download_sections[k]
         resources+=btn('/resources/#'+group_id,downloads[group_id][0]+' PDFs','text')
-    if k=='axial-flux':resources=btn('/rfq/?topic=axial-flux','Request a project datasheet','text')
+    if k in family:resources=related_specs(k)
     secondary=''
     if k in examples:secondary=btn('#example','See an example enquiry','text')
     elif k in spec:secondary=btn(spec[k],{'about':'Mecwin Group','quality':'Certificate records','capabilities':'Facilities & testing','motors':'Product directory'}.get(k,'View technical details'),'text')
@@ -474,8 +549,12 @@ def detail(k):
         actions=btn('/rfq/?topic=it-equipment&scope=supply','Quote equipment only')+btn('/rfq/?topic=it-equipment&scope=integrated','Quote a complete system','text')
     if k=='public-sector':
         actions=btn('#scope','Select products & services')+btn('/rfq/?topic=public-sector','Start a PSU enquiry','text')
+    if k in divisions:actions=btn('#families','Explore Products')+btn('/rfq/?topic='+k,'Request a quote','text')
+    if k=='motors' or family.get(k)=='motors':
+        actions+=btn(paths['motors']+'#by-technology','Filter by technology','text')
     if k=='motor-selection':actions=btn('#torque','Calculate torque')+btn('#compare','Compare motor types','text')
-    if group=='technologies' or k in ('motors','industrial'):
+    if k in divisions and k in spec:resources+=btn(spec[k],'View technical details','text')
+    if k in ('motors','industrial'):
         resources+=btn(paths['motor-selection'],'Motor selection guide & torque calculator','text')
     headings={
         'motor-selection':('Checking the duty cycle','What to include in a brief'),
@@ -486,22 +565,34 @@ def detail(k):
     elif group=='company':default=('Company overview','Contact our team')
     else:default=('Engineering considerations','What to include in a brief')
     scope_heading,inputs_heading=headings.get(k,default)
-    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}</div>
+    visual=picture(p['img'],eager=True)
+    if k in family:
+        visual=f'<figure class="sample">{picture(p["img"],names[family[k]]+" product example",True)}<figcaption>Representative product · {esc(names[family[k]])}</figcaption></figure>'
+    elif k in divisions:
+        visual=picture(p['img'],names[k],True)
+    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}{' / '+link(family[k]) if k in family else ''}</div>
     <section class="feature lead"><div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p><div class="actions">{actions}</div></div>
-    {picture(p['img'],eager=True)}</section>
-    </div>{extra if k=='motor-selection' else solution_section(k)}
+    {visual}</section>
+    </div>{prefix}{extra if k=='motor-selection' else solution_section(k)}
     <div class="wrap"><section class="pair"><div><h2>{scope_heading}</h2><p>{esc(p['detail'])}</p>{resources}</div>
     <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p></div></section></div>
     {extra if k!='motor-selection' else ''}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'])}</section>{cta(k)}'''
 def hub(g):
+    if g in ('products','technologies'):
+        grid=divisions_html() if g=='products' else technology_grid()
+        tools=(btn('/products.html','Technical directory','text')+downloads_link if g=='products' else btn(paths['motor-selection'],'Compare motors & calculate torque','text'))
+        return f'''<section class="frame directory-hub"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div>
+        <h1>{esc(names[g])}</h1><p class="intro">{esc(intro[g])}</p>{grid}<div class="buyer-links">{tools}</div></section>{cta(g)}'''
     return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
     <p class="intro">{esc(intro[g])}</p>
     {library() if g=='resources' else ''}{'<div class="quick-links"><a href="/products.html">Product directory</a>'+downloads_link+range_links()+'</div>' if g in ('products','industries') else ''}
-    {btn(paths['motor-selection'],'Compare motors & calculate torque') if g=='technologies' else ''}
-    {tiles(groups[g]+(['it-equipment'] if g=='products' else []),g!='equipment')}{buyer_links() if g in ('services','digital') else ''}</section>{cta(g)}'''
+    {tiles(groups[g],g!='equipment')}{buyer_links() if g in ('services','digital') else ''}</section>{cta(g)}'''
 def rfq():
     options='<optgroup label="General enquiries">'+''.join(
         f'<option value="{key}">{esc(label)}</option>' for key,label in sections.items())+'</optgroup>'
+    for division,keys in divisions.items():
+        options+=f'<optgroup label="{esc(names[division])}">'+''.join(
+            f'<option value="{k}" data-hint="{esc(pages[k]["inputs"])}">{esc(names[k])}</option>' for k in keys)+'</optgroup>'
     online=' data-online="true"' if os.getenv('MECWIN_RFQ_ONLINE')=='1' else ''
     for group,keys in groups.items():
         options+=f'<optgroup label="{esc(sections[group])}">'+''.join(
@@ -549,6 +640,13 @@ def render(k,title,description,body,img='factory'):
     listing.append(dict(title=title,url=url,description=description,section=group or k))
     graph=[org,{'@type':'WebSite','@id':BASE+'/#site','url':BASE+'/','name':NAME,'publisher':{'@id':org['@id']}},
            {'@type':'WebPage','name':title,'description':description,'url':url,'inLanguage':'en','isPartOf':{'@id':BASE+'/#site'}}]
+    entries=divisions.get(k) or (list(divisions) if k in ('home','products') else groups.get(k))
+    if entries and k!='resources':
+        if k!='home':
+            graph[2]['@type']='CollectionPage'
+        graph[2]['mainEntity']={'@type':'ItemList','name':names['products'] if k=='home' else names[k],
+            'itemListElement':[{'@type':'ListItem','position':i,'name':names[key],'url':BASE+paths[key]}
+                               for i,key in enumerate(entries,1)]}
     if k=='resources':
         graph.append({'@type':'ItemList','name':'Mecwin technical downloads','itemListElement':[
             {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
@@ -558,7 +656,9 @@ def render(k,title,description,body,img='factory'):
         subjects=psu_options.values() if k=='public-sector' else [row[0] for row in solutions[k]]
         graph[2]['about']=[{'@type':'Thing','name':name} for name in subjects]
     if group:
-        graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(['home',group,k],1)]})
+        graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(['home',group]+([family[k]] if k in family else [])+[k],1)]})
+        if k in family:
+            graph[2].update({'about':{'@type':'Thing','name':title},'image':photo,'publisher':{'@id':org['@id']}})
         if group in ('services','digital'):
             graph.append({'@type':'Service','name':title,'description':description,'url':url,'provider':{'@id':org['@id']}})
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)
@@ -578,11 +678,11 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:image" content="{photo}">
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=5">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/shell.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=5"></script>
+<script defer src="/assets/site.js?v=6"></script>
 </head>
 <body>
 {header.replace('class="rfq" href="/rfq/"', 'class="rfq" href="/rfq/?topic='+k+'"') if group else header}
@@ -593,7 +693,7 @@ def render(k,title,description,body,img='factory'):
     dest=Path(path.lstrip('/'))/'index.html'
     dest.parent.mkdir(exist_ok=True,parents=True)
     dest.write_text(re.sub(r'^[ \t]+$', '', content, flags=re.M))
-render('home','Motors, Engineering, Software & IT Solutions','Mecwin builds motors, actuators, electronics and wiring harnesses in Bengaluru, India. We develop software, AI, IoT and SCADA systems and supply IT equipment and GPU servers.',home(),"wire")
+render('home','Electric Motors, Actuators & Wiring Harnesses','Mecwin designs and manufactures electric motors, drone motors, motorised actuators and wiring harnesses in Bengaluru, India for aerospace, defence and industrial applications worldwide.',home(),"portfolio")
 for g in groups:
     render(g,sections[g],intro[g],hub(g),pages[groups[g][0]]['img'])
 for k,p in pages.items():
@@ -626,6 +726,11 @@ def make_index():
         'ai-development':'AI development services artificial intelligence machine learning predictive maintenance computer vision generative AI LLM document assistant RAG robotics labs India USA',
         'iot':'internet of things remote monitoring industrial IoT development services IIoT sensors gateways Nethra telemetry platforms pumps smart irrigation',
         'ac-induction':'squirrel cage ACI induction',
+        'eesm':'EESM electrically excited synchronous motor wound rotor field excitation',
+        'motors':'industrial electric motors BLDC PMSM PMDC AC induction axial flux EESM',
+        'actuators':'motorized linear rotary electromechanical servo actuator',
+        'drone-motors':'UAV propeller heavy lift multirotor fixed wing FPV',
+        'wiring-harnesses':'cable assemblies control panel wiring looms',
         'pcb-build-test':'PCB build and test electronics manufacturing'
     }
     for item in listing:
@@ -689,9 +794,9 @@ print('Generated',len(listing),'pages')
 # The header and footer stylesheet is shared by new and retained pages.
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=5">
-<link rel="stylesheet" href="/assets/technical.css?v=5">
-<script src="/assets/site.js?v=5" type="module"></script>
+<link rel="stylesheet" href="/assets/shell.css?v=6">
+<link rel="stylesheet" href="/assets/technical.css?v=6">
+<script src="/assets/site.js?v=6" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]
@@ -700,7 +805,7 @@ for folder in ['ProductCatagory','About','WorkWithUs','contact']:
 product_names={unquote(item['url'].removeprefix(BASE+'/')):item['name'] for item in catalog}
 family_topics={'IndustrialAutomation':'industrial','AerospaceDefence':'aerospace-space-defence',
                'Agriculture':'agriculture','IoT':'iot','AIML':'ai-development','WiringHarness':'wiring-harnesses',
-               'MaterialHandling':'material-handling','Drone':'drone-motors','HomeAppliances':'motors','Medical':'motors'}
+               'MaterialHandling':'material-handling','Drone':'drone-motors'}
 def product_quote(f):
     if f.parts[0]!='ProductCatagory':return '/rfq/'
     topic=family_topics.get(f.parts[1],'other')
@@ -726,6 +831,7 @@ for f in legacy_files:
     s=s[:start]+legacy_head.replace('class="rfq" href="/rfq/"',f'class="rfq" href="{quote_url}"')+s[end:]
     s=re.sub(r'class="model-quote" href="[^"]+"',f'class="model-quote" href="{quote_url}"',s)
     s=re.sub(r'href="[^"]+"(?= data-mw-rfq=)',f'href="{quote_url}"',s)
+    s=s.replace('app.272ce4a8.js"', 'app.272ce4a8.js?v=2"')
     s=s.replace('uk-sticky="offset: 81"','')
     s=s.replace('class="uk-tab-custom-bg" >','class="uk-tab-custom-bg">')
     s=s.replace('class="uk-tab-custom-bg uk-margin-remove-bottom" >','class="uk-tab-custom-bg uk-margin-remove-bottom">')

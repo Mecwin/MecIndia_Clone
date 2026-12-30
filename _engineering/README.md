@@ -10,6 +10,14 @@ The website serves plain HTML at the domain root. Python 3.10+ builds the pages.
 4. Deploy only public pages, documents and assets. Exclude dotfiles, development sources, server data, saved browser captures and unpublished legacy pages. Use HTTPS, preserve path case and serve directory index files. Keep existing technical URLs. For withdrawn products with no equivalent return 404 or 410 and purge old host/CDN files. Do not redirect every missing URL to the homepage. Keep verification HTML, CNAME, both sitemaps, robots.txt, llms.txt and JSON directories.
 5. After deployment, submit sitemaps in Search Console and check rendered canonical URLs, Google-selected URLs, server logs and CDN bot rules. The general robots rule permits search crawlers including OAI-SearchBot and Claude-SearchBot. Check WAF access separately. The text and JSON directories aid discovery but do not control recommendations. Add reciprocal language alternates only once translated equivalents are published.
 
+## Product navigation and technology pages
+
+The four product divisions use the main records in `pages.txt`. Each group in `divisions.txt` lists its subcategories in menu order. The eight fields are slug, name, image basename in `assets/ranges`, overview, selection notes, enquiry inputs, related slugs and space-separated technical paths. Use the encoded paths following `/ProductCatagory/` in `products.json`. The builder checks these references when producing the category pages.
+
+Technology pages use the overview, rating notes and enquiry inputs in `pages.txt` together with the menu title, full name, operating principle, advantages, applications, custom engineering notes and related links in `technologies.json`. Update `motor_records` in the builder for model references. Leave unverified ratings out of the public copy. Test the menu with hover, click and keyboard. On phones the arrows expand individual product lists. Check each motor filter at `/products/motors/#by-technology` through to RFQ.
+
+The homepage group composition in `assets/portfolio.webp` is generated from Mecwin reference imagery. The product division photos come from the original site. The motor sections in `assets/sections` are conceptual 3D illustrations. Use approved model photographs and dimensional drawings for contractual specifications.
+
 ## Procurement and digital content
 
 Edit the scope descriptions in `_engineering/solutions.json`. Each public-sector entry supplies a stable scope key, label, description and links to existing capability pages. The same entries populate the PSU enquiry form. Keep keys stable so bookmarked requests retain their selections. Other entries contain the heading and body for each digital capability.

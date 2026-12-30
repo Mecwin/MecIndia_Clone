@@ -1,9 +1,55 @@
 const menu = document.querySelector('header .menu');
 const nav = document.querySelector('#nav');
 function closeMenu() {
+  cancelHover();
+  preview = null;
   nav.querySelectorAll('details[open]').forEach(item => item.open = false);
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', 'false');
+}
+// Native details still work without scripts. Hover previews can be pinned by click.
+const hoverMenu = matchMedia('(min-width:1200px) and (hover:hover) and (pointer:fine)');
+let preview, openTimer, leaveTimer;
+function cancelHover() {
+  clearTimeout(openTimer);
+  clearTimeout(leaveTimer);
+}
+for (const item of nav.querySelectorAll('details')) {
+  item.addEventListener('pointerenter', event => {
+    if (!hoverMenu.matches || event.pointerType !== 'mouse') return;
+    cancelHover();
+    openTimer = setTimeout(() => {
+      if (item.open || !item.matches(':hover')) return;
+      closeMenu();
+      item.open = true;
+      preview = item;
+    }, 140);
+  });
+  item.addEventListener('pointerleave', () => {
+    if (!hoverMenu.matches) return;
+    cancelHover();
+    leaveTimer = setTimeout(() => {
+      if (preview === item && !item.matches(':focus-within')) closeMenu();
+    }, 240);
+  });
+  item.querySelector('summary').addEventListener('click',event => {
+    cancelHover();
+    if (item.open && preview === item) event.preventDefault();
+    preview = null;
+  });
+}
+hoverMenu.addEventListener('change',closeMenu);
+
+// Keep all four divisions within reach on phones. Full lists remain available without JS.
+for (const button of nav.querySelectorAll('.range-toggle')) {
+  button.setAttribute('aria-expanded', 'false');
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+  });
+  button.closest('details').addEventListener('toggle', event => {
+    if (!event.target.open) button.setAttribute('aria-expanded', 'false');
+  });
 }
 menu.addEventListener('click', () => {
   if (nav.classList.contains('open')) closeMenu();
@@ -23,7 +69,7 @@ nav.addEventListener('click', event => {
 });
 document.addEventListener('focusin', event => {
   if (!nav.contains(event.target) && event.target !== menu) closeMenu();
-  else nav.querySelectorAll('details[open]').forEach(item => {
+  else if (!nav.classList.contains('open')) nav.querySelectorAll('details[open]').forEach(item => {
     if (!item.contains(event.target)) item.open = false;
   });
 });
@@ -49,8 +95,7 @@ if (finder && typeof finder.showModal === 'function') {
     .replace(/defense/g, 'defence').replace(/catalogues?/g,'catalog')
     .replace(/[^a-z0-9]/g, '');
   let data;
-  const popular = ['/products.html','/industries/aerospace-space-defence/',
-    '/technologies/bldc/','/services/','/digital/','/resources/','/contact/company-contacts.html'];
+  const popular = ['/products/','/technologies/','/industries/aerospace-space-defence/','/services/','/digital/','/resources/','/contact/company-contacts.html'];
   function update() {
     if (!data) return;
     const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
@@ -103,7 +148,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=5');
+      const response = await fetch('/assets/search.json?v=6');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -346,27 +391,20 @@ function loadTags() {
   document.head.append(tag);
 }
 
-const bannerIndex = document.querySelector('.banner-index');
-if (bannerIndex) {
-  const choices = [...bannerIndex.querySelectorAll('[aria-controls]')];
-  let active = 0;
-  bannerIndex.hidden = false;
-  const show = index => {
-    active = (index + choices.length) % choices.length;
-    choices.forEach((choice,i) => {
-      choice.setAttribute('aria-pressed', String(i === active));
-      document.getElementById(choice.getAttribute('aria-controls')).hidden = i !== active;
-    });
-  };
-  choices.forEach((button,i) => button.addEventListener('click', () => show(i)));
-  bannerIndex.querySelector('.previous').addEventListener('click', () => show(active-1));
-  bannerIndex.querySelector('.next').addEventListener('click', () => show(active+1));
-  bannerIndex.addEventListener('keydown',event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      show(active + (event.key === 'ArrowRight' ? 1 : -1));
-      choices[active].focus();
-    }
+const filtersByMotor = document.querySelector('.motor-browser .choices');
+if (filtersByMotor) {
+  filtersByMotor.hidden = false;
+  const results = document.querySelector('.motor-results');
+  const links = results.querySelectorAll('.technology-grid a');
+  const specs = results.querySelectorAll('[data-matches]');
+  filtersByMotor.addEventListener('click', event => {
+    const choice = event.target.closest('button');
+    if (!choice) return;
+    const key = choice.dataset.motor;
+    filtersByMotor.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
+    results.classList.toggle('filtered', key !== 'all');
+    specs.forEach(section => section.hidden = section.dataset.matches !== key);
+    links.forEach(link => link.hidden = key !== 'all' && link.pathname !== '/technologies/' + key + '/');
   });
 }
 

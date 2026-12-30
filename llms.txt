@@ -1,6 +1,6 @@
 # Mecwin Technologies India Pvt. Ltd.
 
-> Mecwin builds motors, actuators, electronics and wiring harnesses in Bengaluru, India. We develop software, AI, IoT and SCADA systems and supply IT equipment and GPU servers.
+> Mecwin designs and manufactures electric motors, drone motors, motorised actuators and wiring harnesses in Bengaluru, India for aerospace, defence and industrial applications worldwide.
 
 ## Enquiries and technical data
 
@@ -24,12 +24,33 @@
 
 ## Products
 
-- [Products](https://mecwinindia.com/products/): Select a product family to review integration options, technical information and quotation requirements.
-- [Custom Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
+- [Products](https://mecwinindia.com/products/): Explore electric motors, drone motors, motorised actuators and wiring harnesses by application. Each division includes technical references and options for custom engineering.
+- [Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
 - [Controllers & Drives](https://mecwinindia.com/products/controllers/): Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.
-- [Electromechanical Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
-- [Wiring Harnesses & Cable Assemblies](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
-- [Drone & UAV Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
+- [Motorised Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
+- [Wiring Harnesses](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
+- [Drone Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
+- [Industrial Motors](https://mecwinindia.com/products/industrial-motors/): Match industrial motors to the machine they drive, from a packaging conveyor with frequent starts to a pump running continuously on an AC supply.
+- [Aerospace Motors](https://mecwinindia.com/products/aerospace-motors/): Compact motors for ventilation, cooling and actuation in aircraft systems. Options include axial fan drives, scavenge fan motors and frameless assemblies.
+- [Defence Motors](https://mecwinindia.com/products/defence-motors/): Motor engineering for defence equipment, including auxiliary drives, ventilation systems and compact positioning assemblies.
+- [Frameless Motors](https://mecwinindia.com/products/frameless-motors/): A separate rotor and stator fit directly into the customer’s assembly. The host structure provides the bearings, housing and shaft.
+- [Geared Motors](https://mecwinindia.com/products/geared-motors/): A motor and reduction stage deliver lower output speed and higher torque for wheel drives, conveyors and lifting equipment.
+- [Custom Motors](https://mecwinindia.com/products/custom-motors/): Start with a load profile and an installation envelope. Mecwin develops motor windings, mechanical interfaces and feedback arrangements around your equipment.
+- [Multirotor Motors](https://mecwinindia.com/products/multirotor-motors/): Brushless motors for multirotor platforms, selected with the propeller, electronic speed controller and battery as a system.
+- [Heavy-Lift Drone Motors](https://mecwinindia.com/products/heavy-lift-drone-motors/): For a payload-carrying aircraft, sustained thrust and thermal margin matter throughout the lift cycle. Mecwin reviews the propulsion package against the aircraft’s mass and flight profile.
+- [FPV Drone Motors](https://mecwinindia.com/products/fpv-drone-motors/): Compact brushless outrunners for FPV aircraft. Compare frame clearance, propeller load and winding KV with the intended supply and controller.
+- [Fixed-Wing UAV Motors](https://mecwinindia.com/products/fixed-wing-uav-motors/): Motor selection for fixed-wing aircraft balances the power needed for climb with efficient operation during extended cruise.
+- [Custom UAV Motors](https://mecwinindia.com/products/custom-uav-motors/): Custom propulsion development for UAVs where the available mount, cooling path or electrical interface calls for a tailored motor.
+- [Linear Actuators](https://mecwinindia.com/products/linear-actuators/): Motorised linear actuators convert rotary motion into a controlled push or pull for positioning, adjustment and lifting.
+- [Rotary Actuators](https://mecwinindia.com/products/rotary-actuators/): Rotary actuators move a shaft or joint through a defined angle. Typical applications include steering, valve positioning and equipment adjustment.
+- [Electromechanical Actuators](https://mecwinindia.com/products/electromechanical-actuators/): An electric motor, transmission and position sensing form an actuator for controlled motion in industrial or aerospace equipment.
+- [Integrated Servo Actuators](https://mecwinindia.com/products/integrated-servo-actuators/): A servo actuator combines the motor, position feedback and control electronics within a common assembly or closely coupled package.
+- [Custom Actuators](https://mecwinindia.com/products/custom-actuators/): Mecwin develops linear and rotary actuator assemblies for applications with specific loads, installation limits or control requirements.
+- [Aerospace Wiring Harnesses](https://mecwinindia.com/products/aerospace-wiring-harnesses/): Cable assemblies for power, signal and instrumentation connections in aerospace equipment. Each build starts with a controlled drawing and connector schedule.
+- [Defence Wiring Harnesses](https://mecwinindia.com/products/defence-wiring-harnesses/): Wiring harnesses for defence equipment, including rack connections, sensors and power distribution assemblies.
+- [Industrial Wiring Harnesses](https://mecwinindia.com/products/industrial-wiring-harnesses/): Industrial cable assemblies connect motors, sensors and control cabinets on machines, robots and production lines.
+- [Custom Cable Assemblies](https://mecwinindia.com/products/custom-cable-assemblies/): Custom power, signal and data cable assemblies built around the mating interfaces and routing of your equipment.
+- [Control Panel Wiring](https://mecwinindia.com/products/control-panel-wiring/): Labelled cable sets and wiring harnesses for control cabinets, motor drives and instrumentation panels.
 
 ## Motor Technologies
 
@@ -37,8 +58,9 @@
 - [Brushless DC Motors (BLDC)](https://mecwinindia.com/technologies/bldc/): Electronic commutation replaces brushes in a BLDC motor. Mecwin designs brushless drives for conveyors, drones and compact automation.
 - [Permanent Magnet Synchronous Motors (PMSM)](https://mecwinindia.com/technologies/pmsm/): A PMSM uses a permanent magnet rotor that follows the rotating stator field. Mecwin develops synchronous drives for material handling and precision machinery.
 - [Permanent Magnet DC Motors (PMDC)](https://mecwinindia.com/technologies/pmdc/): A brushed PMDC motor uses fixed magnets and a mechanical commutator. It suits compact mechanisms with straightforward DC speed control.
-- [AC Induction Motors (ACI)](https://mecwinindia.com/technologies/ac-induction/): An induction motor develops torque through currents induced in the rotor. Squirrel cage designs drive pumps, fans, compressors and process machinery.
+- [AC Induction Motors](https://mecwinindia.com/technologies/ac-induction/): An induction motor develops torque through currents induced in the rotor. Squirrel cage designs drive pumps, fans, compressors and process machinery.
 - [Axial Flux Motors](https://mecwinindia.com/technologies/axial-flux/): In an axial flux machine the magnetic path crosses the air gap parallel to the shaft. The disc geometry suits applications where axial length is limited.
+- [Electrically Excited Synchronous Motors (EESM)](https://mecwinindia.com/technologies/eesm/): An EESM uses a winding to produce the rotor field. Adjusting the excitation current changes the field strength as operating conditions change.
 
 ## Engineering Services
 
@@ -88,7 +110,7 @@
 ## Engineering Resources
 
 - [Engineering Resources](https://mecwinindia.com/resources/): Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.
-- [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction and axial flux motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
+- [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
 - [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?
 
 ## Technical PDFs by application

@@ -1309,9 +1309,9 @@
       ge() && (e.draggable = !0)
     },
     Mt = function() {
-      var e = document.querySelector(".sticky-prod-end") || document.querySelector(".footer"),
+      var e = document.querySelector(".sticky-prod-end") || document.querySelector("footer.directory, .footer"),
       t = document.querySelector(".sticky-product-info");
-      if (t) {
+      if (t && e) {
         var n = e.offsetTop - t.offsetTop - 1.5 * t.clientHeight;
         b.A.sticky(t, {
           offset: 160,

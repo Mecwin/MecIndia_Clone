@@ -26,7 +26,12 @@ class Page(HTMLParser):
         self.ids=set()
         self.fragments=set()
         self.headings=0
-        self.feed(file.read_text())
+        html=file.read_text()
+        assert html.count('Motors • Actuators • Wiring Harnesses')==1,file
+        assert html.count('class="division-title"')==4,file
+        assert html.count('class="range-contents"')==4,file
+        assert not re.search(r'\b(medical|home[ -]?appliances?|EV motors?)\b',html,re.I),file
+        self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
@@ -107,8 +112,7 @@ while todo:
         for pdf in listed:
             with pdf.open('rb') as file:
                 assert file.read(5)==b'%PDF-',pdf
-    if source in new:
-        assert page.headings==1,source
+    assert page.headings==1,source
     todo.update(page.links-seen)
 for source,anchor in fragments:
     assert anchor in ids[source],(source,anchor)
@@ -127,3 +131,26 @@ primary={Path(row.split('|')[1]) for row in Path('_engineering/downloads.txt').r
          if row and not row.startswith('[')}
 assert primary <= indexed,primary-indexed
 print(f'{len(index)} search destinations verified.')
+
+# The category menus and filter must lead to real public pages with valid RFQ topics.
+divisions={}
+for row in Path('_engineering/divisions.txt').read_text().splitlines():
+    if row.startswith('['):
+        parent=row[1:-1]
+        divisions[parent]=[]
+    elif row and not row.startswith('#'):
+        divisions[parent].append(row.split('|')[0])
+assert [len(items) for items in divisions.values()]==[6,5,5,5]
+tech=set(json.loads(Path('_engineering/technologies.json').read_text()))
+assert tech=={'bldc','pmsm','pmdc','ac-induction','axial-flux','eesm'}
+navigation=Path('index.html').read_text().split('<nav aria-label="Main navigation"')[1].split('</nav>')[0]
+for group,keys in [('products',list(divisions)+sum(divisions.values(),[])),('technologies',tech)]:
+    for key in keys:
+        assert key in topics,key
+        route=f'/{group}/{key}/'
+        assert f'href="{route}"' in navigation and target(route) in new,route
+        assert f'/rfq/?topic={key}' in target(route).read_text(),route
+motor_page=Path('products/motors/index.html').read_text()
+for key in tech:
+    assert f'data-motor="{key}"' in motor_page and f'data-matches="{key}"' in motor_page,key
+print('Four divisions, 21 categories and six technologies verified.')

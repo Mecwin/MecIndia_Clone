@@ -91,15 +91,6 @@
     <loc>https://mecwinindia.com/ProductCatagory/Agriculture/index.html</loc>
   </url>
   <url>
-    <loc>https://mecwinindia.com/ProductCatagory/HomeAppliances/Products/Washingmachinemotors.html</loc>
-  </url>
-  <url>
-    <loc>https://mecwinindia.com/ProductCatagory/HomeAppliances/Products/smalldrainnew.html</loc>
-  </url>
-  <url>
-    <loc>https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html</loc>
-  </url>
-  <url>
     <loc>https://mecwinindia.com/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html</loc>
   </url>
   <url>
@@ -185,12 +176,6 @@
   </url>
   <url>
     <loc>https://mecwinindia.com/ProductCatagory/MaterialHandling/index.html</loc>
-  </url>
-  <url>
-    <loc>https://mecwinindia.com/ProductCatagory/Medical/Products/Skateboard.html</loc>
-  </url>
-  <url>
-    <loc>https://mecwinindia.com/ProductCatagory/Medical/index.html</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/ProductCatagory/WiringHarness/Products/HarnessforAutomotive.html</loc>
@@ -304,6 +289,9 @@
     <loc>https://mecwinindia.com/technologies/axial-flux/</loc>
   </url>
   <url>
+    <loc>https://mecwinindia.com/technologies/eesm/</loc>
+  </url>
+  <url>
     <loc>https://mecwinindia.com/services/electrical-design/</loc>
   </url>
   <url>
@@ -395,6 +383,69 @@
   </url>
   <url>
     <loc>https://mecwinindia.com/resources/monitoring-pilot/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/industrial-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/aerospace-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/defence-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/frameless-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/geared-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/custom-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/multirotor-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/heavy-lift-drone-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/fpv-drone-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/fixed-wing-uav-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/custom-uav-motors/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/linear-actuators/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/rotary-actuators/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/electromechanical-actuators/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/integrated-servo-actuators/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/custom-actuators/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/aerospace-wiring-harnesses/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/defence-wiring-harnesses/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/industrial-wiring-harnesses/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/custom-cable-assemblies/</loc>
+  </url>
+  <url>
+    <loc>https://mecwinindia.com/products/control-panel-wiring/</loc>
   </url>
   <url>
     <loc>https://mecwinindia.com/rfq/</loc>

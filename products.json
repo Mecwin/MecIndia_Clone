@@ -2601,7 +2601,7 @@
       "category": "Aerospace and defense",
       "category_url": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/Products/Frameless%20BLDC%20Motor.html",
-      "summary": "Explore Mecwin frameless BLDC motors designed for compact integration, high torque density, precise control, and reliable performance in robotics, aerospace, automation, and medical applications.",
+      "summary": "Explore Mecwin frameless BLDC motors designed for compact integration, high torque density, precise control, and reliable performance in robotics, aerospace, and automation applications.",
       "documents": [
         "https://mecwinindia.com/Documents/3Nm%20&%2015Nm%20FRAMLESS%20BLDC%20MOTOR-%20REV%20-%20001%201.pdf"
       ]
@@ -2835,41 +2835,6 @@
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
-    },
-    {
-      "name": "Home Appliance Motors",
-      "category": "Home appliances",
-      "category_url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html",
-      "summary": "Explore Mecwin home appliance motors including washing machine motors and small drain pump motors, engineered for reliable performance, efficiency, and durability."
-    },
-    {
-      "name": "Washing Machine Motors",
-      "category": "Home appliances",
-      "category_url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/Products/Washingmachinemotors.html",
-      "summary": "Explore Mecwin washing machine motors designed for smooth performance, variable speed control, low vibration, and energy-efficient operation in modern home appliances."
-    },
-    {
-      "name": "Small Drain Pump Motors",
-      "category": "Home appliances",
-      "category_url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/HomeAppliances/Products/smalldrainnew.html",
-      "summary": "Explore Mecwin small drain pump motors for washing machines and dishwashers. Designed for efficient drainage, low noise, durability, and reliable home appliance performance in India."
-    },
-    {
-      "name": "Medical Applications",
-      "category": "Medical robotics",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Medical/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Medical/index.html",
-      "summary": "Explore Mecwin medical robotics motors designed for precision, reliability, quiet operation, and long service life in healthcare and medical mobility applications."
-    },
-    {
-      "name": "Medical Robotics Motors",
-      "category": "Medical robotics",
-      "category_url": "https://mecwinindia.com/ProductCatagory/Medical/index.html",
-      "url": "https://mecwinindia.com/ProductCatagory/Medical/Products/Skateboard.html",
-      "summary": "Explore Mecwin Medical Robotics motors designed for smooth, precise and efficient motion control in medical mobility and robotic applications with high torque, quiet operation and durable performance."
     },
     {
       "name": "AI, Machine Learning and Robotics Centers",
