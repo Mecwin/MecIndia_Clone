@@ -54,6 +54,20 @@ def check_guides(page, width):
         expect(page.locator('[rel="canonical"]')).to_have_attribute("href", "https://mecwinindia.com" + path)
         role = "table" if key == "bldc" else "img"
         expect(page.get_by_role(role, name=name, exact=True)).to_be_visible()
+        controls = page.locator('.reading button')
+        expect(controls).to_have_count(6 if key == 'bldc' else 3)
+        expect(controls.first).to_have_attribute('aria-pressed', 'true')
+        controls.last.click()
+        expect(controls.last).to_have_attribute('aria-pressed', 'true')
+        expect(controls.first).to_have_attribute('aria-pressed', 'false')
+        status = page.locator('.reading [role=status]')
+        if key == 'bldc':
+            expect(status).to_have_text('Step 6. Current enters phase C and leaves phase B. Phase A is undriven.')
+            expect(page.locator('.motor-diagram .selected-step')).to_have_count(4)
+        else:
+            expect(status).to_have_text(controls.last.get_attribute('data-note'))
+            expect(page.locator('.motor-diagram .emphasis').first).to_have_attribute(
+                'data-signal', controls.last.get_attribute('data-part'))
         if key == "bldc":
             rows = page.locator(".motor-diagram tbody tr").evaluate_all(
                 "rows => rows.map(tr => tr.textContent)"

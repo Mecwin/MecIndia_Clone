@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/technologies.css?v=3">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -209,16 +211,21 @@
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/technologies/">Motor Technologies</a></div>
     <nav aria-label="Motor technologies"><a href="/technologies/bldc/">BLDC</a><a href="/technologies/pmsm/">PMSM</a><a href="/technologies/pmdc/" aria-current="page">PMDC</a><a href="/technologies/ac-induction/">Induction</a><a href="/technologies/axial-flux/">Axial flux</a><a href="/technologies/eesm/">EESM</a></nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies 03</div>
+    <div><div class="kicker">Motor technologies <span>03 / 06</span></div>
     <h1>Permanent Magnet DC Motors (PMDC)</h1><p class="guide-tagline">Simple two-wire operation for intermittent motion</p>
     <p>A small valve actuator may need only to open, stop and close. A brushed permanent magnet DC motor can reverse direction simply by reversing the polarity at its terminals.</p>
     <div class="actions"><a class="btn engineer-email" href="mailto:marketing@mecwinindia.com?subject=Mecwin%20pmdc%20enquiry">Talk to an engineer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn text" href="#ratings">Operating range ↓ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="btn text" href="/technologies/?motor=pmdc#compare">Compare motors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure><img src="/assets/sections/pmdc.webp" alt="Permanent Magnet DC Motors (PMDC) cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    <figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/pmdc.webp" alt="Permanent Magnet DC Motors (PMDC) cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · Configuration varies by design
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure>
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>Permanent magnets create a stationary field. Brushes carry current to a segmented copper contact called the commutator. As the rotor turns, the commutator reverses current in the appropriate coils so torque continues in the same direction.</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>Permanent magnets create a stationary field. Brushes carry current to a segmented copper contact called the commutator. As the rotor turns, the commutator reverses current in the appropriate coils so torque continues in the same direction.</p>
+    <div class="reading" hidden><div class="reading-label">Explore the diagram</div>
+        <div role="group" aria-label="Explore the diagram"><button type="button" data-part="brush" data-note="The brushes stay in place while the copper segments turn beneath them. This sliding contact is where wear occurs." aria-pressed="false">Brushes</button><button type="button" data-part="contact" data-note="Each copper segment connects to one end of the winding. The contacts exchange sides as the rotor turns." aria-pressed="false">Commutator</button><button type="button" data-part="coil" data-note="The coil turns between the magnet poles. Reversing the current at the right point keeps torque acting in the same direction." aria-pressed="false">Rotor coil</button></div><p role="status"></p></div></div>
     <figure class="motor-diagram">
   <div class="diagram-title" aria-hidden="true">MECHANICAL SWITCHING</div>
   <svg role="img" aria-label="Mechanical switching" viewBox="0 0 420 264" text-anchor="middle">
@@ -227,9 +234,9 @@
     <path fill="#ad4716" d="M356 54H273 Q292 87 273 120H356Z"/>
     <g fill="white"><text x="101" y="94">N</text><text x="319" y="94">S</text></g>
     <path stroke="#8ba0b5" stroke-dasharray="5 4" d="M210 31V231"/>
-    <path d="M195 177V138L163 126V46L257 60V140L225 151V177" stroke="#b7541b" fill="none" stroke-width="6" stroke-linejoin="round"/>
-    <path fill="#ce6728" stroke="#853e19" stroke-width="2" d="M206 166a26 26 0 0 0 0 52Z M214 166a26 26 0 0 1 0 52Z"/>
-    <path fill="#25445f" d="M138 181H184V203H138Z M236 181H282V203H236Z"/>
+    <path data-signal="coil" d="M195 177V138L163 126V46L257 60V140L225 151V177" stroke="#b7541b" fill="none" stroke-width="6" stroke-linejoin="round"/>
+    <path data-signal="contact" fill="#ce6728" stroke="#853e19" stroke-width="2" d="M206 166a26 26 0 0 0 0 52Z M214 166a26 26 0 0 1 0 52Z"/>
+    <path data-signal="brush" fill="#25445f" d="M138 181H184V203H138Z M236 181H282V203H236Z"/>
     <path d="M210 30V52 M94 192H138 M282 192H326 M210 232L228 211" stroke="#25445f" stroke-width="1.5"/>
     <text x="210" y="22">Rotor coil</text>
     <text x="58" y="199">Brush</text><text x="362" y="199">Brush</text>
@@ -241,7 +248,7 @@
     <section class="guide-benefits"><h2>Key advantages</h2><ul><li><h3>Simple supply</h3><p>A basic motor can run from a suitable DC source without an electronic commutation circuit.</p></li><li><h3>Easy reversal</h3><p>A reversing switch or electronic bridge changes the direction of rotation.</p></li><li><h3>Straightforward control</h3><p>Average voltage adjusts speed under a given load. Motor current provides a useful indication of torque.</p></li></ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul><li>Valve actuators</li><li>Metering pumps</li><li>Instrument positioning drives</li></ul></section>
-    <section><h2>Brush life</h2><p>Brushes wear and can produce electrical noise. Check operating hours, starts per hour and access for servicing. Limit stall current if the mechanism can jam.</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>Brush life</h2><p>Brushes wear and can produce electrical noise. Check operating hours, starts per hour and access for servicing. Limit stall current if the mechanism can jam.</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2><table class="operating-points"><caption>Published model examples</caption><thead><tr><th scope="col">Model</th><th scope="col">Voltage</th><th scope="col">Power</th><th scope="col">Speed</th></tr></thead><tbody><tr><td>31MET046-2460</td><td>24 V</td><td>9 W</td><td>3,000 rpm</td></tr></tbody></table>
     <p>Review brush duty, gear ratio, shaft length and suppression for repeated starts in packaging or positioning equipment.</p><a class="btn text" href="/Documents/Mecwin%20PMDC%20Catalog%201.pdf">PMDC motor catalogue (PDF, 7.0 MB) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="/ProductCatagory/IndustrialAutomation/Products/PMDCMotors.html">Model specifications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

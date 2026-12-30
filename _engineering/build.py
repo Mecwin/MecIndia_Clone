@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote
 import motor_catalogues
 import buyer_guides
 import discovery
+import inner
 import specialist
 import documents as library_records
 
@@ -331,7 +332,10 @@ def equipment_index():
         for label,keys in families)+'</div>'
 
 def cta(key):
-    return f'''<section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
+    return f'''<section class="cta team-cta"><div class="wrap row">
+    <div class="team"><img src="/images/Our%20People.webp" width="1024" height="500"
+    alt="Mecwin colleagues reviewing a machined component" loading="lazy">
+    <div><div class="kicker">Bengaluru, India</div><h2>Discuss your project with Mecwin</h2></div></div>
     {btn('/rfq/?topic='+key,'Request a quote')}</div></section>'''
 def contact():
     return '''<div class="regions"><div><h3>United States</h3><p>Houston representative<br><a href="tel:+12814590111">+1 281 459 0111</a></p></div>
@@ -1004,6 +1008,20 @@ def buying_directory(g):
     <section class="cta"><div class="wrap row"><div><h2>{prompt}</h2><p>{brief}</p></div>
     {btn('/rfq/?topic='+g,'Discuss your application')}</div></section>'''
 
+def drawing(image, caption):
+    return f'''<figure class="drawing">
+        <div class="drawing-art">{image}</div>
+        <figcaption>{esc(caption)}
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        {icon('plus')} Enlarge</button></figcaption></figure>'''
+
+def detail_cover(k, crumbs, label, heading, description, actions, visual, style):
+    return f'''<div class="detail-cover {style}" data-page="{esc(k)}">
+    <div class="wrap"><div class="breadcrumbs">{crumbs}</div>
+    <section class="feature lead"><div><div class="kicker">{esc(label)}</div>
+    <h1>{esc(heading)}</h1><p>{esc(description)}</p>
+    <div class="actions">{actions}</div></div>{visual}</section></div></div>'''
+
 def technology_page(k):
     p=pages[k]
     t=technologies[k]
@@ -1030,22 +1048,22 @@ def technology_page(k):
     <div class="breadcrumbs">{link('home')} / {link('technologies')}</div>
     <nav aria-label="Motor technologies">{tabs}</nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies {number:02}</div>
+    <div><div class="kicker">Motor technologies <span>{number:02} / {len(technologies):02}</span></div>
     <h1>{esc(names[k])}</h1><p class="guide-tagline">{esc(t['tagline'])}</p>
     <p>{esc(t['intro'])}</p>
     <div class="actions">{email}{btn('#ratings','Operating range ↓','text')}
     {btn('/technologies/?motor='+k+'#compare','Compare motors','text')}</div></div>
-    <figure><img src="/assets/{p['img']}.webp" alt="{esc(names[k])} cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    {drawing(picture(p['img'],names[k]+' cutaway',True),'Illustrative section · Configuration varies by design')}
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>{esc(t['principle'])}</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>{esc(t['principle'])}</p>
+    {inner.diagram_controls(k)}</div>
     {diagram}
     </section>
     <section class="guide-benefits"><h2>Key advantages</h2><ul>{benefits}</ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul>{applications}</ul></section>
-    <section><h2>{esc(caution)}</h2><p>{esc(note)}</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>{esc(caution)}</h2><p>{esc(note)}</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2>{rating_table(k)}
     <p>{esc(p['detail'])}</p>{technical}</div>
@@ -1066,10 +1084,11 @@ def feature(k,buttons,headline=None):
     p=pages[k]
     group=p['group']
     label='Industry applications' if group=='industries' else names[k] if headline else names[group]
-    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}</div>
-    <section class="feature lead"><div><div class="kicker">{esc(label)}</div>
-    <h1>{esc(headline or names[k])}</h1><p>{esc(p['description'])}</p>
-    <div class="actions">{buttons}</div></div>{picture(p['img'],eager=True)}</section></div>'''
+    visual=picture(p['img'],eager=True)
+    if p['img'].startswith('ranges/'):
+        visual=drawing(picture(p['img'],names[k],True),'Representative component')
+    style='scene' if group=='industries' else 'workshop'
+    return detail_cover(k,link('home')+' / '+link(group),label,headline or names[k],p['description'],buttons,visual,style)
 
 def split_list(title,items):
     return f'<section class="wrap checklist"><h2>{esc(title)}</h2><ul>'+''.join(
@@ -1102,6 +1121,14 @@ def application_guide(k):
         links = f'<section class="catalogue-resources"><h2>Engineering resources</h2><div class="spec-list">{resources}</div></section>'
     return f'''<div class="buyer-catalogue {k}">
     <div class="breadcrumbs">{breadcrumbs}</div>{body}{links}</div>{cta(k)}'''
+
+def field_note(k):
+    question,explanation,image,caption,facility=inner.FIELD_NOTES[k]
+    return f'''<section class="wrap field-note">
+        <figure>{picture(image)}<figcaption>{esc(caption)} <span>Bengaluru, India</span></figcaption></figure>
+        <div><div class="kicker">Application note</div><h2>{esc(question)}</h2>
+        <p>{esc(explanation)}</p>{btn(paths[facility],names[facility],'text')}</div>
+        </section>'''
 
 def industry_page(k):
     p=pages[k]
@@ -1140,7 +1167,7 @@ def industry_page(k):
     return head+f'''<div class="shade"><section class="wrap offering" id="options">
     <div><div class="kicker">What Mecwin offers</div><h2>Products for {esc(names[k])}</h2>
     <p>{esc(p['detail'])}</p><div class="actions">{more}</div></div>{preview_links(products.split())}</section></div>
-    {split_list('Typical applications',uses.split(' · '))}{tech_links}{related}
+    {split_list('Typical applications',uses.split(' · '))}{tech_links}{field_note(k)}{related}
     <section class="wrap reviews">
     <div><h2>Engineering &amp; customisation</h2><p>{esc(design)}</p>{btn(paths['services'],'Engineering services','text')}</div>
     <div><h2>Manufacturing &amp; testing</h2><p>{esc(manufacturing)}</p><div class="detail-links">{''.join(link(t) for t in works.split())}</div></div>
@@ -1436,21 +1463,29 @@ def detail(k):
     if k in divisions or k=='controllers':
         markets=''.join(link(m) for m in directories.markets[k])
         extra+=f'<nav class="wrap buyer-links" aria-label="Industry applications"><strong>Explore by industry</strong>{markets}</nav>'
+    crumbs=link('home')+' / '+link(group)+(' / '+link(family[k]) if k in family else '')
+    style='workshop'
     visual=picture(p['img'],eager=True)
-    if k in family:
-        caption = 'Illustrative motor · Confirm the model drawing' if family[k]=='drone-motors' else 'Representative product · '+names[family[k]]
-        visual=f'<figure class="sample">{picture(p["img"],names[family[k]]+" product example",True)}<figcaption>{esc(caption)}</figcaption></figure>'
-    elif k=='motors':
+    if k=='motors':
         visual=picture('motor-detail','Illustrative motor with exposed copper windings and rotor',True)
-    elif k in divisions:
-        visual=picture(p['img'],names[k],True)
-    if visual.startswith('<img class="studio"'):
-        visual=f'<figure class="sample">{visual}</figure>'
-    return f'''<div class="wrap"><div class="breadcrumbs">{link('home')} / {link(group)}{' / '+link(family[k]) if k in family else ''}</div>
-    <section class="feature lead"><div><div class="kicker">{esc(kicker)}</div><h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p><div class="actions">{actions}</div></div>
-    {visual}</section>
-    </div>{prefix}{extra if k=='motor-selection' else solution_section(k)}
-    <div class="wrap"><section class="pair"><div><h2>{scope_heading}</h2><p>{esc(p['detail'])}</p>{resources}</div>
+        style='scene'
+    elif k=='motor-selection':
+        visual=drawing(picture('sections/ac-induction','AC induction motor cutaway',True),
+                       'Illustrative section · AC induction motor')
+        style='instrument'
+    elif k in family or p['img'] in cutouts or p['img'].startswith(('ranges/','sections/')):
+        caption='Representative product · '+names[family.get(k,k)]
+        if family.get(k)=='drone-motors':caption='Illustrative motor · Confirm the model drawing'
+        visual=drawing(picture(p['img'],names[k]+' example',True),caption)
+        style='instrument'
+    elif group in ('industries','digital') or k in ('about','monitoring-pilot'):
+        style='scene'
+    cover=detail_cover(k,crumbs,kicker,names[k],p['description'],actions,visual,style)
+    discussion=f'<h2>{scope_heading}</h2>'
+    if k in inner.SELECTION:
+        discussion=f'<div class="kicker">{scope_heading}</div><h2>{esc(inner.SELECTION[k])}</h2>'
+    return f'''{cover}{prefix}{extra if k=='motor-selection' else solution_section(k)}
+    <div class="wrap"><section class="pair"><div>{discussion}<p>{esc(p['detail'])}</p>{resources}</div>
     <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p>
     {btn('/rfq/?topic='+k,'Prepare your enquiry','text') if group=='products' else ''}</div></section></div>
     {extra if k!='motor-selection' else ''}{next_steps(p['related']) if group!='equipment' else ''}{rfq(k) if group in ('services','digital') else cta(k)}'''
@@ -1607,6 +1642,10 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
             'citation':[{'@type':'CreativeWork','name':label,'url':href}
                         for label,href in technologies[k]['sources']]
         })
+    if k!='home':
+        guide_css+='\n<link rel="stylesheet" href="/assets/inner.css?v=1">'
+        if 'class="drawing"' in body:
+            guide_css+='\n<script defer src="/assets/inner.js?v=1"></script>'
     if retained_path:
         retained[path]=(title,description)
         specialist.add_schema(graph,k,path,photo,BASE,catalog)
@@ -1844,7 +1883,7 @@ legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shell.css?v=16">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/technical.css?v=10">
+<link rel="stylesheet" href="/assets/technical.css?v=11">
 <script src="/assets/site.js?v=15" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'

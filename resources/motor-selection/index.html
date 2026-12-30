@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -182,10 +184,15 @@
   <div class="matches"></div>
   <div class="finder-links"><a href="/products.html">Technical index</a><a href="/company/quality/">Quality &amp; Certifications</a><a href="/resources/#catalogues">PDF catalogues</a><a href="/contact/company-contacts.html">Contact us</a></div>
 </dialog>
-<main id="main"><div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/resources/">Engineering Resources</a></div>
-    <section class="feature lead"><div><div class="kicker">Engineering Resources</div><h1>Motor Selection Guide &amp; Shaft Torque Calculator</h1><p>Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.</p><div class="actions"><a class="btn " href="#torque">Calculate torque <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="#compare">Compare motor types <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure class="sample"><img class="studio" src="/assets/cut.webp" alt="" loading="eager" fetchpriority="high"></figure></section>
-    </div><section class="wrap selection" id="compare">
+<main id="main"><div class="detail-cover instrument" data-page="motor-selection">
+    <div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/resources/">Engineering Resources</a></div>
+    <section class="feature lead"><div><div class="kicker">Engineering Resources</div>
+    <h1>Motor Selection Guide &amp; Shaft Torque Calculator</h1><p>Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.</p>
+    <div class="actions"><a class="btn " href="#torque">Calculate torque <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="#compare">Compare motor types <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/ac-induction.webp" alt="AC induction motor cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · AC induction motor
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure></section></div></div><section class="wrap selection" id="compare">
     <div class="row"><h2>Compare motor technologies</h2><a href="/resources/#catalogues">PDF catalogues</a></div>
     <p>Start with the load, available power supply and space in the machine. Open a motor family to review its operating limits and design options.</p>
     <ol><li><h3><a href="/technologies/bldc/">BLDC</a></h3><p>Compact conveyors and electronically controlled fans</p><p>Check the DC bus, starting current and controller feedback.</p></li><li><h3><a href="/technologies/pmsm/">PMSM</a></h3><p>Variable-speed drives with frequent changes in load</p><p>Compare continuous torque and peak duration with the drive current limit.</p></li><li><h3><a href="/technologies/pmdc/">PMDC</a></h3><p>Intermittent mechanisms with simple DC control</p><p>Check brush access, starts per hour and expected service intervals.</p></li><li><h3><a href="/technologies/ac-induction/">AC induction</a></h3><p>Pumps, compressors and fans on an AC supply</p><p>Confirm frequency, frame, starting method and cooling at low speed.</p></li><li><h3><a href="/technologies/axial-flux/">Axial flux</a></h3><p>Assemblies with limited shaft length and room for a wider rotor</p><p>Check diameter, air gap and cooling. Axial flux describes geometry and can also use synchronous control.</p></li><li><h3><a href="/technologies/eesm/">EESM</a></h3><p>Synchronous drives with adjustable rotor excitation</p><p>Review excitation current, rotor cooling and the starting sequence with the drive designer.</p></li></ol></section>
@@ -203,7 +210,10 @@
     <div class="wrap"><section class="pair"><div><h2>Checking the duty cycle</h2><p>Two machines with the same rated power can need different motors. A conveyor may need extra torque for a loaded start. A fan that runs all day needs enough cooling at its normal operating speed. Check both conditions against the motor’s torque–speed curve.</p></div>
     <div><h2>What to include in a brief</h2><p>List the speed, load and duration of each start, run, hold and rest period. Include the gearbox ratio, supply voltage, ambient temperature and space available for cooling.</p>
     </div></section></div>
-    <div class="wrap buyer-links"><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/ac-induction/">AC Induction Motors</a></div><section class="cta"><div class="wrap row"><h2>Discuss your project with Mecwin</h2>
+    <div class="wrap buyer-links"><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/ac-induction/">AC Induction Motors</a></div><section class="cta team-cta"><div class="wrap row">
+    <div class="team"><img src="/images/Our%20People.webp" width="1024" height="500"
+    alt="Mecwin colleagues reviewing a machined component" loading="lazy">
+    <div><div class="kicker">Bengaluru, India</div><h2>Discuss your project with Mecwin</h2></div></div>
     <a class="btn " href="/rfq/?topic=motor-selection">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></section></main>
 <footer class="directory"><div class="wrap">
 <div class="footer-intro"><a href="/"><img src="/images/logoC.png" width="133" height="53" loading="lazy" alt="Mecwin home"></a>

@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/technologies.css?v=3">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -214,26 +216,31 @@
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/technologies/">Motor Technologies</a></div>
     <nav aria-label="Motor technologies"><a href="/technologies/bldc/">BLDC</a><a href="/technologies/pmsm/">PMSM</a><a href="/technologies/pmdc/">PMDC</a><a href="/technologies/ac-induction/">Induction</a><a href="/technologies/axial-flux/">Axial flux</a><a href="/technologies/eesm/" aria-current="page">EESM</a></nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies 06</div>
+    <div><div class="kicker">Motor technologies <span>06 / 06</span></div>
     <h1>Electrically Excited Synchronous Motors (EESM)</h1><p class="guide-tagline">Adjustable rotor magnetism for industrial drives</p>
     <p>In a large compressor drive, engineers may need to manage both shaft speed and the electrical load on the supply. An electrically excited synchronous motor gives them a separate control for rotor field strength.</p>
     <div class="actions"><a class="btn engineer-email" href="mailto:marketing@mecwinindia.com?subject=Mecwin%20eesm%20enquiry">Talk to an engineer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn text" href="#ratings">Operating range ↓ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="btn text" href="/technologies/?motor=eesm#compare">Compare motors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure><img src="/assets/sections/eesm.webp" alt="Electrically Excited Synchronous Motors (EESM) cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    <figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/eesm.webp" alt="Electrically Excited Synchronous Motors (EESM) cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · Configuration varies by design
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure>
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>DC current in a winding turns the rotor into an electromagnet. Once synchronised, the rotor turns at the speed of the rotating stator field. Adjusting the DC current changes the rotor field strength.</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>DC current in a winding turns the rotor into an electromagnet. Once synchronised, the rotor turns at the speed of the rotating stator field. Adjusting the DC current changes the rotor field strength.</p>
+    <div class="reading" hidden><div class="reading-label">Explore the diagram</div>
+        <div role="group" aria-label="Explore the diagram"><button type="button" data-part="ac" data-note="Alternating current in the stator coils creates a rotating magnetic field." aria-pressed="false">AC supply</button><button type="button" data-part="dc" data-note="The rotor winding has its own DC supply. Changing the excitation current changes the strength of its magnetic field." aria-pressed="false">DC excitation</button><button type="button" data-part="torque" data-note="Once the rotor synchronises, both fields turn at the same speed. Their interaction produces torque at the shaft." aria-pressed="false">Shaft torque</button></div><p role="status"></p></div></div>
     <figure class="motor-diagram">
   <div class="diagram-title" aria-hidden="true">TWO ELECTRICAL INPUTS</div>
   <svg role="img" aria-label="Two electrical inputs" viewBox="0 0 420 220" text-anchor="middle">
     <desc>AC supply feeds the stator coils. DC excitation feeds the rotor winding. The two fields interact to produce shaft torque.</desc>
     <text x="103" y="22">AC supply</text><text x="317" y="22">DC excitation</text>
     <path d="M103 34v29m-8-9 8 9 8-9 M317 34v29m-8-9 8 9 8-9 M103 119v21h214v-21 M210 140v22m-8-9 8 9 8-9" fill="none" stroke="#366183" stroke-width="2.5"/>
-    <rect x="12" y="73" width="182" height="46" rx="4" fill="#deefff" stroke="#0063bf"/>
-    <rect x="226" y="73" width="182" height="46" rx="4" fill="#ffead7" stroke="#ad4716"/>
+    <rect data-signal="ac" x="12" y="73" width="182" height="46" rx="4" fill="#deefff" stroke="#0063bf"/>
+    <rect data-signal="dc" x="226" y="73" width="182" height="46" rx="4" fill="#ffead7" stroke="#ad4716"/>
     <text x="103" y="103">Stator coils</text><text x="317" y="103">Rotor winding</text>
-    <rect x="119" y="170" width="182" height="46" rx="4" fill="#071f3a"/>
+    <rect data-signal="torque" x="119" y="170" width="182" height="46" rx="4" fill="#071f3a"/>
     <text x="210" y="200" fill="white">Shaft torque</text>
   </svg>
   <figcaption>The stator receives AC. A separate excitation system supplies DC to the rotating field winding. Both fields contribute to shaft torque.</figcaption>
@@ -242,7 +249,7 @@
     <section class="guide-benefits"><h2>Key advantages</h2><ul><li><h3>Magnet-free rotor</h3><p>The field winding supplies the main rotor field without permanent magnets.</p></li><li><h3>Power factor control</h3><p>On a grid-connected machine, adjusting excitation can change the reactive power drawn from or supplied to the network.</p></li><li><h3>Operating flexibility</h3><p>With a compatible variable-speed drive, reducing rotor excitation can support operation above base speed within voltage and mechanical limits.</p></li></ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul><li>Large compressors</li><li>Process pumps</li><li>Rolling mill drives</li></ul></section>
-    <section><h2>Excitation and heat</h2><p>The rotor winding generates heat and needs a DC supply. Compare brushless excitation with slip rings and brushes, and confirm the starting method for the load.</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>Excitation and heat</h2><p>The rotor winding generates heat and needs a DC supply. Compare brushless excitation with slip rings and brushes, and confirm the starting method for the load.</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2>
     <p>The operating range depends on excitation current, rotor temperature, supply frequency and cooling. Request a project-specific speed and torque envelope. No standard Mecwin model rating is published here.</p><a class="btn text" href="/rfq/?topic=eesm">Request a design review <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

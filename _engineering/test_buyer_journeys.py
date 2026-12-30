@@ -130,6 +130,16 @@ def check_directories(page):
 
 
 def check_buyer_paths(page):
+    open_local(page, '/products/frameless-motors/')
+    enlarge = page.get_by_role('button', name='Enlarge', exact=True)
+    enlarge.click()
+    viewer = page.get_by_role('dialog', name='Frameless Motors')
+    expect(viewer).to_be_visible()
+    expect(viewer.locator('img')).to_have_attribute('src', page.locator('.drawing img').get_attribute('src'))
+    page.keyboard.press('Escape')
+    expect(viewer).to_be_hidden()
+    expect(enlarge).to_be_focused()
+
     open_local(page, '/')
     page.locator('.factory-story a[href="/company/oem-manufacturing/"]').click()
     check_quote(page, page.get_by_text('Request a drawing review', exact=True),

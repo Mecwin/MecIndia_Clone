@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/technologies.css?v=3">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -209,26 +211,31 @@
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/technologies/">Motor Technologies</a></div>
     <nav aria-label="Motor technologies"><a href="/technologies/bldc/">BLDC</a><a href="/technologies/pmsm/">PMSM</a><a href="/technologies/pmdc/">PMDC</a><a href="/technologies/ac-induction/" aria-current="page">Induction</a><a href="/technologies/axial-flux/">Axial flux</a><a href="/technologies/eesm/">EESM</a></nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies 04</div>
+    <div><div class="kicker">Motor technologies <span>04 / 06</span></div>
     <h1>AC Induction Motors</h1><p class="guide-tagline">Continuous rotation for industrial equipment</p>
     <p>For a conveyor running through a production shift, a three-phase induction motor offers a straightforward way to drive the load from an industrial AC supply.</p>
     <div class="actions"><a class="btn engineer-email" href="mailto:marketing@mecwinindia.com?subject=Mecwin%20ac-induction%20enquiry">Talk to an engineer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn text" href="#ratings">Operating range ↓ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="btn text" href="/technologies/?motor=ac-induction#compare">Compare motors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure><img src="/assets/sections/ac-induction.webp" alt="AC Induction Motors cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    <figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/ac-induction.webp" alt="AC Induction Motors cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · Configuration varies by design
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure>
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>Three-phase current creates a rotating field in the stator. As the field moves past the rotor bars, it induces currents in them. Their interaction with the field produces torque. Under motor load the rotor turns slightly slower than the field. This difference is called slip.</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>Three-phase current creates a rotating field in the stator. As the field moves past the rotor bars, it induces currents in them. Their interaction with the field produces torque. Under motor load the rotor turns slightly slower than the field. This difference is called slip.</p>
+    <div class="reading" hidden><div class="reading-label">Explore the diagram</div>
+        <div role="group" aria-label="Explore the diagram"><button type="button" data-part="field" data-note="A four-pole field at 50 Hz rotates at 120 × 50 ÷ 4 = 1,500 rpm. This is the synchronous speed." aria-pressed="false">Field speed</button><button type="button" data-part="load" data-note="The rotor runs at 1,455 rpm in this example. Its speed is 45 rpm below that of the rotating field." aria-pressed="false">Rotor speed</button><button type="button" data-part="slip" data-note="Divide the 45 rpm difference by the field speed. At this operating point, 45 ÷ 1,500 = 0.03, or 3%." aria-pressed="false">Slip</button></div><p role="status"></p></div></div>
     <figure class="motor-diagram">
   <div class="diagram-title" aria-hidden="true">SLIP AT A GLANCE</div>
   <svg role="img" aria-label="Slip at a glance" viewBox="0 0 420 190">
     <desc>The rotor turns at 97% of the field speed. Subtract 1,455 rpm from 1,500 rpm and divide by 1,500 rpm to get 3% slip.</desc>
     <text x="10" y="22">Rotating field</text><text x="410" y="22" text-anchor="end">1,500 rpm</text>
-    <rect x="10" y="35" width="400" height="14" fill="#0063bf"/>
+    <rect data-signal="field" x="10" y="35" width="400" height="14" fill="#0063bf"/>
     <text x="10" y="91">Rotor under load</text><text x="410" y="91" text-anchor="end">1,455 rpm</text>
     <rect x="10" y="104" width="400" height="14" fill="#dce7ef"/>
-    <rect x="10" y="104" width="388" height="14" fill="#00746c"/>
-    <path d="M398 124v6h12v-6" stroke="#071f3a" stroke-width="2" fill="none"/>
+    <rect data-signal="load" x="10" y="104" width="388" height="14" fill="#00746c"/>
+    <path data-signal="slip" d="M398 124v6h12v-6" stroke="#071f3a" stroke-width="2" fill="none"/>
     <text x="210" y="178" text-anchor="middle" font-size="23">(1,500 − 1,455) ÷ 1,500 = 3%</text>
   </svg>
   <figcaption>At 50 Hz a four-pole field turns at 1,500 rpm. A rotor turning at 1,455 rpm has 3% slip. This is an example operating point.</figcaption>
@@ -237,7 +244,7 @@
     <section class="guide-benefits"><h2>Key advantages</h2><ul><li><h3>Robust rotor</h3><p>A squirrel-cage rotor uses conducting bars joined by end rings, without brushes or permanent magnets.</p></li><li><h3>Simple fixed-speed drive</h3><p>A suitably rated motor can start directly from the mains where the supply and load permit.</p></li><li><h3>Adjustable output</h3><p>A variable-frequency drive can match pump or fan speed to changing process demand.</p></li></ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul><li>Conveyors</li><li>Process pumps</li><li>Industrial fans</li></ul></section>
-    <section><h2>Starting a heavy load</h2><p>Check starting torque and available supply current. For prolonged low-speed operation with a drive, verify that the motor still receives enough cooling.</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>Starting a heavy load</h2><p>Check starting torque and available supply current. For prolonged low-speed operation with a drive, verify that the motor still receives enough cooling.</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2><table class="operating-points"><caption>Published model ranges</caption><thead><tr><th scope="col">Squirrel cage motor</th><th scope="col">Voltage</th><th scope="col">Power</th></tr></thead><tbody><tr><td>Low voltage</td><td>380–690 V</td><td>0.18–355 kW</td></tr><tr><td>High voltage</td><td>6 or 10 kV</td><td>185–3,150 kW</td></tr></tbody></table>
     <p>Ratings vary by model. Frame, mounting, cooling and starting method require application review.</p><a class="btn text" href="/Documents/INDUCTION%20SQIRREL-CAGE%20MOTOR%20catalogue%20final%201_compressed.pdf">Squirrel cage induction motors (PDF, 12.8 MB) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="/ProductCatagory/IndustrialAutomation/Products/InductionMotors.html">Model specifications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

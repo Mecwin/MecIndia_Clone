@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/technologies.css?v=3">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -209,16 +211,21 @@
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/technologies/">Motor Technologies</a></div>
     <nav aria-label="Motor technologies"><a href="/technologies/bldc/">BLDC</a><a href="/technologies/pmsm/" aria-current="page">PMSM</a><a href="/technologies/pmdc/">PMDC</a><a href="/technologies/ac-induction/">Induction</a><a href="/technologies/axial-flux/">Axial flux</a><a href="/technologies/eesm/">EESM</a></nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies 02</div>
+    <div><div class="kicker">Motor technologies <span>02 / 06</span></div>
     <h1>Permanent Magnet Synchronous Motors (PMSM)</h1><p class="guide-tagline">Smooth torque for controlled motion</p>
     <p>A robot joint needs to accelerate, slow down and hold position. A permanent magnet synchronous motor paired with a feedback drive can control torque throughout that movement.</p>
     <div class="actions"><a class="btn engineer-email" href="mailto:marketing@mecwinindia.com?subject=Mecwin%20pmsm%20enquiry">Talk to an engineer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn text" href="#ratings">Operating range ↓ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="btn text" href="/technologies/?motor=pmsm#compare">Compare motors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure><img src="/assets/sections/pmsm.webp" alt="Permanent Magnet Synchronous Motors (PMSM) cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    <figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/pmsm.webp" alt="Permanent Magnet Synchronous Motors (PMSM) cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · Configuration varies by design
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure>
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>The drive supplies three alternating currents to the stationary windings. Together they create a rotating magnetic field. The rotor magnets follow that field at the same rotational speed. The controller adjusts current relative to rotor position to regulate torque.</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>The drive supplies three alternating currents to the stationary windings. Together they create a rotating magnetic field. The rotor magnets follow that field at the same rotational speed. The controller adjusts current relative to rotor position to regulate torque.</p>
+    <div class="reading" hidden><div class="reading-label">Explore the diagram</div>
+        <div role="group" aria-label="Explore the diagram"><button type="button" data-part="a" data-note="The solid blue trace crosses zero upwards at 0°. Use it as the reference for one electrical cycle." aria-pressed="false">Phase A</button><button type="button" data-part="b" data-note="Follow the dashed line to its rising zero crossing at 120°. That is one third of an electrical cycle after phase A." aria-pressed="false">Phase B</button><button type="button" data-part="c" data-note="The dotted line crosses zero upwards at 240°. Another 120° brings the sequence back to phase A." aria-pressed="false">Phase C</button></div><p role="status"></p></div></div>
     <figure class="motor-diagram">
   <div class="diagram-title" aria-hidden="true">THREE-PHASE CURRENT</div>
   <svg role="img" aria-label="Three-phase current" viewBox="0 0 420 222">
@@ -233,9 +240,9 @@
       <path stroke="#af4b13" stroke-dasharray="8 3" d="M157 17h27"/>
       <path stroke="#00746c" stroke-dasharray="3 3" d="M288 17h27"/>
       <g clip-path="url(#plot)">
-        <use href="#wave" stroke="#0063bf"/>
-        <use href="#wave" x="-240" stroke="#af4b13" stroke-dasharray="8 3"/>
-        <use href="#wave" x="-120" stroke="#00746c" stroke-dasharray="3 3"/>
+        <use data-signal="a" href="#wave" stroke="#0063bf"/>
+        <use data-signal="b" href="#wave" x="-240" stroke="#af4b13" stroke-dasharray="8 3"/>
+        <use data-signal="c" href="#wave" x="-120" stroke="#00746c" stroke-dasharray="3 3"/>
       </g>
     </g>
     <text x="60" y="23">Phase A</text><text x="191" y="23">Phase B</text><text x="322" y="23">Phase C</text>
@@ -250,7 +257,7 @@
     <section class="guide-benefits"><h2>Key advantages</h2><ul><li><h3>Smoother motion</h3><p>Well-matched sinusoidal currents can reduce torque pulsations that cause vibration at low speed.</p></li><li><h3>Compact drive</h3><p>Permanent magnets can deliver high torque in a limited motor volume.</p></li><li><h3>Precise response</h3><p>A servo drive and encoder can correct position or speed when the load changes.</p></li></ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul><li>Robot joints</li><li>Machine tool feed axes</li><li>Servo actuators</li></ul></section>
-    <section><h2>Matching the drive</h2><p>BLDC and PMSM designs overlap. BLDC commonly refers to trapezoidal generated voltage and PMSM to sinusoidal voltage. Check the actual waveform, feedback and controller compatibility.</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>Matching the drive</h2><p>BLDC and PMSM designs overlap. BLDC commonly refers to trapezoidal generated voltage and PMSM to sinusoidal voltage. Check the actual waveform, feedback and controller compatibility.</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2><table class="operating-points"><caption>Published model examples</caption><thead><tr><th scope="col">Rated power</th><th scope="col">Rated speed</th></tr></thead><tbody><tr><td>1.2 kW</td><td>150 rpm</td></tr><tr><td>1.2 kW</td><td>1,500 rpm</td></tr></tbody></table>
     <p>These industrial motors have the same rated power at different speeds. Confirm the load curve before specifying shaft torque. Winding, feedback, flange and control strategy depend on the axis.</p><a class="btn text" href="/Documents/PMSM%20Catalogue.pdf">PMSM mid motor catalogue (PDF, 4.1 MB) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="/ProductCatagory/IndustrialAutomation/Products/PMSMMotors.html">Model specifications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

@@ -1,0 +1,245 @@
+/* Detailed views share the homepage's ink, winding and copper scale marks.
+   Keep illustrated products on paper and editorial photography full bleed. */
+:root{--copper:#af4917;--pale-copper:#ffb27e;--drawing-board:url(detail-dial.svg) center/contain no-repeat}
+main :is(.kicker,.quote-intro .label):before{background:var(--copper);mask:url(winding.svg) left center/contain no-repeat;width:46px;height:17px;flex:none}
+main .kicker{letter-spacing:.13em}
+main .breadcrumbs{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;line-height:1.55;padding:24px 0}
+main .breadcrumbs a{font-weight:650}
+main :is(.catalog,.engineering-hub,.quote-intro) h1{letter-spacing:-.045em;line-height:1.1;font-weight:705;text-wrap:balance}
+main{--measure:min(89%,1320px)}
+.detail-cover .wrap,.motor-guide.wrap,.detail-cover~.wrap,.detail-cover~:is(.shade,.cta,.metrics,#tour)>.wrap{width:var(--measure);max-width:none}
+.detail-cover{position:relative;isolation:isolate;background:linear-gradient(115deg,#f8fbfe,#ecf3f9);border-bottom:1px solid var(--line)}
+.detail-cover .feature,.guide-hero{gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:25px clamp(45px,4vw,68px)}
+.detail-cover h1,.guide-hero h1{font:690 clamp(40px,3.95vw,64px)/1.065 var(--font);letter-spacing:-.05em;overflow-wrap:anywhere;text-wrap:balance}
+.detail-cover p,.guide-hero p{font-size:clamp(16px,1.26vw,19px);line-height:1.62;max-width:55ch;text-wrap:pretty}
+.detail-cover .actions,.guide-hero .actions{gap:10px 24px}
+.detail-cover .btn.text,.guide-hero .btn.text{min-height:44px;line-height:1.45}
+.detail-cover .btn.text:hover,.guide-hero .btn.text:hover{text-underline-offset:4px}
+.detail-cover .feature>img.photo{height:clamp(285px,25vw,388px)}
+.workshop .feature>img.photo{box-shadow:0 14px 30px #08274a14;border-radius:5px}
+.detail-cover+.shade{background:white}
+.scene+.shade:has(.offering){background:var(--paper)}
+.detail-cover+.wrap:not(.buyer-links),.detail-cover+.wrap>.pair:first-child{margin-top:clamp(32px,3.6vw,60px)}
+.detail-cover+.wrap:has(>.pair:first-child){margin-top:0}
+.detail-cover+.wrap.families{margin-top:0;border:0}
+.detail-cover~.wrap>.pair:has(.kicker){background:none;border-radius:0;align-items:start;padding:0;grid-template-columns:1.05fr 1fr;gap:6%}
+.detail-cover~.wrap>.pair:has(.kicker)>div:first-child{padding:12px 0}
+.detail-cover~.wrap>.pair:has(.kicker)>div:last-child{background:var(--paper);padding:clamp(22px,2.4vw,36px);border:0;border-radius:5px}
+.detail-cover~.wrap>.pair .kicker+h2,.field-note h2{font:730 clamp(26px,2.25vw,37px)/1.17 var(--font);letter-spacing:-.038em;text-wrap:balance}
+.detail-cover~.wrap>.pair p,.field-note p{line-height:1.68;text-wrap:pretty}
+.detail-cover~.wrap>.pair .btn.text,.field-note .btn.text{min-height:40px}
+.detail-cover~.wrap>.pair .btn.text svg,.field-note .btn.text svg{display:block;width:17px;height:17px;flex:none}
+
+/* Photo-led applications and related work on the shop floor. */
+.detail-cover.scene{background:#03162b;color:#e4edf7;overflow:hidden;border:0}
+.scene .feature{display:block;padding:clamp(40px,3.6vw,64px) 0 clamp(50px,5.4vw,90px)}
+.scene .feature>div{max-width:53%}
+.scene .feature>img.photo,.scene:after{position:absolute;inset:0 0 0 auto;width:62%;height:100%;z-index:-2;object-fit:cover;border-radius:0}
+.scene:after{content:"";width:100%;z-index:-1;background:linear-gradient(90deg,#03162b 38.2%,#03162bed 46%,#03162b99 58%,#03162b0d 77%)}
+.scene[data-page=motors] .feature>img.photo{width:78%;object-position:29% center}
+.scene[data-page=motors]:after{background:linear-gradient(90deg,#03162b 22%,#03162bd9 39%,transparent 67%)}
+.scene[data-page=motors] .feature>div{max-width:46%}
+.scene .breadcrumbs,.scene .breadcrumbs a{color:#d1e5f6}
+.scene h1{color:#fff}
+.scene .kicker,.scene .btn.text{color:#93dfff}
+main .scene .kicker:before,main .guide-advice .kicker:before{background:var(--pale-copper)}
+.scene p{max-width:48ch;color:#edf5ff}
+.scene .actions{gap:9px 21px;max-width:93%}
+.scene .actions a.text{color:white}
+.scene .text svg{width:16px;height:16px;display:block;flex:none;color:var(--pale-copper)}
+.offering{align-items:start}
+.offering>div:first-child{padding-top:12px}
+.offering .actions{gap:4px}
+.offering .jump-grid{border:none;padding:6px 4%;border-radius:5px;background:white}
+.offering .jump-grid a{min-height:77px;border-top:1px solid var(--line);font-size:18px}
+.offering .jump-grid a:first-child{border-top:none}
+.offering .jump-grid img{background:white;height:60px;width:88px}
+.offering .jump-grid a:hover span{text-decoration:none}
+.offering .jump-grid a:hover svg{transform:translateX(3px)}
+.field-note{display:grid;grid-template-columns:39% minmax(0,1fr);gap:6%;align-items:center;padding-block:clamp(26px,3vw,48px);border-block:1px solid var(--line)}
+.field-note figure{margin:0;background:none}
+.field-note img{width:100%;aspect-ratio:1.87;object-fit:cover;object-position:center 60%;border-radius:5px}
+.field-note figcaption{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;margin-top:9px;font:680 13px/1.5 var(--font)}
+.field-note figcaption span{font-weight:510}
+.field-note p{max-width:63ch}
+.reviews>div:before,.guide-benefits li:before{color:var(--copper)}
+.field-note+.buyer-links,.buyer-links+.field-note{border-top:0}
+.field-note+.technical{margin-top:28px}
+.team-cta .team{display:flex;align-items:center;gap:clamp(20px,2.4vw,38px)}
+.team-cta .team img{width:clamp(140px,15vw,218px);height:auto;aspect-ratio:1.66;object-fit:cover;border-radius:4px}
+.team-cta .kicker{color:#aadfff;margin-bottom:12px}
+main .team-cta .kicker:before{background:var(--pale-copper)}
+.team-cta h2{text-wrap:balance}
+
+/* Component illustrations. The scale is decorative and carries no dimensions. */
+.detail-cover.instrument{background:linear-gradient(108deg,#fafcfe 7%,#eef5fa 75%,#e7f1f8)}
+main .feature figure.drawing,.motor-guide .drawing{position:relative;background:none;text-align:left;margin:0;min-width:0}
+.drawing-art{position:relative;background:var(--drawing-board);display:grid;place-items:center}
+.drawing-art img.studio,.guide-hero .drawing-art img{display:block;object-fit:contain;width:100%;height:clamp(298px,26vw,425px);padding:3.2% 5%;margin:0;mix-blend-mode:multiply}
+.drawing-art img.studio,.families .tiles img.studio{filter:brightness(1.012)}
+main .drawing figcaption{border-top:1px solid #acbfd3;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;margin-top:10px;padding:0;font:570 13px/1.52 var(--font);color:#344e68}
+.inspect-art:not([hidden]){display:flex;align-items:center;gap:7px;min-height:44px;font:730 14px/1.4 var(--font);color:var(--accent);padding:0}
+.inspect-art svg{stroke:currentColor;fill:none;width:20px;height:20px;padding:3px;border-radius:50%;border:1px solid currentColor;stroke-width:2}
+.inspect-art:hover svg{color:white;background:var(--accent);border-color:var(--accent)}
+html:has(.art-viewer[open]){overflow:hidden}
+.art-viewer{width:min(950px,94vw);max-width:none;overscroll-behavior:contain;max-height:94dvh;padding:0;border:0;border-radius:7px;color:var(--navy)}
+.art-viewer::backdrop{background:#02162ed9}
+.art-viewer>div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 20px}
+.art-viewer h2{font-size:clamp(18px,2vw,27px)}
+.art-viewer button{border-radius:50%;background:var(--paper);font:400 28px/1 var(--font);width:44px;height:44px;flex:none}
+.art-viewer figure{margin:0;padding:18px;background:var(--studio)}
+.art-viewer img{width:100%;height:min(64dvh,620px);object-fit:contain;mix-blend-mode:multiply}
+.art-viewer figcaption{text-align:center;font-size:14px;margin-top:18px}
+
+/* Motor guide. Page switches and the drawing share a single drafting surface. */
+.guide-nav,.guide-hero{background:#f2f7fb;box-shadow:0 0 0 100vmax #f2f7fb;clip-path:inset(0 -100vmax)}
+.guide-nav nav a[aria-current]{border-color:#b65b29}
+.guide-hero{padding-block:clamp(35px,3.7vw,61px)}
+.guide-hero h1{font-size:clamp(34px,3.45vw,56px)}
+.guide-hero .kicker span{color:var(--copper);letter-spacing:.05em}
+.guide-hero .guide-tagline{font-weight:680}
+.guide-hero .actions{gap:6px 16px}
+.guide-hero .btn.text{font-size:14px}
+.guide-principle{align-items:start;gap:5%;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.guide-principle h2,.guide-benefits h2{font-size:clamp(27px,2.45vw,38px);letter-spacing:-.037em}
+.motor-diagram{background:white;box-shadow:0 12px 38px #02253f0b;align-self:center}
+.motor-diagram .diagram-title{color:var(--navy);margin-bottom:22px}
+.motor-diagram .diagram-title:before{content:"";display:inline-block;width:20px;height:2px;background:var(--copper);margin:0 10px 4px 0}
+.reading:not([hidden]){margin-top:22px}
+.reading-label{font:720 14px var(--font);color:var(--navy)}
+.reading [role=group]{display:flex;gap:6px;flex-wrap:wrap;margin-block:9px 13px}
+.reading button{min-height:44px;min-width:41px;border-radius:4px;padding:7px 13px;font:680 14px var(--font);border:1px solid #98b3cc}
+.reading button:hover{border-color:var(--blue)}
+.reading [aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}
+.reading p{border-left:2px solid #d57742;padding-left:14px;margin:0;font-size:15px;min-height:4.95em}
+.motor-diagram .selected-step{background:#fde9d8;color:#883800}
+.motor-diagram th.selected-step{background:#863809;color:white}
+.motor-diagram [data-signal].emphasis{filter:drop-shadow(0 0 3px #dc8739c9);stroke-width:3}
+.motor-diagram use.emphasis{stroke-width:5.5}
+.motor-diagram path.emphasis{stroke:#9d4716;stroke-width:4}
+.motor-diagram rect.emphasis{stroke:#a14d12}
+.motor-diagram:has(.emphasis) use[data-signal]:not(.emphasis){opacity:.72}
+.guide-benefits ul{counter-reset:principles;gap:24px 4%;margin-top:28px}
+.guide-benefits li{border-top:1px solid #bfcfde}
+.guide-benefits li:before{counter-increment:principles;content:counter(principles,decimal-leading-zero);display:block;font:720 15px var(--font);margin-bottom:8px}
+.guide-duty section.guide-advice,.guide-contact{color:#e0effc;background:linear-gradient(110deg,#041c34,#0b385e)}
+.guide-advice h2,.guide-contact h2{color:white}
+.guide-advice .kicker{color:#a3e1ff}
+.guide-duty .guide-advice{align-self:start}
+.guide-contact .btn:not(.text){background:white;color:var(--navy)}
+.guide-contact .btn:not(.text):hover{background:#daeaf9}
+.motor-guide #ratings :is(td,th){font-variant-numeric:tabular-nums}
+
+/* Application catalogues retain their filters and aligned enquiry controls. */
+.catalogue-heading,.industrial-heading,.handling-heading{position:relative;isolation:isolate;border-radius:6px;padding:clamp(24px,2.7vw,42px) 3.5%;background:#062443 url(stator.svg) 80% center/540px no-repeat;color:white}
+.catalogue-heading:before,.industrial-heading:before,.handling-heading:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,#061e37 10%,#061d37df 53%,#003f73be)}
+.catalogue-heading h1,.industrial-heading h1,.handling-heading h1{color:white;font-weight:690;letter-spacing:-.043em;max-width:100%}
+.catalogue-heading .btn,.industrial-heading .btn,.handling-heading .btn{background:white;color:var(--navy)}
+.catalogue-heading .btn:hover,.industrial-heading .btn:hover,.handling-heading .btn:hover{background:#d9edff;color:#093258}
+.handling-heading .kicker,.catalogue-heading .harness-actions a:not(.btn){color:#a2e3ff}
+main .handling-heading .kicker:before{background:var(--pale-copper)}
+.buyer-catalogue.handling{padding-top:32px}
+.handling-metrics{margin-top:15px;background:var(--paper);color:var(--navy)}
+.handling-metrics dt{color:var(--ink)}
+.handling-metrics div+div{border-color:#c7d6e1}
+.industrial-grid .range-photo{background:var(--instrument)}
+.application-grid article{background:linear-gradient(142deg,#fff 0%,#f3f7fb 80%)}
+.application-grid article:hover,.application-grid article:focus-within{box-shadow:0 8px 22px #071d3510;border-color:#6da0c7}
+.application-grid article:not(:last-child) .application-tile>svg:first-child{color:#0658a0}
+.industrial-grid article,.application-grid article{border-radius:5px}
+main :is(.buyer-catalogue,.industrial-page,.catalog,.engineering-hub)>.breadcrumbs:before{content:"";flex:none;width:36px;height:14px;background:var(--copper);mask:url(winding.svg) left center/contain no-repeat;margin-right:4px}
+main .catalog>.breadcrumbs{border-bottom:1px solid var(--line);margin-bottom:30px}
+.catalog .intro{font-size:clamp(16px,1.2vw,19px);text-wrap:pretty;line-height:1.63}
+.optical-photo{background:var(--drawing-board),var(--studio);border-radius:6px}
+.optical-photo #mainImg{mix-blend-mode:multiply}
+.catalog .tiles a,.families .tiles a{border-radius:5px}
+.families .tiles a:has(img.studio){background:var(--studio);isolation:isolate}
+.families .tiles a:has(img.studio):hover,.catalog .tiles a:hover{border-color:#a1bfd9}
+.families .tiles img.studio{background:transparent;mix-blend-mode:multiply}
+.quote-intro .label{color:var(--accent)}
+#quote{border-top:3px solid #0b4979;box-shadow:0 10px 26px #0c355109}
+#quote fieldset{min-width:0}
+.service-directory h1,.catalog h1{max-width:26ch}
+main .buyer-links,.spec-list{font-variant-numeric:tabular-nums}
+@media(min-width:981px){
+ .field-note figure img{max-height:268px}
+ .detail-cover .feature>div:first-child{padding-right:3%}
+ .guide-principle>div:first-child{padding-block:10px}
+ .guide-duty .guide-advice{padding:36px 40px}
+ .industrial-heading{padding-block:26px}
+ .catalogue-heading h1,.industrial-heading h1{font-size:clamp(36px,3.35vw,52px)}
+ .aerospace-motors .catalogue-heading,.defence-motors .catalogue-heading{flex-direction:column;align-items:start;justify-content:center;min-height:clamp(157px,13.5vw,210px);background-size:66% auto;background-position:right 43%;padding-block:28px}
+ .aerospace-motors .catalogue-heading{background-image:url(markets/scene-0.webp);background-position:right 31%}
+ .defence-motors .catalogue-heading{background-image:url(markets/defence.webp);background-position:right 56%}
+ .aerospace-motors .catalogue-heading:before,.defence-motors .catalogue-heading:before{background:linear-gradient(90deg,#051b34 34.2%,#051b34b8 50%,transparent 73%)}
+}
+@media(max-width:1080px){
+ main{--measure:92%}
+ .detail-cover h1{font-size:clamp(35px,4.2vw,45px)}
+ .scene .actions{max-width:100%}
+ .guide-hero,.detail-cover .feature{gap:4%}
+ .guide-hero .actions,.detail-cover .actions{gap:6px 15px}
+ .guide-hero .actions a,.detail-cover .actions a{font-size:14px}
+ .detail-cover p,.guide-hero p{font-size:16px}
+ .reading button{padding:7px 10px;font-size:13px}
+ .field-note img{aspect-ratio:1.33}
+ .detail-cover .feature>img.photo:not(.scene img){height:clamp(245px,32vw,335px)}
+}
+@media(max-width:800px){
+ main{--measure:90%}
+ .team-cta .team{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+ .team-cta .team img{width:185px}
+ .detail-cover .feature,.guide-hero,.guide-principle,.field-note,.detail-cover~.wrap>.pair:has(.kicker){grid-template-columns:minmax(0,1fr);gap:24px}
+ .detail-cover .feature,.guide-hero{padding-block:19px 31px}
+ .detail-cover .breadcrumbs,.guide-nav .breadcrumbs{padding-block:18px 12px;font-size:13px}
+ .guide-nav nav a{padding-block:10px}
+ .guide-hero{padding-top:32px}
+ .detail-cover h1,.guide-hero h1{font-size:clamp(30px,7.75vw,45px);margin-bottom:15px}
+ .detail-cover .kicker,.guide-hero .kicker{margin-bottom:12px}
+ .detail-cover p,.guide-hero p{line-height:1.54;margin-bottom:16px}
+ .detail-cover .actions,.guide-hero .actions{margin-top:16px;gap:4px 16px}
+ .detail-cover .btn:not(.text),.guide-hero .btn:not(.text){padding:10px 15px;min-height:46px}
+ .scene .feature>div,.scene[data-page=motors] .feature>div{max-width:none}
+ .scene{--scene-height:clamp(198px,55vw,355px)}
+ .scene .feature{padding-bottom:var(--scene-height)}
+ .scene .feature>img.photo,.scene[data-page=motors] .feature>img.photo,.scene:after{inset:auto 0 0;width:100%;height:var(--scene-height);object-position:50% center}
+ .scene[data-page=motors] .feature>img.photo{object-position:68% center}
+ .scene:after,.scene[data-page=motors]:after{background:linear-gradient(#03162b 0%,transparent 40%)}
+ .drawing-art img.studio,.guide-hero .drawing-art img{height:clamp(191px,55vw,296px);padding:10px}
+ main .drawing figcaption{font-size:12px}
+ .inspect-art:not([hidden]){font-size:13px}
+ .field-note img{aspect-ratio:1.95;max-height:260px}
+ .field-note figcaption{font-size:12px}
+ .field-note>div{grid-row:1}
+ .field-note p{margin-bottom:5px}
+ .guide-principle{padding-block:34px}
+ .reading p{min-height:0}
+ .reading [role=group]{gap:5px}
+ .reading button{flex:1;padding:7px 5px}
+ .guide-benefits li{display:grid;grid-template-columns:32px minmax(0,1fr)}
+ .guide-benefits li p{grid-column:2}
+ .guide-benefits li:before{margin-top:3px}
+ .catalogue-heading,.industrial-heading,.handling-heading{padding:22px 20px;gap:15px}
+ .catalogue-heading h1,.industrial-heading h1,.handling-heading h1{font-size:clamp(28px,6.8vw,40px)}
+ .industrial-heading .btn{color:white;background:transparent}
+ .handling-heading .btn,.catalogue-heading .btn{font-size:14px;padding-inline:12px;min-height:44px;white-space:normal}
+ .handling-heading p{font-size:15px}
+ .buyer-catalogue.handling{padding-top:18px}
+ .offering .jump-grid a{min-height:63px;font-size:16px}
+ .offering .jump-grid img{width:68px;height:48px}
+ .offering>div:first-child{padding:0}
+}
+@media(max-width:460px){
+ .detail-cover h1,.guide-hero h1{font-size:clamp(29px,8.5vw,38px)}
+ .detail-cover .actions,.guide-hero .actions{gap:4px 13px}
+ .detail-cover .btn.text,.guide-hero .btn.text{font-size:13px}
+ .scene .actions a.text svg{display:none}
+ .reading button{min-width:36px}
+ .catalogue-heading,.industrial-heading,.handling-heading{padding:20px 16px}
+ .catalogue-heading h1,.industrial-heading h1,.handling-heading h1{overflow-wrap:anywhere}
+}
+@media print{
+ .inspect-art,.reading{display:none!important}
+ .guide-nav,.guide-hero{box-shadow:none}
+ .motor-diagram use[data-signal]{opacity:1!important}
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-325 -210 650 420" fill="none" stroke="#46799d" stroke-width="1">
+  <defs>
+    <g id="ticks">
+      <path d="M0-164V-183 M0-189V-195"/>
+      <path d="M0-171V-177" transform="rotate(5)"/>
+      <path d="M0-171V-177" transform="rotate(10)"/>
+    </g>
+    <g id="quarter">
+      <path d="M154 0 A154 154 0 0 0 0-154M185 0A185 185 0 0 0 0-185"/>
+      <use href="#ticks"/><use href="#ticks" transform="rotate(15)"/><use href="#ticks" transform="rotate(30)"/><use href="#ticks" transform="rotate(45)"/><use href="#ticks" transform="rotate(60)"/><use href="#ticks" transform="rotate(75)"/>
+    </g>
+    <g id="cross"><path d="M-6 0H6M0-6V6"/></g>
+  </defs>
+  <g opacity=".29">
+    <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+    <path d="M-294 0H294M0-199V199" stroke-dasharray="33 5 4 5"/>
+    <path d="M-257 134L257-134M-199 0V185H0M199 0V-185H0" stroke-dasharray="4 4"/>
+  </g>
+  <g opacity=".55"><use href="#cross" x="-288" y="-185"/><use href="#cross" x="288" y="-185"/><use href="#cross" x="-288" y="185"/><use href="#cross" x="288" y="185"/></g>
+  <path stroke="#bb5a24" stroke-width="2.5" d="M-143-117A185 185 0 0 1-72-170 M143 117A185 185 0 0 1 72 170"/>
+</svg>

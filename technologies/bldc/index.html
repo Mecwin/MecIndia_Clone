@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=12">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/technologies.css?v=3">
+<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/inner.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -209,16 +211,21 @@
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/technologies/">Motor Technologies</a></div>
     <nav aria-label="Motor technologies"><a href="/technologies/bldc/" aria-current="page">BLDC</a><a href="/technologies/pmsm/">PMSM</a><a href="/technologies/pmdc/">PMDC</a><a href="/technologies/ac-induction/">Induction</a><a href="/technologies/axial-flux/">Axial flux</a><a href="/technologies/eesm/">EESM</a></nav></div>
     <section class="guide-hero">
-    <div><div class="kicker">Mecwin / Motor technologies 01</div>
+    <div><div class="kicker">Motor technologies <span>01 / 06</span></div>
     <h1>Brushless DC Motors (BLDC)</h1><p class="guide-tagline">Electronic switching for variable-speed drives</p>
     <p>A drone changes thrust by changing propeller speed. A brushless DC motor lets an electronic speed controller make those adjustments without mechanical brushes.</p>
     <div class="actions"><a class="btn engineer-email" href="mailto:marketing@mecwinindia.com?subject=Mecwin%20bldc%20enquiry">Talk to an engineer <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn text" href="#ratings">Operating range ↓ <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     <a class="btn text" href="/technologies/?motor=bldc#compare">Compare motors <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-    <figure><img src="/assets/sections/bldc.webp" alt="Brushless DC Motors (BLDC) cutaway" width="760" height="550" fetchpriority="high">
-    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    <figure class="drawing">
+        <div class="drawing-art"><img class="studio" src="/assets/sections/bldc.webp" alt="Brushless DC Motors (BLDC) cutaway" loading="eager" fetchpriority="high"></div>
+        <figcaption>Illustrative section · Configuration varies by design
+        <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure>
     </section>
     <section class="guide-principle">
-    <div><h2>How it works</h2><p>The controller draws power from a DC supply and switches current between stationary coils. Their shifting magnetic field pulls the permanent-magnet rotor around. A common method uses six switching steps per electrical cycle.</p></div>
+    <div><div class="kicker">Operating principle</div><h2>How it works</h2><p>The controller draws power from a DC supply and switches current between stationary coils. Their shifting magnetic field pulls the permanent-magnet rotor around. A common method uses six switching steps per electrical cycle.</p>
+    <div class="reading" hidden><div class="reading-label">Switching step</div>
+        <div role="group" aria-label="Switching step"><button type="button" data-part="1" data-note="" aria-pressed="false">1</button><button type="button" data-part="2" data-note="" aria-pressed="false">2</button><button type="button" data-part="3" data-note="" aria-pressed="false">3</button><button type="button" data-part="4" data-note="" aria-pressed="false">4</button><button type="button" data-part="5" data-note="" aria-pressed="false">5</button><button type="button" data-part="6" data-note="" aria-pressed="false">6</button></div><p role="status"></p></div></div>
     <figure class="motor-diagram">
   <div class="diagram-title" aria-hidden="true">SIX-STEP SWITCHING</div>
   <table aria-label="Six-step switching" aria-describedby="phase-key">
@@ -238,7 +245,7 @@
     <section class="guide-benefits"><h2>Key advantages</h2><ul><li><h3>Less routine service</h3><p>There are no brushes to replace or commutator surfaces to maintain.</p></li><li><h3>Adjustable speed</h3><p>The controller can vary motor speed as the demand for thrust or airflow changes.</p></li><li><h3>Compact installation</h3><p>An outer rotor can carry a propeller or fan directly, eliminating a separate coupling in suitable designs.</p></li></ul></section>
     <div class="guide-duty">
     <section><h2>Typical applications</h2><ul><li>Drone propellers</li><li>Cooling fans</li><li>Compact circulation pumps</li></ul></section>
-    <section><h2>Starting under load</h2><p>A controller that estimates rotor position from generated voltage has no such signal at standstill. For a loaded start, check the start-up method or specify position sensors.</p></section></div>
+    <section class="guide-advice"><div class="kicker">Design note</div><h2>Starting under load</h2><p>A controller that estimates rotor position from generated voltage has no such signal at standstill. For a loaded start, check the start-up method or specify position sensors.</p></section></div>
     <section id="ratings">
     <div><h2>Specifications &amp; operating range</h2><table class="operating-points"><caption>Published model examples</caption><thead><tr><th scope="col">Supply</th><th scope="col">Rated speed</th><th scope="col">Rated torque</th></tr></thead><tbody><tr><td>24 V</td><td>4,600 rpm</td><td>8 mN·m</td></tr><tr><td>24 V</td><td>3,800 rpm</td><td>20 mN·m</td></tr></tbody></table>
     <p>These operating points represent two different motors. The winding, rotor geometry, feedback and shaft can be reviewed for a custom design.</p><a class="btn text" href="/Documents/Mecwin_Standard_BLDC_Motor_Catalogue%2011_compressed.pdf">Standard and geared BLDC motors · 59 pages (PDF, 2.3 MB) <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn text" href="/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html">Model specifications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>

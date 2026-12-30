@@ -15,13 +15,15 @@ SITE = 'http://127.0.0.1:8160'
 BASELINE = Path(__file__).with_name('visual-baseline.json')
 WIDTHS = (320, 390, 768, 1440)
 VISUAL = ['/', '/products/', '/technologies/', '/industries/', '/products.html', '/resources/', '/industries/material-handling/',
-          '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/', '/digital/iot/', '/rfq/']
+          '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/', '/digital/iot/', '/rfq/',
+          '/products/frameless-motors/', '/technologies/bldc/', '/industries/industrial/']
 AUDIT = VISUAL + ['/digital/skill-development/', '/digital/defence-psu-software/',
                   '/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html',
                   '/ProductCatagory/AIML/index.html', '/About/Mecwin/Privacy/index.html',
                   '/About/Mecwin/Privacy/Nethra4G.html', '/equipment/stackers/',
                   '/ProductCatagory/WiringHarness/Products/telecom.html',
-                  '/facilities/electronics-assembly/', '/technologies/bldc/']
+                  '/facilities/electronics-assembly/', '/products/industrial-motors/',
+                  '/products/motors/', '/technologies/pmsm/']
 
 
 def check_width(page, route, width):
