@@ -17,6 +17,7 @@ Actuator specifications|Documents/Material Handling & Industrial Automation - Ac
 BLDC motor specifications|Documents/Material Handling & Industrial Automation - BLDC MOTORS.pdf
 Outer rotor motors|Documents/Material Handling & Industrial Automation - Outer Rotor Moto.pdf
 Special purpose motors|Documents/Material Handling & Industrial Automation - Spl Purpose mOTOR (1).pdf
+Material handling selection guide – drive wheels, motors and actuators|industries/material-handling/Mecwin-Material-Handling.pdf
 [aerospace|Aerospace and defence]
 Defence and aerospace portfolio|Documents/Mecwin_Defence_Aerospace_Portfolio.pdf
 Aerospace and defence · manufacturing and testing capabilities|Documents/Mecwin - Aerospace & Defence - REV 001 2.pdf

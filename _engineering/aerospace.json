@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Cooling Motors",
+    "icon": "cooling-motors",
+    "application": "Avionics and equipment cooling",
+    "purpose": "Drive axial fans that move air through electronics racks and equipment bays.",
+    "selection": "Mecwin lists 200 V AC, 400 Hz fan motor options at approximately 23,000 and 24,000 rpm.",
+    "include": "Airflow, pressure rise, operating altitude and duty cycle.",
+    "fields": [
+      "Airflow",
+      "Pressure rise",
+      "Operating altitude",
+      "Duty cycle"
+    ],
+    "details": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/Products/coolingfan2.html"
+  },
+  {
+    "name": "Scavenge Fan Motors",
+    "icon": "scavenge-fan-motors",
+    "application": "Intake particle removal",
+    "purpose": "Drive a fan that draws dust-laden air away from an aircraft engine inlet separator.",
+    "selection": "The published Mecwin example lists a maximum power of 8.58 kW. Confirm the continuous operating point separately.",
+    "include": "Required scavenge flow, pressure drop, fan speed and supply voltage.",
+    "fields": [
+      "Required scavenge flow",
+      "Pressure drop",
+      "Fan speed",
+      "Supply voltage"
+    ],
+    "details": "https://mecwinindia.com/ProductCatagory/AerospaceDefence/Products/FanMotors.html"
+  },
+  {
+    "name": "Frameless Motors",
+    "icon": "frameless-motors",
+    "application": "Integrated rotary actuators",
+    "purpose": "Fit the rotor and stator directly into a gimbal or actuator. The host assembly provides the shaft, bearings and housing.",
+    "selection": "Check the available bore, air gap and thermal path before selecting a winding.",
+    "include": "Bore diameter, outer diameter, stack length and torque at speed.",
+    "fields": [
+      "Bore diameter",
+      "Outer diameter",
+      "Stack length",
+      "Torque at speed"
+    ],
+    "details": "https://mecwinindia.com/products/frameless-motors/"
+  },
+  {
+    "name": "eVTOL Motors",
+    "icon": "evtol-motors",
+    "application": "Electric lift and propulsion",
+    "purpose": "Drive propellers for electric vertical take-off and landing aircraft. Hover and climb can require different power levels.",
+    "selection": "Match the motor to the propeller and inverter across the proposed flight profile.",
+    "include": "Propeller data, thrust targets, DC bus voltage, speed and duty profile.",
+    "fields": [
+      "Propeller data",
+      "Thrust targets",
+      "DC bus voltage",
+      "Speed",
+      "Duty profile"
+    ]
+  },
+  {
+    "name": "Stepper Motors",
+    "icon": "stepper-motors",
+    "application": "Instrument and valve positioning",
+    "purpose": "Move a mechanism in small commanded steps for applications such as instrument pointers and valve drives.",
+    "selection": "Check holding torque separately from available torque while moving.",
+    "include": "Step angle, load inertia, travel speed and holding torque.",
+    "fields": [
+      "Step angle",
+      "Load inertia",
+      "Travel speed",
+      "Holding torque"
+    ]
+  },
+  {
+    "name": "Pump Motors",
+    "icon": "pump-motors",
+    "application": "Hydraulic and coolant circulation",
+    "purpose": "Drive pumps that circulate coolant or supply hydraulic flow to aircraft equipment.",
+    "selection": "Pump pressure and flow help define the required shaft torque and speed.",
+    "include": "Fluid, pressure, flow, pump speed and starting conditions.",
+    "fields": [
+      "Fluid",
+      "Pressure",
+      "Flow",
+      "Pump speed",
+      "Starting conditions"
+    ]
+  },
+  {
+    "name": "Windshield Wiper Motors",
+    "icon": "windshield-wiper-motors",
+    "application": "Cockpit windshield wiping",
+    "purpose": "Drive a linkage that moves the wiper blade across the cockpit windshield and returns it to its parked position.",
+    "selection": "Specify the sweep angle and wiping rate together with the load at the drive shaft.",
+    "include": "Supply voltage, sweep angle, cycles per minute, park position and load torque.",
+    "fields": [
+      "Supply voltage",
+      "Sweep angle",
+      "Cycles per minute",
+      "Park position",
+      "Load torque"
+    ]
+  },
+  {
+    "name": "Custom Motor Enquiry",
+    "icon": "custom-motor-enquiry",
+    "application": "Discuss your application",
+    "purpose": "Share your installation constraints and operating requirements with Mecwin’s engineering team.",
+    "selection": "Use the email draft for a non-confidential summary. Arrange a secure exchange for controlled drawings.",
+    "include": "Application, power supply, speed, torque, weight limit, mounting and qualification requirements.",
+    "fields": [
+      "Application",
+      "Power supply",
+      "Speed",
+      "Torque",
+      "Weight limit",
+      "Mounting",
+      "Qualification requirements"
+    ]
+  }
+]

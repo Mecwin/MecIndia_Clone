@@ -19,7 +19,7 @@
 - [Defence](https://mecwinindia.com/industries/defence/): Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.
 - [Drones & UAVs](https://mecwinindia.com/industries/drones-uavs/): Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.
 - [Industrial Automation](https://mecwinindia.com/industries/industrial/): Mecwin supplies induction motors, BLDC and PMSM drives, frameless motors and actuators for automated machinery. PMDC motors are also available for compact drives.
-- [Material Handling](https://mecwinindia.com/industries/material-handling/): Mecwin develops traction, lifting, steering and geared motors for warehouse equipment, conveyors and automated material handling.
+- [Material handling](https://mecwinindia.com/industries/material-handling/): Compare Mecwin drive wheels, steering motors, AGV drives and actuators for material handling. Filter by voltage and shortlist models for a quotation.
 - [Off-Highway Equipment](https://mecwinindia.com/industries/off-highway/): Mecwin develops high-torque drives, hydraulic pump motors, actuators and wiring harnesses for construction and mobile equipment.
 - [Process & Chemical](https://mecwinindia.com/industries/process-chemical/): Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.
 - [Oil & Gas](https://mecwinindia.com/industries/oil-gas/): Mecwin supports industrial motor selection and custom flameproof motor development for refinery pumps, petrochemical equipment and compressor auxiliaries.
@@ -34,7 +34,7 @@
 - [Wiring Harnesses](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
 - [Drone Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
 - [Industrial motors](https://mecwinindia.com/products/industrial-motors/): Compare Mecwin low- and high-voltage squirrel-cage induction motors, PMDC and BLDC motors by power, voltage and application. Request a model and quotation.
-- [Aerospace Motors](https://mecwinindia.com/products/aerospace-motors/): Compact motors for ventilation, cooling and actuation in aircraft systems. Options include axial fan drives, scavenge fan motors and frameless assemblies.
+- [Aerospace Motors](https://mecwinindia.com/products/aerospace-motors/): Explore Mecwin aerospace motors for cooling, scavenge fans, rotary actuators, eVTOL, positioning, pumps and windshield wipers. Discuss a custom design.
 - [Defence Motors](https://mecwinindia.com/products/defence-motors/): Motor engineering for defence equipment, including auxiliary drives, ventilation systems and compact positioning assemblies.
 - [Frameless Motors](https://mecwinindia.com/products/frameless-motors/): A separate rotor and stator fit directly into the customer’s assembly. The host structure provides the bearings, housing and shaft.
 - [Geared Motors](https://mecwinindia.com/products/geared-motors/): A motor and reduction stage deliver lower output speed and higher torque for wheel drives, conveyors and lifting equipment.
@@ -151,6 +151,7 @@
 - [BLDC motor specifications](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20BLDC%20MOTORS.pdf)
 - [Outer rotor motors](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20Outer%20Rotor%20Moto.pdf)
 - [Special purpose motors](https://mecwinindia.com/Documents/Material%20Handling%20%26%20Industrial%20Automation%20-%20Spl%20Purpose%20mOTOR%20%281%29.pdf)
+- [Material handling selection guide – drive wheels, motors and actuators](https://mecwinindia.com/industries/material-handling/Mecwin-Material-Handling.pdf)
 
 ### Aerospace and defence
 

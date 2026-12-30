@@ -35,6 +35,14 @@ Confirm the following with engineering before revising or republishing the catal
 
 Run `python -B _engineering/test_industrial_motors.py` with the local server on port 8160. It checks the email drafts, opens the production links using local HTML, compares the downloaded file, checks responsive alignment and follows the RFQ route. No email is sent.
 
+## Aerospace and material handling
+
+Edit the eight applications in `aerospace.json` and the matching decorative icons in `aerospace/`. The first three applications point to existing technical pages. Keep maximum and continuous ratings distinct. The product guide quotes a scavenge fan maximum of 8.58 kW. The separate detail page lists a nominal 1,650 W. Confirm the duty and variant with engineering before comparing these values.
+
+`material-handling.json` contains the ordered model list, family guidance, warnings and catalogue page numbers. Keep missing ratings as “Confirm”. The PDF and numbered PNGs are a selection guide and representative family illustrations created from the supplied content. They do not establish model dimensions. Run `python -B _engineering/handling_download.py` with Playwright and Chromium when the data or illustrations change. This rewrites the PDF and numbered images, so retire that generation step if approved photographs and a factory catalogue replace them. Check model order and every page reference when changing editions.
+
+Run the regular build, then `python -B _engineering/test_motor_catalogues.py` with the local server on port 8160. The test checks both guides, the download, selection and email drafts with a temporary browser clipboard. The visitor sends the enquiry through their email app.
+
 ## Visual components and testing
 
 The generator in `_engineering/build.py` renders the home sections, product image markers, shared header and footer. The interactive finder uses `assets/explorer.json`, generated from the same category records, catalogue paths and published operating points as the corresponding pages. Keep sample ratings in `operating_points` aligned with the technical table for each model. Update the download references in `explorer()` if the order of the PDF library changes. Never insert visitor input into generated HTML fragments.

@@ -7,6 +7,8 @@ from html import escape as esc
 from pathlib import Path
 from urllib.parse import quote, unquote
 
+import motor_catalogues
+
 SRC = Path(__file__).resolve().parent
 os.chdir(SRC.parent)
 BASE = 'https://mecwinindia.com'
@@ -819,10 +821,22 @@ def preview_links(keys):
         f'<a href="{paths[key]}">{picture(pages[key]["img"])}<span>{esc(names[key])}</span>{ARROW}</a>'
         for key in keys)+'</div>'
 
+def aerospace_motors():
+    return f'''<div class="buyer-catalogue">
+    <div class="breadcrumbs">{link('home')} / {link('products')} / {link('motors')}</div>
+    {motor_catalogues.aerospace(EMAIL,icon)}
+    <section class="air-resources"><h2>Engineering resources</h2>
+    <div class="spec-list">{related_specs('aerospace-motors')}{link('aerospace-space-defence')}{link('aerospace-wiring-harnesses')}</div>
+    </section></div>{cta('aerospace-motors')}'''
+
 def industry_page(k):
     p=pages[k]
     products,uses,design,manufacturing,standards,works=programmes['industries'][k]
     head=feature(k,btn('#options','Explore products')+btn('#discuss','Discuss your requirements','text'))
+    if k=='aerospace-space-defence':
+        head=feature(k,btn(paths['aerospace-motors'],'Explore aerospace motors')+btn('#options','All aerospace products','text')+btn('#discuss','Discuss your requirements','text'))
+    if k=='material-handling':
+        head=motor_catalogues.handling(EMAIL,icon)
     more=document(k) if k in docs else ''
     if k in spec:more+=btn(spec[k],'Technical directory','text')
     if k in download_sections:
@@ -1014,6 +1028,7 @@ def quality_page():
     <div class="actions">{btn('#certifications','Download certificates','ghost')}{btn(request('quality','Supplier audit'),'Request a supplier audit')}</div></div></section>'''
 
 def detail(k):
+    if k=='aerospace-motors':return aerospace_motors()
     if k=='industrial-motors':return industrial_page()
     if k=='quality':return quality_page()
     if k=='capabilities':return capabilities_page()
@@ -1191,6 +1206,9 @@ def render(k,title,description,body,img='factory'):
             graph.append({'@type':'Service','name':title,'description':description,'url':url,
                           'provider':{'@id':org['@id']},'serviceType':topics})
     guide_css=''
+    if k in motor_catalogues.META:
+        guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=1">\n<script defer src="/assets/motor-catalogues.js?v=1"></script>'
+        graph[2].update({'@type':'CollectionPage','mainEntity':motor_catalogues.schema(k,url)})
     if k=='industrial-motors':
         guide_css='\n<link rel="stylesheet" href="/assets/industrial-motors.css?v=1">'
         graph[2].update({'@type':'CollectionPage', 'mainEntity':industrial_list()})
@@ -1244,7 +1262,7 @@ for g in groups:
     if g=='facilities':continue
     render(g,sections[g],intro[g],hub(g),hub_photos.get(g,pages[groups[g][0]]['img']))
 for k,p in pages.items():
-    meta=industrial if k=='industrial-motors' else p
+    meta=industrial if k=='industrial-motors' else motor_catalogues.META.get(k,p)
     render(k,meta['title'],meta['description'],detail(k),p['img'])
 render('rfq','Request a Quotation','Request a quote for equipment, manufacturing, engineering, software, AI or IT systems. Combine multiple items in one PSU enquiry.',rfq())
 render('privacy','Website privacy','Information about handling project enquiries and technical documents.',f'''<section class="wrap section"><h1>Website privacy</h1>
@@ -1275,6 +1293,8 @@ def make_index():
         'iot':'internet of things remote monitoring industrial IoT development services IIoT sensors gateways Nethra telemetry platforms pumps smart irrigation',
         'ac-induction':'squirrel cage ACI induction',
         'eesm':'EESM electrically excited synchronous motor wound rotor field excitation',
+        'material-handling':' '.join(item['model']+' '+item['name'] for item in motor_catalogues.PRODUCTS),
+        'aerospace-motors':' '.join(item['name']+' '+item['application'] for item in motor_catalogues.APPLICATIONS),
         'industrial-motors':' '.join(f"{key} {item['name']} {item['power']} {item['supply']}" for key,item in industrial['ranges'].items()),
         'motors':'industrial electric motors BLDC PMSM PMDC AC induction axial flux EESM',
         'actuators':'motorized linear rotary electromechanical servo actuator',

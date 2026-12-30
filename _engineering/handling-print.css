@@ -1,0 +1,32 @@
+@page{size:A4;margin:0}
+@font-face{font-family:Manrope;src:url(assets/fonts/Manrope.woff2);font-weight:200 800}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Manrope,sans-serif;color:#384e68}
+section{height:296.5mm;break-after:page;position:relative;padding:14mm 16mm;border-top:8px solid #006fbd}
+section:last-child{break-after:auto}
+header,footer div{display:flex;justify-content:space-between;align-items:center}
+header{padding-bottom:14px;border-bottom:1px solid #c6d7e7;font-size:13px;font-weight:800;letter-spacing:.09em;color:#0063bf}
+header img{width:135px}
+h1,h2,strong{color:#071f3a}
+h1{font-size:36px;line-height:1.15;letter-spacing:-.035em;margin:32px 0 24px}
+h2{font-size:22px;margin:28px 0 6px}
+p{margin:8px 0}
+.picture,.cover{background:#eff5fa;border-radius:8px;text-align:center;margin:16px 0}
+.picture svg{height:215px}
+.cover{display:flex;justify-content:space-evenly;margin:42px 0}
+.cover svg{width:44%;height:275px}
+section:first-child h1{font-size:56px;margin-top:60px}
+section:first-child p{font-size:21px}
+table{width:100%;border-collapse:collapse;margin:20px 0}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #d3e2ee}
+th{color:#0d355b;width:31%}
+b{color:#8d4300}
+a{color:#0063bf;text-decoration:none;font-weight:700}
+nav{display:grid;gap:3px}
+nav a{font-size:15px;border-bottom:1px solid #dfebf6}
+nav b{display:inline-block;width:38px;color:#143f68}
+article{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:5%;padding:18px 0;border-top:1px solid #c6d7e7}
+article h2{margin:0}
+article svg{max-width:100%;max-height:150px}
+footer{position:absolute;bottom:14mm;left:16mm;right:16mm;font-size:13px;border-top:1px solid #9bb6ca;padding-top:14px}
+footer div{margin-top:14px;font-size:15px}

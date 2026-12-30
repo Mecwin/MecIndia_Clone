@@ -1,0 +1,285 @@
+{
+  "heading": "Drive wheels, motors & actuators",
+  "intro": "Compare models for pallet trucks, automated vehicles and floor scrubbers.",
+  "metrics": [
+    [
+      "180–250 mm",
+      "Drive wheels"
+    ],
+    [
+      "600–1,500 kg",
+      "Max. load per steering wheel"
+    ],
+    [
+      "200–400 W",
+      "Steering motors"
+    ]
+  ],
+  "guidance": {
+    "All products": "Select one or more products to request a quotation. Power refers to the main motor.",
+    "Drive wheels": "550 W to 1.5 kW · Compare wheel diameter, motor type and mounting orientation.",
+    "Steering wheels": "48 V DC · 150 to 250 mm · Values show maximum wheel load and travel speed. Confirm the speed for your drive option.",
+    "Steering motors": "24 V DC · 200 or 400 W · Compare geared output torque.",
+    "Floor scrubbers": "24 or 36 V DC · Choose a traction wheel for travel or a brush drive for cleaning.",
+    "AGV & hub drives": "Compare the 800 W AGV drive with the configurable 1.5–3 kW geared hub motor.",
+    "Actuators & other": "The catalogue lists two linear actuators and a wheel assembly. Request confirmation of load and configuration."
+  },
+  "ratings": "Ratings are nominal. AC voltage refers to the motor terminals. Battery and controller voltage may differ. Wheel load is per wheel and does not determine vehicle payload. Confirm the selected variant, duty cycle and mounting dimensions before ordering. PDF references count the cover as page 1.",
+  "products": [
+    {
+      "family": "Drive wheels",
+      "name": "180 mm brushed drive wheel",
+      "model": "MT100D550-24A1-30S / MTH180-25-001",
+      "voltage": "24 V DC",
+      "power": "550 W",
+      "spec": "3,000 rpm · IP20",
+      "page": 4
+    },
+    {
+      "family": "Drive wheels",
+      "name": "195 mm horizontal brushed wheel",
+      "model": "MT130D650-24A1-26.5S / MTH-003",
+      "voltage": "24 V DC",
+      "power": "650 W",
+      "spec": "2,650 rpm · IP20",
+      "page": 5
+    },
+    {
+      "family": "Drive wheels",
+      "name": "210 mm horizontal AC wheel",
+      "model": "MT-750W-S16V / NL24.68KL",
+      "voltage": "16 V AC",
+      "power": "750 W",
+      "spec": "2,560 rpm · IP42",
+      "page": 6
+    },
+    {
+      "family": "Drive wheels",
+      "name": "210 mm brushed drive wheel",
+      "model": "MT130D650-24A1-26.5S-Q / NL-210-001",
+      "voltage": "24 V DC",
+      "power": "650 W",
+      "spec": "2,650 rpm · IP44",
+      "page": 7
+    },
+    {
+      "family": "Drive wheels",
+      "name": "210 mm brushless drive wheel",
+      "model": "MT130BLD1000-48A1-30S / JP-210-002",
+      "voltage": "48 V DC",
+      "power": "1 kW",
+      "spec": "3,000 rpm · IP44",
+      "page": 8
+    },
+    {
+      "family": "Floor scrubbers",
+      "name": "250 mm scrubber traction wheel",
+      "model": "MT114D750-36GN-30S-M / MT114D750-24GN-30S-M / MTHX-250",
+      "voltage": "24 V DC / 36 V DC",
+      "power": "750 W",
+      "spec": "3,000 rpm · IP20",
+      "page": 9
+    },
+    {
+      "family": "Drive wheels",
+      "name": "250 mm horizontal AC wheel",
+      "model": "MTO-1.5kW-S16V-QDL250",
+      "voltage": "16 V AC / 33 V AC",
+      "power": "1.5 kW",
+      "spec": "2,250 rpm · IP42",
+      "page": 10
+    },
+    {
+      "family": "Drive wheels",
+      "name": "230 mm vertical AC wheel",
+      "model": "MTL1.5KW-S16V / MTV230-004",
+      "voltage": "16 V AC",
+      "power": "1.5 kW",
+      "spec": "1,300 kg reducer rating · No power steering",
+      "page": 12
+    },
+    {
+      "family": "Drive wheels",
+      "name": "250 mm vertical AC wheel",
+      "model": "MTL-1500W-S16V / MTV21-NL01",
+      "voltage": "16 V AC",
+      "power": "1.5 kW",
+      "spec": "400 W powered steering · 24 V DC",
+      "page": 13
+    },
+    {
+      "family": "Steering motors",
+      "name": "90DP + 72PN steering motor",
+      "model": "MTXB-DC20201118 / MT90DPN24200-32S",
+      "voltage": "24 V DC",
+      "power": "200 W",
+      "spec": "12.1 N·m gearbox rating",
+      "page": 14
+    },
+    {
+      "family": "Steering motors",
+      "name": "90DP + 82PN steering motor",
+      "model": "MT90DPN24400-30S-BM / 82PN33.92",
+      "voltage": "24 V DC",
+      "power": "400 W",
+      "spec": "35 N·m rated output",
+      "page": 15
+    },
+    {
+      "family": "Steering motors",
+      "name": "90DP + 82PN steering motor",
+      "model": "MT90DPN24200-32S-BM / 82PN33.92",
+      "voltage": "24 V DC",
+      "power": "200 W",
+      "spec": "16.4 N·m rated output",
+      "page": 17
+    },
+    {
+      "family": "Steering motors",
+      "name": "90DP + 90PM steering motor",
+      "model": "MT90DP24200-32S / 90PM32K",
+      "voltage": "24 V DC",
+      "power": "200 W",
+      "spec": "17.95 N·m gearbox output",
+      "page": 18
+    },
+    {
+      "family": "Steering motors",
+      "name": "90DP + 90PM steering motor",
+      "model": "MT90DPM24400-32S / 90PM32K",
+      "voltage": "24 V DC",
+      "power": "400 W",
+      "spec": "30.5 N·m gearbox output",
+      "page": 19
+    },
+    {
+      "family": "Floor scrubbers",
+      "name": "Scrubber brush drive",
+      "model": "MTSJ1-24550GU-15S-N-0WX-00001",
+      "voltage": "24 V DC",
+      "power": "550 W",
+      "spec": "10:1 reduction · S1 continuous",
+      "page": 20
+    },
+    {
+      "family": "Floor scrubbers",
+      "name": "Scrubber brush drive",
+      "model": "MTSJ1-24310GU-18S-N / JMYJ-001",
+      "voltage": "24 V DC",
+      "power": "310 W",
+      "spec": "10:1 reduction · S2 30 min",
+      "page": 21
+    },
+    {
+      "family": "Steering wheels",
+      "name": "150 mm vertical steering wheel",
+      "model": "MT-150LAGV-55.47-750-48-404-0001",
+      "voltage": "48 V DC",
+      "power": "400 W / 750 W",
+      "spec": "600 kg · 62.8 m/min",
+      "page": 22
+    },
+    {
+      "family": "Steering wheels",
+      "name": "150 mm horizontal steering wheel",
+      "model": "MT-150WAGV-59.44-400-48-404-0001",
+      "voltage": "48 V DC",
+      "power": "400 W / 750 W",
+      "spec": "600 kg · 59.44 m/min",
+      "page": 23
+    },
+    {
+      "family": "Steering wheels",
+      "name": "200 mm horizontal steering wheel",
+      "model": "MT-200AGV24-602-0006",
+      "voltage": "48 V DC",
+      "power": "1.5 kW",
+      "spec": "1,500 kg · 78.5 m/min",
+      "page": 25
+    },
+    {
+      "family": "Steering wheels",
+      "name": "210 mm horizontal steering wheel",
+      "model": "MT-210WAGV-82.425-400-48-404-0001",
+      "voltage": "48 V DC",
+      "power": "1.5 kW",
+      "spec": "1,500 kg · 82.425 m/min",
+      "page": 26,
+      "verify": true
+    },
+    {
+      "family": "Steering wheels",
+      "name": "210 mm servo steering wheel",
+      "model": "MT-210AGV-80.178-1500-48-404-0001",
+      "voltage": "48 V DC",
+      "power": "1.5 kW",
+      "spec": "1,500 kg · 80.14 m/min",
+      "page": 27
+    },
+    {
+      "family": "Steering wheels",
+      "name": "250 mm horizontal steering wheel",
+      "model": "MT-250WAGV-65.41-1500-48-404-0001",
+      "voltage": "48 V DC",
+      "power": "1.5 kW",
+      "spec": "1,500 kg · 78.5 m/min",
+      "page": 28
+    },
+    {
+      "family": "Steering wheels",
+      "name": "250 mm vertical servo drive wheel",
+      "model": "MTSF130YM150-30M2M48 / MTV21-0010",
+      "voltage": "48 V DC",
+      "power": "1.5 kW",
+      "spec": "1,500 kg · 112.2 m/min",
+      "page": 29
+    },
+    {
+      "family": "AGV & hub drives",
+      "name": "380 AGV drive",
+      "model": "MTO-800W-S15V-380AGV51.4-001-0001",
+      "voltage": "15 V AC",
+      "power": "800 W",
+      "spec": "300 N·m rated gearbox torque · IP67",
+      "page": 30
+    },
+    {
+      "family": "Actuators & other",
+      "name": "Wheel assembly · 250 × 80 mm",
+      "model": "PDF p. 31 · Upper assembly",
+      "voltage": "Confirm",
+      "power": "Confirm",
+      "spec": "24 V battery · 1,000 kg listed · Confirm type and power",
+      "page": 31,
+      "verify": true
+    },
+    {
+      "family": "AGV & hub drives",
+      "name": "Hub motor with gearbox",
+      "model": "PDF p. 31 · Geared hub",
+      "voltage": "24 V DC / 48 V DC",
+      "power": "1.5–3 kW",
+      "spec": "50–150 N·m rated · 1:32 gearing",
+      "page": 31
+    },
+    {
+      "family": "Actuators & other",
+      "name": "Linear actuator · 5,000 kg listing",
+      "model": "PDF p. 31 · Lower actuator",
+      "voltage": "Confirm",
+      "power": "3 kW",
+      "spec": "Confirm load, voltage and rating",
+      "page": 31,
+      "verify": true
+    },
+    {
+      "family": "Actuators & other",
+      "name": "Linear actuator · 2,000 kg listing",
+      "model": "PDF p. 32 · Actuator",
+      "voltage": "Confirm",
+      "power": "1.2 kW",
+      "spec": "2,500 rpm · Confirm load geometry",
+      "page": 32
+    }
+  ]
+}
