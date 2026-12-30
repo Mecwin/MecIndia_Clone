@@ -15,9 +15,9 @@
 .masthead .utility{background:#062b4c;color:#fff}
 .utility>div,.mast-row{width:min(94%,1580px);margin:auto;display:flex;align-items:center}
 .utility>div{height:34px;gap:26px;font-size:12.5px;font-weight:550}
-.masthead .utility a{display:inline-flex;align-items:center;gap:9px;height:100%}
+.masthead .utility>div>a{display:inline-flex;align-items:center;gap:9px;height:100%}
 .utility .global-link{margin-left:auto}
-.utility a:hover{color:white;text-decoration:underline}
+.masthead .utility>div>a:hover{color:white;text-decoration:underline}
 .masthead .rfq{background:var(--blue);color:white;border-radius:4px;padding:10px 17px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:12px;white-space:nowrap;font-size:14px;font-weight:750;line-height:1.3}
 .masthead .rfq:hover{color:white;background:#005cae;text-decoration:none}
 .masthead svg,.finder svg,.technology-grid svg,.flagship svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
@@ -29,7 +29,7 @@
 .masthead .brand span{display:block;overflow:hidden}
 .masthead img.logo{width:141px;height:auto;display:block;margin:0;padding:0;position:static}
 
-.masthead nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex:auto;height:100%;font:730 clamp(13px,1vw,16px)/1.4 var(--font);color:#092b49;white-space:nowrap}
+.masthead nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex:auto;height:100%;font:730 clamp(14px,1.08vw,16px)/1.4 var(--font);color:#092b49;white-space:nowrap}
 .masthead summary{display:flex;align-items:center;gap:7px;list-style:none}
 .masthead summary::-webkit-details-marker{display:none}
 .masthead summary:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.4px 1.4px 0;margin-bottom:4px}
@@ -57,10 +57,9 @@
 .technology-grid strong{font:700 17px/1.4 var(--font)}
 .technology-grid small{display:block;color:var(--ink);margin:4px 0 9px;font:400 14px/1.42 var(--font)}
 .technology-grid span>span{display:flex;gap:8px;align-items:center;color:var(--accent);font:600 14px/1.45 var(--font)}
-.masthead .menu,.masthead .mobile-links,.fallback-links{display:none}
+.masthead .menu,.masthead .mobile-links{display:none}
 @media(min-width:1200px) and (max-width:1399px){
 .mast-row,.utility>div{width:96%;gap:18px}
-.masthead nav{font-size:12.5px;gap:9px}
 
 .masthead img.logo{width:125px}
 .masthead .rfq{padding-inline:12px;font-size:13px;gap:6px}
@@ -69,7 +68,7 @@
 :root{--head:80px}
 .masthead{display:flex;align-items:center;gap:14px;height:var(--head);padding-inline:3%}
 .mast-row,.masthead .utility,.masthead .utility>div{display:contents}
-.masthead .utility a:not(.find),.masthead .utility .find span,.masthead .rfq svg{display:none}
+.masthead .utility details,.masthead .utility>div>a:not(.find),.masthead .utility .find span,.masthead .rfq svg{display:none}
 .masthead .utility .find{justify-content:center;width:40px;height:44px;color:var(--navy)}
 .masthead .utility .find svg{width:20px;height:20px}
 .masthead .brand{order:-1;margin-right:auto}
@@ -90,9 +89,9 @@
 .division-menu,.technology-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .division-title img{height:65px;width:78px;margin:0}
 .masthead .division-menu .view-all{padding-top:4px}
-.masthead .mobile-links,.fallback-links{display:flex;gap:0 20px;flex-wrap:wrap;padding-top:10px}
-.masthead .mobile-links a,.fallback-links a{padding:12px 0}
-.fallback-links{padding:0 4%}
+.masthead .mobile-links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding-top:10px;font-size:14px;color:var(--accent)}
+.masthead .mobile-links a:last-child{grid-column:1/-1}
+.masthead .mobile-links a{padding:12px 0;min-height:44px}
 }
 @media(max-width:1199px){
 .masthead .range-contents{display:none}
@@ -186,25 +185,15 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a:before{content:"";background:linear-gradient(8deg,#02172efc 0%,#06223cc9 24%,#0b2f551e 72%);z-index:-1}
 .visual-grid:is(.industries,.facilities) a:hover img{transform:scale(1.045)}
 .visual-grid:is(.industries,.facilities) svg{margin-bottom:2px}
-.visual-grid:is(.services,.digital){grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
-.visual-grid:is(.services,.digital) a{padding:12px 9px}
-.visual-grid:is(.services,.digital) a:hover{color:var(--accent);background:var(--paper)}
+.visual-grid.digital{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 24px}
+.visual-grid.digital a{padding:12px 9px}
+.visual-grid.digital a:hover{color:var(--accent);background:var(--paper)}
 .visual-grid small{display:block;font:400 14px/1.5 "Open Sans",Arial,sans-serif;color:var(--ink);margin-top:6px}
-.visual-grid:is(.services,.digital) img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
-.visual-grid:is(.services,.digital) img[src*="sections/"]{object-fit:contain}
-.visual-grid:is(.services,.digital) svg{margin-left:auto;color:var(--accent)}
-@media(min-width:1200px){
-.mast-row{gap:clamp(12px,1.35vw,24px)}
-.masthead nav{gap:9px;font-size:clamp(12.5px,.95vw,15px)}
-.masthead summary{gap:6px}
-}
-@media(min-width:1200px) and (max-width:1290px){
-.mast-row{width:97%;gap:10px}
-.masthead nav{font-size:12px;gap:7px}
-.masthead summary{gap:4px}
-}
+.visual-grid.digital img{width:30%;height:100px;border-radius:4px;background:var(--paper)}
+.visual-grid.digital img[src*="sections/"]{object-fit:contain}
+.visual-grid.digital svg{margin-left:auto;color:var(--accent)}
 @media(max-width:1199px){
-.visual-grid,.visual-grid:is(.services,.digital){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.visual-grid,.visual-grid.digital{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .visual-grid:is(.industries,.facilities) a{aspect-ratio:2.1}
 .masthead .areas .consult a{min-height:42px}
 }
@@ -214,9 +203,9 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a,.masthead .visual-grid:is(.industries,.facilities) a{aspect-ratio:auto;min-height:120px;font-size:15px;padding:12px;gap:5px}
 .visual-grid:is(.industries,.facilities) a:before{background:linear-gradient(0deg,#031834f5,#062443b8 34%,transparent)}
 .visual-grid:is(.industries,.facilities) svg{display:none}
-.visual-grid:is(.services,.digital){grid-template-columns:1fr;gap:8px}
-.visual-grid:is(.services,.digital) a{padding:6px 0;font-size:15px}
-.visual-grid:is(.services,.digital) img{width:22%;height:65px}
+.visual-grid.digital{grid-template-columns:1fr;gap:8px}
+.visual-grid.digital a{padding:6px 0;font-size:15px}
+.visual-grid.digital img{width:22%;height:65px}
 .visual-grid small{font-size:13px}
 .masthead .visual-grid small{display:none}
 }
@@ -224,24 +213,20 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .visual-grid:is(.industries,.facilities) a,.masthead .visual-grid:is(.industries,.facilities) a{font-size:14px;padding:8px}
 }
 @media(prefers-reduced-motion:reduce){.visual-grid img{transition:none}}
-@media(min-width:1400px) and (max-width:1480px){
-.masthead .mast-row{width:96%;gap:16px}
-.masthead nav{font-size:13px}
-}
 .visual-grid.facilities img:is([src$="/industrial.webp"],[src$="/servo.webp"]){object-fit:contain;background:white;padding-bottom:15%}
 
-/* Both service menus follow their own directory images and reading order. */
-.masthead .visual-grid:is(.services,.digital){grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4%}
-.masthead .visual-grid:is(.services,.digital) a{padding:10px;gap:18px}
-.masthead .visual-grid:is(.services,.digital) img{width:clamp(78px,6.6vw,98px);height:auto;aspect-ratio:1;flex:none}
-.masthead .visual-grid:is(.services,.digital) strong{font:750 18px/1.27 var(--font);letter-spacing:-.025em;color:var(--accent)}
+/* Digital services follow the directory images and reading order. */
+.masthead .visual-grid.digital{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4%}
+.masthead .visual-grid.digital a{padding:10px;gap:18px}
+.masthead .visual-grid.digital img{width:clamp(78px,6.6vw,98px);height:auto;aspect-ratio:1;flex:none}
+.masthead .visual-grid.digital strong{font:750 18px/1.27 var(--font);letter-spacing:-.025em;color:var(--accent)}
 @media(max-width:850px){
-  .masthead .visual-grid:is(.services,.digital){grid-template-columns:1fr}
-  .masthead .visual-grid:is(.services,.digital) a{gap:14px;padding:7px 0}
+  .masthead .visual-grid.digital{grid-template-columns:1fr}
+  .masthead .visual-grid.digital a{gap:14px;padding:7px 0}
 }
 @media(max-width:660px){
-  .masthead .visual-grid:is(.services,.digital) img{width:54px}
-  .masthead .visual-grid:is(.services,.digital) strong{font-size:15px}
+  .masthead .visual-grid.digital img{width:54px}
+  .masthead .visual-grid.digital strong{font-size:15px}
 }
 
 /* Navigation shared by the catalogue and engineering templates. */
@@ -249,8 +234,6 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead .consult a{min-height:32px;font-size:15px}
 .masthead .tech .area-title{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:750;margin-bottom:15px}
 @media(min-width:1200px){
-  .masthead nav{font-size:clamp(13px,1vw,16px);max-width:1120px;gap:10px}
-  .masthead .mast-row{gap:clamp(14px,1.7vw,38px)}
   .masthead .visual-grid.digital img{width:clamp(66px,5vw,78px)}
 }
 @media(max-width:760px){
@@ -274,7 +257,8 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .footer-intro svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
 .directory .footer-intro a:last-child{color:var(--accent)}
 @media(min-width:1200px){
-  .masthead nav{max-width:1170px;font-size:clamp(13px,1.01vw,16px)}
+  .masthead nav{max-width:1030px}
+  .masthead summary{gap:6px}
   .masthead .mast-row{gap:clamp(16px,2.25vw,44px)}
   .masthead .utility>div,.masthead .mast-row{width:min(92%,1540px)}
   .masthead img.logo{width:132px}
@@ -282,12 +266,10 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 @media(min-width:1200px) and (max-width:1399px){
   .masthead .mast-row,.masthead .utility>div{width:95%;gap:16px}
   .masthead img.logo{width:114px}
-  .masthead summary{gap:6px}
 }
 
 /* The drawing, cool metal finishes and accent blue are shared across the range. */
 :root{--drawing:radial-gradient(#94b5ce4f .85px,transparent 1px) 0 0/17px 17px,var(--studio);--studio:radial-gradient(ellipse at 50% 44%,#fff 5%,#f2f6fa 66%,#e8eff6 100%)}
-.masthead .utility a:hover{color:white}
 .masthead .rfq,.masthead .find svg,.masthead .rfq svg,main :is(.btn,.text) svg{transition:transform .22s,background-color .22s}
 .masthead .rfq:hover svg{transform:translate(2px,-2px)}
 .masthead .find:hover svg{transform:scale(1.12)}
@@ -324,6 +306,52 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
  .directory .columns{padding-block:24px}
  .directory .footer-intro>div{gap:10px 20px}
  .directory .footer-intro a{min-height:40px}
+}
+
+/* Capabilities uses one set of links for the wide panel and compact drawer. */
+.masthead .capabilities .mega-inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1210px;gap:4%}
+.masthead .cap-group+.cap-group{border-left:1px solid var(--line);padding-left:clamp(26px,3.2vw,48px)}
+.masthead .cap-title,.masthead .cap-title a,.masthead .cap-list a{display:flex;align-items:center;gap:12px}
+.masthead .cap-title{justify-content:space-between;margin-bottom:12px}
+.masthead .cap-title a{font-size:19px;letter-spacing:-.025em;font-weight:750;min-height:36px}
+.masthead .cap-title a svg{color:var(--accent)}
+.masthead .cap-title button{display:none}
+.masthead .cap-list{display:flex;flex-direction:column}
+.masthead .cap-list a{min-height:39px;padding:5px 0;font-weight:570}
+.masthead .cap-list img{width:42px;height:42px;object-fit:cover;border-radius:4px}
+.masthead .cap-list a:hover,.masthead .cap-title a:hover{color:var(--accent)}
+@media(max-width:1199px){
+ .masthead .capabilities .mega-inner{grid-template-columns:1fr;gap:0;padding:0 0 12px}
+ .masthead .cap-group+.cap-group{border:0;border-top:1px solid var(--line);padding:0}
+ .masthead .cap-title{margin:0;gap:4px;padding:5px 0 5px 12px}
+ .masthead .cap-title a{font-size:16px;gap:8px;min-height:44px}
+ .masthead .cap-title a svg{width:16px;height:16px}
+ .masthead .cap-title button{background:var(--paper);border:0;color:var(--accent);display:grid;place-items:center;border-radius:4px;padding:0;width:44px;height:44px;flex:none}
+ .masthead .cap-title button[aria-expanded=true] svg{transform:rotate(45deg)}
+ .masthead .cap-list{display:none;padding:0 10px 10px 16px}
+ .masthead .cap-title:has([aria-expanded=true])+.cap-list{display:flex}
+ .masthead .cap-list a{min-height:44px}
+ .masthead .cap-list img{width:36px;height:36px}
+ .masthead .capabilities .consult{display:grid;grid-template-columns:1fr 1fr;padding:12px 18px;gap:0 22px}
+ .masthead .capabilities .consult a{min-height:44px;font-size:14px}
+}
+@media(max-width:560px){
+ .masthead .capabilities .consult{grid-template-columns:1fr}
+}
+
+/* Place the resource panel immediately below its utility-bar trigger. */
+@media(min-width:1200px){
+ .masthead .utility>div{position:relative;z-index:1}
+ .masthead .utility summary{gap:8px}
+ .masthead .utility summary:after{width:5px;height:5px}
+ .masthead .utility summary:hover,.masthead .utility details[open] summary,.masthead .utility .current-section summary{color:#a2e0ff;box-shadow:inset 0 -2px var(--sky)}
+ .masthead .resources{left:auto;right:0;max-height:calc(100dvh - 42px);width:610px;color:var(--navy);border:1px solid var(--line);border-radius:0 0 6px 6px}
+ .masthead .resources .mega-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:30px;padding:22px 0}
+ .masthead .resources .menu-group+.menu-group{border-left:1px solid var(--line);padding-left:28px}
+ .masthead .resources .menu-group a{min-height:38px;font-size:15px;font-weight:560}
+ .masthead .resources .menu-group a:first-child{font-size:17px;font-weight:750;color:var(--accent)}
+ .masthead .resources .consult{gap:12px 30px;padding:12px}
+ .masthead .resources .consult a{font-size:14px}
 }
 
 /* Schematic artwork keeps the sales invitation distinct from the contact directory. */

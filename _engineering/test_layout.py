@@ -31,7 +31,7 @@ def check_width(page, route, width):
         const issues = [];
         if (document.documentElement.scrollWidth > innerWidth) issues.push('page overflow');
         if (document.querySelectorAll('main h1').length !== 1) issues.push('main heading');
-        if (document.querySelectorAll('#nav summary').length !== 8) issues.push('navigation');
+        if (document.querySelectorAll('#nav summary').length !== 6) issues.push('navigation');
         let right = 0;
         for (const link of document.querySelectorAll('.masthead .menu, .masthead .rfq, .masthead .brand, #nav>details>summary')) {
             const rect = link.getBoundingClientRect();
@@ -97,13 +97,13 @@ def run(page, args):
                 failures.append((path,violations))
             print('Accessibility',path,violations or 'passed',flush=True)
         if path=='/':
-            for menu in page.locator('#nav summary').all():
+            for menu in page.locator('.masthead summary').all():
                 menu.focus()
                 page.keyboard.press('Enter')
-                expect(page.locator('#nav details[open]')).to_have_count(1)
+                expect(page.locator('.masthead details[open]')).to_have_count(1)
                 page.keyboard.press('Escape')
                 expect(menu).to_be_focused()
-                expect(page.locator('#nav details[open]')).to_have_count(0)
+                expect(page.locator('.masthead details[open]')).to_have_count(0)
         if i%25==0:
             print('Checked',i,'pages',flush=True)
     if args.update:

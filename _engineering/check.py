@@ -189,13 +189,16 @@ for section,keys in [('products',list(divisions)+sum(divisions.values(),[])),('t
         assert f'href="/{section}/{key}/"' in main,key
 programmes=json.loads(Path('_engineering/programmes.json').read_text())
 hub=target('/services/').read_text()
-for surface in [navigation.split('class="visual-grid services">')[1].split('</div>')[0],
+service_menu=navigation.split('id="cap-services" class="cap-list">')[1].split('</div>')[0]
+for surface in [service_menu,
                 home.split('<div class="offer-index service-list">')[1].split('</section>')[0],
                 hub.split('<div class="offer-index service-list">')[1].split('</section>')[0]]:
     assert re.findall(r'href="/services/([a-z-]+)/"',surface)==list(programmes['services'])
     for slug,item in programmes['services'].items():
         assert f'src="/assets/services/{slug}.webp"' in surface
-        assert escape(item['label']) in surface and escape(item['summary']) in surface
+        assert escape(item['label']) in surface
+        if surface != service_menu:
+            assert escape(item['summary']) in surface
 print('Product finder links, specification tables and six engineering service entries verified.')
 
 # Keep the new application, service and facility routes tied to the shared navigation.
@@ -211,7 +214,16 @@ for section,expected in [('industries',8),('services',6),('digital',8),('facilit
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
 assert re.findall('<summary>(.*?)</summary>', navigation)==[
-    'Products','Technologies','Industries','Engineering','Software, IoT &amp; AI/ML','Manufacturing','Resources','Company']
+    'Products','Technologies','Industries','Capabilities','Software, IoT &amp; AI/ML','Company']
+utility=home.split('<div class="utility">')[1].split('<div class="mast-row">')[0]
+assert re.findall('<summary>(.*?)</summary>',utility)==['Resources']
+resources=utility.split('<div class="mega resources">')[1]
+assert re.findall('href="(.*?)"',resources)[0]=='/resources/#catalogues'
+for url in ['/resources/','/resources/#catalogues','/resources/motor-selection/#torque']:
+    assert f'href="{url}"' in resources and f'href="{url}"' in navigation.split('class="mobile-links">')[1]
+for group in ['services','capabilities','quality']:
+    assert f'aria-controls="cap-{group}"' in navigation and f'id="cap-{group}"' in navigation
+assert '/resources/#catalogues' in navigation.split('<summary>Products</summary>')[1].split('</details>')[0]
 assert '/industries/agriculture/' in navigation and '/products/controllers/' in navigation
 assert 'href="/digital/"' in home.split('<main',1)[1].split('</main>',1)[0]
 digital_hub=target('/digital/').read_text()
@@ -256,6 +268,7 @@ for source in public:
     body=source.read_text()
     header=body.split('<nav aria-label="Main navigation" id="nav">',1)[1].split('</nav>',1)[0]
     assert header==navigation.split(' id="nav">',1)[1],source
+    assert utility in body,source
 directory=Path('products.html').read_text()
 for item in json.loads(Path('products.json').read_text())['entries']:
     assert 'href="'+escape(item['url'].removeprefix(host[:-1]))+'"' in directory,item['url']

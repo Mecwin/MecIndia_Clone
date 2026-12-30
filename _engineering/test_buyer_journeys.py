@@ -15,7 +15,7 @@ def open_local(page, path):
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path
     expect(page.locator('#nav summary')).to_have_text([
-        'Products', 'Technologies', 'Industries', 'Engineering', 'Software, IoT & AI/ML', 'Manufacturing', 'Resources', 'Company'
+        'Products', 'Technologies', 'Industries', 'Capabilities', 'Software, IoT & AI/ML', 'Company'
     ])
 
 
@@ -169,7 +169,12 @@ if __name__ == '__main__':
                                             ('/technologies/','.range-link',6)]:
                     page.goto(SITE + path)
                     expect(page.locator(selector+':visible')).to_have_count(count)
-                print('Technical links and all three catalogues work without scripts.')
+                page.set_viewport_size({'width':390, 'height':840})
+                page.locator('#nav summary',has_text='Capabilities').click()
+                expect(page.locator('#nav .cap-list:visible')).to_have_count(3)
+                expect(page.locator('.mobile-links a[href="/resources/"]')).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                print('Technical links, catalogues and mobile navigation work without scripts.')
             page.close()
         browser.close()
         assert not errors, errors

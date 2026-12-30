@@ -7,9 +7,36 @@ SITE='http://127.0.0.1:8160'
 TECHNOLOGIES=['bldc','pmsm','pmdc','ac-induction','axial-flux','eesm']
 FAMILIES=['motors','drone-motors','actuators','wiring-harnesses']
 
+def resources(page, width):
+    toggle = page.locator('.utility summary')
+    if width >= 1200:
+        toggle.hover()
+        expect(page.locator('.utility .resources')).to_be_visible()
+        toggle.click()
+        page.keyboard.press('Tab')
+        first = page.locator('.utility .resources a').first
+        expect(first).to_be_focused()
+        expect(first).to_have_attribute('href','/resources/#catalogues')
+        page.keyboard.press('Escape')
+        expect(toggle).to_be_focused()
+        expect(page.locator('.utility .resources')).not_to_be_visible()
+        page.keyboard.press('Enter')
+        page.locator('#nav summary').first.click()
+        expect(page.locator('.utility .resources')).not_to_be_visible()
+        page.keyboard.press('Escape')
+    else:
+        expect(toggle).not_to_be_visible()
+        page.click('.menu')
+        for url in ['/resources/', '/resources/#catalogues', '/resources/motor-selection/#torque']:
+            expect(page.locator(f'.mobile-links a[href="{url}"]')).to_be_visible()
+        page.keyboard.press('Escape')
+        expect(page.locator('.menu')).to_be_focused()
+
+
 def exercise(page, width):
     page.set_viewport_size(dict(width=width,height=860))
     page.goto(SITE+'/')
+    resources(page, width)
     panel=page.locator('#explorer')
     for n,k in enumerate(FAMILIES):
         page.locator('.pin').nth(n).click()

@@ -142,7 +142,7 @@ def shortcuts(*items):
 
 product_menu=dropdown('Products','<a class="area-title" href="/products/">All products '+ARROW+'</a>'+division_menu(),'ranges',shortcuts(
     link('controllers'),link('agriculture','Solar pumps'),
-    link('material-handling','Drive wheels'),'<a href="/products.html">Technical index</a>'))
+    link('material-handling','Drive wheels'),downloads_link,'<a href="/products.html">Model index</a>'))
 programmes=json.loads((SRC/'programmes.json').read_text())
 primary_markets=list(programmes['industries'])
 engineering=programmes['services']
@@ -191,34 +191,46 @@ def area_menu(group,title,bottom=''):
 industries_menu=area_menu('industries','Industries',shortcuts(
     link('agriculture','Agriculture & solar pumping'),link('equipment','Equipment selection'),
     link('international','International sourcing')))
-services_menu=area_menu('services','Engineering',shortcuts(
-    link('engineering-records','Sample inspection records'),link('testing-validation','Testing & validation'),
-    link('oem-manufacturing','OEM manufacturing'),'<a href="/rfq/?topic=services">Discuss a project</a>'))
 digital_menu=area_menu('digital',esc(names['digital']),shortcuts(
     '<a href="/digital/iot/#demo">Pump monitoring demo</a>',
     '<a href="/ProductCatagory/AIML/index.html">AI &amp; robotics labs</a>',
     link('public-sector','PSU procurement'),'<a href="/rfq/?topic=digital">Request a proposal</a>'))
 standards=''.join(f'<a href="{paths["quality"]}#{anchor}">{esc(label)}</a>'
                   for anchor,label in quality_areas)
-manufacturing_menu=dropdown('Manufacturing',
-    '<div class="menu-group">'+link('capabilities','Manufacturing facilities')+
-    ''.join(link(key,'Precision machining' if key=='cnc-machining' else None) for key in groups['facilities'])+
-    '</div><div class="menu-group">'+link('quality')+standards+
-    '<a href="/company/quality/#documents">Quality documents</a><a href="/company/quality/#security">Customer IP protection</a></div>',
-    'links',shortcuts(link('oem-manufacturing'),'<a href="/company/capabilities/#tour">Factory tour</a>',
-    f'<a href="{esc(request("quality","Supplier audit"))}">Request a supplier audit</a>' ))
+def capability_group(key, title, entries):
+    # The section title is a direct link at every width. On phones the adjacent
+    # button expands the same list used in the three-column desktop menu.
+    return f'''<div class="cap-group">
+        <div class="cap-title"><a href="{paths[key]}">{esc(title)} {ARROW}</a>
+        <button type="button" aria-label="{esc(title)} links" aria-expanded="false" aria-controls="cap-{key}">{icon('plus')}</button></div>
+        <div id="cap-{key}" class="cap-list">{entries}</div></div>'''
+
+service_links=''.join(f'<a href="{paths[key]}">{service_image(key, True)}{esc(item["label"])}</a>'
+                      for key,item in engineering.items())
+facility_links=''.join(link(key,'CNC machining' if key=='cnc-machining' else names[key].capitalize())
+                       for key in groups['facilities'])
+capabilities_menu=dropdown('Capabilities',
+    capability_group('services','Engineering Services',service_links)+
+    capability_group('capabilities','Manufacturing Facilities',facility_links)+
+    capability_group('quality','Quality & Certifications',standards+
+        '<a href="/company/quality/#documents">Quality documents</a><a href="/company/quality/#security">Customer IP protection</a>'),
+    'capabilities',shortcuts(link('oem-manufacturing'),'<a href="/company/capabilities/#tour">Factory tour</a>',
+    link('engineering-records','Sample inspection records'),
+    f'<a href="{esc(request("quality","Supplier audit"))}">Request a supplier audit</a>',
+    '<a href="/rfq/?topic=services">Discuss a project</a>'))
+
 technology_menu=dropdown('Technologies',
     '<a class="area-title" href="/technologies/">Motor technologies '+ARROW+'</a>'+technology_grid(quick=False),
     'tech',shortcuts('<a href="/technologies/#compare">Compare two motors</a>',
     '<a href="/resources/motor-selection/#torque">Torque calculator</a>',link('electrical-design','Motor design')))
+torque_link='<a href="/resources/motor-selection/#torque">Shaft torque calculator</a>'
 resources_menu=dropdown('Resources',
-    '<div class="menu-group">'+link('resources','Technical resources')+
-    '<a href="/products.html">Model index</a>'+downloads_link+link('motor-selection','Motor selection guide')+
-    '<a href="/resources/motor-selection/#torque">Shaft torque calculator</a></div>'+
-    '<div class="menu-group">'+link('engineering-records','Engineering records')+link('application-examples')+
-    link('quality','Quality & certification records')+link('monitoring-pilot')+
+    '<div class="menu-group">'+downloads_link+'<a href="/products.html">Model index</a>'+
+    link('motor-selection','Motor selection guide')+torque_link+link('resources','All technical resources')+'</div>'+
+    '<div class="menu-group">'+link('engineering-records','Engineering records')+link('application-examples','Application examples')+
+    link('quality','Quality & certification records')+link('monitoring-pilot','Pump monitoring pilot')+
     '<a href="/About/Mecwin/Warranty.html">Warranty terms</a></div>',
-    'links',shortcuts(link('international','International enquiries'),'<a href="/contact/company-contacts.html">Service &amp; support</a>'))
+    'resources',shortcuts(link('international','International enquiries'),'<a href="/contact/company-contacts.html">Service &amp; support</a>'))
 company_menu=dropdown('Company','<div class="menu-group">'+link('company')+link('about')+link('international')+
     link('public-sector','Indian public sector')+'<a href="/About/Mecwin/CsrActivities.html">Community</a></div>'+
     '<div class="menu-group">'+contact_links+'<a href="/resources/#catalogues">Manuals &amp; catalogues</a>'+
@@ -232,7 +244,7 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
     <a class="email-line" href="mailto:{EMAIL}">{mail_icon}{EMAIL}</a>
     <a class="global-link" href="/company/international/">{icon('globe')}Global sales</a>
     <a href="/contact/company-contacts.html">Contact us</a>
-    <a class="pdf-link" href="/resources/#catalogues">{icon('download')}Catalogues</a>
+    {resources_menu}
     <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog">{search_icon}<span>Search</span></a>
   </div></div>
   <div class="mast-row">
@@ -242,16 +254,27 @@ header=f'''<a class="skip" href="#main">Skip to content</a>
       {product_menu}
       {technology_menu}
       {industries_menu}
-      {services_menu}
+      {capabilities_menu}
       {digital_menu}
-      {manufacturing_menu}
-      {resources_menu}
       {company_menu}
-      <div class="mobile-links"><a href="/contact/company-contacts.html">Contact us</a>{link("international","Global sales")}{downloads_link}{link('public-sector','PSU enquiries')}<a href="tel:+916364592495">Sales +91 63645 92495</a></div>
+      <div class="mobile-links">
+        {link('resources','Resources')}{downloads_link}<a href="/resources/motor-selection/#torque">Torque calculator</a>
+        <a href="/contact/company-contacts.html">Contact us</a>{link("international","Global sales")}
+        {link('public-sector','PSU enquiries')}<a href="tel:+916364592495">Sales +91 63645 92495</a>
+      </div>
     </nav>
     <a class="rfq" href="/rfq/">Request a quote {icon('ne')}</a>
   </div>
-  <noscript><div class="fallback-links">{link('products')}{link('technologies')}{link('services')}{link('digital')}{contact_links}</div></noscript>
+  <noscript><style>
+    @media(max-width:1199px){{
+      .mw-top,body>.masthead{{position:static}}
+      .masthead{{flex-wrap:wrap;height:auto;padding-top:10px}}
+      .masthead .menu{{display:none}}
+      .masthead nav{{display:block;position:static;order:2;flex:0 0 100%;padding:0;max-height:none;box-shadow:none}}
+      .masthead .cap-title button{{display:none}}
+      .masthead .cap-group .cap-list{{display:flex}}
+    }}
+  </style></noscript>
 </header>{search_panel}'''
 footer=f'''<footer class="directory"><div class="wrap">
 <div class="footer-intro"><a href="/"><img src="/images/logoC.png" width="133" height="53" loading="lazy" alt="Mecwin home"></a>
@@ -1550,13 +1573,13 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=14">
+<link rel="stylesheet" href="/assets/shell.css?v=15">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/{'home.css?v=13' if k=='home' else 'site.css?v=12'}">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=14"></script>
+<script defer src="/assets/site.js?v=15"></script>
 </head>
 <body>
 {page_header}
@@ -1751,10 +1774,10 @@ print('Generated',len(listing),'pages')
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=14">
+<link rel="stylesheet" href="/assets/shell.css?v=15">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/technical.css?v=10">
-<script src="/assets/site.js?v=14" type="module"></script>
+<script src="/assets/site.js?v=15" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 generated_paths={Path(unquote(path.lstrip('/'))) for path in retained}

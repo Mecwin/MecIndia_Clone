@@ -13,7 +13,8 @@ def check_menus(page, width):
     page.goto(SITE + "/")
     if width < 1200:
         page.click(".menu")
-    for group, count in MENUS.items():
+    for group in ('industries', 'digital'):
+        count = MENUS[group]
         panel = page.locator(f"#nav .{group}.visual-grid")
         summary = panel.locator("xpath=ancestor::details/summary")
         summary.click()
@@ -22,8 +23,21 @@ def check_menus(page, width):
         assert panel.evaluate("el=>el.scrollWidth<=el.clientWidth"), (group, width)
         assert not panel.locator('a[href*="/agriculture/"]').count()
         expect(page.locator("#nav details[open]")).to_have_count(1)
-    page.locator('#nav summary',has_text='Manufacturing').click()
+    page.locator('#nav summary',has_text='Capabilities').click()
     panel=page.locator('#nav details[open]')
+    expect(panel.locator('.cap-title a')).to_have_text([
+        'Engineering Services', 'Manufacturing Facilities', 'Quality & Certifications'])
+    for group, count in [('services',6), ('capabilities',8), ('quality',8)]:
+        if width < 1200:
+            toggle=panel.locator(f'[aria-controls="cap-{group}"]')
+            toggle.click()
+            expect(toggle).to_have_attribute('aria-expanded','true')
+            expect(panel.locator('.cap-list:visible')).to_have_count(1)
+        links=panel.locator(f'#cap-{group}')
+        expect(links).to_be_visible()
+        expect(links.locator('a')).to_have_count(count)
+        assert links.evaluate('el=>el.scrollWidth<=el.clientWidth')
+    expect(page.locator('#nav details[open]')).to_have_count(1)
     expect(panel.locator('a[href^="/facilities/"]')).to_have_count(8)
     expect(panel.locator('a[href^="/company/quality/#"]')).to_have_count(8)
     panel.locator('a[href$="#traceability"]').click()
@@ -52,7 +66,7 @@ def check_engineering(page, width):
     page.locator(".service-heading a").click()
     expect(page).to_have_url(SITE + "/services/")
     expect(page.locator("h1")).to_have_text("Engineering Services")
-    menu = page.locator("#nav .services a")
+    menu = page.locator("#cap-services a")
     services = page.locator(".service-list a")
     assert services.evaluate_all("rows=>rows.map(r=>r.href)") == menu.evaluate_all("rows=>rows.map(r=>r.href)")
     services.locator("img").evaluate_all("images=>Promise.all(images.map(i=>i.decode()))")

@@ -1,9 +1,34 @@
 const menu = document.querySelector('header .menu');
 const nav = document.querySelector('#nav');
+const masthead = nav.closest('.masthead');
+const resourceMenu = masthead.querySelector('.utility details');
+const capabilityButtons = nav.querySelectorAll('.cap-title button');
+function inMenus(target) {
+  return nav.contains(target) || resourceMenu.contains(target);
+}
+function closePanelsExcept(target) {
+  for (const item of masthead.querySelectorAll('details[open]')) {
+    if (!item.contains(target)) item.open = false;
+  }
+}
+function collapseCapabilities() {
+  for (const button of capabilityButtons) button.setAttribute('aria-expanded', 'false');
+}
+for (const button of capabilityButtons) {
+  button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    collapseCapabilities();
+    if (!expanded) button.setAttribute('aria-expanded', 'true');
+  });
+}
+nav.querySelector('.capabilities').closest('details').addEventListener('toggle', event => {
+  if (!event.target.open) collapseCapabilities();
+});
 function closeMenu() {
   cancelHover();
   preview = null;
-  nav.querySelectorAll('details[open]').forEach(item => item.open = false);
+  closePanelsExcept(null);
+  collapseCapabilities();
   nav.classList.remove('open');
   menu.setAttribute('aria-expanded', 'false');
 }
@@ -14,7 +39,7 @@ function cancelHover() {
   clearTimeout(openTimer);
   clearTimeout(leaveTimer);
 }
-for (const item of nav.querySelectorAll('details')) {
+for (const item of masthead.querySelectorAll('details')) {
   item.addEventListener('pointerenter', event => {
     if (!hoverMenu.matches || event.pointerType !== 'mouse') return;
     cancelHover();
@@ -39,6 +64,7 @@ for (const item of nav.querySelectorAll('details')) {
   });
 }
 hoverMenu.addEventListener('change',closeMenu);
+matchMedia('(min-width:1200px)').addEventListener('change',closeMenu);
 
 menu.addEventListener('click', () => {
   if (nav.classList.contains('open')) closeMenu();
@@ -49,27 +75,21 @@ menu.addEventListener('click', () => {
     nav.querySelector('summary').focus({preventScroll:true});
   }
 });
-nav.addEventListener('click', event => {
+masthead.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (link && link.pathname === location.pathname && link.hash) closeMenu();
-  if (event.target.closest('summary')) {
-    nav.querySelectorAll('details[open]').forEach(item => {
-      if (!item.contains(event.target)) item.open = false;
-    });
-  }
+  if (event.target.closest('summary')) closePanelsExcept(event.target);
 });
 document.addEventListener('focusin', event => {
-  if (!nav.contains(event.target) && event.target !== menu) closeMenu();
-  else if (!nav.classList.contains('open')) nav.querySelectorAll('details[open]').forEach(item => {
-    if (!item.contains(event.target)) item.open = false;
-  });
+  if (!inMenus(event.target) && event.target !== menu) closeMenu();
+  else if (!nav.classList.contains('open')) closePanelsExcept(event.target);
 });
 document.addEventListener('click', event => {
-  if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  if (!inMenus(event.target) && !menu.contains(event.target)) closeMenu();
 });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
-    const target = nav.classList.contains('open') ? menu : nav.querySelector('details[open] summary');
+    const target = nav.classList.contains('open') ? menu : masthead.querySelector('details[open] summary');
     closeMenu();
     target?.focus();
   }
@@ -650,7 +670,8 @@ if (modelQuery) {
 }
 
 // Use canonical page links first. Use the section root for deeper product pages.
-const navPages = [...nav.querySelectorAll('details .mega-inner a')].filter(a =>
+const navPages = [...nav.querySelectorAll('details .mega-inner a'),
+  ...resourceMenu.querySelectorAll('.mega-inner a')].filter(a =>
   a.origin === location.origin && !a.hash && !a.search);
 const currentPage = navPages.find(a => a.pathname === location.pathname);
 const currentSection = currentPage || navPages.find(a =>
