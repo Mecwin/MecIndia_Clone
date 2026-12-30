@@ -1,0 +1,62 @@
+name: Site quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+      MECWIN_TEST_OUTPUT: ${{ runner.temp }}/mecwin-test-output
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify both clean builds and public records
+        run: |
+          for pass in 1 2; do
+            python _engineering/build.py
+            git diff --exit-code --stat
+            test -z "$(git ls-files --others --exclude-standard)"
+          done
+          python _engineering/check.py
+          python _engineering/test_publishing.py
+          python _engineering/test_scorecard.py
+          node --check assets/site.js
+          node --check assets/motor-catalogues.js
+      - name: Install browser and test-only dependencies
+        run: |
+          python -m pip install -r _engineering/requirements-test.txt
+          python -m playwright install --with-deps chromium
+          echo "CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')" >> "$GITHUB_ENV"
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP" axe-core@4.10.3
+          echo "AXE_PATH=$RUNNER_TEMP/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+      - name: Check local receiver and browser journeys
+        run: |
+          python _engineering/test_inbox.py
+          python -m http.server 8160 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8160/ -o /dev/null
+          for suite in navigation technologies industrial_motors motor_catalogues programmes buyer_journeys intent layout; do
+            python "_engineering/test_$suite.py"
+          done
+      - name: Keep changed screenshots for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-differences
+          path: ${{ runner.temp }}/mecwin-test-output
+          if-no-files-found: ignore
+          retention-days: 7
