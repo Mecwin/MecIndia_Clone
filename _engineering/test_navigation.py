@@ -88,8 +88,13 @@ def main():
         page.goto(SITE+'/')
         page.locator('.card').first.click()
         page.wait_for_url(SITE+'/products/motors/')
+        page.locator('.motor-results [data-tech=bldc]').click()
+        page.wait_for_url(SITE+'/technologies/bldc/')
+        expect(page.get_by_role('table',name='Six-step switching')).to_be_visible()
+        page.unroute_all(behavior='wait')
+        browser.close()
         assert not errors,errors
-        print('Direct product navigation works if the quick view fails to load.')
+        print('Direct product and technology navigation work if the quick view fails to load.')
 
 if __name__=='__main__':
     main()

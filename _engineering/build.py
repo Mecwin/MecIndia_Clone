@@ -59,7 +59,8 @@ for row in (SRC/'divisions.txt').read_text().splitlines():
 assert set(technologies)==set(groups['technologies'])
 for k in technologies:
     pages[k]['img']='sections/'+k
-    pages[k]['related']=technologies[k][-1]
+    pages[k]['related']=technologies[k]['related']
+    pages[k]['browser_title']=pages[k]['title'].split(' (')[0]
 paths = {k:f"/{v['group']}/{k}/" for k,v in pages.items()}
 paths.update({g:f'/{g}/' for g in sections})
 paths.update(home='/',rfq='/rfq/',privacy='/privacy/')
@@ -132,7 +133,7 @@ def divisions_html(menu=False):
 def technology_grid():
     return '<div class="technology-grid">'+''.join(
         f"""<a data-tech="{k}" href="{paths[k]}"><img src="/assets/sections/{k}.webp" width="174" height="126" loading="lazy" alt="">
-        <span><strong>{tech[0]}</strong><small>{tech[1]}</small><span>Explore Technology {ARROW}</span></span></a>"""
+        <span><strong>{esc(tech['finder'])}</strong><small>{esc(tech['subtitle'])}</small><span>Explore Technology {ARROW}</span></span></a>"""
         for k,tech in technologies.items())+'</div>'
 def strip(question,action,key):
     return f'<div class="consult">{question} <a href="/rfq/?topic={key}">{action} {ARROW}</a></div>'
@@ -611,7 +612,7 @@ def explorer():
             modes="""<div class="modes" role="group" aria-label="Browse motors">
             <button data-mode="application" aria-pressed="true">By application</button>
             <button data-mode="technology" aria-pressed="false">By technology</button></div>"""
-            tech=''.join(f'<a class="tech" data-tech="{key}" href="{paths[key]}">{picture(pages[key]["img"])}<span><b>{v[0]}</b><small>{v[1]}</small></span></a>' for key,v in technologies.items())
+            tech=''.join(f'<a class="tech" data-tech="{key}" href="{paths[key]}">{picture(pages[key]["img"])}<span><b>{esc(v["finder"])}</b><small>{esc(v["subtitle"])}</small></span></a>' for key,v in technologies.items())
             alternate=f'<div class="product-list" data-options="technology" hidden>{tech}</div>'
         entries[k]=f"""<div class="intro">{picture(pages[k]['img'])}<div><h2>{esc(names[k])}</h2>
             <p>{esc(pages[k]['description'])}</p><a class="text" href="{paths[k]}">View full range {icon('arrow')}</a></div></div>
@@ -624,7 +625,7 @@ def explorer():
         else:
             ratings=f'<h3>Operating range</h3><p>{esc(pages[k]["detail"])}</p>'
         entries[k]=f"""<div class="detail"><figure>{picture(pages[k]['img'])}<figcaption>Illustrative section</figcaption></figure>
-            <div><h2>{tech[0]}</h2><b>{tech[1]}</b><p>{esc(pages[k]['description'])}</p>
+            <div><h2>{esc(tech['finder'])}</h2><b>{esc(tech['subtitle'])}</b><p>{esc(pages[k]['description'])}</p>
             <a class="text" href="{paths[k]}">Explore technology {icon('arrow')}</a></div></div>
             <section class="rating">{ratings}</section>
             <div class="bottom"><a class="text" href="{paths['motor-selection']}">Compare technologies{icon('arrow')}</a>
@@ -652,7 +653,7 @@ def motor_result(k):
 def product_families(k):
     content=''
     if k=='motors':
-        controls=''.join(f'<button type="button" data-motor="{key}" aria-pressed="false">{tech[0].removesuffix(" Motors")}</button>' for key,tech in technologies.items())
+        controls=''.join(f'<button type="button" data-motor="{key}" aria-pressed="false">{esc(tech["finder"].removesuffix(" Motors"))}</button>' for key,tech in technologies.items())
         content=f"""<section class="wrap motor-browser" id="by-technology">
         <div class="row"><h2>Find a motor by technology</h2>{link('motor-selection','Compare technologies & calculate torque')}</div>
         <div class="choices" role="group" aria-label="Motor technology" hidden><button type="button" data-motor="all" aria-pressed="true">All</button>{controls}</div>
@@ -662,24 +663,78 @@ def product_families(k):
     return f"""<section class="wrap families" id="families"><div class="row"><h2>{esc(names[k])} by application</h2>{downloads_link}</div>
     {tiles(divisions[k],True)}</section>"""+content
 
+def technology_hub():
+    items=''
+    for number,(key,t) in enumerate(technologies.items(),1):
+        items+=f'''<li><a href="{paths[key]}">
+        <img src="/assets/sections/{key}.webp" alt="" width="760" height="550">
+        <div><span>{number:02} / {esc(t['menu'])}</span>
+        <h2>{esc(pages[key]['browser_title'])}</h2>
+        <p>{esc(t['tagline'])}</p></div>{ARROW}</a></li>'''
+    return f'''<section class="wrap motor-index">
+    <div class="breadcrumbs">{link('home')} / {esc(names['technologies'])}</div>
+    <h1>{esc(names['technologies'])}</h1>
+    <p class="intro">{esc(intro['technologies'])}</p>
+    <ol>{items}</ol>
+    <div class="actions">{btn(paths['motor-selection'],'Compare motors & calculate torque')}
+    {btn(paths['motors']+'#by-technology','Find a motor by technology','text')}</div>
+    </section>{cta('technologies')}'''
+
 def technology_page(k):
     p=pages[k]
-    title,subtitle,principle,advantages,applications,development,related=technologies[k]
+    t=technologies[k]
+    number=list(technologies).index(k)+1
+    tabs=''
+    for key,item in technologies.items():
+        current=' aria-current="page"' if k==key else ''
+        tabs+=f'<a href="{paths[key]}"{current}>{esc(item["menu"])}</a>'
+    diagram=(SRC/'technologies'/f'{k}.html').read_text().strip()
+    benefits=''.join(f'<li><h3>{esc(title)}</h3><p>{esc(text)}</p></li>' for title,text in t['advantages'])
+    applications=''.join(f'<li>{esc(item)}</li>' for item in t['applications'])
+    caution,note=t['advice']
+    sources=''.join(f'<a href="{esc(url)}">{esc(label)}</a>' for label,url in t['sources'])
+    subject=quote(f'Mecwin {k} enquiry')
+    email=f'''<a class="btn engineer-email" href="mailto:{EMAIL}?subject={subject}">Talk to an engineer {icon('ne')}</a>'''
+    rfq='/rfq/?topic='+k
     technical=document(k) if k in docs else ''
-    if k in spec:technical+=btn(spec[k],'Model specifications','text')
-    else:technical+=btn('/rfq/?topic='+k,'Request a design review','text')
-    return f"""<div class="wrap"><div class="breadcrumbs">{link('home')} / {link('technologies')}</div>
-    <section class="feature lead engineering"><div><div class="kicker">Motor technology</div>
-    <h1>{esc(names[k])}</h1><p>{esc(p['description'])}</p>
-    <div class="actions">{btn('/rfq/?topic='+k,'Technical enquiry')}{btn('#ratings','Operating range','text')}</div></div>
-    <div>{picture(p['img'],title+' cutaway illustration',True)}<small>Illustrative section · Configuration varies by design</small></div></section>
-    <section class="scope-grid principles"><article><h2>Construction &amp; working principle</h2><p>{esc(principle)}</p></article>
-    <article><h2>Engineering advantages</h2><p>{esc(advantages)}</p></article></section>
-    <section class="pair" id="ratings"><div><h2>Specifications &amp; operating range</h2>{rating_table(k)}<p>{esc(p['detail'])}</p>{technical}</div>
-    <div><h2>Typical applications</h2><p>{esc(applications)}</p>{btn(paths['motor-selection'],'Compare motors & calculate torque','text')}</div></section>
-    <section class="families"><div class="row"><h2>Related products &amp; services</h2>{link('motors','All electric motors')}</div>{tiles(related,True)}</section>
-    <section class="pair"><div><h2>Custom design &amp; development</h2><p>{esc(development)}</p></div>
-    <div><h2>Technical enquiry</h2><p>{esc(p['inputs'])}</p>{btn('/rfq/?topic='+k,'Talk to Our Engineers')}</div></section></div>"""
+    if k in spec:
+        technical+=btn(spec[k],'Model specifications','text')
+    else:
+        technical+=btn(rfq,'Request a design review','text')
+    return f'''<article class="wrap motor-guide">
+    <div class="guide-nav">
+    <div class="breadcrumbs">{link('home')} / {link('technologies')}</div>
+    <nav aria-label="Motor technologies">{tabs}</nav></div>
+    <section class="guide-hero">
+    <div><div class="kicker">Mecwin / Motor technologies {number:02}</div>
+    <h1>{esc(names[k])}</h1><p class="guide-tagline">{esc(t['tagline'])}</p>
+    <p>{esc(t['intro'])}</p>
+    <div class="actions">{email}{btn('#ratings','Operating range ↓','text')}</div></div>
+    <figure><img src="/assets/{p['img']}.webp" alt="{esc(names[k])} cutaway" width="760" height="550" fetchpriority="high">
+    <figcaption>Illustrative section · Configuration varies by design</figcaption></figure>
+    </section>
+    <section class="guide-principle">
+    <div><h2>How it works</h2><p>{esc(t['principle'])}</p></div>
+    {diagram}
+    </section>
+    <section class="guide-benefits"><h2>Key advantages</h2><ul>{benefits}</ul></section>
+    <div class="guide-duty">
+    <section><h2>Typical applications</h2><ul>{applications}</ul></section>
+    <section><h2>{esc(caution)}</h2><p>{esc(note)}</p></section></div>
+    <section id="ratings">
+    <div><h2>Specifications &amp; operating range</h2>{rating_table(k)}
+    <p>{esc(p['detail'])}</p>{technical}</div>
+    <div><h2>Related products &amp; services</h2>
+    {''.join(link(key) for key in t['related'])}
+    {link('motors','All electric motors')}{link('motor-selection','Compare motors & calculate torque')}</div>
+    </section>
+    <section class="guide-contact">
+    <div><h2>Discuss your application</h2><p>Please include {esc(t['include'])}</p></div>
+    <div>{email}{btn(rfq,'Prepare a quotation request','text')}</div>
+    </section>
+    <section class="guide-sources"><h2>References</h2><div>{sources}</div>
+    <p>Illustrative diagram and application examples. Confirm performance and suitability for your specific duty with Mecwin.</p>
+    </section></article>'''
 
 def feature(k,buttons,headline=None):
     p=pages[k]
@@ -969,9 +1024,10 @@ def detail(k):
     {extra if k!='motor-selection' else ''}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'],True)}</section>{rfq(k) if group in ('services','digital') else cta(k)}'''
 def hub(g):
     if g in ('services','digital','industries'):return portfolio_hub(g)
-    if g in ('products','technologies'):
-        grid=divisions_html() if g=='products' else technology_grid()
-        tools=(btn('/products.html','Technical directory','text')+downloads_link if g=='products' else btn(paths['motor-selection'],'Compare motors & calculate torque','text'))
+    if g=='technologies':return technology_hub()
+    if g=='products':
+        grid=divisions_html()
+        tools=btn('/products.html','Technical directory','text')+downloads_link
         return f'''<section class="frame directory-hub"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div>
         <h1>{esc(names[g])}</h1><p class="intro">{esc(intro[g])}</p>{grid}<div class="buyer-links">{tools}</div></section>{cta(g)}'''
     return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
@@ -1067,6 +1123,17 @@ def render(k,title,description,body,img='factory'):
             topics=[row[0] for row in solutions[k]] if group=='digital' else programmes[group][k][1].split('|')
             graph.append({'@type':'Service','name':title,'description':description,'url':url,
                           'provider':{'@id':org['@id']},'serviceType':topics})
+    guide_css=''
+    if k=='technologies' or k in technologies:
+        guide_css='\n<link rel="stylesheet" href="/assets/technologies.css?v=1">'
+    if k in technologies:
+        title=pages[k]['browser_title']
+        graph[2].update({
+            'about':{'@type':'Thing','name':title,'alternateName':technologies[k]['menu']},
+            'publisher':{'@id':org['@id']},'image':photo,
+            'citation':[{'@type':'CreativeWork','name':label,'url':href}
+                        for label,href in technologies[k]['sources']]
+        })
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)
     title=esc(title)+' | Mecwin'
     content=f'''<!doctype html>
@@ -1088,7 +1155,7 @@ def render(k,title,description,body,img='factory'):
 <link rel="stylesheet" href="/assets/shell.css?v=9">
 <link rel="stylesheet" href="/assets/explorer.css?v=8">
 <link rel="stylesheet" href="/assets/{'home' if k=='home' else 'site'}.css?v=8">
-<link rel="stylesheet" href="/assets/programmes.css?v=9">
+<link rel="stylesheet" href="/assets/programmes.css?v=9">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
 <script defer src="/assets/site.js?v=8"></script>

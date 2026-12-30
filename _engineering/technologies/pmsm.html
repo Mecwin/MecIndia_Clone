@@ -1,0 +1,27 @@
+<figure class="motor-diagram">
+  <div class="diagram-title" aria-hidden="true">THREE-PHASE CURRENT</div>
+  <svg role="img" aria-label="Three-phase current" viewBox="0 0 420 222">
+    <desc>Three sinusoidal currents. Phase A crosses zero going up at 0°, phase B at 120° and phase C at 240°.</desc>
+    <defs>
+      <clipPath id="plot"><rect x="30" y="40" width="360" height="150"/></clipPath>
+      <path id="wave" d="M30 115 C62 81 85 54 120 54 S178 81 210 115 S265 176 300 176 S358 149 390 115 S445 54 480 54 S538 81 570 115 S625 176 660 176"/>
+    </defs>
+    <path stroke="#b9cbdc" d="M30 54H390 M30 115H390 M30 176H390 M30 47V183 M150 47V183 M270 47V183 M390 47V183" fill="none"/>
+    <g fill="none" stroke-width="3.2">
+      <path stroke="#0063bf" d="M26 17h27"/>
+      <path stroke="#af4b13" stroke-dasharray="8 3" d="M157 17h27"/>
+      <path stroke="#00746c" stroke-dasharray="3 3" d="M288 17h27"/>
+      <g clip-path="url(#plot)">
+        <use href="#wave" stroke="#0063bf"/>
+        <use href="#wave" x="-240" stroke="#af4b13" stroke-dasharray="8 3"/>
+        <use href="#wave" x="-120" stroke="#00746c" stroke-dasharray="3 3"/>
+      </g>
+    </g>
+    <text x="60" y="23">Phase A</text><text x="191" y="23">Phase B</text><text x="322" y="23">Phase C</text>
+    <g text-anchor="middle">
+      <text x="30" y="212">0°</text><text x="150" y="212">120°</text>
+      <text x="270" y="212">240°</text><text x="390" y="212">360°</text>
+    </g>
+  </svg>
+  <figcaption>The three currents are offset by 120 electrical degrees. Their combined magnetic field rotates around the stator.</figcaption>
+</figure>

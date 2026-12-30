@@ -1,8 +1,129 @@
 {
-  "bldc":["BLDC Motors","Brushless DC Motors","A controller switches current between stator windings as the permanent magnet rotor turns. Hall sensors or a sensorless estimate tell the drive when to switch.","Electronic commutation avoids brush wear. The drive can regulate speed and limit current during starts, which is useful for repeated cycles.","Conveyor rollers, fans, drone propulsion and compact automation.","Mecwin can review the winding, magnet arrangement, shaft, feedback and controller as one system.",["industrial-motors","frameless-motors","multirotor-motors"]],
-  "pmsm":["PMSM Motors","Permanent Magnet Synchronous Motors","A three-phase stator produces a rotating field. Magnets on or inside the rotor follow it synchronously. A matched inverter regulates the current relative to rotor position.","Rotor magnets provide excitation without a separate rotor supply. Vector control can deliver smooth torque across changing loads.","Wheel drives, steering systems, rotary actuators and variable-speed industrial machines.","Tailor the winding and feedback to the inverter, then verify torque, temperature and speed on the intended duty cycle.",["industrial-motors","geared-motors","rotary-actuators"]],
-  "pmdc":["PMDC Motors","Permanent Magnet DC Motors","Permanent magnets create the stationary field. Brushes contact a segmented commutator that reverses current through the rotating armature coils.","A simple DC supply can drive the motor. Voltage control adjusts speed and reversing polarity changes direction, subject to the drive and mechanical limits.","Packaging equipment, compact gear drives, valves and intermittent linear motion.","Specify the shaft, brush duty, gearbox, interference suppression and connection details for the application.",["industrial-motors","geared-motors","linear-actuators"]],
-  "ac-induction":["AC Induction Motors","Asynchronous Induction Motors","The stator field induces currents in the rotor bars. The difference between rotor speed and field speed, called slip, is necessary for motoring torque.","A squirrel cage rotor needs neither permanent magnets nor brushes. Direct supply and variable-frequency drive options support different starting and speed requirements.","Pumps, fans, compressors, mixers, conveyors and process lines.","Review the frame, shaft, starting current, enclosure, insulation and thermal limits for the installation. Confirm any required hazardous-area approvals separately.",["industrial-motors","process-chemical","oil-gas"]],
-  "axial-flux":["Axial Flux Motors","Axial Flux Motor Technology","Rotor and stator discs face one another across a flat air gap. Flux travels parallel to the shaft through the active region. The disc structure describes the geometry rather than the commutation method.","A short axial stack can free up space along the shaft. Larger active diameters give the electromagnetic force a longer lever arm.","Space-constrained drive assemblies, direct-drive mechanisms and compact aerospace concepts.","Check rotor support, bearing stiffness, air-gap tolerance, cooling and the available diameter together. Prototype tests establish the usable continuous rating.",["custom-motors","electrical-design","prototyping"]],
-  "eesm":["EESM Motors","Electrically Excited Synchronous Motors","An electrically supplied field winding creates the rotor poles. The rotor follows the rotating stator field at synchronous speed. Excitation may use slip rings or a brushless exciter.","Adjustable field current allows control of rotor flux and reactive power without permanent magnets. Rotor heating and excitation losses must be included in the design.","Potential applications include synchronous pump and compressor drives and industrial machinery requiring adjustable excitation.","For a feasibility review, define the excitation source, cooling method, starting sequence and control interface. Confirm feasibility and availability with Mecwin for the specific project.",["custom-motors","electrical-design","drive-development"]]
+  "bldc": {
+    "menu": "BLDC",
+    "finder": "BLDC Motors",
+    "subtitle": "Brushless DC Motors",
+    "tagline": "Electronic switching for variable-speed drives",
+    "intro": "A drone changes thrust by changing propeller speed. A brushless DC motor lets an electronic speed controller make those adjustments without mechanical brushes.",
+    "principle": "The controller draws power from a DC supply and switches current between stationary coils. Their shifting magnetic field pulls the permanent-magnet rotor around. A common method uses six switching steps per electrical cycle.",
+    "advantages": [
+      ["Less routine service", "There are no brushes to replace or commutator surfaces to maintain."],
+      ["Adjustable speed", "The controller can vary motor speed as the demand for thrust or airflow changes."],
+      ["Compact installation", "An outer rotor can carry a propeller or fan directly, eliminating a separate coupling in suitable designs."]
+    ],
+    "applications": ["Drone propellers", "Cooling fans", "Compact circulation pumps"],
+    "advice": ["Starting under load", "A controller that estimates rotor position from generated voltage has no such signal at standstill. For a loaded start, check the start-up method or specify position sensors."],
+    "include": "DC voltage, required speed, load torque and starting conditions.",
+    "related": ["industrial-motors", "frameless-motors", "multirotor-motors"],
+    "sources": [
+      ["Microchip · Six-step switching", "https://developerhelp.microchip.com/xwiki/bin/view/applications/motors/control-algorithms/bldc/timed/"],
+      ["Texas Instruments · Drone drives", "https://www.ti.com/lit/an/slyt692/slyt692.pdf"]
+    ]
+  },
+  "pmsm": {
+    "menu": "PMSM",
+    "finder": "PMSM Motors",
+    "subtitle": "Permanent Magnet Synchronous Motors",
+    "tagline": "Smooth torque for controlled motion",
+    "intro": "A robot joint needs to accelerate, slow down and hold position. A permanent magnet synchronous motor paired with a feedback drive can control torque throughout that movement.",
+    "principle": "The drive supplies three alternating currents to the stationary windings. Together they create a rotating magnetic field. The rotor magnets follow that field at the same rotational speed. The controller adjusts current relative to rotor position to regulate torque.",
+    "advantages": [
+      ["Smoother motion", "Well-matched sinusoidal currents can reduce torque pulsations that cause vibration at low speed."],
+      ["Compact drive", "Permanent magnets can deliver high torque in a limited motor volume."],
+      ["Precise response", "A servo drive and encoder can correct position or speed when the load changes."]
+    ],
+    "applications": ["Robot joints", "Machine tool feed axes", "Servo actuators"],
+    "advice": ["Matching the drive", "BLDC and PMSM designs overlap. BLDC commonly refers to trapezoidal generated voltage and PMSM to sinusoidal voltage. Check the actual waveform, feedback and controller compatibility."],
+    "include": "continuous and peak torque, speed range, positioning accuracy and duty cycle.",
+    "related": ["industrial-motors", "geared-motors", "rotary-actuators"],
+    "sources": [
+      ["Microchip · PMSM fundamentals", "https://onlinedocs.microchip.com/oxy/GUID-0A4BC4EE-29F5-4736-8125-17139B84E7B5-en-US-2/GUID-C1C929BC-0D12-40FB-B555-F28B23CB457E.html"],
+      ["Texas Instruments · Torque ripple", "https://www.ti.com/document-viewer/lit/html/SSZTBM0/GUID-495530F0-B789-41AB-B43C-DC136FEA01D1"]
+    ]
+  },
+  "pmdc": {
+    "menu": "PMDC",
+    "finder": "PMDC Motors",
+    "subtitle": "Permanent Magnet DC Motors",
+    "tagline": "Simple two-wire operation for intermittent motion",
+    "intro": "A small valve actuator may need only to open, stop and close. A brushed permanent magnet DC motor can reverse direction simply by reversing the polarity at its terminals.",
+    "principle": "Permanent magnets create a stationary field. Brushes carry current to a segmented copper contact called the commutator. As the rotor turns, the commutator reverses current in the appropriate coils so torque continues in the same direction.",
+    "advantages": [
+      ["Simple supply", "A basic motor can run from a suitable DC source without an electronic commutation circuit."],
+      ["Easy reversal", "A reversing switch or electronic bridge changes the direction of rotation."],
+      ["Straightforward control", "Average voltage adjusts speed under a given load. Motor current provides a useful indication of torque."]
+    ],
+    "applications": ["Valve actuators", "Metering pumps", "Instrument positioning drives"],
+    "advice": ["Brush life", "Brushes wear and can produce electrical noise. Check operating hours, starts per hour and access for servicing. Limit stall current if the mechanism can jam."],
+    "include": "supply voltage, stall limits, duty cycle and required service life.",
+    "related": ["industrial-motors", "geared-motors", "linear-actuators"],
+    "sources": [
+      ["Microchip · Brushed DC motors", "https://ww1.microchip.com/downloads/en/appnotes/00905a.pdf"],
+      ["Portescap · Applications", "https://www.portescap.com/en/products/brush-dc-motors/brushed-dc-motor-basics"]
+    ]
+  },
+  "ac-induction": {
+    "menu": "Induction",
+    "finder": "AC Induction Motors",
+    "subtitle": "Asynchronous Induction Motors",
+    "tagline": "Continuous rotation for industrial equipment",
+    "intro": "For a conveyor running through a production shift, a three-phase induction motor offers a straightforward way to drive the load from an industrial AC supply.",
+    "principle": "Three-phase current creates a rotating field in the stator. As the field moves past the rotor bars, it induces currents in them. Their interaction with the field produces torque. Under motor load the rotor turns slightly slower than the field. This difference is called slip.",
+    "advantages": [
+      ["Robust rotor", "A squirrel-cage rotor uses conducting bars joined by end rings, without brushes or permanent magnets."],
+      ["Simple fixed-speed drive", "A suitably rated motor can start directly from the mains where the supply and load permit."],
+      ["Adjustable output", "A variable-frequency drive can match pump or fan speed to changing process demand."]
+    ],
+    "applications": ["Conveyors", "Process pumps", "Industrial fans"],
+    "advice": ["Starting a heavy load", "Check starting torque and available supply current. For prolonged low-speed operation with a drive, verify that the motor still receives enough cooling."],
+    "include": "supply voltage, frequency, driven equipment, starting load and operating hours.",
+    "related": ["industrial-motors", "process-chemical", "oil-gas"],
+    "sources": [
+      ["Natural Resources Canada · Motor guide", "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide"],
+      ["Oriental Motor · Conveyor drives", "https://www.orientalmotor.com/ac-motors-gear-motors/ac-induction-motors.html"]
+    ]
+  },
+  "axial-flux": {
+    "menu": "Axial flux",
+    "finder": "Axial Flux Motors",
+    "subtitle": "Axial Flux Motor Technology",
+    "tagline": "A disc-shaped motor for shallow spaces",
+    "intro": "When a machine has little room along the shaft but more room across it, a wide, flat motor can fit where a longer cylindrical motor would interfere with nearby parts.",
+    "principle": "The rotor and stator face each other like discs. Magnetic flux crosses the gap between them parallel to the shaft. In the permanent-magnet example shown, energised stator coils interact with magnets on the rotor discs to produce torque.",
+    "advantages": [
+      ["Short axial length", "The disc layout can reduce the depth needed behind a propeller or driven component."],
+      ["Useful leverage", "Force applied farther from the shaft produces more torque for the same tangential force."],
+      ["Flexible integration", "When the torque and speed match the load, the motor can drive it directly and remove a gearbox."]
+    ],
+    "applications": ["Marine propulsors", "Underwater thrusters", "Compact direct-drive machinery"],
+    "advice": ["Diameter and cooling", "Axial flux describes geometry. An axial flux motor can also be a PMSM. Check available diameter, cooling and the ability to maintain the narrow gaps under load."],
+    "include": "maximum diameter, available depth, continuous torque, speed and cooling.",
+    "related": ["custom-motors", "electrical-design", "prototyping"],
+    "sources": [
+      ["Ghent University · Axial flux geometry", "https://www.ugent.be/ea/emsme/en/research/ensy/drivesystems/axial-flux#page=1"],
+      ["YASA · Marine applications", "https://yasa.com/defence/"]
+    ]
+  },
+  "eesm": {
+    "menu": "EESM",
+    "finder": "EESM Motors",
+    "subtitle": "Electrically Excited Synchronous Motors",
+    "tagline": "Adjustable rotor magnetism for industrial drives",
+    "intro": "In a large compressor drive, engineers may need to manage both shaft speed and the electrical load on the supply. An electrically excited synchronous motor gives them a separate control for rotor field strength.",
+    "principle": "DC current in a winding turns the rotor into an electromagnet. Once synchronised, the rotor turns at the speed of the rotating stator field. Adjusting the DC current changes the rotor field strength.",
+    "advantages": [
+      ["Magnet-free rotor", "The field winding supplies the main rotor field without permanent magnets."],
+      ["Power factor control", "On a grid-connected machine, adjusting excitation can change the reactive power drawn from or supplied to the network."],
+      ["Operating flexibility", "With a compatible variable-speed drive, reducing rotor excitation can support operation above base speed within voltage and mechanical limits."]
+    ],
+    "applications": ["Large compressors", "Process pumps", "Rolling mill drives"],
+    "advice": ["Excitation and heat", "The rotor winding generates heat and needs a DC supply. Compare brushless excitation with slip rings and brushes, and confirm the starting method for the load."],
+    "include": "rated power, operating speed, supply, starting requirements and power factor target.",
+    "related": ["custom-motors", "electrical-design", "drive-development"],
+    "sources": [
+      ["Natural Resources Canada · Synchronous motors", "https://natural-resources.canada.ca/energy-efficiency/energy-star/electric-motors-energy-efficiency-reference-guide"],
+      ["ABB · Industrial applications", "https://library.e.abb.com/public/9edf45f7b90a4fffa63e6694292e7195/21120_ABB_Synchronous_motors.pdf#page=6"],
+      ["WEG · Excitation methods", "https://www.abaroadrive.com/wp-content/uploads/2025/06/WEG-synchronous-motors-50019091-brochure-english-dc.pdf#page=6"]
+    ]
+  }
 }
