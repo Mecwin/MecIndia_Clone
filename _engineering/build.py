@@ -640,6 +640,72 @@ def related_specs(k):
     group={'motors':'motors','actuators':'handling','wiring-harnesses':'systems','drone-motors':'drones'}[family[k]]
     return links+btn('/resources/#'+group,'Catalogues and technical PDFs','text')
 
+industrial = json.loads((SRC/'industrial-motors.json').read_text())
+industrial_path = paths['industrial-motors']
+
+def industrial_range_url(item):
+    if 'download' in item:
+        return BASE+industrial_path+item['download']
+    return by_path[item['record']]['url']
+
+def industrial_enquiry(code, name):
+    fields = ['Application', 'Supply voltage and frequency', 'Power', 'Speed and torque',
+              'Duty cycle', 'Mounting', 'Quantity', 'Delivery location']
+    lines = ['Dear Mecwin team,', f'Please recommend a model and quote for {name}.', '']
+    lines.extend(f'{field}: ' for field in fields)
+    body = '\r\n'.join(lines).rstrip()
+    return f'mailto:{EMAIL}?subject={quote(code+" motor enquiry")}&body={quote(body)}'
+
+def industrial_card(code, item):
+    title = esc(item['name'])
+    heading = title.replace('squirrel-cage motors','<span>squirrel-cage motors</span>')
+    if 'download' in item:
+        pdf = esc(item['download'])
+        resource = f'<a href="{pdf}" download="{pdf}">BLDC catalogue · PDF {icon("download")}</a>'
+    else:
+        url = esc(industrial_range_url(item))
+        resource = f'<a href="{url}" target="_blank" rel="noopener">View {code} range {icon("ne")}</a>'
+    enquiry = esc(industrial_enquiry(code, item['name']))
+    return f'''<article id="{code}" aria-labelledby="motor-{code}">
+      <div class="range-photo"><img src="{code}.webp" alt="{title}" width="400" height="260">
+      <span aria-hidden="true">{code}</span></div>
+      <h2 id="motor-{code}">{heading}</h2>
+      <p class="range-power">{esc(item['power'])}</p>
+      <p class="range-supply">{esc(item['supply'])}</p>
+      <ul>{''.join(f'<li>{esc(line)}</li>' for line in item['features'])}</ul>
+      <p class="range-duty">{esc(item['applications'])}</p>
+      <div class="range-actions">{resource}
+      <a class="btn" href="{enquiry}" aria-label="Enquire about {code} motors">Enquire {icon('arrow')}</a></div>
+    </article>'''
+
+def industrial_page():
+    cards = ''.join(industrial_card(key,item) for key,item in industrial['ranges'].items())
+    page = pages['industrial-motors']
+    return f'''<div class="industrial-page">
+    <div class="breadcrumbs">{link('home')} / {link('products')} / {link('motors')}</div>
+    <div class="industrial-heading"><h1>{esc(industrial['title'])}</h1>
+    <a class="btn" href="mailto:{EMAIL}">Talk to an engineer {icon('ne')}</a></div>
+    <div class="industrial-grid">{cards}</div>
+    <div class="industrial-note"><p>Ratings vary by model. Confirm the required operating point before ordering.</p>
+    <a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <section class="industrial-support"><div><h2>Motor selection</h2>
+    <p>{esc(page['detail'])}</p>
+    <div class="actions">{btn('/rfq/?topic=industrial-motors','Request a quote')}
+    {btn(paths['motor-selection'],'Calculate shaft torque','text')}</div></div>
+    <div><h2>Technical resources</h2>
+    <div class="industrial-links">{related_specs('industrial-motors')}
+    {btn(paths['motors']+'#by-technology','Filter by technology','text')}
+    {link('ac-induction')}{link('industrial')}</div></div></section>
+    </div>'''
+
+def industrial_list():
+    entries = []
+    for position,(code,item) in enumerate(industrial['ranges'].items(),1):
+        entries.append({'@type':'ListItem', 'position':position, 'name':item['name'],
+                        'url':industrial_range_url(item), 'image':BASE+industrial_path+code+'.webp',
+                        'description':item['power']+' · '+item['supply']+' · '+item['applications']})
+    return {'@type':'ItemList','name':industrial['title'],'itemListElement':entries}
+
 def motor_result(k):
     matches=[by_path[path] for path in motor_records.get(k,[])]
     links=''.join(f'<a href="{esc(item["url"].removeprefix(BASE))}">{esc(item["name"])}</a>' for item in matches)
@@ -948,6 +1014,7 @@ def quality_page():
     <div class="actions">{btn('#certifications','Download certificates','ghost')}{btn(request('quality','Supplier audit'),'Request a supplier audit')}</div></div></section>'''
 
 def detail(k):
+    if k=='industrial-motors':return industrial_page()
     if k=='quality':return quality_page()
     if k=='capabilities':return capabilities_page()
     if k in primary_markets:return industry_page(k)
@@ -1124,6 +1191,9 @@ def render(k,title,description,body,img='factory'):
             graph.append({'@type':'Service','name':title,'description':description,'url':url,
                           'provider':{'@id':org['@id']},'serviceType':topics})
     guide_css=''
+    if k=='industrial-motors':
+        guide_css='\n<link rel="stylesheet" href="/assets/industrial-motors.css?v=1">'
+        graph[2].update({'@type':'CollectionPage', 'mainEntity':industrial_list()})
     if k=='technologies' or k in technologies:
         guide_css='\n<link rel="stylesheet" href="/assets/technologies.css?v=1">'
     if k in technologies:
@@ -1174,7 +1244,8 @@ for g in groups:
     if g=='facilities':continue
     render(g,sections[g],intro[g],hub(g),hub_photos.get(g,pages[groups[g][0]]['img']))
 for k,p in pages.items():
-    render(k,p['title'],p['description'],detail(k),p['img'])
+    meta=industrial if k=='industrial-motors' else p
+    render(k,meta['title'],meta['description'],detail(k),p['img'])
 render('rfq','Request a Quotation','Request a quote for equipment, manufacturing, engineering, software, AI or IT systems. Combine multiple items in one PSU enquiry.',rfq())
 render('privacy','Website privacy','Information about handling project enquiries and technical documents.',f'''<section class="wrap section"><h1>Website privacy</h1>
 <p class="intro">Mecwin uses the details you provide to assess your project, prepare a quotation and follow up on your request. Email drafts remain on your device until you send them. When online submission is enabled, enquiries go to the marketing team for review.</p>
@@ -1204,6 +1275,7 @@ def make_index():
         'iot':'internet of things remote monitoring industrial IoT development services IIoT sensors gateways Nethra telemetry platforms pumps smart irrigation',
         'ac-induction':'squirrel cage ACI induction',
         'eesm':'EESM electrically excited synchronous motor wound rotor field excitation',
+        'industrial-motors':' '.join(f"{key} {item['name']} {item['power']} {item['supply']}" for key,item in industrial['ranges'].items()),
         'motors':'industrial electric motors BLDC PMSM PMDC AC induction axial flux EESM',
         'actuators':'motorized linear rotary electromechanical servo actuator',
         'drone-motors':'UAV propeller heavy lift multirotor fixed wing FPV',

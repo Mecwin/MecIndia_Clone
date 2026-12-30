@@ -33,7 +33,7 @@
 - [Motorised Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
 - [Wiring Harnesses](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
 - [Drone Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
-- [Industrial Motors](https://mecwinindia.com/products/industrial-motors/): Match industrial motors to the machine they drive, from a packaging conveyor with frequent starts to a pump running continuously on an AC supply.
+- [Industrial motors](https://mecwinindia.com/products/industrial-motors/): Compare Mecwin low- and high-voltage squirrel-cage induction motors, PMDC and BLDC motors by power, voltage and application. Request a model and quotation.
 - [Aerospace Motors](https://mecwinindia.com/products/aerospace-motors/): Compact motors for ventilation, cooling and actuation in aircraft systems. Options include axial fan drives, scavenge fan motors and frameless assemblies.
 - [Defence Motors](https://mecwinindia.com/products/defence-motors/): Motor engineering for defence equipment, including auxiliary drives, ventilation systems and compact positioning assemblies.
 - [Frameless Motors](https://mecwinindia.com/products/frameless-motors/): A separate rotor and stator fit directly into the customer’s assembly. The host structure provides the bearings, housing and shaft.

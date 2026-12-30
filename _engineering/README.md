@@ -20,6 +20,21 @@ Update `motor_records` in the builder for model references. Leave unverified rat
 
 The homepage group composition in `assets/portfolio.webp` is generated from Mecwin reference imagery. The product division photos come from the original site. The motor sections in `assets/sections` are conceptual 3D illustrations. Use approved model photographs and dimensional drawings for contractual specifications.
 
+## Industrial motor range
+
+The menu and the motor finder use the `industrial-motors` entry in `divisions.txt`. Edit the four cards, the page heading and search description in `industrial-motors.json`. The generator uses each range key for the case-sensitive image filename, card anchor, email subject and accessible enquiry label. Range records must match the paths in `products.json`. The model pages open in a new tab. The four enquiry buttons prepare email drafts and the shared quote form is also available.
+
+Keep `LV.webp`, `HV.webp`, `PMDC.webp`, `BLDC.webp` and `Mecwin-Standard-BLDC.pdf` beside the generated `products/industrial-motors/index.html`. The LV image already has an alpha channel. The download matches `Documents/standard BLDC MOTOR CATALOGUE.pdf`, the 22-page catalogue. The 59-page edition in the resources library covers a different range. Update both copies of the 22-page edition together and recheck the card summary against any new edition.
+
+Confirm the following with engineering before revising or republishing the catalogue. These details are excluded from the card specifications.
+
+- Page 6 has a broken volume unit.
+- Page 10 shows overlapping no-load current entries for MEC-65BL-01.
+- Page 11 lists 48 mm for MEC-BI38 but the drawing shows 47.5 mm.
+- Page 16 shows “450O” for the MEC-90BL03 no-load speed.
+
+Run `python -B _engineering/test_industrial_motors.py` with the local server on port 8160. It checks the email drafts, opens the production links using local HTML, compares the downloaded file, checks responsive alignment and follows the RFQ route. No email is sent.
+
 ## Visual components and testing
 
 The generator in `_engineering/build.py` renders the home sections, product image markers, shared header and footer. The interactive finder uses `assets/explorer.json`, generated from the same category records, catalogue paths and published operating points as the corresponding pages. Keep sample ratings in `operating_points` aligned with the technical table for each model. Update the download references in `explorer()` if the order of the PDF library changes. Never insert visitor input into generated HTML fragments.
