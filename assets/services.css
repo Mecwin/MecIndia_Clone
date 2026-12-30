@@ -1,0 +1,46 @@
+/* The homepage and the engineering directory share the same service list. */
+.engineering-hub{width:min(91%,1320px);padding-bottom:20px}
+.service-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.service-heading :is(h1,h2){margin:0;font-family:var(--font);color:var(--navy)}
+.service-heading a{display:inline-flex;align-items:center;gap:10px;font:730 15px/1.4 var(--font)}
+.service-heading a:not(.btn){color:var(--accent)}
+.service-heading a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.service-directory svg{display:block;width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.service-lead{font:400 clamp(17px,1.38vw,21px)/1.55 "Open Sans",sans-serif;color:var(--dim);margin:16px 0 29px;text-wrap:pretty}
+.service-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5.5%;padding:0}
+.service-list a{display:grid;grid-template-columns:clamp(100px,9.7vw,148px) 1fr;align-items:center;position:relative;gap:clamp(16px,1.7vw,28px);border-top:1px solid var(--line);padding:20px 0;text-decoration:none}
+.service-list img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.service-list :is(h2,h3){color:var(--accent);font:770 clamp(20px,1.55vw,24px)/1.25 var(--font);letter-spacing:-.03em;padding-right:24px;margin:0;text-wrap:balance}
+.service-list p{font:400 clamp(15px,1.12vw,17px)/1.52 "Open Sans",sans-serif;color:var(--ink);margin:9px 0 0;text-wrap:pretty}
+.service-list a>div{position:relative}
+.service-list a svg{position:absolute;top:4px;right:0;color:var(--accent)}
+.service-list a:is(:hover,:focus-visible){border-color:var(--accent)}
+.service-list a:is(:hover,:focus-visible) :is(h2,h3){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1060px){
+  .service-list{column-gap:4%}
+  .service-list a{grid-template-columns:94px 1fr;align-items:start}
+  .service-list :is(h2,h3){font-size:19px}
+}
+@media(max-width:850px){
+  .service-list{grid-template-columns:1fr}
+  .service-list a{grid-template-columns:clamp(88px,18vw,112px) 1fr;align-items:center;gap:20px;padding:16px 0}
+  .service-heading{gap:10px}
+  .service-lead{margin:12px 0 22px}
+}
+@media(max-width:560px){
+  .service-list a{grid-template-columns:clamp(76px,22vw,104px) 1fr;align-items:start;gap:14px}
+  .service-list :is(h2,h3){font-size:18px}
+  .service-list p{font-size:14px;line-height:1.48;margin-top:6px}
+  .service-list a svg{width:16px;height:16px}
+  .service-lead{font-size:16px}
+  .service-heading a{min-height:44px}
+  .service-heading{display:contents}
+  .service-directory{display:flex;flex-direction:column;align-items:start}
+  .service-heading a{order:1;margin-top:6px}
+  .service-list{width:100%}
+  .service-heading .btn{width:100%}
+}
+@media(max-width:360px){
+  .service-list a{grid-template-columns:64px 1fr;gap:12px}
+  .service-list :is(h2,h3){font-size:17px}
+}

@@ -66,42 +66,90 @@
     ]
   },
   "services": {
-    "electrical-design": [
-      "Motor sizing, electromagnetic simulation and winding design",
-      "Motor sizing and load analysis|Magnetic circuit simulation and optimisation|Winding layout and copper losses|Torque, efficiency and speed mapping|Thermal modelling|Design for manufacture",
-      "A shortlist of motor geometries, predicted operating points and a prototype test matrix.",
-      "research-development"
-    ],
-    "mechanical-design": [
-      "3D models, tolerance analysis and thermal engineering",
-      "Concept and 3D assembly design|Shaft, bearing and housing interfaces|Structural and thermal FEA|Tolerance stacks and GD&T|Design for manufacture and assembly (DFMA)|Production drawings and revision records",
-      "A reviewed CAD assembly, critical dimension drawings and a record of load cases and assumptions.",
-      "research-development"
-    ],
-    "prototyping": [
-      "Functional builds, test fixtures and pilot batches",
-      "Proof of concept|Prototype tooling and fixtures|Motor and actuator samples|Electromechanical assembly|Functional validation|Pilot batch manufacture",
-      "A working sample, findings against agreed test points and drawing changes for the next build.",
-      "testing-validation"
-    ],
-    "drive-development": [
-      "Power electronics, control algorithms and firmware",
-      "Controller architecture|Power stage and sensing circuits|Embedded hardware and firmware|Motor control algorithms|Communications, protection and diagnostics|Motor and controller integration tests",
-      "A bench-tested controller prototype with an interface definition, firmware revision and fault response results.",
-      "electronics-assembly"
-    ],
-    "precision-machining": [
-      "CNC machining, component finishing and inspection",
-      "CNC turning and milling|Precision grinding|Complex shafts, housings and end covers|Aluminium and alloy components|Finishing and surface treatment planning|Dimensional inspection reports",
-      "A first-off component checked against the agreed drawing, followed by batch pricing and inspection records. Confirm specialist treatments and their source at quotation.",
-      "cnc-machining"
-    ],
-    "pcb-build-test": [
-      "Schematics, multilayer layout, assembly and testing",
-      "Circuit design and schematics|Multilayer PCB layout|Component selection and BOM review|Fabrication planning and prototype assembly|Functional testing and debugging|Design for manufacture and test",
-      "A reviewed schematic, layout files, bill of materials, assembled prototype and test results to the agreed scope.",
-      "electronics-assembly"
-    ]
+    "electrical-design": {
+      "label": "Motor design",
+      "summary": "We optimise magnetic circuits and windings for your torque, speed and efficiency targets.",
+      "scope": [
+        "Motor sizing and load analysis",
+        "Magnetic circuit simulation and optimisation",
+        "Winding layout and copper losses",
+        "Torque, efficiency and speed mapping",
+        "Thermal modelling",
+        "Design for manufacture"
+      ],
+      "output": "A shortlist of motor geometries, predicted operating points and a prototype test matrix.",
+      "facility": "research-development"
+    },
+    "mechanical-design": {
+      "label": "Mechanical design",
+      "summary": "We model parts in 3D, analyse stress and heat flow, and prepare manufacturing drawings.",
+      "scope": [
+        "Concept and 3D assembly design",
+        "Shaft, bearing and housing interfaces",
+        "Structural and thermal FEA",
+        "Tolerance stacks and GD&T",
+        "Design for manufacture and assembly (DFMA)",
+        "Production drawings and revision records"
+      ],
+      "output": "A reviewed CAD assembly, critical dimension drawings and a record of load cases and assumptions.",
+      "facility": "research-development"
+    },
+    "prototyping": {
+      "label": "Rapid prototyping",
+      "summary": "We build and test functional prototypes to check fit and performance.",
+      "scope": [
+        "Proof of concept",
+        "Prototype tooling and fixtures",
+        "Motor and actuator samples",
+        "Electromechanical assembly",
+        "Functional validation",
+        "Pilot batch manufacture"
+      ],
+      "output": "A working sample, findings against agreed test points and drawing changes for the next build.",
+      "facility": "testing-validation"
+    },
+    "drive-development": {
+      "label": "Controller development",
+      "summary": "We develop power electronics and firmware to control motor speed and torque.",
+      "scope": [
+        "Controller architecture",
+        "Power stage and sensing circuits",
+        "Embedded hardware and firmware",
+        "Motor control algorithms",
+        "Communications, protection and diagnostics",
+        "Motor and controller integration tests"
+      ],
+      "output": "A bench-tested controller prototype with an interface definition, firmware revision and fault response results.",
+      "facility": "electronics-assembly"
+    },
+    "precision-machining": {
+      "label": "Precision machining",
+      "summary": "We CNC mill and turn parts, then check dimensions against your drawings.",
+      "scope": [
+        "CNC turning and milling",
+        "Precision grinding",
+        "Complex shafts, housings and end covers",
+        "Aluminium and alloy components",
+        "Finishing and surface treatment planning",
+        "Dimensional inspection reports"
+      ],
+      "output": "A first-off component checked against the agreed drawing, followed by batch pricing and inspection records. Confirm specialist treatments and their source at quotation.",
+      "facility": "cnc-machining"
+    },
+    "pcb-build-test": {
+      "label": "PCB design and development",
+      "summary": "We design schematics, lay out circuit boards and test assembled prototypes.",
+      "scope": [
+        "Circuit design and schematics",
+        "Multilayer PCB layout",
+        "Component selection and BOM review",
+        "Fabrication planning and prototype assembly",
+        "Functional testing and debugging",
+        "Design for manufacture and test"
+      ],
+      "output": "A reviewed schematic, layout files, bill of materials, assembled prototype and test results to the agreed scope.",
+      "facility": "electronics-assembly"
+    }
   },
   "facilities": {
     "research-development": ["Electromagnetic and mechanical simulation tools, CAD workstations and prototype test equipment.", "Confirm model resolution, thermal boundary conditions and the bench measurements available for correlation.", "Agree on design reviews, prototype iterations and test slots.", "Compare predicted losses and temperatures against bench results using the same load points.", "works/engineering","Motor development laboratory"],

@@ -40,6 +40,40 @@ def check_menus(page, width):
     print("Menus, document request and examples passed", width)
 
 
+def check_engineering(page, width):
+    page.set_viewport_size(dict(width=width, height=880))
+    page.goto(SITE + "/#engineering")
+    page.locator(".service-heading a").click()
+    expect(page).to_have_url(SITE + "/services/")
+    expect(page.locator("h1")).to_have_text("Engineering Services")
+    menu = page.locator("#nav .services a")
+    services = page.locator(".service-list a")
+    assert services.evaluate_all("rows=>rows.map(r=>r.href)") == menu.evaluate_all("rows=>rows.map(r=>r.href)")
+    services.locator("img").evaluate_all("images=>Promise.all(images.map(i=>i.decode()))")
+    assert services.evaluate_all("rows=>rows.every(r=>r.clientWidth>=r.scrollWidth)")
+    page.locator(".service-heading .btn").click()
+    expect(page.locator("select[name=topic]")).to_have_value("services")
+    choice = page.locator('.scope-options[data-topic=services]')
+    expect(choice).to_be_visible()
+    expect(choice.locator("input")).to_have_count(6)
+    expect(page.locator(".scope-options:visible")).to_have_count(1)
+    page.locator('textarea[name=application]').fill('Test engineering project')
+    for service in ['mechanical-design', 'prototyping', 'pcb-build-test']:
+        choice.locator(f'input[value="{service}"]').check()
+    page.locator('#copy').click()
+    expect(page.locator('#status')).to_contain_text('Copied')
+    draft = page.evaluate('navigator.clipboard.readText()')
+    assert 'Scope: Mechanical design, Rapid prototyping, PCB design and development' in draft
+    assert 'Motor design' not in draft and 'Test engineering project' in draft
+    page.select_option('select[name=topic]', 'precision-machining')
+    expect(choice).to_be_hidden()
+    expect(page.locator('#brief-hint')).to_be_visible()
+    page.locator('#copy').click()
+    page.wait_for_function("async () => !(await navigator.clipboard.readText()).includes('Scope:')")
+    assert 'Precision Machining' in page.evaluate('navigator.clipboard.readText()')
+    print('Engineering service links and combined quotes passed', width)
+
+
 def check_projects(page):
     for area in ("services", "digital"):
         page.goto(SITE + "/" + area + "/")
@@ -82,6 +116,7 @@ if __name__ == "__main__":
         page.on("pageerror",lambda error:errors.append(str(error)))
         for width in [390, 1440]:
             check_menus(page, width)
+            check_engineering(page, width)
         check_projects(page)
         check_media(page)
         assert not errors, errors

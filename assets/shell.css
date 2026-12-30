@@ -235,3 +235,17 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
 .masthead nav{font-size:13px}
 }
 .visual-grid.facilities img:is([src$="/industrial.webp"],[src$="/servo.webp"]){object-fit:contain;background:white;padding-bottom:15%}
+
+/* Engineering services use the same images and reading order as /services/. */
+.masthead .visual-grid.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 4%}
+.masthead .visual-grid.services a{padding:10px;gap:18px}
+.masthead .visual-grid.services img{width:clamp(78px,6.6vw,98px);height:auto;aspect-ratio:1;flex:none}
+.masthead .visual-grid.services strong{font:750 18px/1.27 var(--font);letter-spacing:-.025em;color:var(--accent)}
+@media(max-width:850px){
+  .masthead .visual-grid.services{grid-template-columns:1fr}
+  .masthead .visual-grid.services a{gap:14px;padding:7px 0}
+}
+@media(max-width:660px){
+  .masthead .visual-grid.services img{width:54px}
+  .masthead .visual-grid.services strong{font-size:15px}
+}

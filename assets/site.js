@@ -139,7 +139,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=7');
+      const response = await fetch('/assets/search.json?v=8');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -461,15 +461,6 @@ for (const group of document.querySelectorAll('.scenarios, .trace')) {
       select(stage);
     });
   }
-}
-
-// The full category, technology and catalogue links remain functional without quick view.
-for (const chapter of document.querySelectorAll('#stages .step')) {
-  chapter.addEventListener('toggle', () => {
-    if (!chapter.open) return;
-    document.querySelector('#story-image').src = chapter.dataset.image;
-    document.querySelector('.story span').textContent = chapter.dataset.caption;
-  });
 }
 
 if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {

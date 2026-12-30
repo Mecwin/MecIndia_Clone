@@ -52,24 +52,7 @@ h1 em{font-style:normal;color:var(--sky)}
 .card .label{display:flex;align-items:center;justify-content:space-between;width:100%;padding:19px 21px;gap:8px;font-size:clamp(17px,1.38vw,22px);font-weight:760;letter-spacing:-.034em}
 .circle{width:34px;height:34px;border:1px solid #b1c9df;border-radius:50%;color:var(--accent)}
 .card:hover .circle,.market:hover .circle{background:var(--accent);color:white;border-color:var(--accent)}
-.engineering{display:grid;grid-template-columns:1.04fr 1fr;align-items:stretch;gap:7%;margin-block:clamp(78px,7vw,114px)}
-.story{position:relative;overflow:hidden;min-height:420px;border-radius:6px;background:var(--navy)}
-.story img{position:absolute;inset:0;height:100%;object-fit:cover}
-.story figcaption{position:absolute;inset:auto 0 0;padding:82px 30px 26px;background:linear-gradient(transparent,#02192ce6);color:white;font-size:14px;font-weight:600}
-.story span{border-left:3px solid var(--sky);padding-left:14px}
-.chapters{padding-block:12px}
-#stages{margin-top:30px;border-bottom:1px solid var(--line)}
-.step{border-top:1px solid var(--line)}
-.step summary::-webkit-details-marker{display:none}
-.step summary{cursor:pointer;list-style:none;font-size:clamp(18px,1.45vw,22px)}
-.step summary{display:flex;width:100%;align-items:center;justify-content:space-between;line-height:1.4;padding:18px 0;gap:14px;font-weight:730;letter-spacing:-.02em}
-.step[open] summary{color:var(--accent);padding-bottom:8px}
-.step summary svg{margin-left:auto}
-.step[open] summary svg{transform:rotate(45deg)}
-.step p{font-size:15px;text-wrap:pretty}
-.step .actions{margin-block:13px 22px;gap:10px 22px}
-.step .text{font-size:14px;gap:7px}
-.step .text svg{width:17px}
+#engineering{margin-block:clamp(52px,5vw,86px)}
 .applications{background:var(--paper);padding:70px 0 82px}
 .heading{justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:32px}
 .markets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -93,14 +76,14 @@ h1 em{font-style:normal;color:var(--sky)}
 .wrap{width:92%}.lead p{font-size:16px}.stage{width:58%;right:-3%}
 .hero .btn{font-size:14px;padding:12px 16px;gap:12px;min-height:46px}
 .card .label{font-size:17px;padding:16px 13px;line-height:1.23}
-.products{gap:13px}.circle{width:29px;height:29px}.circle svg{width:17px}.engineering{gap:5%}.market{padding:20px;aspect-ratio:1.1}.markets{gap:14px}
+.products{gap:13px}.circle{width:29px;height:29px}.circle svg{width:17px}.market{padding:20px;aspect-ratio:1.1}.markets{gap:14px}
 .tools a{padding-inline:5%;font-size:16px}
 }
 @media(max-width:980px){
 .hero-in{min-height:445px;padding:44px 0 78px}h1{font-size:4.8vw}
 .lead p{width:97%;font-size:15px;margin:18px 0 24px}.hero .actions{gap:10px}.hero .btn{font-size:13px;padding-inline:12px;gap:6px}.hero .btn svg{width:16px}
 .eyebrow{font-size:11px;margin-bottom:13px}.products{gap:10px}.card .label{font-size:16px;padding:14px 12px;min-height:64px}.card .photo{height:120px}.card .circle{width:24px;height:24px}
-.engineering{grid-template-columns:.8fr 1fr}.chapters{padding:0}.market{padding:18px;gap:6px;aspect-ratio:.9;font-size:19px}.market .circle{width:30px;height:30px}
+.market{padding:18px;gap:6px;aspect-ratio:.9;font-size:19px}.market .circle{width:30px;height:30px}
 .tools a{gap:10px;font-size:15px}.tools svg:first-child{width:26px}.tools svg:last-child{width:15px}
 }
 @media(max-width:760px){
@@ -114,8 +97,7 @@ h1{font-size:clamp(33px,9.2vw,51px);line-height:1.06;font-weight:750}
 .pin i{width:23px;height:23px;box-shadow:0 0 0 4px #80cbfa45}.pin svg{width:14px}
 .pin:nth-child(3) span,.pin:nth-child(4) span{right:0}.products{margin-top:-27px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card .photo{height:clamp(98px,27vw,144px)}.card .label{font-size:15px;padding:10px 12px;min-height:55px}.card .circle{border:0;width:18px}
-.engineering{margin-block:60px;grid-template-columns:1fr;gap:26px}.story{min-height:0;aspect-ratio:1.52}.story figcaption{font-size:12px;padding:45px 20px 16px}
-h2{font-size:32px}#stages{margin-top:24px}.step summary{padding:16px 0}.step p{font-size:15px}.step .actions{gap:10px 16px}
+h2{font-size:32px}
 .applications{padding:46px 0 50px}.heading{margin-bottom:22px;gap:16px}
 .markets{grid-template-columns:1fr}.market{aspect-ratio:1.9;padding:21px;font-size:22px;gap:20px}.market .circle{width:33px;height:33px}
 .tools{padding-block:20px;grid-template-columns:1fr}.tools a{padding:18px 0;font-size:17px;gap:17px}.tools a+a{border-top:1px solid var(--line);border-left:none}

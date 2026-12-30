@@ -38,11 +38,15 @@ def exercise(page, width):
         expect(panel.locator(f'[data-tech="{k}"]')).to_be_focused()
     panel.locator('.close').click()
 
-    for i in [1,2,3,0]:
-        page.locator('#stages summary').nth(i).click()
-        current=page.locator('#stages details[open]')
-        expect(current).to_have_count(1)
-        expect(page.locator('#story-image')).to_have_attribute('src',current.get_attribute('data-image'))
+    page.locator('.hero a[href="#engineering"]').click()
+    directory=page.locator('#engineering .service-list')
+    expect(directory).to_be_in_viewport()
+    expect(directory.locator('a')).to_have_count(6)
+    assert directory.evaluate('e=>e.scrollWidth<=e.clientWidth')
+    cards=directory.locator('a').evaluate_all('links=>links.map(a=>a.getBoundingClientRect().left)')
+    assert len(set(cards))==(2 if width>850 else 1),width
+    expect(directory.locator('h3')).to_have_text(['Motor design','Mechanical design','Rapid prototyping',
+        'Controller development','Precision machining','PCB design and development'])
     page.click('.find')
     for term,slug in [('GPU server','it-equipment'),('IoT','iot'),('EESM','eesm'),('AI','ai-development')]:
         page.fill('#finder input',term)

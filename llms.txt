@@ -67,7 +67,7 @@
 
 ## Engineering Services
 
-- [Engineering Services](https://mecwinindia.com/services/): Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.
+- [Engineering Services](https://mecwinindia.com/services/): Explore Mecwin engineering services for OEMs, from motor and mechanical design to rapid prototyping, controllers, CNC machining and PCB development.
 - [Electric Motor Design](https://mecwinindia.com/services/electrical-design/): Mecwin designs motor windings and simulates electromagnetic performance to check whether a motor can meet its torque and speed targets within the available space and supply limits.
 - [Mechanical Design & Engineering](https://mecwinindia.com/services/mechanical-design/): Mecwin designs shafts, housings and actuator assemblies around existing mounting points, bearing loads and cooling requirements, from 3D models to manufacturing drawings.
 - [Rapid Prototyping](https://mecwinindia.com/services/prototyping/): Mecwin builds functional prototypes and pilot batches so teams can check fit, motion and temperature before committing to production tooling.

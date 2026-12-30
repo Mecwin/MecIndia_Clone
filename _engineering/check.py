@@ -1,6 +1,7 @@
 """Validate the static website with the standard library. Run from the repo root."""
 import json
 import re
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, quote, unquote, parse_qs
@@ -179,14 +180,18 @@ for key,fragment in quick.items():
     assert '<script' not in fragment and 'data:image/' not in fragment,key
 home=Path('index.html').read_text()
 assert home.count('class="pin"')==home.count('class="card"')==4
-assert home.count('name="service"')==4
 assert 'Design preview' not in home
-for path in re.findall('data-image="([^"]+)"',home):
-    assert target(path).is_file(),path
-print('Product finder links, specification tables and service photography verified.')
+programmes=json.loads(Path('_engineering/programmes.json').read_text())
+hub=target('/services/').read_text()
+for surface in [navigation, home.split('<div class="offer-index service-list">')[1].split('</section>')[0],
+                hub.split('<div class="offer-index service-list">')[1].split('</section>')[0]]:
+    assert re.findall(r'href="/services/([a-z-]+)/"',surface)==list(programmes['services'])
+    for slug,item in programmes['services'].items():
+        assert f'src="/assets/services/{slug}.webp"' in surface
+        assert escape(item['label']) in surface and escape(item['summary']) in surface
+print('Product finder links, specification tables and six engineering service entries verified.')
 
 # Keep the new application, service and facility routes tied to the shared navigation.
-programmes=json.loads(Path('_engineering/programmes.json').read_text())
 for section,expected in [('industries',8),('services',6),('digital',6),('facilities',8)]:
     assert len(programmes[section])==expected
     for slug in programmes[section]:

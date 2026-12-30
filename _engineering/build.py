@@ -24,7 +24,7 @@ intro = {
     'industries':'Explore the operating conditions, equipment and documentation that shape each engineering programme.',
     'products':'Explore electric motors, drone motors, motorised actuators and wiring harnesses by application. Each division includes technical references and options for custom engineering.',
     'technologies':'Compare motor designs by duty cycle, space, supply voltage, speed and torque.',
-    'services':'Bring a drawing for a machining quote, a duty cycle for motor design or a first prototype for testing. Mecwin supports individual engineering tasks and development through to production.',
+    'services':'Explore Mecwin engineering services for OEMs, from motor and mechanical design to rapid prototyping, controllers, CNC machining and PCB development.',
     'digital':'Mecwin builds custom software, connects industrial equipment and deploys AI on cloud or on-site infrastructure. Start with one application or bring us the complete system, from sensors to GPU servers.',
     'company':'Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.',
     'equipment':'Choose the machine or function to review drive sizing and prepare an application-specific enquiry.',
@@ -145,6 +145,8 @@ product_menu=dropdown('Products',divisions_html(True),'ranges',strip('Looking fo
 tech_menu=dropdown('Technologies',technology_grid(),'tech',strip('Need help selecting the right motor technology?','Talk to Our Engineers','technologies'))
 programmes=json.loads((SRC/'programmes.json').read_text())
 primary_markets=list(programmes['industries'])
+engineering=programmes['services']
+service_intro='OEMs can choose a single service or work with Mecwin from design through prototype testing.'
 assert set(primary_markets)==set(groups['industries'])-{'agriculture'}
 for area in ['services','digital','facilities']:
     assert groups[area]==list(programmes[area])
@@ -157,16 +159,22 @@ quality_areas=[
     ('traceability','Traceability & Documentation','Material, assembly and release records','M2 3h7v7H2ZM15 14h7v7h-7ZM5 10v8h10M19 14V6H9'),
     ('environment','Environment, Health & Safety','Resources, workplace safety and energy','M4 20Q0 6 21 3q1 16-12 16M2 22l13-13')
 ]
+def service_image(key, lazy):
+    loading=' loading="lazy"' if lazy else ''
+    return f'<img src="/assets/services/{key}.webp" width="512" height="512" alt=""{loading}>'
+
 def visual_grid(group):
     keys=primary_markets if group=='industries' else groups[group]
     html=''
     for key in keys:
         img=f'<img loading="lazy" src="/assets/{pages[key]["img"]}.webp" alt="">'
         label=esc('Precision Machining' if key=='cnc-machining' else names[key])
-        if group in ['digital','services']:
-            description=programmes[group][key]
-            if group=='services':description=description[0]
-            label+=f'<small>{esc(description)}</small>'
+        if group=='services':
+            item=engineering[key]
+            img=service_image(key, lazy=True)
+            label=f'<strong>{esc(item["label"])}</strong><small>{esc(item["summary"])}</small>'
+        elif group=='digital':
+            label+=f'<small>{esc(programmes[group][key])}</small>'
         html+=f'<a href="{paths[key]}">{img}<span>{label}</span>{ARROW}</a>'
     return f'<div class="visual-grid {group}">{html}</div>'
 
@@ -185,7 +193,7 @@ def area_menu(group,title,bottom=''):
     return dropdown(title,overview+grid,'areas',bottom)
 
 industries_menu=area_menu('industries','Industries',strip('Have an application in mind?','Discuss Your Requirements','industries'))
-services_menu=area_menu('services','Engineering Services',strip('From concept to production','Discuss Your Project','services'))
+services_menu=area_menu('services','Engineering Services',strip('Choose one service or combine several in a single enquiry.','Discuss your project','services'))
 digital_menu=area_menu('digital','Software &amp; IoT',strip('Software, connected equipment and IT infrastructure','Plan a Project','digital'))
 capabilities_menu=area_menu('facilities','Capabilities',f'''<div class="consult">Bengaluru, India
     <a href="/company/capabilities/#tour">Take a Virtual Factory Tour {ARROW}</a>
@@ -255,24 +263,27 @@ def contact():
     return '''<div class="regions"><div><h3>United States</h3><p>Houston representative<br><a href="tel:+12814590111">+1 281 459 0111</a></p></div>
     <div><h3>United Kingdom &amp; Europe</h3><p>Rugby, UK<br><a href="tel:+447404031886">+44 74040 31886</a></p></div>
     <div><h3>India &amp; global enquiries</h3><p>Bengaluru headquarters<br><a href="tel:+916364592495">+91 6364592495</a></p></div></div>'''
-def service_stages():
-    stages=[
-        ('Motor & mechanical design','electrical-design','testbench','Motor testing · Bengaluru',
-         [('electrical-design','Motor design'),('mechanical-design','Mechanical design')]),
-        ('Prototyping & precision machining','precision-machining','machining','Precision machining',
-         [('prototyping','Rapid prototyping'),('precision-machining','Machining')]),
-        ('Drives & electronics','drive-development','assembly','Assembly and integration',
-         [('drive-development','Controller development'),('pcb-build-test','PCB design & development')]),
-        ('Software, IoT & AI','iot','digital','Industrial monitoring',
-         [('embedded-software','Software'),('iot','IoT'),('ai-development','AI & ML'),('it-equipment','IT equipment')])
-    ]
-    result=''
-    for i,(title,k,photo,caption,links) in enumerate(stages):
-        actions=''.join(f'<a class="text" href="{paths[key]}">{esc(label)}{icon("ne")}</a>' for key,label in links)
-        result+=f"""<details class="step" name="service" data-image="/assets/{photo}.webp" data-caption="{esc(caption)}" {'open' if i==0 else ''}>
-        <summary>{esc(title)}{icon('plus')}</summary><p>{esc(pages[k]['description'])}</p>
-        <div class="actions">{actions}</div></details>"""
-    return result
+def service_directory(on_home=False):
+    # The two entry points share the same six services and reading order.
+    heading,subheading=('h2','h3') if on_home else ('h1','h2')
+    action=f'<a href="{paths["services"]}">Explore all services {ARROW}</a>' if on_home else btn('/rfq/?topic=services','Request a quote')
+    rows=[]
+    for key,item in engineering.items():
+        rows.append(f'''<a href="{paths[key]}">{service_image(key, lazy=on_home)}
+            <div><{subheading}>{esc(item['label'])}</{subheading}>
+            <p>{esc(item['summary'])}</p>{icon('ne')}</div></a>''')
+    return f'''<section class="service-directory" aria-labelledby="services-title">
+        <div class="service-heading"><{heading} id="services-title">Engineering Services</{heading}>{action}</div>
+        <p class="service-lead">{esc(service_intro)}</p>
+        <div class="offer-index service-list">{''.join(rows)}</div>
+    </section>'''
+
+def engineering_hub():
+    return f'''<div class="wrap engineering-hub"><div class="breadcrumbs">{link('home')} / Engineering Services</div>
+        {service_directory()}{buyer_links()}</div>
+        <section class="cta"><div class="wrap row"><div><h2>Need more than one service?</h2>
+        <p>Select the services you need in one enquiry. Include your project stage, expected quantities and target dates.</p></div>
+        {btn('/rfq/?topic=services','Discuss your project')}</div></section>'''
 
 def home():
     positions={'motors':(31,30),'drone-motors':(27,68),'actuators':(83,34),'wiring-harnesses':(75,74)}
@@ -304,11 +315,7 @@ def home():
     <section class="wrap products" id="products" aria-label="Products">{cards}</section>
     <div class="wrap assurances"><a href="/company/quality/#aerospace"><strong>Aerospace</strong>Quality planning</a>{standards}
         <a href="/company/quality/#certifications">View all certifications {icon('arrow')}</a></div>
-    <section class="wrap engineering" id="engineering">
-        <figure class="story"><img src="/assets/testbench.webp" loading="lazy" id="story-image" alt=""><figcaption><span>Motor testing · Bengaluru</span></figcaption></figure>
-        <div class="chapters"><div class="eyebrow">Engineering services</div>
-        <h2>From motor design to production testing</h2><div id="stages">{service_stages()}</div></div>
-    </section>
+    <div class="wrap" id="engineering">{service_directory(on_home=True)}</div>
     <section class="applications"><div class="wrap">
         <div class="eyebrow">Industries</div>
         <div class="heading"><h2>Explore by industry</h2><a class="text" href="/industries/">All industries {icon('arrow')}</a></div>
@@ -538,13 +545,15 @@ solution_headings={
     'it-equipment':'Choosing the right configuration',
     'solution-integration':'From system design to handover'
 }
-def selection_fields():
-    # PSU requests can combine disciplines. Hardware buyers choose one delivery scope.
+def selection_fields(focus=None):
+    # Project enquiries can combine services. Hardware buyers choose one delivery scope.
     html=''
     for key,options,legend in [
+        ('services',{k:v['label'] for k,v in engineering.items()},'Which engineering services do you need? Select all that apply.'),
         ('public-sector',psu_options,'What does your enquiry cover? Select all that apply.'),
         ('it-equipment',it_options,'What would you like us to quote?')]:
-        attr='type="checkbox"' if key=='public-sector' else 'type="radio" name="delivery_scope"'
+        if focus and key!=focus:continue
+        attr='type="checkbox"' if key!='it-equipment' else 'type="radio" name="delivery_scope"'
         choices=''.join(f'<label><input {attr} value="{code}">{esc(title)}</label>' for code,title in options.items())
         html+=f'<fieldset class="wide scope-options" data-topic="{key}" hidden disabled><legend>{legend}</legend><div>{choices}</div></fieldset>'
     return html
@@ -875,11 +884,11 @@ def industry_page(k):
     <p>{esc(p['inputs'])}</p></div>{btn('/rfq/?topic='+k,'Start an enquiry')}</div></section>'''
 
 def service_scope(k):
-    _,items,output,department=programmes['services'][k]
-    return f'''<div class="shade" id="scope">{split_list('Service scope',items.split('|'))}</div>
+    service=engineering[k]
+    return f'''<div class="shade" id="scope">{split_list('Service scope',service['scope'])}</div>
     <section class="wrap deliverables"><div><div class="kicker">Project handover</div>
-    <h2>What you can request</h2><p>{esc(output)}</p></div>
-    {preview_links([department])}</section>'''
+    <h2>What you can request</h2><p>{esc(service['output'])}</p></div>
+    {preview_links([service['facility']])}</section>'''
 
 def facility_page(k):
     p=pages[k]
@@ -952,7 +961,7 @@ def portfolio_hub(g):
     image=hub_photos[g]
     headline='Custom software, industrial IoT & AI' if digital else names[g]
     second=btn('#demo','Try the IoT example','text') if digital else btn(paths['capabilities'],'Explore facilities','text')
-    title={'services':'Select an engineering service','industries':'Explore by industry','digital':'What do you need to build?'}[g]
+    title={'industries':'Explore by industry','digital':'What do you need to build?'}[g]
     more=''
     if digital:
         more=monitor_demo()+f'''<section class="wrap reviews">
@@ -1121,7 +1130,8 @@ def detail(k):
     <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p></div></section></div>
     {extra if k!='motor-selection' else ''}<section class="section wrap"><div class="row"><h2>Related capabilities</h2></div>{tiles(p['related'],True)}</section>{rfq(k) if group in ('services','digital') else cta(k)}'''
 def hub(g):
-    if g in ('services','digital','industries'):return portfolio_hub(g)
+    if g=='services':return engineering_hub()
+    if g in ('digital','industries'):return portfolio_hub(g)
     if g=='technologies':return technology_hub()
     if g=='products':
         grid=divisions_html()
@@ -1160,7 +1170,7 @@ def rfq(focus=None):
     <form id="quote"{online} method="post" enctype="multipart/form-data" action="/api/rfq">
     <div class="wide"><h2>{label if focus else 'Project details'}</h2><p>Fields marked * are required.</p></div>
     <label class="wide"{" hidden" if focus else ""}>Product or service *<select name="topic" required>{options}</select></label>
-    {selection_fields() if not focus or focus=="it-equipment" else ""}
+    {selection_fields(focus)}
     <p class="wide brief-hint" id="brief-hint" aria-live="polite" hidden></p>
     <label class="wide">Application details *<textarea aria-describedby="brief-hint" name="application" placeholder="Describe the equipment, operating conditions or project requirements." maxlength="1500" required></textarea></label>
     <details class="wide more-fields"><summary>Specifications, quantities and delivery (optional)</summary>
@@ -1202,6 +1212,9 @@ def render(k,title,description,body,img='factory'):
         graph[2]['mainEntity']={'@type':'ItemList','name':names['products'] if k=='home' else names[k],
             'itemListElement':[{'@type':'ListItem','position':i,'name':names[key],'url':BASE+paths[key]}
                                for i,key in enumerate(entries,1)]}
+    if k=='services':
+        for entry,(key,service) in zip(graph[2]['mainEntity']['itemListElement'],engineering.items()):
+            entry.update(name=service['label'],description=service['summary'],image=BASE+f'/assets/services/{key}.webp')
     if k=='resources':
         graph.append({'@type':'ItemList','name':'Mecwin technical downloads','itemListElement':[
             {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
@@ -1218,10 +1231,12 @@ def render(k,title,description,body,img='factory'):
         if k in family:
             graph[2].update({'about':{'@type':'Thing','name':title},'image':photo,'publisher':{'@id':org['@id']}})
         if group in ('services','digital'):
-            topics=[row[0] for row in solutions[k]] if group=='digital' else programmes[group][k][1].split('|')
+            topics=[row[0] for row in solutions[k]] if group=='digital' else engineering[k]['scope']
             graph.append({'@type':'Service','name':title,'description':description,'url':url,
                           'provider':{'@id':org['@id']},'serviceType':topics})
     guide_css=''
+    if k in ('services','home'):
+        guide_css='\n<link rel="stylesheet" href="/assets/services.css?v=1">'
     if k in motor_catalogues.META:
         guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=2"></script>'
         if k=='wiring-harnesses':
@@ -1258,13 +1273,13 @@ def render(k,title,description,body,img='factory'):
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=9">
+<link rel="stylesheet" href="/assets/shell.css?v=10">
 <link rel="stylesheet" href="/assets/explorer.css?v=8">
-<link rel="stylesheet" href="/assets/{'home' if k=='home' else 'site'}.css?v=8">
+<link rel="stylesheet" href="/assets/{'home.css?v=9' if k=='home' else 'site.css?v=8'}">
 <link rel="stylesheet" href="/assets/programmes.css?v=9">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=8"></script>
+<script defer src="/assets/site.js?v=9"></script>
 </head>
 <body>
 {header.replace('class="rfq" href="/rfq/"', 'class="rfq" href="/rfq/?topic='+k+'"') if group else header}
@@ -1325,6 +1340,8 @@ def make_index():
         'capabilities':'factory visit virtual tour dynamometer testing machining CNC winding',
         'pcb-build-test':'PCB build and test electronics manufacturing'
     }
+    for slug,service in engineering.items():
+        terms[slug]=' '.join([terms.get(slug,''),service['label'],service['summary'],*service['scope']])
     for item in listing:
         key=item['url'].rstrip('/').split('/')[-1]
         entry(item['url'],item['title'],sections.get(item['section'],'Mecwin'),
@@ -1387,10 +1404,10 @@ print('Generated',len(listing),'pages')
 legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=9">
+<link rel="stylesheet" href="/assets/shell.css?v=10">
 <link rel="stylesheet" href="/assets/explorer.css?v=8">
 <link rel="stylesheet" href="/assets/technical.css?v=8">
-<script src="/assets/site.js?v=8" type="module"></script>
+<script src="/assets/site.js?v=9" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 legacy_files=[Path('products.html')]
