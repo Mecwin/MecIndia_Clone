@@ -42,9 +42,9 @@
 - [Geared Motors](https://mecwinindia.com/products/geared-motors/): A motor and reduction stage deliver lower output speed and higher torque for wheel drives, conveyors and lifting equipment.
 - [Custom Motors](https://mecwinindia.com/products/custom-motors/): Start with a load profile and an installation envelope. Mecwin develops motor windings, mechanical interfaces and feedback arrangements around your equipment.
 - [Multirotor Motors](https://mecwinindia.com/products/multirotor-motors/): Brushless motors for multirotor platforms, selected with the propeller, electronic speed controller and battery as a system.
-- [Heavy-Lift Drone Motors](https://mecwinindia.com/products/heavy-lift-drone-motors/): For a payload-carrying aircraft, sustained thrust and thermal margin matter throughout the lift cycle. Mecwin reviews the propulsion package against the aircraft’s mass and flight profile.
+- [Heavy-Lift Drone Motors](https://mecwinindia.com/products/heavy-lift-drone-motors/): Heavy-lift applications need a motor review against the aircraft’s mass, lift cycle and cooling limits. Request a custom assessment with your mounting drawing.
 - [FPV Drone Motors](https://mecwinindia.com/products/fpv-drone-motors/): Compact brushless outrunners for FPV aircraft. Compare frame clearance, propeller load and winding KV with the intended supply and controller.
-- [Fixed-Wing UAV Motors](https://mecwinindia.com/products/fixed-wing-uav-motors/): Motor selection for fixed-wing aircraft balances the power needed for climb with efficient operation during extended cruise.
+- [Fixed-Wing UAV Motors](https://mecwinindia.com/products/fixed-wing-uav-motors/): Specify a propulsion motor for climb and cruise. Identify the propeller and controller you will supply and any interfaces that need engineering review.
 - [Custom UAV Motors](https://mecwinindia.com/products/custom-uav-motors/): Custom propulsion development for UAVs where the available mount, cooling path or electrical interface calls for a tailored motor.
 - [Linear Actuators](https://mecwinindia.com/products/linear-actuators/): Motorised linear actuators convert rotary motion into a controlled push or pull for positioning, adjustment and lifting.
 - [Rotary Actuators](https://mecwinindia.com/products/rotary-actuators/): Rotary actuators move a shaft or joint through a defined angle. Typical applications include steering, valve positioning and equipment adjustment.
@@ -133,6 +133,12 @@ Engineering services include [connected equipment](https://mecwinindia.com/digit
 - [Engineering Application Examples](https://mecwinindia.com/resources/application-examples/): Explore a process pump motor comparison and a pump control panel drawing set. Trace each example to the published engineering reference.
 - [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
 - [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?
+
+## Specialist equipment and support
+
+- [Fibre optic component selection](https://mecwinindia.com/ProductCatagory/WiringHarness/Products/telecom.html)
+- [AI and robotics training labs](https://mecwinindia.com/ProductCatagory/AIML/index.html)
+- [App privacy and support contacts](https://mecwinindia.com/About/Mecwin/Privacy/index.html)
 
 ## Technical PDFs by application
 

@@ -9,6 +9,8 @@ from urllib.parse import quote, unquote
 
 import motor_catalogues
 import buyer_guides
+import specialist
+import documents as library_records
 
 SRC = Path(__file__).resolve().parent
 os.chdir(SRC.parent)
@@ -260,6 +262,9 @@ def equipment_target(key):
     family_name=filters.get(key)
     if not family_name:
         return link('material-handling','Compare drive wheels and actuators')
+    return compare_family(family_name)
+
+def compare_family(family_name):
     assert family_name in motor_catalogues.HANDLING['guidance']
     destination=paths['material-handling']+'?family='+quote(family_name)+'#model-finder'
     return btn(destination,'Compare '+family_name.lower(),'text')
@@ -418,7 +423,7 @@ def library():
         for title,files in entries:
             variants=''.join(pdf_link(Path(file).name,file) for file in files[1:])
             more=f'<details><summary>Additional PDF files</summary>{variants}</details>' if variants else ''
-            items+=f'<li>{pdf_link(title,files[0])}{more}</li>'
+            items+=f'<li>{pdf_link(title,files[0])}{library_records.note(files[0],title)}{more}</li>'
         content+=f'<section id="{key}"><h3>{esc(heading)}</h3><ul>{items}</ul></section>'
     return f'''<section class="library" id="catalogues"><div class="row"><h2>Catalogues, datasheets and manuals</h2>
     <a href="/products.html">Technical index</a></div>
@@ -426,9 +431,10 @@ def library():
     <input type="search" id="find-pdf" placeholder="Product or model" autocomplete="off">
     <span role="status" id="doc-count"></span></div>
     <nav class="quick-links" aria-label="PDF categories">{links}</nav>
-    <p>Choose a document to download the PDF. For current contact details, see <a href="/contact/company-contacts.html">Sales &amp; Service</a>.</p>
+    <p>Choose a title to download its PDF. Before ordering, confirm the current issue, model and documentation for your destination with <a href="/contact/company-contacts.html">Sales &amp; Service</a>.</p>
     <div class="download-groups">{content}</div></section>'''
 catalog=json.loads(Path('products.json').read_text())['entries']
+monitoring_items=[item for item in catalog if '/IoT/products/' in item['url']]
 by_path={item['url'].removeprefix(BASE+'/ProductCatagory/'):item for item in catalog}
 motor_records={
     'bldc':['IndustrialAutomation/Products/BLDCMotors.html','AerospaceDefence/Products/Frameless%20BLDC%20Motor.html'],
@@ -491,7 +497,7 @@ technical_notes={
         ('Support','Fault alerts and service tickets give the maintenance team an equipment history to review before dispatch.')]),
     'scada':('Monitoring applications',[
         ('Utilities','Collect substation measurements and present alarms, trends and status in an operator view.'),
-        ('Infrastructure','Discuss lighting or lift monitoring after checking available signals and controller compatibility.'),
+        ('Infrastructure','Review the available lift status signals with the equipment supplier before planning a monitoring installation.'),
         ('Water systems','Combine pump state, electrical data and operating schedules with remote monitoring for irrigation and water supply.')]),
     'drive-development':('Embedded software handover',[
         ('Interfaces','Document controller inputs, commands, feedback signals and the expected behaviour when communication stops.'),
@@ -775,6 +781,11 @@ def product_families(k):
         <div class="motor-results" aria-live="polite">{technology_grid()}
         {''.join(motor_result(key) for key in technologies)}</div>
         </section>"""
+    if k=='drone-motors':
+        content=buyer_guides.steps('Define the supply scope',[
+            ('Select a motor','Identify the motor reference, winding, propeller and intended voltage. Confirm fit against a dimensioned drawing.'),
+            ('Specify the interfaces','List the controller, connectors and mechanical interfaces you expect in the quotation. Identify the parts your team will supply.'),
+            ('Request development','For custom or heavy-lift applications, separate prototype engineering and testing from recurring motor supply. Agree the acceptance data before ordering samples.')])
     if k=='actuators':
         content=buyer_guides.steps('Choosing a motion system',[
             ('Linear travel','Specify stroke, force and travel time under load. Identify any holding load and what should happen when power is removed.'),
@@ -914,7 +925,7 @@ def industry_page(k):
     if k=='oil-gas':more+=btn('/company/quality/#approvals','Approval enquiries','text')
     related=technical_section(k)+product_links(k)
     if k=='material-handling':
-        related+=f'<section class="wrap section"><h2>Choose by vehicle or function</h2>{equipment_index()}</section>'
+        related+=specialist.warehouse(compare_family)
     if k=='industrial':
         related+=next_steps(['industrial-motors','conveyors','motor-selection'])
     if k=='process-chemical':
@@ -950,7 +961,7 @@ def facility_page(k):
     {btn('/company/capabilities/#tour','View the photo tour','text')}
     <h2>Plan a facility review</h2><p>{esc(p['inputs'])}</p>
     {btn(request(k,'Facility visit'),'Schedule a visit','text')}</div></section></div>
-    {next_steps(p['related'])}{cta(k)}'''
+    {specialist.facility_check(k)}{next_steps(p['related'])}{cta(k)}'''
 
 def capabilities_page():
     head=feature('capabilities',btn('#tour','Take a virtual factory tour')+btn(request('capabilities','Facility visit'),'Schedule a facility visit','text'))
@@ -1130,6 +1141,8 @@ def detail(k):
     prefix=extra if k in divisions else ''
     if prefix:extra=''
     extra=(example_section(k) if k in examples else '')+technical_section(k)+product_links(k)+extra
+    if k=='heavy-lift-drone-motors':
+        extra+=next_steps(['prototyping','testing-validation'])
     if k=='control-panel-wiring':
         extra+=next_steps(['application-examples','engineering-records'])
     if k=='monitoring-pilot':
@@ -1140,23 +1153,26 @@ def detail(k):
     if k=='agriculture':
         extra+=f'<div class="wrap buyer-links"><a href="/resources/#controllers">Controller catalogues</a><a href="/contact/company-contacts.html">Pump service</a>{link("monitoring-pilot","Remote monitoring pilot")}</div>'
     if k=='ai-development':
-        extra+=buyer_guides.steps('Example pilot for label inspection',[
+        prefix=buyer_guides.steps('Example pilot for label inspection',[
             ('Select samples','Include accepted and rejected labels from several production lots. Reserve a separate set of images for evaluation.'),
             ('Compare decisions','Have an inspector review missed defects and incorrect rejections against the approved label specification.'),
-            ('Define the handover','Agree the acceptance limits, manual review route and the conditions that require a new evaluation.')])
+            ('Define the handover','Route unreadable labels and uncertain matches to an inspector. Agree maximum missed defects and false rejects before any production trial.')])
     if k=='motor-selection':
         extra=selection_guide()
 
     if k=='public-sector':
         extra+=f'''<section class="wrap technical"><div class="row"><h2>Tender documents and eligibility</h2></div>
         <p>Use the enquiry form for technical clarifications and budgetary quotations. Submit formal bids through the procurement channel specified in the tender. Vendor registration, past performance, local content and certificate requirements need a separate review for each tender.</p>
-        <div class="buyer-links">{link('capabilities','Manufacturing & testing')}{link('quality','Quality planning')}{link('services','Engineering services')}{link('digital')}</div></section>'''
+        <div class="buyer-links"><a href="/ProductCatagory/AIML/index.html">AI and robotics training labs</a>
+        <a href="/ProductCatagory/WiringHarness/Products/telecom.html">Fibre optic equipment</a>
+        <a href="/ProductCatagory/IoT/products/Lighting%20Control%20(Platform%20and%20Street%20Lighting).html">Lighting tenders</a>
+        {link('capabilities','Manufacturing & testing')}{link('quality','Quality planning')}{link('services','Engineering services')}{link('digital')}</div></section>'''
     if group=='services':
         extra+=next_steps(['engineering-records','oem-manufacturing'])
 
     resources=document(k) if k in docs else ''
     if k in spec and k in examples:
-        resources+=btn(spec[k],'AI labs and energy forecasting' if k=='ai-development' else 'View monitoring applications','text')
+        resources+=btn(spec[k],'Training lab procurement' if k=='ai-development' else 'View monitoring applications','text')
     if k in download_sections:
         group_id=download_sections[k]
         resources+=btn('/resources/#'+group_id,downloads[group_id][0]+' PDFs','text')
@@ -1169,7 +1185,7 @@ def detail(k):
         actions=btn('#enquiry','Discuss your project')+btn('#scope','Explore service','text')
         prefix=service_scope(k)
     if group=='digital':actions=btn('#enquiry','Start a project')+btn('#scope','Explore capabilities','text')
-    if k=='iot':prefix=monitor_demo()
+    if k=='iot':prefix=monitor_demo()+specialist.monitoring(monitoring_items)
     if k=='about':
         actions=btn(paths['capabilities'],'Explore manufacturing')+btn(spec[k],'Locations & contacts','text')
     if k=='monitoring-pilot':
@@ -1188,7 +1204,10 @@ def detail(k):
             extra=next_steps(['off-highway','hydraulic-pumps','custom-motors'])
         else:
             actions+=equipment_target(k)
-            extra+=f'<section class="wrap section"><h2>Related equipment and functions</h2>{equipment_index()}</section>'
+            truck=specialist.truck_links(k,compare_family)
+            extra+=truck or f'<section class="wrap section"><h2>Related equipment and functions</h2>{equipment_index()}</section>'
+            if truck:
+                extra+=next_steps(['equipment',*p['related']])
     if k in divisions:actions=btn('#families','Explore Products')+btn('/rfq/?topic='+k,'Request a quote','text')
     if k=='motors' or family.get(k)=='motors':
         actions+=btn(paths['motors']+'#by-technology','Filter by technology','text')
@@ -1207,7 +1226,8 @@ def detail(k):
     scope_heading,inputs_heading=headings.get(k,default)
     visual=picture(p['img'],eager=True)
     if k in family:
-        visual=f'<figure class="sample">{picture(p["img"],names[family[k]]+" product example",True)}<figcaption>Representative product · {esc(names[family[k]])}</figcaption></figure>'
+        caption = 'Illustrative motor · Confirm the model drawing' if family[k]=='drone-motors' else 'Representative product · '+names[family[k]]
+        visual=f'<figure class="sample">{picture(p["img"],names[family[k]]+" product example",True)}<figcaption>{esc(caption)}</figcaption></figure>'
     elif k in divisions:
         visual=picture(p['img'],names[k],True)
     if visual.startswith('<img class="studio"'):
@@ -1297,6 +1317,8 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     path=retained_path or paths[k]
     url=BASE+path
     photo=BASE+'/assets/'+img+'.webp'
+    if k=='optical-component':
+        photo=BASE+'/images/'+quote(specialist.FIBRE[Path(path).stem]['images'][0])
     group=pages.get(k,{}).get('group')
     if retained_path is None:
         listing.append(dict(title=title,url=url,description=description,section=group or k))
@@ -1323,7 +1345,8 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if k=='resources':
         graph.append({'@type':'ItemList','name':'Mecwin technical downloads','itemListElement':[
             {'@type':'ListItem','position':i,'item':{'@type':'DigitalDocument','name':label,
-             'url':BASE+'/'+quote(files[0]),'encodingFormat':'application/pdf','publisher':{'@id':org['@id']}}}
+             'url':BASE+'/'+quote(files[0]),'encodingFormat':'application/pdf','publisher':{'@id':org['@id']},
+             **library_records.metadata(files[0],BASE)}}
             for i,(label,files) in enumerate((entry for _,entries in downloads.values() for entry in entries),1)]})
     if k in primary_markets:
         graph[2]['about']=[{'@type':'Thing','name':names[t],'url':BASE+paths[t]}
@@ -1345,7 +1368,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if k in ('services','home'):
         guide_css='\n<link rel="stylesheet" href="/assets/services.css?v=1">'
     if k in motor_catalogues.META:
-        guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=3"></script>'
+        guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=4"></script>'
         if k=='wiring-harnesses':
             graph[2]['hasPart']=[{'@type':'WebPage','name':names[sub],'url':BASE+paths[sub]} for sub in divisions[k]]
         graph[2].update({'@type':'CollectionPage','mainEntity':motor_catalogues.schema(k,url)})
@@ -1363,6 +1386,8 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
                         for label,href in technologies[k]['sources']]
         })
     if retained_path:
+        retained[path]=(title,description)
+        specialist.add_schema(graph,k,path,photo,BASE,catalog)
         if k=='technical-index':
             graph[2]['@type']='CollectionPage'
             graph[2]['mainEntity']={'@type':'ItemList','itemListElement':[
@@ -1372,6 +1397,10 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
             graph[2]['about']={'@type':'Thing','name':names[topic],'url':BASE+paths[topic]}
     quote_key=topic or (k if group else None)
     page_header=header.replace('class="rfq" href="/rfq/"', f'class="rfq" href="/rfq/?topic={quote_key}"') if quote_key else header
+    if k in ('optical-component','optical-range','cutter','training-labs'):
+        purpose = ('FTTH / ' if k.startswith('optical') else '') + title
+        page_header=page_header.replace(f'class="rfq" href="/rfq/?topic={quote_key}"',
+            f'class="rfq" href="/rfq/?topic={quote_key}&amp;product={quote(purpose, safe="")}"')
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)
     title=esc(title)+' | Mecwin'
     content=f'''<!doctype html>
@@ -1392,11 +1421,11 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shell.css?v=11">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/{'home.css?v=10' if k=='home' else 'site.css?v=9'}">
+<link rel="stylesheet" href="/assets/{'home.css?v=10' if k=='home' else 'site.css?v=10'}">
 <link rel="stylesheet" href="/assets/programmes.css?v=10">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=10"></script>
+<script defer src="/assets/site.js?v=11"></script>
 </head>
 <body>
 {page_header}
@@ -1419,7 +1448,7 @@ render('rfq','Request a Quotation','Request a quote for equipment, manufacturing
 render('privacy','Website privacy','Information about handling project enquiries and technical documents.',f'''<section class="wrap section"><h1>Website privacy</h1>
 <p class="intro">Mecwin uses the details you provide to assess your project, prepare a quotation and follow up on your request. Email drafts remain on your device until you send them. When online submission is enabled, enquiries go to the marketing team for review.</p>
 <p class="intro">Do not submit confidential drawings, controlled technical information or unnecessary personal data. Request an NDA and secure transfer instructions first.</p>
-<p class="intro">Optional analytics and marketing tags are disabled by default. If you opt in, Google Tag Manager may load third-party services that use cookies and process page and enquiry events. Your hosting provider may process request logs. For access, correction or deletion enquiries, contact <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p class="intro">Optional analytics and marketing tags are disabled by default. If you opt in, Google Tag Manager may load third-party services that use cookies and process page and enquiry events. With your permission, we count guide and product views, catalogue clicks and enquiry actions. This includes whether you start an enquiry, request a draft or copy it. These events exclude your answers. Your browser may hold event names and page paths for the current tab until you leave the form. Your hosting provider may process request logs. For access, correction or deletion enquiries, contact <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <div id="preferences"><h2>Optional analytics and marketing</h2><p class="intro" id="preference" role="status"></p>
 <div class="actions"><button type="button" class="btn" id="allow">Allow tags</button><button class="btn" type="button" id="deny">Keep off</button></div>
 <p class="intro">You can change your choice here. Turning tags off prevents future loads. Clear previously set cookies in your browser.</p></div></section>''')
@@ -1477,13 +1506,10 @@ def make_index():
               (item['description']+' '+terms.get(key,'')).strip())
     for product in catalog:
         models=model_numbers(product)
-        entry(product['url'],product['name'],'Product',' '.join([product.get('summary',''),*models]))
+        kind = 'Procurement' if '/AIML/' in product['url'] else 'Product'
+        words = 'fiber optics fiber optic fibre ftth telecom' if product['category']=='Fibre optics and telecom' else ''
+        entry(product['url'],product['name'],kind,' '.join([product.get('summary',''),*models,words]).strip())
     other={
-        'About/Mecwin/Privacy/Nethra2G.html':'Nethra 2G privacy policy',
-        'About/Mecwin/Privacy/Nethra4G.html':'Nethra 4G privacy policy',
-        'About/Mecwin/Privacy/workroute.html':'WorkRoute privacy policy',
-        'About/Mecwin/Privacy/index.html':'Mecwin privacy policy',
-        'About/Mecwin/CertificationsAwards.html':'Certifications and awards',
         'About/Mecwin/Warranty.html':'Warranty terms',
         'About/Mecwin/facilities-and-testing.html':'Facilities and testing',
         'contact/company-contacts.html':'Contact sales and service offices',
@@ -1495,14 +1521,14 @@ def make_index():
             entry(path,title,'Mecwin',description)
     for _,(category,documents) in downloads.items():
         for label,files in documents:
-            entry('/'+quote(files[0]),label,'PDF',category+' '+Path(files[0]).stem)
+            ref=library_records.REGISTER.get(files[0],{}).get('reference','')
+            entry('/'+quote(files[0]),label,'PDF',f'{category} {Path(files[0]).stem} {ref}'.strip())
     Path('assets/search.json').write_text(json.dumps([dict(path=url,title=t,kind=k,text=s)
         for url,(t,k,s) in rows.items()],ensure_ascii=False,separators=(',',':'))+'\n')
 # Reuse bookmarked file URLs. Their records remain in the original sitemap and
 # product directory, with the same shell as the rest of the website.
 retained={}
 def retained_page(key,path,title,description,parent,body,img,topic=None):
-    retained[path]=(title,description)
     body=f'''<div class="wrap catalog" id="main-content"><div class="breadcrumbs">{link('home')} / {link(parent)}</div>
         <h1>{esc(title)}</h1><p class="intro">{esc(description)}</p>{body}</div>'''
     render(key,title,description,body,img,retained_path=path,topic=topic)
@@ -1519,12 +1545,39 @@ retained_page('community','/About/Mecwin/CsrActivities.html','Community projects
 retained_page('careers','/WorkWithUs/professional-opportunities.html','Careers at Mecwin',
     'Contact our Bengaluru team about opportunities in engineering, manufacturing and operations.',
     'company',buyer_guides.careers(),'mecwin-team')
+retained_page('certificate-archive','/About/Mecwin/CertificationsAwards.html','Certificate scans',
+    'Find the original PDF scans and open the quality register for scope, expiry dates and requests for supplier evidence.',
+    'quality',specialist.archive(),'plant')
+retained_page('app-privacy',specialist.APPS+'index.html','App privacy',
+    'Choose your application and version to read the relevant privacy policy and find its support contact.',
+    'company',specialist.app_pages(render),'digital')
+optics={Path(item['url']).stem:item for item in catalog if item['category']=='Fibre optics and telecom'}
+assert set(optics)==set(specialist.FIBRE)|{'telecom'}
+for slug,item in optics.items():
+    path=item['url'].removeprefix(BASE)
+    if slug=='telecom':
+        retained_page('optical-range',path,item['name'],item['summary'],'products',specialist.fibre_index(optics),'plant','products')
+    else:
+        render('optical-component',item['name'],item['summary'],specialist.fibre_page(slug,item),
+               'plant',retained_path=path,topic='products')
+
+for path,key,topic,body,img in [
+        ('AIML/index.html','training-labs','public-sector',specialist.labs(),'robotics'),
+        ('Agriculture/Products.html/Grosscutters.html','cutter','agriculture',specialist.cutter(),'products/e87b277633d2'),
+        ('IoT/index.html','monitoring','iot',specialist.monitoring(monitoring_items, directory=True),'digital')]:
+    item=by_path[path]
+    retained_page(key,item['url'].removeprefix(BASE),item['name'],item['summary'],topic,body,img,topic)
+
 briefs=json.loads((SRC/'field-briefs.json').read_text())
-for item in catalog:
-    if '/IoT/products/' not in item['url']:continue
-    data=briefs.pop(Path(unquote(item['url'])).stem)
+for item in monitoring_items:
+    key=Path(unquote(item['url'])).stem
+    data=briefs.pop(key)
+    utility=key.startswith('Lighting')
+    body=buyer_guides.field_brief(data, utility)
+    if key=='Energy Management System':
+        body=specialist.shift_report()+body
     retained_page('field-brief',item['url'].removeprefix(BASE),item['name'],item['summary'],
-        'digital',buyer_guides.field_brief(data),'digital',topic=data[0])
+        'public-sector' if utility else 'digital',body,'digital',topic='public-sector' if utility else data[0])
 assert not briefs,briefs.keys()
 make_index()
 
@@ -1550,7 +1603,11 @@ for g in groups:
     if g=='digital':
         lines += [f'Engineering services include [connected equipment]({BASE}{paths[g]}), industrial IoT and SCADA. Other software and procurement services are listed below.', '']
     lines += [f"- [{p['title']}]({p['url']}): {p['description']}" for p in listing if p['section']==g]
-lines+=['','## Technical PDFs by application']
+lines+=['','## Specialist equipment and support','',
+        f'- [Fibre optic component selection]({BASE}{specialist.OPTICS}telecom.html)',
+        f'- [AI and robotics training labs]({BASE}/ProductCatagory/AIML/index.html)',
+        f'- [App privacy and support contacts]({BASE}{specialist.APPS}index.html)',
+        '', '## Technical PDFs by application']
 for _,(heading,documents) in downloads.items():
     lines+=['','### '+heading,'']
     lines+=[f'- [{label}]({BASE}/{quote(files[0])})' for label,files in documents]
@@ -1565,8 +1622,8 @@ legacy_head='''<!-- shared navigation -->
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/shell.css?v=11">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/technical.css?v=9">
-<script src="/assets/site.js?v=10" type="module"></script>
+<link rel="stylesheet" href="/assets/technical.css?v=10">
+<script src="/assets/site.js?v=11" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 generated_paths={Path(unquote(path.lstrip('/'))) for path in retained}

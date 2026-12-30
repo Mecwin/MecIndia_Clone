@@ -139,7 +139,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=9');
+      const response = await fetch('/assets/search.json?v=10');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -312,6 +312,7 @@ function initForm(form) {
   form.querySelector('#copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(plain());
+      emitIntent('rfq_copy');
       status.textContent = 'Copied. Paste into your email to marketing@mecwinindia.com.';
     } catch {
       status.textContent = plain();
@@ -322,6 +323,7 @@ function initForm(form) {
     event.preventDefault();
     if (!online) {
       status.textContent = 'Send the draft from your email app. If it did not open, copy your enquiry and email marketing@mecwinindia.com.';
+      emitIntent('rfq_draft');
       location.href = 'mailto:marketing@mecwinindia.com?subject=' +
         encodeURIComponent('RFQ | ' + topic.selectedOptions[0].text) + '&body=' + encodeURIComponent(plain());
       return;
@@ -344,8 +346,11 @@ function initForm(form) {
       const category = topic.value;
       form.reset();
       if (trackingChoice()) {
-        loadTags();
-        window.dataLayer.push({event:'rfq_recorded',topic:category});
+        try {
+          loadTags();
+          flushIntent();
+          window.dataLayer.push({event:'rfq_recorded',topic:category});
+        } catch { /* A recorded receipt stands even if tags are blocked. */ }
       }
     } catch {
       status.textContent = 'Submission could not be confirmed. Please copy your enquiry and contact marketing@mecwinindia.com.';
@@ -370,7 +375,66 @@ if (preference) {
     };
   }
 }
-if (trackingChoice() && !quote) loadTags();
+// Never expose a live form to tags to count a draft or copy. If the visitor
+// opts in, defer those signals until the next non-form page in the same tab.
+const eventQueue = 'mw-intent-v1';
+const canonicalLink = document.querySelector('link[rel=canonical]');
+const pagePath = canonicalLink ? new URL(canonicalLink.href).pathname : '';
+const intentEvents = new Set(['guide_view','model_view','model_select','pdf_click',
+  'rfq_start','rfq_draft','rfq_copy','rfq_link']);
+function clearIntent() {
+  try { sessionStorage.removeItem(eventQueue); } catch { /* storage disabled */ }
+}
+function emitIntent(event) {
+  if (!intentEvents.has(event) || !trackingChoice() || !pagePath) return;
+  try {
+    if (quote) {
+      const prior = JSON.parse(sessionStorage.getItem(eventQueue) || '[]');
+      const next = prior.slice(-19);
+      next.push([event, pagePath]);
+      sessionStorage.setItem(eventQueue, JSON.stringify(next));
+    } else {
+      window.dataLayer?.push({event, source_page:pagePath});
+    }
+  } catch { /* Analytics must never interrupt a quote or download. */ }
+}
+function flushIntent() {
+  try {
+    const entries = JSON.parse(sessionStorage.getItem(eventQueue) || '[]');
+    clearIntent();
+    for (const [event,source] of entries) {
+      if (intentEvents.has(event) && /^\/(?:rfq|(?:services|digital)\/[a-z-]+)\/$/.test(source)) {
+        window.dataLayer.push({event, source_page:source});
+      }
+    }
+  } catch { clearIntent(); }
+}
+if (!trackingChoice()) clearIntent();
+else {
+  if (!quote) {
+    loadTags();
+    flushIntent();
+  }
+  if (/^\/(?:technologies|resources|equipment)\/[^/]+\/|^\/ProductCatagory\/IoT\/products\//.test(pagePath)) {
+    emitIntent('guide_view');
+  } else if (/^\/ProductCatagory\/[^/]+\/Products(?:\.html)?\//.test(pagePath)) {
+    emitIntent('model_view');
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (link?.protocol === 'mailto:' && link.search) emitIntent('rfq_draft');
+    else if (link?.origin === location.origin && /\.pdf$/i.test(link.pathname)) emitIntent('pdf_click');
+    else if (link?.origin === location.origin && link.pathname === '/rfq/') emitIntent('rfq_link');
+    else if (event.target.closest('.review-models')) emitIntent('rfq_start');
+    else if (event.target.closest('.model-table button[aria-pressed=true]')) emitIntent('model_select');
+  });
+  document.addEventListener('mecwin:shortlist-copied', () => emitIntent('rfq_copy'));
+  quote?.addEventListener('input', () => emitIntent('rfq_start'), {once:true});
+}
+window.addEventListener('storage', event => {
+  if (event.key === 'mw-tags' && !trackingChoice()) clearIntent();
+});
+
 function loadTags() {
   if (document.querySelector('#mw-tag')) return;
   window.dataLayer = window.dataLayer || [];

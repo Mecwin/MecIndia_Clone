@@ -1,0 +1,128 @@
+{
+  "Documents/high_voltage.pdf": {
+    "id": "D11",
+    "label": "High-voltage motor range",
+    "product": "/ProductCatagory/IndustrialAutomation/Products/HighVoltageInductionMotors.html",
+    "pages": 21,
+    "reference": "",
+    "review_team": "Motor engineering",
+    "sha256": "9aa8224e2e84d98599b2c2f8130ea4a96e237ec3f2fa08d3fbc04a31ae8bd873"
+  },
+  "Documents/Mecwin Induction Motors for Process Industry.pdf": {
+    "id": "D16",
+    "label": "50 Hz pump motor comparison",
+    "product": "/resources/application-examples/#pump",
+    "pages": 4,
+    "reference": "",
+    "review_team": "Motor engineering",
+    "sha256": "e1f4b498ec15d64683a5b6c4a5c3d26929745351b9e6385fcd37f4b6e6566844"
+  },
+  "Documents/2306-1900KV_Brushless Outrunner Motor_Technical Da.pdf": {
+    "id": "D35",
+    "label": "FPV motors",
+    "product": "/products/fpv-drone-motors/",
+    "pages": 3,
+    "reference": "2306 · 1,900 KV",
+    "review_team": "Motor engineering",
+    "sha256": "a6ae656d96d8d9054aed2a4897b3038b403f239512b0efbca5bc60839f84a26f"
+  },
+  "Documents/2807-1300KV_Brushless Outrunner Motor_Technical Data_REV 01.pdf": {
+    "id": "D36",
+    "label": "FPV motors",
+    "product": "/products/fpv-drone-motors/",
+    "pages": 3,
+    "reference": "2807 · 1,300 KV · Rev 01 (filename)",
+    "review_team": "Motor engineering",
+    "sha256": "fd253f590e1811633fdd84d406d3c6631d436abba89a5c7ffc60e3adae742175"
+  },
+  "Documents/P60 Pin Agricultural UAV Motor.pdf": {
+    "id": "D39",
+    "label": "UAV motors",
+    "product": "/products/drone-motors/",
+    "pages": 4,
+    "reference": "P60 Pin · 170 and 340 KV",
+    "review_team": "Motor engineering",
+    "sha256": "c0a1bace384e475da4d865a693bb49b04959c7d2d3255d48879222308f6367df"
+  },
+  "Documents/MECWINAC-DC.pdf": {
+    "id": "D42",
+    "label": "Pump range",
+    "product": "/ProductCatagory/Agriculture/index.html",
+    "pages": 8,
+    "reference": "",
+    "review_team": "Pump engineering",
+    "sha256": "717ba75208e0b10b7402c7312b8e184dd482af15d674a061ff89144a3a1785c8"
+  },
+  "Documents/agriculture/MECWIN AC Catalogue.pdf": {
+    "id": "D43",
+    "label": "AC surface pumps",
+    "product": "/ProductCatagory/Agriculture/Products.html/SolarAcPumps/solarAcSurface.html",
+    "pages": 5,
+    "reference": "",
+    "review_team": "Pump engineering",
+    "sha256": "a1b3272e6eb0b3a17a53baf72947de6c9fdbf2f36cb2e5db6362734cb90b6fd0"
+  },
+  "Documents/agriculture/MECWIN DC CATALOGUE.pdf": {
+    "id": "D44",
+    "label": "DC submersible pumps",
+    "product": "/ProductCatagory/Agriculture/Products.html/solarDC/DCsubmersible.html",
+    "pages": 5,
+    "reference": "",
+    "review_team": "Pump engineering",
+    "sha256": "f437db5789ed25fa07071b63c42cc4ac737e360375f67af6da748f831123af5b"
+  },
+  "Documents/agriculture/MECWIN AC-DC Surface.pdf": {
+    "id": "D45",
+    "label": "DC surface pumps",
+    "product": "/ProductCatagory/Agriculture/Products.html/solarDC/DCsurface.html",
+    "pages": 5,
+    "reference": "",
+    "review_team": "Pump engineering",
+    "sha256": "afd9e73500591d1a3276f8c090d0bd8350a87e0723513c10e2e4ae335a964842"
+  },
+  "Documents/Mecwin Controller Catalogue -0.5HP-1HP.pdf": {
+    "id": "D53",
+    "label": "Controller range",
+    "product": "/ProductCatagory/Agriculture/Products.html/pumpController.html",
+    "pages": 3,
+    "reference": "R0B · 6 May 2024",
+    "review_team": "Pump engineering",
+    "sha256": "288f3bd08623c4d563e6d36fcfdd572a9656056b995e8c0d9b3ab540c2c86c61"
+  },
+  "Documents/Mecwin Controller Catalogue -7.5HP-10HP.pdf": {
+    "id": "D54",
+    "label": "Controller range",
+    "product": "/ProductCatagory/Agriculture/Products.html/pumpController.html",
+    "pages": 3,
+    "reference": "TS8102024R0A",
+    "review_team": "Pump engineering",
+    "sha256": "30e91869dc308d98290eee8d19f95a4a08af7f17674a1bd1bef8b090866e29fb"
+  },
+  "Documents/Mecwin Controller Catalogue -12HP.pdf": {
+    "id": "D55",
+    "label": "Controller range",
+    "product": "/ProductCatagory/Agriculture/Products.html/pumpController.html",
+    "pages": 3,
+    "reference": "TS8102124R0A",
+    "review_team": "Pump engineering",
+    "sha256": "a3c774396471964f481438bac5ba564b0c0b61a111a144407ea6fe5e2eec5266"
+  },
+  "Documents/Mecwin Controller Catalogue -15HP.pdf": {
+    "id": "D56",
+    "label": "Controller range",
+    "product": "/ProductCatagory/Agriculture/Products.html/pumpController.html",
+    "pages": 3,
+    "reference": "TS8102224R0A",
+    "review_team": "Pump engineering",
+    "sha256": "e450023899c1f496d0123f916d0c228ecd8ed4260be1852e6c3569c8c5135fd3"
+  },
+  "Documents/Mecwin Controller Catalogue - 25HP.pdf": {
+    "id": "D57",
+    "label": "Controller range",
+    "product": "/ProductCatagory/Agriculture/Products.html/pumpController.html",
+    "pages": 3,
+    "reference": "TS8102324R0A",
+    "review_team": "Pump engineering",
+    "sha256": "5215c47e4f500a097b42f83ee8e346ce2b2899a1c1984fdbd929010f0eea627e"
+  }
+}

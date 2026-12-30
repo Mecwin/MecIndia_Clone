@@ -376,3 +376,35 @@ main .kicker,.quote-intro .label{font-size:10px;margin-bottom:12px}
 .community-list img{width:100%;aspect-ratio:1.5;object-fit:contain;background:var(--paper);margin-bottom:16px}
 @media(max-width:1020px){.model-directory,.community-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.model-directory,.community-list{grid-template-columns:1fr;gap:12px}}
+
+/* Bookmarked technical sheets, grouped application policies and document references. */
+.app-policy{max-width:76ch;margin:auto;overflow-wrap:anywhere}
+.app-policy section{margin-bottom:32px}
+.app-policy h3{margin-top:22px}
+.app-policy li{margin-bottom:8px}
+.app-policy ul{padding-left:22px}
+.optical-range h2{margin-bottom:22px}
+.optical-range .tiles img{object-fit:contain;padding:16px}
+.optical-photo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.optical-photo a:first-child{width:100%}
+.optical-photo a+a img{width:72px;height:62px;object-fit:contain;border:1px solid var(--line)}
+.catalog code{overflow-wrap:anywhere}
+.spec-scroll{min-width:0;max-width:100%;overflow:auto;margin:22px 0 34px}
+.spec-scroll table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}
+.spec-scroll caption{font:750 19px/1.4 var(--font);text-align:left;color:var(--navy);margin-bottom:12px}
+.spec-scroll th,.spec-scroll td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec-scroll thead{background:var(--navy);color:white}
+.spec-scroll tbody th{background:var(--paper);color:var(--navy);font-weight:650}
+.spec-scroll td{min-width:7em}
+.record-plan>div{min-width:0}
+@media(max-width:640px){
+  .spec-scroll table{font-size:14px}
+  .spec-scroll th,.spec-scroll td{padding:10px 8px}
+  .spec-scroll th{overflow-wrap:anywhere;min-width:6em}
+  .spec-scroll tbody th{position:sticky;left:0}
+  .app-policy h1{font-size:32px}
+}
+.doc-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:0 12px 14px;font-size:13px}
+.doc-note a{color:var(--accent);padding-block:4px}
+.doc-note span{color:#455e71}
+@media(max-width:620px){.doc-note{padding-inline:4px}.doc-note span{flex-basis:100%}}

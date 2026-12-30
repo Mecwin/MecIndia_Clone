@@ -2523,53 +2523,53 @@
       ]
     },
     {
-      "name": "Fiber-to-the-Home Products",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "Fibre to the home (FTTH)",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/telecom.html",
-      "summary": "Browse fiber optic splitters, access terminals, closures, patch cords and pigtails for fiber-to-the-home networks."
+      "summary": "Compare optical splitters, access terminals, rack systems, splice closures and patch cords by fibre count and installation type."
     },
     {
-      "name": "PLC Fiber Optic Splitters",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "PLC fibre optic splitters",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/plc.html",
-      "summary": "Explore cassette, ABS and tube PLC splitters for passive optical networks. Compare insertion loss, splitting ratios and packaging."
+      "summary": "Compare optical loss across 1 × N and 2 × N splitters. Select the package, connector polish and lead lengths for the available space."
     },
     {
-      "name": "FAT 16F and 24F Fiber Access Terminals",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "FAT 16F and 24F fibre access terminals",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/fiber-access-terminal.html",
-      "summary": "Compare 16F and 24F fiber access terminals for fiber termination and distribution. Review the enclosure, cable entries and included accessories."
+      "summary": "Choose an enclosure for a wall or pole installation. Match the number of incoming fibres to the splitter, adapters and outgoing drops."
     },
     {
-      "name": "Rack Fiber Management Systems",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "Rack fibre management systems",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/fiber-management-system.html",
-      "summary": "Compare rack fiber management systems for 24, 48, 96 and 144 fibers. Check routing, protection and installation details."
+      "summary": "Plan splice capacity, rack space and cable entry for a 24F, 48F, 96F or 144F installation."
     },
     {
-      "name": "Fiber Patch Cords and Pigtails",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "Fibre patch cords and pigtails",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/fiber-patch-cords-pigtails.html",
-      "summary": "Review fiber patch cord and pigtail options for telecom networks, including termination types and PVC or LSZH jackets."
+      "summary": "Specify both connector ends for a patch cord or the connector and splice end for a pigtail. Check fibre type, polish and optical loss together."
     },
     {
-      "name": "JC-96F Flat Fiber Optic Joint Closure",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "JC-96F flat fibre joint closure",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/joint-closure-jc-96f-flat.html",
-      "summary": "Check the JC-96F flat fiber optic joint closure for aerial, buried, wall and manhole installation in fiber distribution networks."
+      "summary": "Plan cable routing through one elliptical and eight circular ports. Check the installation space and tray layout before specifying the joint kit."
     },
     {
-      "name": "Dome Fiber Optic Splice Closure",
-      "category": "Wiring harnesses and fiber optics",
+      "name": "Dome fibre splice closure",
+      "category": "Fibre optics and telecom",
       "category_url": "https://mecwinindia.com/ProductCatagory/WiringHarness/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/WiringHarness/Products/dome-splice-closure.html",
-      "summary": "Review the dome fiber optic splice closure for FTTH networks, including splice tray capacity, housing and installation options."
+      "summary": "Organise up to 96 fibres in four 24-fibre trays. Check cable diameters and entry seals for the intended mounting position."
     },
     {
       "name": "Aerospace and Defense Motors and Wiring Harnesses",
@@ -2726,11 +2726,11 @@
       ]
     },
     {
-      "name": "Grass Cutter Motor",
+      "name": "1 kW grass cutter motor",
       "category": "Agriculture and pumps",
       "category_url": "https://mecwinindia.com/ProductCatagory/Agriculture/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/Agriculture/Products.html/Grosscutters.html",
-      "summary": "Explore Mecwin Motor for Grass Cutter, a high-speed and durable electric motor designed for clean, efficient grass cutting in agricultural and landscaping applications."
+      "summary": "Check shaft fit, operating speed and cutting duty for a grass cutter drive. Request the current motor drawing and test conditions before selecting a unit."
     },
     {
       "name": "Agricultural Steering Motor",
@@ -2747,11 +2747,11 @@
       "summary": "Choose a monitoring brief for a pump, field asset or utility installation and identify the readings and service records to discuss with Mecwin."
     },
     {
-      "name": "Asset Tracking and Management",
+      "name": "Asset location and service history",
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Asset%20Tracking%20and%20Management.html",
-      "summary": "Identify field equipment, link service visits to each asset and decide when a location update should trigger a review.",
+      "summary": "Connect service records and the last reported site to the right equipment when devices move or are replaced.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2767,11 +2767,11 @@
       ]
     },
     {
-      "name": "Energy Management System",
+      "name": "Energy metering by shift",
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Energy%20Management%20System.html",
-      "summary": "Plan meter readings and a production baseline to compare energy consumption across shifts or sites.",
+      "summary": "Compare metered energy per unit of production across shifts using a consistent load and reporting interval.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2797,11 +2797,11 @@
       ]
     },
     {
-      "name": "Platform and Street Lighting Control",
+      "name": "Lighting circuit monitoring for utilities",
       "category": "IoT and monitoring",
       "category_url": "https://mecwinindia.com/ProductCatagory/IoT/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/IoT/products/Lighting%20Control%20(Platform%20and%20Street%20Lighting).html",
-      "summary": "Plan schedule reporting, circuit feedback and operator handover for a platform or street lighting project.",
+      "summary": "Define reporting and maintenance responsibilities for a platform or street lighting tender.",
       "documents": [
         "https://mecwinindia.com/Documents/MECWIN%20-%20IOT.pdf"
       ]
@@ -2837,11 +2837,11 @@
       ]
     },
     {
-      "name": "AI, Machine Learning and Robotics Centers",
-      "category": "AI and robotics education",
+      "name": "AI and robotics training labs",
+      "category": "Specialist procurement",
       "category_url": "https://mecwinindia.com/ProductCatagory/AIML/index.html",
       "url": "https://mecwinindia.com/ProductCatagory/AIML/index.html",
-      "summary": "Mecwin AI/ML solutions: turnkey AI/ML & Robotics Centres of Excellence for government, universities and industry, plus AI-driven energy demand forecasting and trading for DISCOMs, built on Mecwin's own RMS/IoT field data."
+      "summary": "Plan equipment, teaching exercises, instructor training and acceptance checks for a university, skills centre or industrial training lab."
     }
   ]
 }

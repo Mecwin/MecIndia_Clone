@@ -17,17 +17,17 @@
     ["Testing and ongoing support", "Functional and integration tests, deployment, documentation, training, maintenance and enhancements. Agree on release ownership and support coverage before handover."]
   ],
   "ai-development": [
-    ["Generative AI and document search", "Build assistants that retrieve the relevant passages from approved manuals, tenders or policies. Show sources, respect document permissions and escalate questions when evidence is missing."],
     ["Computer vision", "Inspect components, read labels and identify visible defects. Test representative images from different shifts, lighting conditions and production lots."],
-    ["Forecasting and planning", "Estimate energy demand, inventory needs or equipment load. Compare forecasts with a simple baseline over the same time horizon and measure errors during peak periods."],
     ["Predictive maintenance", "Combine sensor history with maintenance records to flag changes in equipment behaviour. Track warning time, missed events and the number of unnecessary inspections."],
+    ["Forecasting and planning", "Estimate energy demand, inventory needs or equipment load. Compare forecasts with a simple baseline over the same time horizon and measure errors during peak periods."],
+    ["Generative AI and document search", "Build assistants that retrieve the relevant passages from approved manuals, tenders or policies. Show sources, respect document permissions and escalate questions when evidence is missing."],
     ["AI deployment and monitoring", "Choose on-site GPU servers, edge hardware or cloud infrastructure around latency and data policy. Monitor input quality, response times and model performance after release."],
-    ["AI and robotics labs", "Plan workstations, GPU capacity, software and practical exercises for university, industry and government training centres. Size the environment for the number of simultaneous learners."]
+    ["Human review", "Assign an inspector to resolve ambiguous cases. Record overrides and review errors after changes in lighting, tooling or part revision."]
   ],
   "iot": [
     ["Sensors and gateways", "Connect meters, instruments and controllers. Map the units, sample rates and timestamps for each signal so readings from different sites can be compared."],
     ["Field connectivity", "Choose wired, cellular or local wireless links to suit coverage and power constraints. Specify buffering, reconnection and how to detect duplicate or missing readings."],
-    ["Dashboards and alerts", "Move from fleet status to a single asset’s history. Route persistent alarms to the responsible team and record acknowledgement, inspection and resolution."],
+    ["Dashboards and alerts", "Link each asset to its last reported site and service history. Route persistent alarms to the maintenance team and record the inspection result."],
     ["Integration and device management", "Connect readings to service, billing or maintenance systems. Define device identity, user permissions, software updates and the process for retiring equipment."]
   ],
   "scada": [

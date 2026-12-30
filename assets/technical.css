@@ -87,3 +87,4 @@ body:has(.mw-top){margin:0;overflow-x:clip}
 #cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:25px;padding:24px 0}
 #cert-grid a{padding:16px;text-align:center;background:#f2f6fa;font-weight:700}
 #cert-grid img{display:inline-block;height:240px;width:100%;object-fit:contain;margin-bottom:14px}
+#main-content .uk-container>p>a:not(.uk-button){color:var(--accent);text-decoration:underline;text-underline-offset:3px}

@@ -139,6 +139,7 @@
   get('.copy-models').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text.value);
+      document.dispatchEvent(new Event('mecwin:shortlist-copied'));
       message.textContent = 'Copied.';
     } catch {
       text.focus();

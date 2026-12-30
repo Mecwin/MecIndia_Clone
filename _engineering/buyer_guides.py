@@ -61,7 +61,17 @@ def records():
         html += f"""<section class="wrap record-plan" id="{key}"><div><h2>{title}</h2>
             <a class="btn text" href="/rfq/?topic=engineering-records&amp;product={quote(purpose)}">Request these records</a>
             </div><dl>{fields}</dl></section>"""
-    return html + """<div class="wrap buyer-links"><a href="/facilities/testing-validation/">Testing facilities</a>
+    return html + """<section class="wrap record-plan" id="example"><div>
+    <div class="kicker">Illustrative inspection entry</div><h2>How to record a shaft measurement</h2>
+    <p>These sample values explain the report format. They do not represent a tested Mecwin part.</p></div>
+    <div><table><caption>Example dimensional check</caption>
+    <tbody><tr><th scope="row">Drawing feature</th><td>Shaft diameter A</td></tr>
+    <tr><th scope="row">Drawing limits</th><td>19.98–20.02 mm</td></tr>
+    <tr><th scope="row">Example reading</th><td>20.01 mm</td></tr>
+    <tr><th scope="row">Review</th><td>Within the stated limits</td></tr></tbody></table>
+    <p>Record the instrument ID, calibration status and measurement conditions.
+    Apply the agreed decision rule before releasing the part.</p></div></section>
+    <div class="wrap buyer-links"><a href="/facilities/testing-validation/">Testing facilities</a>
     <a href="/company/quality/#documents">Supplier qualification documents</a>
     <a href="/resources/application-examples/">Engineering examples</a></div>"""
 
@@ -115,6 +125,8 @@ def technical_index(catalog, base, models, handling):
     for product in catalog:
         category = product['category'].replace('defense', 'defence').replace('fiber optics', 'fibre optics')
         terms = ' '.join([product.get('summary', ''), *models(product)])
+        if category == 'Fibre optics and telecom':
+            terms += ' fiber optics ftth telecom'
         url = product['url'].removeprefix(base)
         anchor = f'<a href="{escape(url)}" data-terms="{escape(terms)}">{escape(product["name"])}</a>'
         groups.setdefault(category, []).append(anchor)
@@ -173,11 +185,19 @@ def careers():
     <p>There are currently no vacancies listed. To be considered for future openings, send your CV and area of interest to our people team.</p>
     <a href="mailto:hr@mecwinindia.com">hr@mecwinindia.com</a></div>
     <div><h2>Working at Mecwin</h2><p>Explore the design, manufacturing and validation work carried out by our teams in Bengaluru.</p>
-    <a href="/company/capabilities/#tour">See the factory</a></div></section>"""
+    <a href="/company/capabilities/#tour">See the factory</a></div></section>
+    <section><h2>Candidate privacy</h2>
+    <p>Share only the experience and contact details relevant to your application. Leave out identity documents,
+    bank details and confidential work samples. For questions about storage or deletion of a CV, contact
+    <a href="mailto:hr@mecwinindia.com">the people team</a>.</p></section>"""
 
 
-def field_brief(item):
+def field_brief(item, utility=False):
     topic, question, inputs, review = item
+    if utility:
+        return f'''<section class="pair"><div><h2>{escape(question)}</h2><p>{escape(review)}</p></div>
+        <div><h2>Utility tender brief</h2><p>{escape(inputs)}</p>
+        <a href="/rfq/?topic=public-sector&amp;scope=automation&amp;product=Lighting%20circuit%20monitoring">Discuss tender scope</a></div></section>'''
     target = '/digital/' + topic + '/'
     label = 'SCADA engineering' if topic == 'scada' else 'Industrial IoT'
     return f"""
@@ -185,6 +205,6 @@ def field_brief(item):
     <div><h2>What to include in the brief</h2><p>{escape(inputs)}</p>
     <a href="{target}#enquiry">Discuss the installation</a></div></section>
     <div class="buyer-links"><a href="{target}">{label}</a>
-    <a href="/resources/monitoring-pilot/">Plan a pump monitoring pilot</a>
+    <a href="/digital/iot/#applications">Compare monitoring needs</a>
     <a href="/ProductCatagory/IoT/index.html">All monitoring applications</a>
     <a href="/Documents/MECWIN%20-%20IOT.pdf">IoT brochure (PDF)</a></div>"""

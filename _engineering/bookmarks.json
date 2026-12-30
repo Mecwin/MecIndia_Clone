@@ -1,0 +1,30 @@
+{
+  "review": {
+    "/About/Mecwin/CertificationsAwards.html": "/company/quality/#certifications",
+    "/ProductCatagory/IoT/products/Asset%20Tracking%20and%20Management.html": "/digital/iot/#applications",
+    "/equipment/forklifts/": "/industries/material-handling/#warehouse",
+    "/equipment/pallet-trucks/": "/industries/material-handling/?family=Drive%20wheels#model-finder",
+    "/equipment/stackers/": "/equipment/hydraulic-pumps/",
+    "/equipment/reach-trucks/": "/industries/material-handling/#warehouse",
+    "/products/heavy-lift-drone-motors/": "/products/custom-uav-motors/"
+  },
+  "utility": {
+    "/About/Mecwin/login.html": "",
+    "/ProductCatagory/Drone/index.html": "/ProductCatagory/AerospaceDefence/index.html",
+    "/ProductCatagory/HomeAppliances/Products/Washingmachinemotors.html": "/products/",
+    "/ProductCatagory/HomeAppliances/Products/smalldrainnew.html": "/products/",
+    "/ProductCatagory/HomeAppliances/index.html": "/products/",
+    "/ProductCatagory/Medical/Products/Skateboard.html": "/products/",
+    "/ProductCatagory/Medical/index.html": "/products/",
+    "/ProductCatagory/WiringHarness/Products/HarnessforHomeAppliances.html": "/products/",
+    "/ProductCatagory/WiringHarness/Products/HarnessforMedical.html": "/products/",
+    "/contact/index.html": "",
+    "/contact/visiter.html": ""
+  },
+  "fixtures": {
+    "/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html": "c2c0e7438ef5b3e8434244ba03ed28ebf07eaa848ab4ed50eee7cb0ef1e81c2f",
+    "/ProductCatagory/IndustrialAutomation/Products/PMDCMotors.html": "ba02c5aeba64dcaad90ec4d5c409de75f4a89b5851ae4b13d862a5ca054c4cd7",
+    "/ProductCatagory/Agriculture/Products.html/pumpController.html": "efe196bb2a4febe357a7cedbe06b247b6fbd766adc2a3dcb199fa50f29d04438",
+    "/ProductCatagory/MaterialHandling/Products/Steering%20Motor.html": "156341b4b7d3b3b65fa52cc816b3fa8c0485cfb79387c26644fe487d867215a7"
+  }
+}

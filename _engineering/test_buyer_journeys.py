@@ -61,6 +61,20 @@ def check_buyer_paths(page):
     assert visible.count() and visible.evaluate_all("rows=>rows.every(r=>r.dataset.family==='AGV & hub drives')")
     page.locator('.reset-models').click()
     expect(visible).to_have_count(28)
+    open_local(page, '/ProductCatagory/AIML/index.html')
+    check_quote(page, page.get_by_text('Request a lab proposal', exact=True), 'public-sector', 'AI and robotics training lab')
+    scopes = page.locator('.scope-options:enabled input:checked')
+    assert scopes.evaluate_all('items => items.map(item=>item.value)') == ['software','infrastructure']
+    open_local(page, '/resources/#controllers')
+    page.fill('#find-pdf', 'TS8102124R0A')
+    check_quote(page, page.locator('.doc-note a:visible').last, 'controllers', 'Document revision and destination requirements for Pump controller · 12 HP')
+    open_local(page, '/industries/material-handling/#warehouse')
+    page.locator('#warehouse a',has_text='Compare drive wheels').click()
+    expect(page.locator('.family-tabs [aria-pressed=true]')).to_contain_text('Drive wheels')
+    assert visible.count() and visible.evaluate_all("rows=>rows.every(r=>r.dataset.family==='Drive wheels')")
+    open_local(page, '/About/Mecwin/Privacy/index.html')
+    page.get_by_text('Mecwin Nethra (4G)', exact=True).click()
+    expect(page.locator('h1')).to_have_text('Privacy Policy for Mecwin Nethra (4G)')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,91 @@
+"""Check preserved routes, public records, legacy fixtures and agreed cross-links offline."""
+from hashlib import sha256
+from html import unescape
+import json
+from pathlib import Path
+import re
+from urllib.parse import urljoin, unquote, urlsplit
+from xml.etree import ElementTree
+
+from documents import REGISTER
+
+SRC = Path(__file__).resolve().parent
+BASE = 'https://mecwinindia.com'
+PUBLIC = {item.text.removeprefix(BASE) for item in ElementTree.parse('sitemap.xml').findall('.//{*}loc')}
+INDEX = {row['path'] for row in json.loads(Path('assets/search.json').read_text())}
+
+
+def page(path):
+    path = Path(unquote(urlsplit(path).path.lstrip('/')))
+    return (path / 'index.html' if path.is_dir() else path).read_text()
+
+
+def text(html):
+    return ' '.join(unescape(re.sub('<[^>]+>', ' ', html)).split())
+
+
+def check_bookmarks():
+    # These inputs are read from the old inventory, never from generated HTML.
+    legacy = json.loads((SRC / 'bookmarks.json').read_text())
+    for path, destination in legacy['utility'].items():
+        body = page(path)
+        assert path not in PUBLIC | INDEX
+        assert re.search('<meta [^>]*name="robots"[^>]*noindex', body, re.I), path
+        if destination:
+            refresh = re.search(r'content="0;\s*url=([^"]+)"', body, re.I)
+            assert refresh and urljoin(path, refresh[1]) == destination, path
+            assert destination in PUBLIC and BASE+destination in body, path
+            assert 'http-equiv="refresh"' not in page(destination), destination
+    for source, target in legacy['review'].items():
+        assert source in PUBLIC & INDEX and urlsplit(target).path in PUBLIC, source
+        assert target in page(source), (source, target)
+    for path, expected in legacy['fixtures'].items():
+        main = re.search(r'<main\b.*?</main>', page(path), re.S)[0]
+        markup = re.findall(r'<table\b.*?</table>', main, re.S) or [main]
+        assert sha256(text(' '.join(markup)).encode()).hexdigest() == expected, path
+    print('Legacy technical fixtures, bookmarked routes and utility destinations passed.')
+
+
+def check_records():
+    library = page('/resources/')
+    assert len(REGISTER) == library.count('class="doc-note"')
+    for path, record in REGISTER.items():
+        assert record['sha256'] == sha256(Path(path).read_bytes()).hexdigest(), path
+        assert record['review_team'] and record['pages'] > 0
+        assert record['product'] in library and record['reference'] in library
+        assert urlsplit(record['product']).path in PUBLIC
+    for file in (SRC/'policies').glob('*.html'):
+        assert file.read_text() in page('/About/Mecwin/Privacy/'+file.name)
+    archive = page('/About/Mecwin/CertificationsAwards.html')
+    for pdf in Path('assets/records').glob('*.pdf'):
+        assert f'href="/{pdf}"' in archive
+    for key, data in json.loads((SRC / 'fibre.json').read_text()).items():
+        body = page(f'/ProductCatagory/WiringHarness/Products/{key}.html')
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)[1])['@graph']
+        product, = [node for node in graph if node.get('@type')=='Product']
+        assert product['manufacturer']['@id']==graph[0]['@id']
+        tables = re.findall(r'<table>.*?</table>', body, re.S)
+        for label, rows in data['tables'].items():
+            table, = (t for t in tables if f'<caption>{label}</caption>' in t)
+            assert [text(r) for r in re.findall(r'<tr>(.*?)</tr>', table, re.S)] == [' '.join(row) for row in rows]
+    print('Document fingerprints, original policies, scan links and optical tables passed.')
+
+
+def check_metadata():
+    titles, summaries = set(), set()
+    for path in sorted(PUBLIC):
+        body = page(path)
+        title, = re.findall(r'<title>(.*?)</title>', body.split('</head>')[0], re.S)
+        summary, = re.findall(r'<meta\s+name="description"\s+content="([^"]+)"', body, re.I)
+        canonical, = re.findall(r'<link\s+rel="canonical"\s+href="([^"]+)"', body, re.I)
+        assert unquote(unescape(canonical)) == unquote(BASE+path), (path, canonical)
+        assert title not in titles and summary not in summaries, path
+        titles.add(title)
+        summaries.add(summary)
+    print('Distinct page titles, descriptions and matching canonical addresses passed.')
+
+
+if __name__ == '__main__':
+    check_bookmarks()
+    check_records()
+    check_metadata()

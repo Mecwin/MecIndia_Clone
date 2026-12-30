@@ -1,0 +1,374 @@
+{
+  "dome-splice-closure": {
+    "images": [
+      "Dome Splice Closure.png"
+    ],
+    "tables": {
+      "Capacity and ports": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "Fiber Capacity",
+          "Up to 96 cores"
+        ],
+        [
+          "Splice Tray",
+          "Max. 4 trays (24F each)"
+        ],
+        [
+          "Cable Ports",
+          "6 × Ø18 mm + 2 × Ø12 mm (spare)"
+        ],
+        [
+          "Sealing Type",
+          "Mechanical sealing"
+        ]
+      ],
+      "Environmental limits": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "IP Rating",
+          "IP68"
+        ],
+        [
+          "Operating Temperature",
+          "-40°C to +65°C"
+        ],
+        [
+          "Storage Temperature",
+          "-40°C to +70°C"
+        ],
+        [
+          "Humidity",
+          "0% – 95% RH"
+        ],
+        [
+          "Atmospheric Pressure",
+          "70 – 106 kPa"
+        ]
+      ],
+      "Mechanical performance": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "Impact Resistance",
+          "≥ 20 Nm"
+        ],
+        [
+          "Crush Resistance",
+          "≥ 1000 N (1 min)"
+        ],
+        [
+          "Tensile Strength",
+          "≥ 1000 N"
+        ]
+      ]
+    }
+  },
+  "fiber-access-terminal": {
+    "images": [
+      "Mecwin FAT 16F.png",
+      "Mecwin FAT 16F.1.png"
+    ],
+    "tables": {
+      "Enclosure specifications": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "Dimensions (D × W × H)",
+          "317.5 × 248 × 101 mm"
+        ],
+        [
+          "Weight",
+          "1.75 kg"
+        ],
+        [
+          "Minimum Bend Radius",
+          "≥ 40 mm"
+        ],
+        [
+          "Splice Tray Loss",
+          "≤ 0.01 dB"
+        ],
+        [
+          "Max Fiber Capacity",
+          "24 cores"
+        ],
+        [
+          "Operating Temperature",
+          "–40°C to +80°C"
+        ],
+        [
+          "Compression Resistance",
+          "≥ 2000 N / 10 cm"
+        ],
+        [
+          "Impact Resistance",
+          "≥ 2000 N / 10 cm"
+        ]
+      ]
+    }
+  },
+  "fiber-management-system": {
+    "images": [
+      "FMS 1.png",
+      "FMS 2.png"
+    ],
+    "tables": {
+      "Rack specifications": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "Model Variants",
+          "24F / 48F / 96F / 144F"
+        ],
+        [
+          "External Dimensions (L × W × H)",
+          "24F: 430 × 250 × 1U 48F: 430 × 250 × 2U 96F: 430 × 250 × 3U"
+        ],
+        [
+          "Weight",
+          "Approx. 3.5 kg"
+        ],
+        [
+          "Fiber Capacity (per tray)",
+          "Up to 12 cores per tray"
+        ],
+        [
+          "Total Capacity",
+          "Up to 144 cores (model dependent)"
+        ],
+        [
+          "Minimum Fiber Bend Radius",
+          "≥ 40 mm"
+        ],
+        [
+          "Fiber Length Storage",
+          "Approx. 1.5 m per tray"
+        ],
+        [
+          "Operating Temperature",
+          "-40°C to +60°C"
+        ],
+        [
+          "Lateral Pressure Resistance",
+          "500 N"
+        ],
+        [
+          "Shock Resistance",
+          "750 N"
+        ]
+      ]
+    }
+  },
+  "fiber-patch-cords-pigtails": {
+    "images": [
+      "Fiber Patch Cords.png",
+      "Fiber Patch Cords 1.png",
+      "Fiber Patch Cords 2.png"
+    ],
+    "tables": {
+      "Optical performance": [
+        [
+          "Parameter",
+          "SM (UPC)",
+          "SM (APC)",
+          "MM (PC)"
+        ],
+        [
+          "Insertion Loss (Typical)",
+          "≤ 0.2 dB",
+          "≤ 0.3 dB",
+          "≤ 0.3 dB"
+        ],
+        [
+          "Return Loss",
+          "≥ 55 dB",
+          "≥ 65 dB",
+          "≥ 35 dB"
+        ],
+        [
+          "Fibre Type",
+          "9/125 µm",
+          "9/125 µm",
+          "50/125 µm or 62.5/125 µm"
+        ],
+        [
+          "Repeatability",
+          "≤ 0.1 dB (1000 times)",
+          "≤ 0.1 dB (1000 times)",
+          "≤ 0.1 dB (1000 times)"
+        ],
+        [
+          "Operating Temperature",
+          "-40°C to +80°C",
+          "-40°C to +80°C",
+          "-40°C to +80°C"
+        ],
+        [
+          "Cable Diameter",
+          "Ø3.0, Ø2.0, Ø0.9 mm",
+          "Ø3.0, Ø2.0, Ø0.9 mm",
+          "Ø3.0, Ø2.0, Ø0.9 mm"
+        ]
+      ]
+    }
+  },
+  "joint-closure-jc-96f-flat": {
+    "images": [
+      "MECWIN JC-96F Flat Fiber Optic Joint Closure.png"
+    ],
+    "tables": {
+      "Environmental limits": [
+        [
+          "Parameter",
+          "Specification"
+        ],
+        [
+          "Operating Temperature",
+          "-25°C to +65°C"
+        ],
+        [
+          "Storage Temperature",
+          "-25°C to +65°C"
+        ],
+        [
+          "Relative Humidity",
+          "≤ 85% (at +30°C)"
+        ],
+        [
+          "Atmospheric Pressure",
+          "70 ~ 106 kPa"
+        ]
+      ]
+    }
+  },
+  "plc": {
+    "images": [
+      "PLC Splitter1.png",
+      "PLC Splitter 2.png",
+      "PLC Splitter 3.png"
+    ],
+    "tables": {
+      "1 × N splitters": [
+        [
+          "Type",
+          "1x2",
+          "1x4",
+          "1x8",
+          "1x16",
+          "1x32",
+          "1x64"
+        ],
+        [
+          "Fibre Type",
+          "G657.A / G652.D"
+        ],
+        [
+          "Operating Wavelength (nm)",
+          "1260–1650"
+        ],
+        [
+          "Insertion Loss (dB)",
+          "4.2",
+          "7.5",
+          "11",
+          "14",
+          "17.4",
+          "20.5"
+        ],
+        [
+          "Uniformity Loss (dB)",
+          "0.6",
+          "0.6",
+          "0.8",
+          "1.2",
+          "1.5",
+          "1.8"
+        ],
+        [
+          "PDL (dB)",
+          "0.2",
+          "0.2",
+          "0.2",
+          "0.3",
+          "0.3",
+          "0.5"
+        ],
+        [
+          "Return Loss",
+          "UPC ≥50 / APC ≥55"
+        ],
+        [
+          "Operating Temp (°C)",
+          "-40 to +85"
+        ]
+      ],
+      "2 × N splitters": [
+        [
+          "Type",
+          "2x2",
+          "2x4",
+          "2x8",
+          "2x16",
+          "2x32",
+          "2x64"
+        ],
+        [
+          "Fibre Type",
+          "G657.A / G652.D"
+        ],
+        [
+          "Operating Wavelength (nm)",
+          "1260–1650"
+        ],
+        [
+          "Insertion Loss (dB)",
+          "4.4",
+          "7.8",
+          "10.9",
+          "14.3",
+          "17.2",
+          "20.5"
+        ],
+        [
+          "Uniformity Loss (dB)",
+          "0.4",
+          "0.8",
+          "0.8",
+          "1",
+          "1.5",
+          "1.8"
+        ],
+        [
+          "PDL (dB)",
+          "0.2",
+          "0.2",
+          "0.2",
+          "0.3",
+          "0.3",
+          "0.5"
+        ],
+        [
+          "Return Loss",
+          "UPC ≥50 / APC ≥55"
+        ],
+        [
+          "Operating Temp (°C)",
+          "-40 to +85"
+        ]
+      ]
+    }
+  }
+}
