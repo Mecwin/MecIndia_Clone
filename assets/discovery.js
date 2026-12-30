@@ -2,10 +2,18 @@
 const directoryFilter = document.querySelector('#directory-filter');
 if (directoryFilter) {
   const cards = [...document.querySelectorAll('.range-cards [data-in]')];
+  const index = directoryFilter.closest('.range-index');
   const count = document.querySelector('.filter-count');
+  const response = document.querySelector('.filter-response');
+  const target = response.querySelector('a');
+  const param = directoryFilter.name;
+  const saved = new URLSearchParams(location.search).get(param);
+  if ([...directoryFilter.options].some(option => option.value === saved)) {
+    directoryFilter.value = saved;
+  }
   function applyFilter() {
     const key = directoryFilter.value;
-    directoryFilter.closest('.range-index').classList.toggle('filtered', Boolean(key));
+    index.classList.toggle('filtered', Boolean(key));
     let matches = 0;
     for (const card of cards) {
       card.hidden = key !== '' && !card.dataset.in.split(' ').includes(key);
@@ -14,11 +22,32 @@ if (directoryFilter) {
         link.hidden = key !== '' && !link.dataset.sectors.split(' ').includes(key);
       }
     }
-    count.textContent = key ? matches + (matches === 1 ? ' result' : ' results') + ' for ' +
-      directoryFilter.selectedOptions[0].text : '';
+    index.style.setProperty('--matches', matches);
+    index.classList.toggle('single', matches === 1);
+    response.hidden = !key;
+    if (key) {
+      const option = directoryFilter.selectedOptions[0];
+      const unit = param === 'industry' ? ['product family', 'product families'] : ['industry', 'industries'];
+      count.textContent = matches + ' ' + unit[matches === 1 ? 0 : 1] + ' for ' + option.text;
+      target.href = option.dataset.page;
+      target.replaceChildren('Explore ' + option.text, target.querySelector('svg'));
+    }
+  }
+  function updateFilter() {
+    applyFilter();
+    const url = new URL(location.href);
+    if (directoryFilter.value) url.searchParams.set(param, directoryFilter.value);
+    else url.searchParams.delete(param);
+    url.hash = index.id;
+    history.replaceState(history.state, '', url);
   }
   directoryFilter.parentElement.hidden = false;
-  directoryFilter.addEventListener('change', applyFilter);
+  directoryFilter.addEventListener('change', updateFilter);
+  response.querySelector('button').addEventListener('click', () => {
+    directoryFilter.value = '';
+    updateFilter();
+    directoryFilter.focus();
+  });
   window.addEventListener('pageshow', applyFilter);
   applyFilter();
 }

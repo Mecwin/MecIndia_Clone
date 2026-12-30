@@ -15,7 +15,7 @@
 .guide-hero h1{font-size:clamp(35px,3.6vw,54px);text-wrap:balance;line-height:1.1}
 .guide-hero p,.guide-principle p{font-size:clamp(16px,1.28vw,18px);line-height:1.65}
 .guide-hero .guide-tagline{color:var(--accent);font:700 clamp(18px,1.5vw,22px)/1.4 var(--font);letter-spacing:-.02em}
-.guide-hero figure{background:linear-gradient(135deg,#f8fbfe,#e5eef7);text-align:center}
+.guide-hero figure{background:var(--drawing);text-align:center}
 .guide-hero img{width:100%;height:auto;mix-blend-mode:multiply}
 .guide-hero figcaption{font-size:13px;padding:0 14px 18px}
 .guide-principle,.guide-benefits,.motor-guide #ratings{border-top:1px solid var(--line)}

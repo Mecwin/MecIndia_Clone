@@ -20,11 +20,15 @@ Update `motor_records` in the builder for model references. Leave unverified rat
 
 The homepage and electric motor overview use the original AI-generated cutaway illustration in `assets/motor-detail.webp`. It does not identify a particular model. The product directory composition in `assets/portfolio.webp` is generated from Mecwin reference imagery. The product division photos come from the original site. The motor sections in `assets/sections` are conceptual 3D illustrations. Use approved model photographs and dimensional drawings for contractual specifications.
 
+The homepage uses Mecwin’s team session photograph from `images/Our People.webp` and the production floor photograph in `assets/works/production.webp`. The motor illustration, manual highlights and industry previews use `assets/home.js`. If the illustration changes, review the three marker positions in `assets/home.css` against the windings, rotor and shaft. The notes are in `motor_cutaway()` in the builder. Keep part names in the same order as the markers.
+
 ### Product, technology and industry directories
 
 Edit the product summaries, market applications and comparison facts in `_engineering/discovery.py`. Cross-filters use the first field of each industry record in `programmes.json` to connect that industry with specific families from `divisions.txt`. Referencing a parent makes the entire family visible for that industry. Agriculture has its own pump and controller routes. Keep these associations consistent with each equipment guide.
 
 The directories render server-independent HTML and direct links. `assets/discovery.js` adds filters and the side-by-side comparison. Use `/technologies/?motor=pmdc&other=ac-induction#compare` to check a saved pair. Verify that the two designs reach the enquiry and that the selection guide remains available without JavaScript. The homepage highlights change only on request. The sequence, menus, model lookup, technical guides and RFQ paths are covered by the browser tests.
+
+Check saved selections at `/products/?industry=industrial#ranges` and `/industries/?product=drone-motors#applications`. The query must match an existing option. Clearing a filter shows all entries and returns focus to the selector. The buyer journey tests also cover moving between industry previews with the keyboard and pointer, changing motor parts and returning focus after closing the illustration.
 
 ## Industrial motor range
 

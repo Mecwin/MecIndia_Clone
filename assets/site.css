@@ -98,9 +98,9 @@ img{display:block;max-width:100%}
 }
 .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style-position:inside;padding:0}
 .flow li{padding:18px;border-left:3px solid var(--sky)}
-.cta{background:linear-gradient(90deg,#05203c 24%,#062947a6 65%,#062445f2),url(wire.webp) center/cover;padding-block:58px}
+.cta{padding-block:58px}
 .cta .row{margin-bottom:0}
-.cta .btn{background:#39b9ff;color:#021d37}.cta .btn:hover{background:#89d9ff}.cta .btn svg{display:block;width:20px;height:20px}.cta h2{font-weight:740}
+.cta .btn svg{display:block;width:20px;height:20px}.cta h2{font-weight:740}
 .quote-layout{display:grid;grid-template-columns:1fr 1.9fr;gap:6%;align-items:start}
 .quote-intro{position:sticky;top:calc(var(--head) + 40px)}
 .quote-intro h1{margin-top:12px;line-height:1.15}
@@ -392,3 +392,36 @@ main .kicker,.quote-intro .label{font-size:10px;margin-bottom:12px}
 .doc-note a{color:var(--accent);padding-block:4px}
 .doc-note span{color:#455e71}
 @media(max-width:620px){.doc-note{padding-inline:4px}.doc-note span{flex-basis:100%}}
+
+/* Selection pages share a production drawing surface and deliberate section breaks. */
+main .breadcrumbs{color:#4b6178}
+main .breadcrumbs a{font-weight:660}
+.lead h1{font-weight:720;letter-spacing:-.042em}
+.lead p{line-height:1.63;text-wrap:pretty}
+.lead .btn:not(.text) svg{display:block;width:18px;height:18px;flex:none}
+.lead .actions .text{min-height:44px}
+.feature.lead>img.studio{background:var(--studio)}
+.tiles a:has(img.studio),.lead figure,.engineering>div:last-child{background:var(--studio)}
+.tiles a{box-shadow:none;transition:border-color .2s,box-shadow .2s}
+.tiles a:hover{box-shadow:0 10px 28px #061f3810}
+.tiles a h3 svg{transition:transform .2s}
+.tiles a:hover h3 svg{transform:translateX(3px)}
+.tiles a:hover h3{color:var(--accent)}
+.families h2,.motor-browser h2,.offering h2,.checklist h2{font-size:clamp(26px,2.45vw,38px);line-height:1.18;letter-spacing:-.04em}
+.families .row h2,.motor-browser .row h2{border:0;padding:0}
+.families .row a,.motor-browser .row a{color:var(--accent);font-size:15px}
+.pair{border-radius:7px}
+@media(min-width:761px){
+ .pair{gap:0}
+ .pair>div:first-child{padding-right:8%}
+ .pair>div+div{border-left:1px solid #c7d7e6;padding-left:8%}
+ .families{padding-top:20px;border-top:1px solid var(--line)}
+ .families .row{margin:16px 0 28px}
+ .families .tiles a>div{padding-block:22px 25px}
+}
+@media(max-width:760px){
+ .pair>div+div{border-top:1px solid #c7d7e6;padding-top:22px}
+ .lead .actions{gap:8px 18px}
+ .lead .actions a{font-size:14px}
+ .lead .btn:not(.text){padding-inline:15px}
+}

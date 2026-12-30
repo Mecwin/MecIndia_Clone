@@ -3,7 +3,7 @@ from html import escape as esc
 
 # Descriptions are selection guidance, not model ratings or approval claims.
 RANGES = {
-    'motors': 'Industrial drives, aerospace motors and designs built around your machine.',
+    'motors': 'Motors matched to your load, speed, power supply and available space.',
     'drone-motors': 'Propulsion motors matched to the airframe, battery and propeller.',
     'actuators': 'Linear and rotary motion with gearing, position sensing and controls.',
     'wiring-harnesses': 'Power, signal and data assemblies made to your connection drawings.',
@@ -74,11 +74,13 @@ class Directories:
 
     def filter_bar(self, title, label, choices):
         all_label='All industries' if label=='industry' else 'All product families'
-        options=''.join(f'<option value="{k}">{esc(v)}</option>' for k,v in choices.items())
+        query='industry' if label=='industry' else 'product'
+        options=''.join(f'<option value="{k}" data-page="{self.paths[k]}">{esc(v)}</option>' for k,v in choices.items())
         return f'''<div class="range-bar"><h2>{title}</h2>
         <div class="range-filter" hidden><label for="directory-filter">Filter by {label}</label>
-        <select id="directory-filter"><option value="">{all_label}</option>{options}</select></div></div>
-        <p class="filter-count" role="status"></p>'''
+        <select id="directory-filter" name="{query}"><option value="">{all_label}</option>{options}</select></div></div>
+        <div class="filter-response" hidden><p class="filter-count" role="status"></p>
+        <a class="filter-target">{self.arrow}</a><button type="button">Clear filter</button></div>'''
 
     def products_html(self):
         entries=systems=''
@@ -100,6 +102,7 @@ class Directories:
         return f'''<section class="wrap range-index" id="ranges">
         {self.filter_bar('Product families','industry',{k:self.names[k] for k in self.sectors})}
         <div class="range-cards product-grid">{entries}</div>
+        <h2 class="systems-title">Controls &amp; drive systems</h2>
         <div class="range-cards system-grid">{systems}</div></section>'''
 
     def industries_html(self):
@@ -113,8 +116,8 @@ class Directories:
             image='hangar' if key=='aerospace-space-defence' else self.pages[key]['img']
             entries+=f'''<article data-in="{' '.join(groups)}">
             <a class="range-link" href="{self.paths[key]}"><div class="range-image">
-            <img src="/assets/{image}.webp" alt="" loading="lazy"></div>
-            <h3>{esc(self.names[key])}{self.arrow}</h3></a><p>{esc(APPLICATIONS[key])}</p>
+            <img src="/assets/{image}.webp" alt="" loading="lazy">
+            <h3>{esc(self.names[key])}{self.arrow}</h3></div></a><p>{esc(APPLICATIONS[key])}</p>
             <div class="range-links">{links}</div></article>'''
         choices={k:SHORT.get(k,self.names[k]) for k in RANGES}
         return f'''<section class="wrap range-index" id="applications">

@@ -14,11 +14,12 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=13">
+<link rel="stylesheet" href="/assets/shell.css?v=14">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/home.css?v=12">
-<link rel="stylesheet" href="/assets/programmes.css?v=10">
-<link rel="stylesheet" href="/assets/services.css?v=1">
+<link rel="stylesheet" href="/assets/home.css?v=13">
+<link rel="stylesheet" href="/assets/programmes.css?v=11">
+<link rel="stylesheet" href="/assets/services.css?v=2">
+<script defer src="/assets/home.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -128,7 +129,7 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=13"></script>
+<script defer src="/assets/site.js?v=14"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,10 +191,11 @@
     <div class="story" data-story>
         <img class="hero-photo" src="/assets/motor-detail.webp" width="1942" height="809" fetchpriority="high" alt="Illustration of the copper windings and shaft inside an electric motor">
         <div class="wrap"><div class="eyebrow">Mecwin Technologies India</div>
-        <h1>Electric motors,<br>actuators and<br>wiring harnesses</h1>
-        <p>Our Bengaluru team designs, builds and tests motion systems and cable assemblies for OEMs worldwide.</p>
+        <h1>Electric motors,<br>actuators <span>&amp;</span><br>wiring harnesses<span>.</span></h1>
+        <p>Our Bengaluru team designs, builds and tests motion systems for equipment manufacturers worldwide.</p>
         <div class="actions"><a class="btn " href="/products/">Explore products <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         <a class="btn ghost" href="/company/capabilities/#tour"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8l6 4-6 4z"/></svg> Factory tour</a></div></div>
+        <div class="wrap inspect"><button hidden type="button" aria-haspopup="dialog" aria-controls="cutaway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Inside the motor</button></div>
     </div>
     <div class="story" data-story hidden>
         <img class="photo" src="/assets/markets/scene-0.webp" alt="" loading="lazy" fetchpriority="auto">
@@ -215,17 +217,28 @@
         <span class="position" aria-hidden="true"><b>01</b><i></i>03</span>
         <span class="story-status" aria-live="polite" aria-atomic="true"></span>
     </div></section>
+    <dialog id="cutaway" aria-labelledby="cutaway-title">
+    <div class="cutaway-top"><h2 id="cutaway-title">Inside the motor</h2>
+    <form method="dialog"><button aria-label="Close motor illustration" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></form></div>
+    <div class="cutaway-body"><div class="cutaway-image">
+        <img src="/assets/motor-detail.webp" width="1942" height="809" alt="Illustrative cutaway of a motor. Select a numbered part for design guidance."><button type="button" class="point" aria-label="1. Stator windings" aria-pressed="true" aria-controls="part-1">1</button><button type="button" class="point" aria-label="2. Rotor" aria-pressed="false" aria-controls="part-2">2</button><button type="button" class="point" aria-label="3. Output shaft" aria-pressed="false" aria-controls="part-3">3</button>
+    </div><div class="cutaway-copy"><div class="part-notes" aria-live="polite" aria-atomic="true"><div id="part-1"><h3>Stator windings</h3>
+        <p>Current in the copper coils creates a magnetic field. The winding design affects the speed and torque available from your supply.</p><p><strong>For your enquiry</strong> Share your supply voltage and how long the motor runs under load.</p></div><div id="part-2" hidden><h3>Rotor</h3>
+        <p>The magnetic field acts on the rotor to turn the shaft. The inertia of the rotor and the driven load affects how quickly they can accelerate.</p><p><strong>For your enquiry</strong> Specify the load inertia, target speed and time available to reach it.</p></div><div id="part-3" hidden><h3>Output shaft</h3>
+        <p>The shaft transfers torque to the machine. A pulley can also pull sideways on the shaft and load the bearings.</p><p><strong>For your enquiry</strong> Send the coupling or pulley dimensions and any radial or axial loads.</p></div></div>
+    <a class="text" href="/technologies/#compare">Compare motor designs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+    </dialog>
     <section class="wrap product-range" id="products">
-        <div class="heading"><h2>Our products</h2><a class="text" href="/products/">All products <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="heading"><h2>Product families</h2><a class="text" href="/products/">All products <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         <div class="products"><article class="product-preview">
-        <a class="card" href="/products/motors/"><h3>Electric Motors <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><img class="studio" src="/assets/ranges/electric.webp" alt="" loading="lazy" fetchpriority="auto"></a>
-        <a class="pin" data-family="motors" href="/products/motors/" aria-label="Quick view of Electric Motors" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></article><article class="product-preview">
-        <a class="card" href="/products/drone-motors/"><h3>Drone Motors <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><img class="studio" src="/assets/ranges/drone.webp" alt="" loading="lazy" fetchpriority="auto"></a>
-        <a class="pin" data-family="drone-motors" href="/products/drone-motors/" aria-label="Quick view of Drone Motors" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></article><article class="product-preview">
-        <a class="card" href="/products/actuators/"><h3>Motorised Actuators <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><img class="studio" src="/assets/ranges/actuator.webp" alt="" loading="lazy" fetchpriority="auto"></a>
-        <a class="pin" data-family="actuators" href="/products/actuators/" aria-label="Quick view of Motorised Actuators" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></article><article class="product-preview">
-        <a class="card" href="/products/wiring-harnesses/"><h3>Wiring Harnesses <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3><img class="studio" src="/assets/ranges/harness.webp" alt="" loading="lazy" fetchpriority="auto"></a>
-        <a class="pin" data-family="wiring-harnesses" href="/products/wiring-harnesses/" aria-label="Quick view of Wiring Harnesses" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></a></article></div>
+        <a class="card" href="/products/motors/"><h3>Electric Motors <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><img class="studio" src="/assets/ranges/electric.webp" alt="" loading="lazy" fetchpriority="auto"></a>
+        <a class="pin" data-family="motors" href="/products/motors/" aria-label="Quick view of Electric Motors" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>Quick view</span></a></article><article class="product-preview">
+        <a class="card" href="/products/drone-motors/"><h3>Drone Motors <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><img class="studio" src="/assets/ranges/drone.webp" alt="" loading="lazy" fetchpriority="auto"></a>
+        <a class="pin" data-family="drone-motors" href="/products/drone-motors/" aria-label="Quick view of Drone Motors" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>Quick view</span></a></article><article class="product-preview">
+        <a class="card" href="/products/actuators/"><h3>Motorised Actuators <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><img class="studio" src="/assets/ranges/actuator.webp" alt="" loading="lazy" fetchpriority="auto"></a>
+        <a class="pin" data-family="actuators" href="/products/actuators/" aria-label="Quick view of Motorised Actuators" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>Quick view</span></a></article><article class="product-preview">
+        <a class="card" href="/products/wiring-harnesses/"><h3>Wiring Harnesses <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></h3><img class="studio" src="/assets/ranges/harness.webp" alt="" loading="lazy" fetchpriority="auto"></a>
+        <a class="pin" data-family="wiring-harnesses" href="/products/wiring-harnesses/" aria-label="Quick view of Wiring Harnesses" title="Quick view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg><span>Quick view</span></a></article></div>
         <nav class="product-paths" aria-label="Other products and services">
         <a href="/products/controllers/">Controllers &amp; Drives</a><a href="/industries/agriculture/">Solar pumps</a><a href="/industries/material-handling/">Drive wheels</a>
         <a href="#engineering">Engineering services</a><a href="/products.html">Find a model <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
@@ -240,19 +253,32 @@
         <figure><img class="photo" src="/assets/design/assembly.webp" alt="Exploded view of a motor assembly showing the shaft, rotor, stator and end covers" loading="lazy" fetchpriority="auto"></figure>
     </div></section>
     <section class="applications"><div class="wrap">
-        <div class="heading"><h2>Explore by industry</h2><a class="text" href="/industries/">All industries <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-        <div class="markets"><a class="market" href="/industries/industrial/"><img class="photo" src="/assets/robotics.webp" alt="" loading="lazy" fetchpriority="auto">Industrial Automation<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="market" href="/industries/material-handling/"><img class="photo" src="/assets/lift.webp" alt="" loading="lazy" fetchpriority="auto">Material Handling<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="market" href="/industries/aerospace-space-defence/"><img class="photo" src="/assets/markets/scene-0.webp" alt="" loading="lazy" fetchpriority="auto">Aerospace &amp; Space<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="market" href="/industries/defence/"><img class="photo" src="/assets/markets/defence.webp" alt="" loading="lazy" fetchpriority="auto">Defence<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="market" href="/industries/drones-uavs/"><img class="photo" src="/assets/markets/scene-1.webp" alt="" loading="lazy" fetchpriority="auto">Drones &amp; UAVs<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a><a class="market" href="/industries/off-highway/"><img class="photo" src="/assets/markets/scene-2.webp" alt="" loading="lazy" fetchpriority="auto">Off-Highway Equipment<span class="circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span></a></div>
+        <div class="heading"><h2>Explore by industry</h2><a class="text" href="/industries/">View all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="industry-index"><div class="sector-photos"><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/markets/scene-0.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Aerospace &amp; Space</strong><p>Cabin ventilation, instrument positioning and avionics interconnects.</p></div></div><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/robotics.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Industrial Automation</strong><p>Conveyors, robot joints, packaging machinery and indexing tables.</p></div></div><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/lift.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Material Handling</strong><p>Forklifts, pallet trucks, automated guided vehicles and conveyors.</p></div></div><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/markets/defence.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Defence</strong><p>Auxiliary drives, equipment cooling and rugged cable assemblies.</p></div></div><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/markets/scene-1.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Drones &amp; UAVs</strong><p>Multirotor, heavy-lift and fixed-wing propulsion systems.</p></div></div><div class="sector-photo" aria-hidden="true"><img class="photo" src="/assets/markets/scene-2.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div><strong>Off-Highway Equipment</strong><p>Hydraulic power packs, tipping equipment and mobile machinery.</p></div></div></div>
+        <nav class="markets" aria-label="Featured industries"><a class="market" href="/industries/aerospace-space-defence/"><img class="photo" src="/assets/markets/scene-0.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Aerospace &amp; Space</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="market" href="/industries/industrial/"><img class="photo" src="/assets/robotics.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Industrial Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="market" href="/industries/material-handling/"><img class="photo" src="/assets/lift.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Material Handling</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="market" href="/industries/defence/"><img class="photo" src="/assets/markets/defence.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Defence</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="market" href="/industries/drones-uavs/"><img class="photo" src="/assets/markets/scene-1.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Drones &amp; UAVs</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="market" href="/industries/off-highway/"><img class="photo" src="/assets/markets/scene-2.webp" alt="" loading="lazy" fetchpriority="auto">
+        <span>Off-Highway Equipment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav></div>
     </div></section>
-    <section class="wrap factory-story">
-        <figure><img class="photo" src="/assets/works/production.webp" alt="Production stations at Mecwin in Bengaluru" loading="lazy" fetchpriority="auto">
-        <figcaption>Manufacturing floor · Bengaluru, India</figcaption></figure>
+    <section class="people"><div class="wrap factory-story">
+        <figure><img loading="lazy" src="/images/Our%20People.webp" width="1024" height="500" alt="Mecwin colleagues discussing a machined component during a team session">
+        <figcaption>Inside Mecwin <span>Bengaluru, India</span></figcaption></figure>
         <div><div class="eyebrow">OEM manufacturing</div>
-        <h2>From a drawing to a production batch</h2>
-        <p>Bring a drawing or start with a load profile. Our engineers can design the motor, machine the housing, develop the controller and test the assembly under load. Agree on the inspection records before the first build.</p>
+        <h2>It starts with your machine</h2>
+        <p>What does it move? How often does it start? How much space do we have? These are the questions our engineers ask before we draw the first part.</p>
+        <p>Bring a sketch or a finished drawing. We can design the motor, machine the housing, develop the controller and test the assembly under load.</p>
         <div class="actions"><a class="btn " href="/company/oem-manufacturing/">Plan a build <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="btn text" href="/company/capabilities/#tour">Tour the factory <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-        <a class="text" href="/company/quality/#certifications">Review certificates and their scope <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
-    </section>
+        <a class="btn text" href="/company/capabilities/#tour">Tour the factory <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+    </div></section>
     <div class="wrap" id="engineering"><section class="service-directory" aria-labelledby="services-title">
         <div class="service-heading"><h2 id="services-title">Engineering Services</h2><a href="/services/">Explore all services <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
         <p class="service-lead">OEMs can choose a single service or work with Mecwin from design through prototype testing.</p>
@@ -270,31 +296,30 @@
             <div><h3>PCB design and development</h3>
             <p>We design schematics, lay out circuit boards and test assembled prototypes.</p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div></a></div>
     </section></div>
-    <section class="wrap factory-story" id="digital">
-        <figure><img class="photo" src="/assets/design/servers.webp" alt="Servers in a data centre" loading="lazy" fetchpriority="auto"></figure>
-        <div><div class="eyebrow">IT services &amp; infrastructure</div>
+    <section class="connected" id="digital"><img class="photo" src="/assets/digital.webp" alt="" loading="lazy" fetchpriority="auto">
+        <div class="wrap"><div class="eyebrow">IT services &amp; infrastructure</div>
         <h2>Software, IoT &amp; AI/ML</h2>
-        <p>Build a field service app, monitor equipment across sites or equip a training centre. Mecwin delivers software and hardware for industry, defence, public sector organisations and technical institutes.</p>
+        <p>Connect a factory floor, build software for field teams or equip a training centre. We work with industry, defence, public sector organisations and technical institutes.</p>
         <div class="actions"><a class="btn " href="/digital/">Explore IT services <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-        <a class="btn text" href="/rfq/?topic=digital">Request a proposal <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+        <a class="btn ghost" href="/rfq/?topic=digital">Request a proposal <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
     </section>
-    <section class="shopfloor"><div class="wrap factory-story">
-        <div><div class="eyebrow">Inside the factory</div>
-        <h2>How a wiring harness is checked</h2>
-        <p>Each branch has a destination on the drawing. Pin mapping checks that each wire reaches the correct terminal. Continuity testing checks that the electrical path is complete.</p>
-        <div class="actions"><a class="btn text" href="/resources/engineering-records/#harness">See the inspection checklist <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <section class="wrap bench">
+        <figure><img class="photo" src="/assets/works/production.webp" alt="Assembly stations on the Mecwin production floor" loading="lazy" fetchpriority="auto"></figure>
+        <div><div class="eyebrow">On the shop floor</div>
+        <h2>Where does each wire go?</h2>
+        <p>A cable can look right and still be wired to the wrong pin. We check the path from each connector to its destination against the harness drawing.</p>
+        <div class="actions"><a class="btn text" href="/resources/engineering-records/#harness">Inspection checklist <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <a class="btn text" href="/company/quality/#certifications">Quality records <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         <a class="btn text" href="/products/wiring-harnesses/">Explore harnesses <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
-        <figure><img class="photo" src="/assets/works/harness-set.webp" alt="Branched wiring harness with terminated connectors" loading="lazy" fetchpriority="auto">
-        <figcaption>Branched cable assembly · Connector and branch identification</figcaption></figure>
-    </div></section>
+    </section>
     <section class="wrap tools" aria-label="Technical resources">
         <a href="/resources/#catalogues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15"/></svg>PDF catalogues<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a href="/resources/motor-selection/#torque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3ZM12 14l5-6"/><circle cx="12" cy="14" r="1.5"/></svg>Torque calculator<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a href="/company/international/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Global OEM sourcing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </section>
-    <section class="contact"><img class="photo" src="/assets/wire.webp" alt="" loading="lazy" fetchpriority="auto"><div class="wrap">
-        <div><div class="eyebrow">Global sales &amp; support</div><h2>Discuss your requirements</h2></div>
-        <div class="actions"><a href="/rfq/" class="btn">Request a quote<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn ghost" href="/contact/company-contacts.html">Contact Us</a></div>
+    <section class="contact"><div class="wrap">
+        <div><div class="eyebrow">Global sales &amp; support</div><h2>What are you building?</h2></div>
+        <div class="actions"><a href="/rfq/" class="btn">Request a quote<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn ghost" href="/contact/company-contacts.html">Contact us</a></div>
     </div></section></main>
 <footer class="directory"><div class="wrap">
 <div class="footer-intro"><a href="/"><img src="/images/logoC.png" width="133" height="53" loading="lazy" alt="Mecwin home"></a>

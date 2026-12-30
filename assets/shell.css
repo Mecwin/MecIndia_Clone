@@ -2,7 +2,7 @@
 @font-face{font-family:"Open Sans";src:url(fonts/OpenSans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Open Sans";src:url(fonts/OpenSans-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Open Sans";src:url(fonts/OpenSans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--navy:#071f3a;--deep:#072847;--sky:#47c1ff;--blue:#0072cc;--accent:#0063bf;--line:#d5e0ea;--paper:#f2f6fa;--ink:#40556b;--dim:#40556b;--head:116px;--font:Manrope,"Open Sans",Arial,sans-serif;scroll-padding-top:calc(var(--head) + 14px)}
+:root{--navy:#071f3a;--deep:#072847;--sky:#47c1ff;--blue:#006ecd;--accent:#005fb8;--line:#d5e0ea;--paper:#f2f6fa;--ink:#40556b;--dim:#40556b;--head:116px;--font:Manrope,"Open Sans",Arial,sans-serif;scroll-padding-top:calc(var(--head) + 14px)}
 .masthead,.directory,.finder{font:14px/1.5 var(--font);color:var(--navy);text-align:left;background:#fff}
 .masthead *,.directory *,.finder *{box-sizing:border-box}
 .masthead a,.directory a,.masthead summary,.masthead button,.finder button,.finder a{font:inherit;color:inherit;text-decoration:none;cursor:pointer;text-transform:none;letter-spacing:normal}
@@ -283,4 +283,57 @@ dialog.finder{padding:16px;margin:12px auto auto;max-height:calc(100dvh - 24px)}
   .masthead .mast-row,.masthead .utility>div{width:95%;gap:16px}
   .masthead img.logo{width:114px}
   .masthead summary{gap:6px}
+}
+
+/* The drawing, cool metal finishes and accent blue are shared across the range. */
+:root{--drawing:radial-gradient(#94b5ce4f .85px,transparent 1px) 0 0/17px 17px,var(--studio);--studio:radial-gradient(ellipse at 50% 44%,#fff 5%,#f2f6fa 66%,#e8eff6 100%)}
+.masthead .utility a:hover{color:white}
+.masthead .rfq,.masthead .find svg,.masthead .rfq svg,main :is(.btn,.text) svg{transition:transform .22s,background-color .22s}
+.masthead .rfq:hover svg{transform:translate(2px,-2px)}
+.masthead .find:hover svg{transform:scale(1.12)}
+.masthead summary{transition:box-shadow .18s,color .18s}
+.masthead .current-section summary,.masthead .mega [aria-current="page"]{color:var(--accent)}
+.masthead .current-section summary{box-shadow:inset 0 -3px var(--blue)}
+.masthead .mega{box-shadow:0 14px 38px #001d3d22}
+.masthead .mega .area-title{letter-spacing:-.025em}
+.masthead .mega .area-title svg{transition:transform .2s}
+.masthead .mega .area-title:hover svg{transform:translateX(4px)}
+.masthead .division-title img{transition:transform .24s}
+.masthead .division-title:hover img{transform:translateY(-3px)}
+.masthead .consult{border-top:1px solid var(--line)}
+.directory{background:#f8fafc}
+.directory .columns{gap:clamp(18px,2.5vw,40px);padding-block:36px}
+.directory .columns strong{letter-spacing:-.02em}
+.directory .columns a{color:#03599f;font-size:14px;line-height:1.5}
+.directory .foot-links a{font-weight:670}
+.directory .legal{font-size:12.5px;line-height:1.75}
+@media(min-width:1200px){
+ .masthead .utility>div{gap:22px}
+ .masthead .utility .find{padding-left:20px;position:relative}
+ .masthead .utility .find:before{content:"";height:15px;width:1px;background:#92c7f180;position:absolute;left:0}
+ .masthead .utility .global-link svg,.masthead .utility .sales-line svg,.masthead .utility .email-line svg{color:#89d9ff}
+ .masthead .mega-inner{padding-block:32px}
+ .masthead .division-menu .range-contents a{padding-block:8px}
+ .masthead .division-menu .division-title strong{letter-spacing:-.025em}
+}
+@media(max-width:1199px){
+ .masthead .current-section summary{box-shadow:none}
+ .masthead .mega{box-shadow:none}
+}
+@media(max-width:720px){
+ .directory .columns{padding-block:24px}
+ .directory .footer-intro>div{gap:10px 20px}
+ .directory .footer-intro a{min-height:40px}
+}
+
+/* Schematic artwork keeps the sales invitation distinct from the contact directory. */
+main .cta,main .contact{background:radial-gradient(ellipse 64% 125% at 80% 5%,#074d84,transparent),#031d39;color:white;isolation:isolate;position:relative}
+main .cta:before,main .contact:before{content:"";position:absolute;inset:0;z-index:-1;background:url(stator.svg) right 12% center / clamp(440px,52vw,860px) auto no-repeat;opacity:.42;pointer-events:none}
+main .cta .row h2{border:0;padding:0;letter-spacing:-.035em;font-size:clamp(27px,2.55vw,41px);line-height:1.16}
+main .cta .row p{margin:12px 0 0;max-width:68ch;text-wrap:pretty}
+main .cta .btn:not(.ghost),main .contact .btn:not(.ghost){background:white;color:#003567}
+main .cta .btn:not(.ghost):hover,main .contact .btn:not(.ghost):hover{background:#a3e5ff}
+main :is(.btn,.text):not(.ghost):hover svg:last-child{transform:translateX(3px)}
+@media(max-width:760px){
+ main .cta:before,main .contact:before{opacity:.23;background-position:left 18vw center}
 }

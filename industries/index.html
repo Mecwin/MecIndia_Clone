@@ -14,12 +14,12 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=13">
+<link rel="stylesheet" href="/assets/shell.css?v=14">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/site.css?v=11">
-<link rel="stylesheet" href="/assets/programmes.css?v=10">
-<link rel="stylesheet" href="/assets/discovery.css?v=1">
-<script defer src="/assets/discovery.js?v=1"></script>
+<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/programmes.css?v=11">
+<link rel="stylesheet" href="/assets/discovery.css?v=2">
+<script defer src="/assets/discovery.js?v=2"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -176,7 +176,7 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=13"></script>
+<script defer src="/assets/site.js?v=14"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -241,44 +241,45 @@
         <div class="actions"><a class="btn " href="#applications">Find your industry <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn outline" href="/company/capabilities/">See our facilities <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div></header><section class="wrap range-index" id="applications">
         <div class="range-bar"><h2>Industry applications</h2>
         <div class="range-filter" hidden><label for="directory-filter">Filter by product family</label>
-        <select id="directory-filter"><option value="">All product families</option><option value="motors">Electric Motors</option><option value="drone-motors">Drone Motors</option><option value="actuators">Motorised Actuators</option><option value="wiring-harnesses">Wiring Harnesses</option><option value="controllers">Controllers &amp; Drives</option><option value="agriculture">Solar pumping</option><option value="material-handling">Drive wheels &amp; traction</option></select></div></div>
-        <p class="filter-count" role="status"></p>
+        <select id="directory-filter" name="product"><option value="">All product families</option><option value="motors" data-page="/products/motors/">Electric Motors</option><option value="drone-motors" data-page="/products/drone-motors/">Drone Motors</option><option value="actuators" data-page="/products/actuators/">Motorised Actuators</option><option value="wiring-harnesses" data-page="/products/wiring-harnesses/">Wiring Harnesses</option><option value="controllers" data-page="/products/controllers/">Controllers &amp; Drives</option><option value="agriculture" data-page="/industries/agriculture/">Solar pumping</option><option value="material-handling" data-page="/industries/material-handling/">Drive wheels &amp; traction</option></select></div></div>
+        <div class="filter-response" hidden><p class="filter-count" role="status"></p>
+        <a class="filter-target"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><button type="button">Clear filter</button></div>
         <div class="range-cards sector-grid"><article data-in="motors actuators wiring-harnesses">
             <a class="range-link" href="/industries/aerospace-space-defence/"><div class="range-image">
-            <img src="/assets/hangar.webp" alt="" loading="lazy"></div>
-            <h3>Aerospace &amp; Space<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Cabin ventilation, instrument positioning and avionics interconnects.</p>
+            <img src="/assets/hangar.webp" alt="" loading="lazy">
+            <h3>Aerospace &amp; Space<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Cabin ventilation, instrument positioning and avionics interconnects.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/actuators/">Motorised Actuators<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/wiring-harnesses/">Wiring Harnesses<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors actuators wiring-harnesses">
             <a class="range-link" href="/industries/defence/"><div class="range-image">
-            <img src="/assets/markets/defence.webp" alt="" loading="lazy"></div>
-            <h3>Defence<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Auxiliary drives, equipment cooling and rugged cable assemblies.</p>
+            <img src="/assets/markets/defence.webp" alt="" loading="lazy">
+            <h3>Defence<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Auxiliary drives, equipment cooling and rugged cable assemblies.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/actuators/">Motorised Actuators<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/wiring-harnesses/">Wiring Harnesses<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="drone-motors controllers">
             <a class="range-link" href="/industries/drones-uavs/"><div class="range-image">
-            <img src="/assets/markets/scene-1.webp" alt="" loading="lazy"></div>
-            <h3>Drones &amp; UAVs<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Multirotor, heavy-lift and fixed-wing propulsion systems.</p>
+            <img src="/assets/markets/scene-1.webp" alt="" loading="lazy">
+            <h3>Drones &amp; UAVs<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Multirotor, heavy-lift and fixed-wing propulsion systems.</p>
             <div class="range-links"><a href="/products/drone-motors/">Drone Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/controllers/">Controllers &amp; Drives<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors actuators wiring-harnesses controllers">
             <a class="range-link" href="/industries/industrial/"><div class="range-image">
-            <img src="/assets/robotics.webp" alt="" loading="lazy"></div>
-            <h3>Industrial Automation<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Conveyors, robot joints, packaging machinery and indexing tables.</p>
+            <img src="/assets/robotics.webp" alt="" loading="lazy">
+            <h3>Industrial Automation<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Conveyors, robot joints, packaging machinery and indexing tables.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/actuators/">Motorised Actuators<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/wiring-harnesses/">Wiring Harnesses<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/controllers/">Controllers &amp; Drives<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors actuators material-handling">
             <a class="range-link" href="/industries/material-handling/"><div class="range-image">
-            <img src="/assets/lift.webp" alt="" loading="lazy"></div>
-            <h3>Material Handling<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Forklifts, pallet trucks, automated guided vehicles and conveyors.</p>
+            <img src="/assets/lift.webp" alt="" loading="lazy">
+            <h3>Material Handling<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Forklifts, pallet trucks, automated guided vehicles and conveyors.</p>
             <div class="range-links"><a href="/equipment/traction/">Traction Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/actuators/">Motorised Actuators<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors actuators wiring-harnesses">
             <a class="range-link" href="/industries/off-highway/"><div class="range-image">
-            <img src="/assets/markets/scene-2.webp" alt="" loading="lazy"></div>
-            <h3>Off-Highway Equipment<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Hydraulic power packs, tipping equipment and mobile machinery.</p>
+            <img src="/assets/markets/scene-2.webp" alt="" loading="lazy">
+            <h3>Off-Highway Equipment<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Hydraulic power packs, tipping equipment and mobile machinery.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/actuators/">Motorised Actuators<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/products/wiring-harnesses/">Wiring Harnesses<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors">
             <a class="range-link" href="/industries/process-chemical/"><div class="range-image">
-            <img src="/assets/pump.webp" alt="" loading="lazy"></div>
-            <h3>Process &amp; Chemical<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Transfer pumps, mixers, agitators and ventilation systems.</p>
+            <img src="/assets/pump.webp" alt="" loading="lazy">
+            <h3>Process &amp; Chemical<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Transfer pumps, mixers, agitators and ventilation systems.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="motors">
             <a class="range-link" href="/industries/oil-gas/"><div class="range-image">
-            <img src="/assets/markets/scene-3.webp" alt="" loading="lazy"></div>
-            <h3>Oil &amp; Gas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Refinery pumps, compressors and auxiliary equipment in process plants.</p>
+            <img src="/assets/markets/scene-3.webp" alt="" loading="lazy">
+            <h3>Oil &amp; Gas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Refinery pumps, compressors and auxiliary equipment in process plants.</p>
             <div class="range-links"><a href="/products/motors/">Electric Motors<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article><article data-in="agriculture controllers">
             <a class="range-link" href="/industries/agriculture/"><div class="range-image">
-            <img src="/assets/solar-pumps.webp" alt="" loading="lazy"></div>
-            <h3>Agricultural Motors &amp; Solar Pumping<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></a><p>Solar water supply, irrigation pumps, controllers and remote monitoring.</p>
+            <img src="/assets/solar-pumps.webp" alt="" loading="lazy">
+            <h3>Agricultural Motors &amp; Solar Pumping<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></h3></div></a><p>Solar water supply, irrigation pumps, controllers and remote monitoring.</p>
             <div class="range-links"><a href="/products/controllers/">Controllers &amp; Drives<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="/digital/iot/">Remote monitoring<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></article></div></section>
     <nav class="wrap buyer-links" aria-label="Related resources"><a href="/resources/application-examples/">Engineering Application Examples</a><a href="/resources/engineering-records/">Engineering Records &amp; Inspection Checklists</a><a href="/company/quality/">Quality &amp; certifications</a></nav>
     <section class="cta"><div class="wrap row"><div><h2>Discuss your equipment</h2><p>Tell us what moves, the conditions on site and how you will test the assembly.</p></div>

@@ -33,6 +33,7 @@ jobs:
           python _engineering/test_publishing.py
           python _engineering/test_scorecard.py
           node --check assets/site.js
+          node --check assets/home.js
           node --check assets/discovery.js
           node --check assets/motor-catalogues.js
       - name: Install browser and test-only dependencies
