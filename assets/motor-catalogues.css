@@ -19,30 +19,30 @@ body:has(.buyer-sheet[open]){overflow:hidden}
 .sheet-actions button{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .sheet-actions .btn{color:white}
 
-/* Aerospace applications */
-.air-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.air-tiles article{background:linear-gradient(135deg,#fbfdff,#edf4fa);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;--pad:clamp(16px,1.6vw,24px)}
-.air-tiles article:hover{border-color:var(--blue)}
-.air-tile,.air-email{text-decoration:none}
-.air-tile{display:block;padding:var(--pad);position:relative;flex:1;color:var(--accent)}
-.air-tile svg:first-child{width:66px;height:66px;margin-bottom:22px;display:block}
-.air-tile svg+svg{position:absolute;right:var(--pad);top:var(--pad)}
-.air-tile h2{font-size:clamp(18px,1.45vw,22px);line-height:1.28}
-.air-tile span{display:block;font:400 15px/1.5 "Open Sans",sans-serif;margin-top:7px;color:var(--ink)}
-.air-email{display:flex;align-items:center;gap:8px;color:var(--accent);border-top:1px solid #cddce9;margin-inline:var(--pad);min-height:52px;font-size:14px}
-.air-tile:hover h2,.air-email:hover{text-decoration:underline}
-.air-tiles article:last-child{background:var(--deep)}
-.air-tiles article:last-child :is(h2,span){color:white}
-.air-tiles article:last-child a{color:#87d6ff;border-color:#476682}
-.air-inputs{background:var(--paper);border-left:3px solid var(--blue);padding:18px 20px;margin-top:24px}
-.air-inputs h3{font-size:17px}
-.air-inputs p{margin:6px 0 0}
-.air-resources{padding:30px 0 48px;border-top:1px solid var(--line)}
-.air-resources h2{font-size:23px;margin-bottom:12px}
-.air-resources a.btn.text svg{display:none}
-.air-resources .spec-list a{font-size:15px;padding:12px 0;align-self:stretch;color:var(--accent)}
-.air-resources .spec-list a.btn{width:100%}
-.air-tile:focus-visible,.air-email:focus-visible{outline-offset:-3px}
+/* Application guides */
+.application-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.application-grid article{background:linear-gradient(135deg,#fbfdff,#edf4fa);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;--pad:clamp(16px,1.6vw,24px)}
+.application-grid article:hover{border-color:var(--blue)}
+.application-tile,.application-email{text-decoration:none}
+.application-tile{display:block;padding:var(--pad);position:relative;flex:1;color:var(--accent)}
+.application-tile>svg:first-child{width:66px;height:66px;margin-bottom:22px;display:block}
+.application-tile>svg+svg{position:absolute;right:var(--pad);top:var(--pad)}
+.application-tile h2{font-size:clamp(18px,1.45vw,22px);line-height:1.28}
+.application-tile span:not(.application-email){display:block;font:400 15px/1.5 "Open Sans",sans-serif;margin-top:7px;color:var(--ink)}
+.application-email{display:flex;font-family:var(--font);font-weight:700;align-items:center;gap:8px;color:var(--accent);border-top:1px solid #cddce9;margin-inline:var(--pad);min-height:52px;font-size:14px}
+.application-tile:hover h2,.application-email:hover{text-decoration:underline}
+.buyer-catalogue:not(.wiring-harnesses) .application-grid article:last-child{background:var(--deep)}
+.buyer-catalogue:not(.wiring-harnesses) .application-grid article:last-child :is(h2,span){color:white}
+.buyer-catalogue:not(.wiring-harnesses) .application-grid article:last-child a{color:#87d6ff;border-color:#476682}
+.enquiry-inputs{background:var(--paper);border-left:3px solid var(--blue);padding:18px 20px;margin-top:24px}
+.enquiry-inputs h3{font-size:17px}
+.enquiry-inputs p{margin:6px 0 0}
+.catalogue-resources{padding:30px 0 48px;border-top:1px solid var(--line)}
+.catalogue-resources h2{font-size:23px;margin-bottom:12px}
+.catalogue-resources a.btn.text svg{display:none}
+.catalogue-resources .spec-list a{font-size:15px;padding:12px 0;align-self:stretch;color:var(--accent)}
+.catalogue-resources .spec-list a.btn{width:100%}
+.application-tile:focus-visible,.application-email:focus-visible{outline-offset:-3px}
 .buyer-sheet:target:not([open]){display:block;position:static;max-height:none;border:1px solid var(--line);margin-bottom:24px}
 .buyer-sheet:not([open]) form{display:none}
 
@@ -106,7 +106,7 @@ body:has(.buyer-sheet[open]){overflow:hidden}
 .copy-message:not(:empty){margin-top:14px}
 .length-warning{padding:12px;color:#754208;background:#fff6e5}
 @media(max-width:1130px){
-  .air-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .application-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .family-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .model-table :is(th,td){padding:12px 8px}
 }
@@ -130,12 +130,12 @@ body:has(.buyer-sheet[open]){overflow:hidden}
 }
 @media(max-width:640px){
   .buyer-catalogue{width:calc(100% - 34px)}
-  .air-tiles{gap:12px}
-  .air-tile svg:first-child{width:48px;height:48px;margin-bottom:15px}
-  .air-tiles article{--pad:14px}
-  .air-tile span{font-size:14px}
-  .air-tile h2{font-size:17px}
-  .air-email{min-height:44px;font-size:13px}
+  .application-grid{gap:12px}
+  .application-tile>svg:first-child{width:48px;height:48px;margin-bottom:15px}
+  .application-grid article{--pad:14px}
+  .application-tile span:not(.application-email){font-size:14px}
+  .application-tile h2{font-size:17px}
+  .application-email{min-height:44px;font-size:13px}
   .catalogue-heading{gap:12px;margin-bottom:20px}
   .handling{padding-top:24px}
   .handling-metrics{padding:16px 0;margin:20px 0}
@@ -156,15 +156,90 @@ body:has(.buyer-sheet[open]){overflow:hidden}
   .review-models.btn{gap:6px;padding:10px;font-size:14px}
 }
 @media(max-width:415px){
-  .air-tiles{grid-template-columns:1fr}
-  .air-tile{display:grid;grid-template-columns:56px 1fr;align-items:center;padding-right:36px}
-  .air-tile svg:first-child{grid-row:span 2;margin:0;width:42px;height:42px}
-  .air-tile span{margin-top:4px}
-  .air-email{padding-left:56px}
+  .application-grid{grid-template-columns:1fr}
+  .application-tile{display:grid;grid-template-columns:56px 1fr;align-items:center;padding-right:36px}
+  .application-tile>svg:first-child{grid-row:span 2;margin:0;width:42px;height:42px}
+  .application-tile span:not(.application-email){margin-top:4px}
+  .application-email{padding-left:56px}
   .handling-metrics{display:block;margin-block:16px;padding-block:10px}
   .handling-metrics div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;padding:4px 14px}
   .handling-metrics div+div{border:none}
   .handling-metrics dd{font-size:16px}
   .review-models.btn{flex:1 0 100%}
   .model-bar{justify-content:space-between;gap:2px}
+}
+
+/* Contract references */
+#military-standards .application-tile{padding-bottom:calc(52px + var(--pad))}
+.application-tile .application-email{position:absolute;bottom:0;left:0;right:0;margin-block:0}
+.sharing-note{font-size:14px}
+.market-choices{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 18px;gap:6px}
+.market-choices button{padding:8px 4px;min-height:44px;border-radius:4px;background:var(--paper);font:720 15px/1.3 var(--font)}
+.market-choices button[aria-pressed=true]{color:white;background:var(--accent)}
+.market-choices button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.market-panels h3{margin-top:24px}
+.market-choices:not([hidden])+.market-panels h3{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.market-panels dl{margin:0}
+.market-panels dt{margin-top:14px;color:var(--navy);font:760 16px/1.4 var(--font)}
+.market-panels dd{margin:3px 0 0;font-size:15px}
+.market-sources{border-top:1px solid var(--line);display:flex;gap:0 22px;flex-wrap:wrap;padding-top:8px;margin-top:22px}
+.market-sources a,.sheet-photo span{display:inline-flex;gap:5px;align-items:center;min-height:44px;font-size:14px}
+
+/* Build-to-print harnesses */
+.wiring-harnesses .catalogue-heading{margin-bottom:14px}
+.harness-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+.harness-actions a:not(.btn){color:var(--accent);padding:10px 0}
+.harness-intro{font-size:17px;margin:0 0 28px}
+.wiring-harnesses .application-grid article{background:white}
+.wiring-harnesses .application-tile{display:grid;padding:0 0 16px;gap:0 8px;grid-template-columns:minmax(0,1fr) 36px;grid-template-rows:auto auto 1fr}
+.wiring-harnesses .application-tile img{grid-column:1/-1;width:100%;height:auto;aspect-ratio:1.96;object-fit:cover;border-radius:7px 7px 0 0;margin-bottom:18px}
+.wiring-harnesses .application-tile h2{grid-area:2/1;padding-left:var(--pad);font-size:clamp(18px,1.31vw,20px)}
+.wiring-harnesses .application-tile>svg{grid-area:2/2;margin-top:4px}
+.wiring-harnesses .application-tile>span{grid-area:3/1/4/-1;padding-inline:var(--pad)}
+.wiring-harnesses .application-email{min-height:46px}
+.wiring-harnesses .buyer-sheet{width:min(92%,690px)}
+.wiring-harnesses .buyer-sheet ul{margin:14px 0;padding-left:20px;font-size:15px}
+.wiring-harnesses .buyer-sheet li{margin:5px 0}
+.wiring-harnesses .buyer-sheet li::marker{color:var(--accent)}
+.sheet-photo{display:block;float:right;width:39%;margin:4px 0 12px 20px;text-decoration:none}
+.sheet-photo img{border-radius:5px;width:100%;height:auto}
+.sheet-photo:hover span{text-decoration:underline}
+.wiring-harnesses .buyer-sheet .close-sheet{top:8px;right:8px;z-index:1}
+.wiring-harnesses .enquiry-inputs{clear:both;margin-top:16px}
+.harness-quality{border-top:1px solid var(--line);padding:36px 0 42px}
+.harness-quality .row{margin-bottom:22px;gap:8px 20px}
+.harness-quality .row h2{padding:0;border:0}
+.harness-quality ol{display:grid;grid-template-columns:repeat(4,1fr);padding:0;gap:24px;list-style:none;margin:0;counter-reset:step}
+.harness-quality li{border-top:2px solid var(--line);counter-increment:step}
+.harness-quality li:before{content:counter(step,decimal-leading-zero);display:block;color:var(--accent);font:750 14px var(--font);margin:18px 0 12px}
+.harness-quality p{font-size:15px;margin:10px 0 0}
+@media(max-width:1130px){
+  .harness-quality ol{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .harness-actions{gap:4px 14px;font-size:14px}
+  .harness-actions .btn{gap:6px;min-height:44px;padding:10px 12px;font-size:14px}
+  .harness-actions .wide-label{display:none}
+  .harness-intro{font-size:16px;line-height:1.5;margin-bottom:22px}
+  .wiring-harnesses .application-grid,.harness-quality ol{grid-template-columns:1fr}
+  .wiring-harnesses .application-grid article{display:grid;grid-template-columns:110px 1fr;gap:0 12px;position:relative}
+  .wiring-harnesses .application-tile{position:static;grid-column:1/-1;display:block;padding:14px 24px 10px 122px}
+  .wiring-harnesses .application-tile img{position:absolute;left:8px;top:14px;width:104px;aspect-ratio:1.3;border-radius:4px}
+  .wiring-harnesses .application-tile>svg{grid-area:auto;position:absolute;right:6px;top:13px}
+  .wiring-harnesses .application-tile :is(h2,span){padding:0}
+  .wiring-harnesses .application-tile h2{font-size:17px}
+  .wiring-harnesses .application-email{grid-column:2;margin:0 14px 0 0;padding:0}
+  .sheet-photo{float:none;display:flex;gap:14px;align-items:center;width:calc(100% - 34px);margin:0 0 16px}
+  .sheet-photo img{width:42%;max-width:180px}
+  .wiring-harnesses .buyer-sheet h2{padding-right:0}
+  .market-choices button{font-size:14px}
+}
+@media(max-width:365px){
+  .market-choices{grid-template-columns:1fr 1fr}
+  .harness-actions{gap:4px 10px;font-size:13px}
+  .harness-actions .btn{padding-inline:9px;font-size:13px}
+  .wiring-harnesses .application-grid article{grid-template-columns:82px 1fr}
+  .wiring-harnesses .application-tile{padding-left:94px}
+  .wiring-harnesses .application-tile img{width:78px}
+  .wiring-harnesses .application-tile h2{font-size:16px;overflow-wrap:anywhere}
 }

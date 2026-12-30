@@ -6,46 +6,155 @@ from urllib.parse import quote
 
 SOURCE = Path(__file__).resolve().parent
 APPLICATIONS = json.loads((SOURCE / 'aerospace.json').read_text())
+DEFENCE = json.loads((SOURCE / 'defence.json').read_text())
+HARNESSES = json.loads((SOURCE / 'harnesses.json').read_text())
 HANDLING = json.loads((SOURCE / 'material-handling.json').read_text())
 PRODUCTS = HANDLING['products']
 PDF = 'Mecwin-Material-Handling.pdf'
 META = {
     'aerospace-motors': dict(title='Aerospace Motors', description=(
         'Explore Mecwin aerospace motors for cooling, scavenge fans, rotary actuators, eVTOL, positioning, pumps and windshield wipers. Discuss a custom design.')),
+    'defence-motors': dict(title='Ground Defence Motors', description=(
+        'Explore Mecwin motors for ground vehicle traction, wheel hubs, steering, track tension and suspension. Review contract standards and request a quote.')),
+    'wiring-harnesses': dict(title='Wiring Harnesses', description=(
+        'Compare eight build-to-print wiring harness families for power, signals, data and rugged equipment. Review testing, download the catalogue and request a quote.')),
     'material-handling': dict(title='Material handling', description=(
         'Compare Mecwin drive wheels, steering motors, AGV drives and actuators for material handling. Filter by voltage and shortlist models for a quotation.')),
 }
 CLOSE = '<form method="dialog"><button aria-label="Close" class="close-sheet">×</button></form>'
 
 
+def draft_link(email, subject, body):
+    return f'mailto:{email}?subject={quote(subject)}&amp;body={quote(body)}'
+
+
+def application_card(item, media, icon, sheet, heading, content, draft='', image=''):
+    """Keep the email link separate from the keyboard-accessible detail link."""
+    title = esc(item['name'])
+    anchor = item.get('icon') or item['slug']
+    if draft:
+        action = f'<a class="application-email" href="{draft}" aria-label="Email draft for {title}">Email draft {icon("arrow")}</a>'
+    else:
+        action = f'<span class="application-email">Choose market {icon("arrow")}</span>'
+    tile = f'''<article id="{anchor}">
+        <a class="application-tile" href="#{sheet}" aria-haspopup="dialog" aria-controls="{sheet}">
+        {media}{icon('ne')}<h2>{title}</h2><span>{esc(item['application'])}</span>{action if not draft else ''}</a>
+        {action if draft else ''}</article>'''
+    dialog = f'''<dialog id="{sheet}" class="buyer-sheet" aria-labelledby="{heading}">
+        {CLOSE}{image or media}<h2 id="{heading}">{title}</h2>{content}</dialog>'''
+    return tile, dialog
+
+
+def application_grid(cards, label, note, email):
+    tiles, dialogs = zip(*cards)
+    return f'''<section id="families" class="application-grid" aria-label="{label}">{''.join(tiles)}</section>
+        <div class="catalogue-note"><p>{esc(note)}</p>
+        <a href="mailto:{email}">{email}</a></div>{''.join(dialogs)}'''
+
+
+def enquiry_content(item, draft, icon, extra='', actions='', notice=''):
+    reminder = f'<p class="sharing-note">{esc(notice)}</p>' if notice else ''
+    return f'''<p>{esc(item['purpose'])}</p>{extra}
+        <div class="enquiry-inputs"><h3>Include in your enquiry</h3><p>{esc(item['include'])}</p></div>
+        {reminder}<div class="sheet-actions"><a class="btn" href="{draft}">Draft enquiry {icon('ne')}</a>{actions}</div>'''
+
+
+def motor_heading(key, email, icon):
+    return f'''<div class="catalogue-heading"><h1>{META[key]['title']}</h1>
+        <a class="btn" href="mailto:{email}">Contact engineering {icon('ne')}</a></div>'''
+
+
 def aerospace(email, icon):
-    tiles, dialogs = [], []
+    cards = []
     for i, app in enumerate(APPLICATIONS):
-        title = esc(app['name'])
         symbol = (SOURCE / 'aerospace' / (app['icon']+'.svg')).read_text().strip()
-        subject = quote('Aerospace | '+app['name'])
         fields = app['fields'] + ['Quantity', 'Company']
         body = f"Dear Mecwin team,\n\nPlease review my requirement for {app['name']}.\n\n"
         body += ''.join(field+': \n' for field in fields)
-        draft = f'mailto:{email}?subject={subject}&amp;body={quote(body)}'
+        draft = draft_link(email, 'Aerospace | '+app['name'], body)
         details = ''
         if 'details' in app:
             details = f'''<a href="{esc(app['details'])}" target="_blank" rel="noopener">Product details {icon('ne')}</a>'''
-        tiles.append(f'''<article id="{app['icon']}">
-            <a class="air-tile" href="#m{i}" aria-haspopup="dialog" aria-controls="m{i}">
-            {symbol}{icon('ne')}<h2>{title}</h2><span>{esc(app['application'])}</span></a>
-            <a class="air-email" href="{draft}" aria-label="Email draft for {title}">Email draft {icon('arrow')}</a></article>''')
-        dialogs.append(f'''<dialog id="m{i}" class="buyer-sheet" aria-labelledby="name{i}">
-            {CLOSE}{symbol}<h2 id="name{i}">{title}</h2>
-            <p>{esc(app['purpose'])}</p><p>{esc(app['selection'])}</p>
-            <div class="air-inputs"><h3>Include in your enquiry</h3><p>{esc(app['include'])}</p></div>
-            <div class="sheet-actions"><a class="btn" href="{draft}">Draft enquiry {icon('ne')}</a>{details}</div>
-            </dialog>''')
-    return f'''<div class="catalogue-heading"><h1>Aerospace Motors</h1>
-        <a class="btn" href="mailto:{email}">Contact engineering {icon('ne')}</a></div>
-        <section class="air-tiles" aria-label="Motor applications">{''.join(tiles)}</section>
-        <div class="catalogue-note"><p>Select a tile for details and enquiry options.</p>
-        <a href="mailto:{email}">{email}</a></div>{''.join(dialogs)}'''
+        content = enquiry_content(app, draft, icon, f"<p>{esc(app['selection'])}</p>", details)
+        cards.append(application_card(app, symbol, icon, f'm{i}', f'name{i}', content, draft))
+    return motor_heading('aerospace-motors', email, icon) + application_grid(
+        cards, 'Motor applications', 'Select a tile for details and enquiry options.', email)
+
+
+def market_guide(icon):
+    choices, panels = [], []
+    for market in DEFENCE['markets']:
+        name = market['market']
+        anchor = 'market-' + name.lower()
+        choices.append(f'<button type="button" aria-controls="{anchor}">{name}</button>')
+        requirements = ''.join(f'<dt>{esc(title)}</dt><dd>{esc(text)}</dd>'
+                               for title, text in market['requirements'])
+        sources = ''.join(f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(label)} {icon("ne")}</a>'
+                          for label, url in market['references'])
+        panels.append(f'''<article id="{anchor}"><h3>{name}</h3><dl>{requirements}</dl>
+            <div class="market-sources">{sources}</div></article>''')
+    return f'''<p>Check the standards, editions and acceptance limits in your contract.
+        These references do not establish qualification for a Mecwin product.</p>
+        <div role="group" class="market-choices" aria-label="Market" hidden>{''.join(choices)}</div>
+        <div class="market-panels" aria-live="polite">{''.join(panels)}</div>'''
+
+
+def defence(email, icon, request):
+    cards = []
+    for i, app in enumerate(DEFENCE['applications']):
+        symbol = (SOURCE / 'defence' / (app['icon']+'.svg')).read_text().strip()
+        draft = ''
+        if app['icon'] == 'military-standards':
+            content = market_guide(icon)
+        else:
+            category = '' if app['icon'] == 'request-quote' else app['name']
+            body = ('Dear Mecwin team,\n\nPlease review my ground vehicle enquiry.\n\n'
+                    f'Category: {category}\nApplication: \nOperating requirements: \n'
+                    'Applicable standards and revisions: \nQuantity: \nDelivery location: \nCompany: \n\n'
+                    'Please advise how to share any controlled information securely.')
+            draft = draft_link(email, 'Ground defence | '+app['name'], body)
+            form = f'<a href="{esc(request("defence-motors", category or "Ground defence motors"))}">Use quotation form {icon("arrow")}</a>'
+            content = enquiry_content(app, draft, icon, actions=form,
+                notice='Share only non-confidential requirements in this enquiry.' if category else '')
+        cards.append(application_card(app, symbol, icon, f'm{i}', f'name{i}', content, draft))
+    return motor_heading('defence-motors', email, icon) + application_grid(
+        cards, 'Motor applications', 'Start with a non-confidential brief. Agree on a secure channel before sharing controlled information.', email)
+
+
+def harness_quality(email, icon):
+    return f'''<section class="harness-quality" id="quality" aria-labelledby="quality-title">
+        <div class="kicker">Build to print</div>
+        <div class="row"><h2 id="quality-title">Quality &amp; traceability</h2>
+        <a class="btn text" href="mailto:{email}?subject=Harness%20quality%20documentation">Request documentation {icon('ne')}</a></div>
+        <ol>
+        <li><h3>Drawing review</h3><p>We check the drawing revision, bill of materials and connector schedule. We ask for approval before substituting a part.</p></li>
+        <li><h3>Assembly &amp; inspection</h3><p>Specify IPC/WHMA-A-620F Class 3 criteria where required. Options include MIL-DTL-38999 connectors, PTFE wire, shielding braid and moulded boots.</p></li>
+        <li><h3>Electrical testing</h3><p>We check pin mapping and continuity on every harness. The agreed test plan defines insulation resistance, dielectric withstand and shield bonding tests.</p></li>
+        <li><h3>Delivery records</h3><p>List the records you need with the shipment, such as first article inspection results, serialised test reports and certificates of conformity.</p></li>
+        </ol></section>'''
+
+
+def harnesses(email, icon, request, catalogue):
+    cards = []
+    for i, item in enumerate(HARNESSES, 1):
+        body = (f"Dear Mecwin team,\n\nPlease quote for {item['name']}.\n\n"
+                f"Application: \n{item['include'].removesuffix('.')}: \nPrototype quantity: \nBatch quantity: \n"
+                "Required delivery: \nDelivery location: \nInspection and test requirements: \nNDA required: \n"
+                "Company and contact: \n\nPlease advise how to share drawings securely.")
+        draft = draft_link(email, 'Harness RFQ | '+item['name'], body)
+        photo = f'<img src="/assets/harnesses/{item["slug"]}.webp" width="410" height="307"'
+        image = f'<a class="sheet-photo" href="{catalogue}#page={item["page"]}" target="_blank" rel="noopener">{photo} alt="{esc(item["alt"])}"><span>Catalogue p. {item["page"]} {icon("ne")}</span></a>'
+        features = '<ul>'+''.join(f'<li>{esc(s)}</li>' for s in item['features'])+'</ul>'
+        form = f'<a href="{esc(request("wiring-harnesses", item["name"]))}">Use quotation form {icon("arrow")}</a>'
+        content = enquiry_content(item, draft, icon, features, form,
+            'Include prototype and batch quantities and your delivery date. Arrange a secure exchange for controlled drawings.')
+        cards.append(application_card(item, photo+' alt="">', icon, f'f{i}', f't{i}', content, draft, image))
+    heading = f'''<div class="catalogue-heading"><h1>Wiring Harnesses</h1>
+        <div class="harness-actions"><a href="#quality">Quality &amp; testing</a>
+        <a class="btn" href="{catalogue}" download="Mecwin-Wiring-Harness.pdf">{icon('download')} <span>Download <span class="wide-label">catalogue · </span>PDF</span></a></div></div>
+        <p class="harness-intro">From prototypes to production batches, we build to your drawings and check every harness for pin mapping and continuity.</p>'''
+    return heading + application_grid(cards, 'Harness families',
+        'Illustrative assemblies from the Mecwin catalogue. Select a family for specifications and a quote.', email) + harness_quality(email, icon)
 
 
 def product_row(index, product):
@@ -108,8 +217,11 @@ def handling(email, icon):
 
 
 def schema(key, url):
-    if key == 'aerospace-motors':
-        rows = [(a['name'], a['icon'], a['application']) for a in APPLICATIONS]
+    if key in ('aerospace-motors', 'defence-motors'):
+        items = APPLICATIONS if key == 'aerospace-motors' else DEFENCE['applications']
+        rows = [(a['name'], a['icon'], a['application']) for a in items]
+    elif key == 'wiring-harnesses':
+        rows = [(item['name'], item['slug'], item['application']) for item in HARNESSES]
     else:
         rows = [(p['name']+' · '+p['model'], f'product-{i}',
                  ' · '.join([p['voltage'], p['power'], p['spec']])+(' · Verify configuration' if p.get('verify') else ''))

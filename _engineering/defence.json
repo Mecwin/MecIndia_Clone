@@ -1,0 +1,156 @@
+{
+  "applications": [
+    {
+      "name": "Traction / Drive Motors",
+      "icon": "traction-drives",
+      "application": "Axle and gearbox drives",
+      "purpose": "Drive an axle or gearbox from a centrally mounted motor. Wheel torque and travel speed depend on the gear ratio and wheel size.",
+      "include": "Vehicle mass, wheel diameter, gradient, travel speed and duty cycle."
+    },
+    {
+      "name": "In-Wheel Hub Motors",
+      "icon": "in-wheel-hubs",
+      "application": "Independent wheel drives",
+      "purpose": "Integrate propulsion at the wheel. The available rim space, wheel loads and heat dissipation influence the motor and bearing arrangement.",
+      "include": "Rim dimensions, wheel load, speed, torque and sealing requirements."
+    },
+    {
+      "name": "Steering Actuator Motors",
+      "icon": "steering-actuators",
+      "application": "Powered steering mechanisms",
+      "purpose": "Drive the steering mechanism through a gearbox or screw actuator. Specify the steering load and response time at the actuator output.",
+      "include": "Output torque or force, travel, response time and feedback interface."
+    },
+    {
+      "name": "Track Tensioner Motors",
+      "icon": "track-tensioners",
+      "application": "Track tension adjustment",
+      "purpose": "Move a tensioning mechanism to adjust the idler position. The drive must accommodate the adjustment force and the required holding method.",
+      "include": "Adjustment force, stroke, cycle time and holding method."
+    },
+    {
+      "name": "Suspension Motors",
+      "icon": "suspension",
+      "application": "Active suspension and ride height",
+      "purpose": "Drive an active suspension actuator or adjust ride height. Rapid corrections and occasional height adjustments have different speed and duty requirements.",
+      "include": "Force, stroke, response time, duty cycle and available space."
+    },
+    {
+      "name": "Customised Motors",
+      "icon": "custom-motors",
+      "application": "Platform-specific integration",
+      "purpose": "Define a motor around an existing mounting interface, power supply and mechanical envelope. Identify which parts of the drive system are in scope.",
+      "include": "Supply, torque, speed, mounting, cooling and qualification requirements."
+    },
+    {
+      "name": "Military Standards",
+      "icon": "military-standards",
+      "application": "USA · Europe · Israel · India"
+    },
+    {
+      "name": "Request a Quote",
+      "icon": "request-quote",
+      "application": "Share your requirements",
+      "purpose": "Request a motor selection or a quotation for a new ground vehicle programme. Use a non-confidential summary and arrange a secure exchange for restricted information.",
+      "include": "Motor category, voltage, torque, speed, duty cycle, quantity and delivery location."
+    }
+  ],
+  "markets": [
+    {
+      "market": "USA",
+      "requirements": [
+        [
+          "MIL-STD-810",
+          "Specify the environmental methods and test severities for the installed location."
+        ],
+        [
+          "MIL-STD-461",
+          "Identify the equipment subject to emissions and susceptibility testing."
+        ],
+        [
+          "MIL-STD-1275",
+          "For specified 28 V DC vehicle power inputs, confirm whether the controller is the test item."
+        ]
+      ],
+      "references": [
+        [
+          "MIL-STD-810",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=35978"
+        ],
+        [
+          "MIL-STD-461",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=35789"
+        ],
+        [
+          "MIL-STD-1275",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=36186"
+        ]
+      ]
+    },
+    {
+      "market": "Europe",
+      "requirements": [
+        [
+          "STANAG 4370",
+          "Check whether the national procurement authority calls for the NATO environmental testing framework."
+        ],
+        [
+          "AECTP-300 and AECTP-400",
+          "These cover climatic and mechanical tests respectively. Confirm the national specification and the vehicle manufacturer’s test profile."
+        ]
+      ],
+      "references": [
+        [
+          "STANAG 4370",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=203851"
+        ],
+        [
+          "AECTP-300",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=119611"
+        ],
+        [
+          "AECTP-400",
+          "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=119612"
+        ]
+      ]
+    },
+    {
+      "market": "Israel",
+      "requirements": [
+        [
+          "Environmental conditions",
+          "A platform integrator may specify MIL-STD-810 test methods."
+        ],
+        [
+          "Electromagnetic compatibility",
+          "The equipment specification may call for MIL-STD-461. Ask the buyer for the applicable revisions and acceptance plan."
+        ]
+      ],
+      "references": [
+        [
+          "Israeli land equipment example (PDF)",
+          "https://elbitsystems.com/media/LWS_5_Web.pdf"
+        ]
+      ]
+    },
+    {
+      "market": "India",
+      "requirements": [
+        [
+          "JSS 55555",
+          "Check the tender for environmental test methods, categories and severity levels."
+        ],
+        [
+          "MIL-STD-810 and MIL-STD-461",
+          "Include these when the tender calls for them. Agree on the test facility, inspection plan and witnessing arrangements with the contracting authority."
+        ]
+      ],
+      "references": [
+        [
+          "STQC environmental testing",
+          "https://www.stqc.gov.in/environmental-testing-1"
+        ]
+      ]
+    }
+  ]
+}

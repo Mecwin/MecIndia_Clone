@@ -2,13 +2,28 @@
   const root = document.querySelector('.buyer-catalogue');
   if (!root || typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
 
-  for (const link of root.querySelectorAll('.air-tile')) {
+  for (const link of root.querySelectorAll('.application-tile')) {
     const sheet = document.getElementById(link.getAttribute('aria-controls'));
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       sheet.showModal();
     });
+  }
+
+  const marketSelector = root.querySelector('.market-choices');
+  if (marketSelector) {
+    const buttons = [...marketSelector.querySelectorAll('button')];
+    function chooseMarket(current) {
+      for (const button of buttons) {
+        const active = button === current;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    for (const button of buttons) button.addEventListener('click', () => chooseMarket(button));
+    chooseMarket(buttons[0]);
+    marketSelector.hidden = false;
   }
 
   if (!root.classList.contains('handling')) return;

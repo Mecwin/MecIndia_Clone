@@ -31,11 +31,11 @@
 - [Electric Motors](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
 - [Controllers & Drives](https://mecwinindia.com/products/controllers/): Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.
 - [Motorised Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.
-- [Wiring Harnesses](https://mecwinindia.com/products/wiring-harnesses/): Mecwin builds aerospace, defence and industrial wiring harnesses for power, signals and communication between electromechanical assemblies.
+- [Wiring Harnesses](https://mecwinindia.com/products/wiring-harnesses/): Compare eight build-to-print wiring harness families for power, signals, data and rugged equipment. Review testing, download the catalogue and request a quote.
 - [Drone Motors](https://mecwinindia.com/products/drone-motors/): Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.
 - [Industrial motors](https://mecwinindia.com/products/industrial-motors/): Compare Mecwin low- and high-voltage squirrel-cage induction motors, PMDC and BLDC motors by power, voltage and application. Request a model and quotation.
 - [Aerospace Motors](https://mecwinindia.com/products/aerospace-motors/): Explore Mecwin aerospace motors for cooling, scavenge fans, rotary actuators, eVTOL, positioning, pumps and windshield wipers. Discuss a custom design.
-- [Defence Motors](https://mecwinindia.com/products/defence-motors/): Motor engineering for defence equipment, including auxiliary drives, ventilation systems and compact positioning assemblies.
+- [Ground Defence Motors](https://mecwinindia.com/products/defence-motors/): Explore Mecwin motors for ground vehicle traction, wheel hubs, steering, track tension and suspension. Review contract standards and request a quote.
 - [Frameless Motors](https://mecwinindia.com/products/frameless-motors/): A separate rotor and stator fit directly into the customer’s assembly. The host structure provides the bearings, housing and shaft.
 - [Geared Motors](https://mecwinindia.com/products/geared-motors/): A motor and reduction stage deliver lower output speed and higher torque for wheel drives, conveyors and lifting equipment.
 - [Custom Motors](https://mecwinindia.com/products/custom-motors/): Start with a load profile and an installation envelope. Mecwin develops motor windings, mechanical interfaces and feedback arrangements around your equipment.

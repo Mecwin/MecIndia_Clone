@@ -35,13 +35,19 @@ Confirm the following with engineering before revising or republishing the catal
 
 Run `python -B _engineering/test_industrial_motors.py` with the local server on port 8160. It checks the email drafts, opens the production links using local HTML, compares the downloaded file, checks responsive alignment and follows the RFQ route. No email is sent.
 
-## Aerospace and material handling
+## Product guides and enquiries
+
+Aerospace, ground defence and wiring harnesses share the application cards, accessible dialogs and mobile layouts in `motor_catalogues.py` and `assets/motor-catalogues.*`. Edit the data and rebuild the pages. Keep a usable HTML link to the details when a browser cannot open dialogs. The Material Handling comparison uses the same assets.
 
 Edit the eight applications in `aerospace.json` and the matching decorative icons in `aerospace/`. The first three applications point to existing technical pages. Keep maximum and continuous ratings distinct. The product guide quotes a scavenge fan maximum of 8.58 kW. The separate detail page lists a nominal 1,650 W. Confirm the duty and variant with engineering before comparing these values.
 
+`defence.json` contains the motor applications and market references. The corresponding icons are in `defence/`. Check contract editions and acceptance limits with the buyer. These market references do not establish product qualification.
+
+`harnesses.json` maps each family to an illustration in `assets/harnesses/` and a PDF page. The images come from pages 9–12 of `Documents/mecwin wiring harness Catalogue.pdf` in reading order, two per page, counting the cover. Use PDF viewer page numbers for links. Recheck illustrations, document anchors and test coverage when replacing the catalogue. Keep contract-specific acceptance criteria separate from the pin mapping and continuity checks on every unit.
+
 `material-handling.json` contains the ordered model list, family guidance, warnings and catalogue page numbers. Keep missing ratings as “Confirm”. The PDF and numbered PNGs are a selection guide and representative family illustrations created from the supplied content. They do not establish model dimensions. Run `python -B _engineering/handling_download.py` with Playwright and Chromium when the data or illustrations change. This rewrites the PDF and numbered images, so retire that generation step if approved photographs and a factory catalogue replace them. Check model order and every page reference when changing editions.
 
-Run the regular build, then `python -B _engineering/test_motor_catalogues.py` with the local server on port 8160. The test checks both guides, the download, selection and email drafts with a temporary browser clipboard. The visitor sends the enquiry through their email app.
+Run the regular build, then `python -B _engineering/test_motor_catalogues.py` with the local server on port 8160. The test checks the four guides, market selection, catalogue downloads, search, form preselection and email drafts with a temporary browser clipboard. The visitor sends the enquiry through their email app.
 
 ## Visual components and testing
 

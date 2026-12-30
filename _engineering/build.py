@@ -821,13 +821,27 @@ def preview_links(keys):
         f'<a href="{paths[key]}">{picture(pages[key]["img"])}<span>{esc(names[key])}</span>{ARROW}</a>'
         for key in keys)+'</div>'
 
-def aerospace_motors():
-    return f'''<div class="buyer-catalogue">
-    <div class="breadcrumbs">{link('home')} / {link('products')} / {link('motors')}</div>
-    {motor_catalogues.aerospace(EMAIL,icon)}
-    <section class="air-resources"><h2>Engineering resources</h2>
-    <div class="spec-list">{related_specs('aerospace-motors')}{link('aerospace-space-defence')}{link('aerospace-wiring-harnesses')}</div>
-    </section></div>{cta('aerospace-motors')}'''
+def application_guide(k):
+    breadcrumbs = link('home')+' / '+link('products')
+    if k=='wiring-harnesses':
+        catalogue = '/Documents/'+quote(docs[k][1])
+        body = motor_catalogues.harnesses(EMAIL,icon,request,catalogue)
+        resources = ''.join(link(child) for child in divisions[k])
+        resources += link('harness-manufacturing') + link('quality','Quality records')
+        resources += btn(spec[k],'Technical directory','text') + btn('/resources/#systems','Harness PDFs','text')
+        # Keep the product division's five established application routes accessible.
+        links = f'<section class="catalogue-resources"><h2>Applications &amp; manufacturing</h2><div class="spec-list">{resources}</div></section>'
+    else:
+        breadcrumbs += ' / '+link('motors')
+        if k=='aerospace-motors':
+            body = motor_catalogues.aerospace(EMAIL,icon)
+            resources = related_specs(k)+link('aerospace-space-defence')+link('aerospace-wiring-harnesses')
+        else:
+            body = motor_catalogues.defence(EMAIL,icon,request)
+            resources = link('defence','Defence capabilities')+link('defence-wiring-harnesses')+link('quality','Quality records')+related_specs(k)
+        links = f'<section class="catalogue-resources"><h2>Engineering resources</h2><div class="spec-list">{resources}</div></section>'
+    return f'''<div class="buyer-catalogue {k}">
+    <div class="breadcrumbs">{breadcrumbs}</div>{body}{links}</div>{cta(k)}'''
 
 def industry_page(k):
     p=pages[k]
@@ -835,6 +849,8 @@ def industry_page(k):
     head=feature(k,btn('#options','Explore products')+btn('#discuss','Discuss your requirements','text'))
     if k=='aerospace-space-defence':
         head=feature(k,btn(paths['aerospace-motors'],'Explore aerospace motors')+btn('#options','All aerospace products','text')+btn('#discuss','Discuss your requirements','text'))
+    if k=='defence':
+        head=feature(k,btn(paths['defence-motors'],'Explore ground defence motors')+btn(paths['wiring-harnesses']+'#rugged-equipment','Rugged wiring harnesses','text')+btn('#options','All defence products','text'))
     if k=='material-handling':
         head=motor_catalogues.handling(EMAIL,icon)
     more=document(k) if k in docs else ''
@@ -1028,7 +1044,7 @@ def quality_page():
     <div class="actions">{btn('#certifications','Download certificates','ghost')}{btn(request('quality','Supplier audit'),'Request a supplier audit')}</div></div></section>'''
 
 def detail(k):
-    if k=='aerospace-motors':return aerospace_motors()
+    if k in ('aerospace-motors','defence-motors','wiring-harnesses'):return application_guide(k)
     if k=='industrial-motors':return industrial_page()
     if k=='quality':return quality_page()
     if k=='capabilities':return capabilities_page()
@@ -1207,7 +1223,9 @@ def render(k,title,description,body,img='factory'):
                           'provider':{'@id':org['@id']},'serviceType':topics})
     guide_css=''
     if k in motor_catalogues.META:
-        guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=1">\n<script defer src="/assets/motor-catalogues.js?v=1"></script>'
+        guide_css='\n<link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">\n<script defer src="/assets/motor-catalogues.js?v=2"></script>'
+        if k=='wiring-harnesses':
+            graph[2]['hasPart']=[{'@type':'WebPage','name':names[sub],'url':BASE+paths[sub]} for sub in divisions[k]]
         graph[2].update({'@type':'CollectionPage','mainEntity':motor_catalogues.schema(k,url)})
     if k=='industrial-motors':
         guide_css='\n<link rel="stylesheet" href="/assets/industrial-motors.css?v=1">'
@@ -1299,7 +1317,10 @@ def make_index():
         'motors':'industrial electric motors BLDC PMSM PMDC AC induction axial flux EESM',
         'actuators':'motorized linear rotary electromechanical servo actuator',
         'drone-motors':'UAV propeller heavy lift multirotor fixed wing FPV',
-        'wiring-harnesses':'cable assemblies control panel wiring looms',
+        'defence-motors':'military standards MIL-STD-810 MIL-STD-461 MIL-STD-1275 STANAG 4370 JSS 55555 '+
+            ' '.join(a['name']+' '+a['application'] for a in motor_catalogues.DEFENCE['applications']),
+        'wiring-harnesses':'cable assemblies control panel wiring looms IPC/WHMA-A-620F MIL-DTL-38999 '+
+            ' '.join(a['name']+' '+a['application']+' '+' '.join(a['features']) for a in motor_catalogues.HARNESSES),
         'quality':'quality certificates ISO 9001 27001 14001 45001 50001 qualification supplier audit documentation',
         'capabilities':'factory visit virtual tour dynamometer testing machining CNC winding',
         'pcb-build-test':'PCB build and test electronics manufacturing'

@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Defence & Rugged Equipment",
+    "slug": "rugged-equipment",
+    "application": "Branched looms for harsh environments",
+    "alt": "A branched loom with circular multipin connectors",
+    "page": 9,
+    "purpose": "Connect equipment in land, airborne and naval systems with branches routed to your installation drawing.",
+    "features": [
+      "Circular or rectangular multipin connectors",
+      "Shielded looms with strain relief and branch labels",
+      "Customer-specified backshells and protective boots"
+    ],
+    "include": "Connector part numbers, routing limits and environmental requirements."
+  },
+  {
+    "name": "Cabinet & Rack Wiring",
+    "slug": "cabinet-rack",
+    "application": "Panel, relay and backplane connections",
+    "alt": "A labelled cable set with terminal blocks",
+    "page": 9,
+    "purpose": "Fit labelled wiring kits into control cabinets and electronic racks using the approved panel layout and termination schedule.",
+    "features": [
+      "Rack-to-rack and backplane wiring",
+      "Relay, terminal and instrumentation looms",
+      "Ferrules, markers and connector-to-terminal kits"
+    ],
+    "include": "Cabinet layout, wire list and termination schedule."
+  },
+  {
+    "name": "Power & Motor Drives",
+    "slug": "power-drives",
+    "application": "Motor phases, brakes and DC power",
+    "alt": "Power leads with ring lugs",
+    "page": 10,
+    "purpose": "Route power between distribution points, controllers, motors and auxiliary loads. Conductor sizes and terminations follow the approved drawing.",
+    "features": [
+      "Battery, ground and DC distribution leads",
+      "Motor phase, brake and feedback branches",
+      "Ring lugs, ferrules and protective sleeving"
+    ],
+    "include": "Voltage, current, cable lengths and terminal sizes."
+  },
+  {
+    "name": "Signal & Instrumentation",
+    "slug": "instrumentation",
+    "application": "Shielded leads for low-level signals",
+    "alt": "A shielded lead with D-sub connectors",
+    "page": 10,
+    "purpose": "Connect sensors and transducers to measurement equipment. Define how shields and drain wires terminate at each end.",
+    "features": [
+      "Shielded multicore and twisted-pair cables",
+      "D-sub and circular connector options",
+      "Shield continuity and bonding checks as specified"
+    ],
+    "include": "Signal type, pinout, shielding and grounding requirements."
+  },
+  {
+    "name": "Communication & Data",
+    "slug": "data",
+    "application": "CAN, RS-485, Ethernet and serial links",
+    "alt": "An interface cable with a split connector end",
+    "page": 11,
+    "purpose": "Connect controllers and electronic modules using the specified cable, connector and pin mapping for each interface.",
+    "features": [
+      "CAN and RS-485 assemblies",
+      "Ethernet, USB and serial cable options",
+      "Shielded adapters and interface-specific tests"
+    ],
+    "include": "Interface type, data rate, cable length and connector details."
+  },
+  {
+    "name": "Sensors & Actuators",
+    "slug": "sensors-actuators",
+    "application": "Encoder, actuator and servo looms",
+    "alt": "A sensor loom with locking connectors",
+    "page": 11,
+    "purpose": "Combine power, switching and position feedback in one branched harness between the controller and mechanism.",
+    "features": [
+      "Encoder, proximity and temperature sensor leads",
+      "Actuator, servo and brake connections",
+      "Flexible sleeves, connector locks and strain relief"
+    ],
+    "include": "Device interfaces, branch lengths, motion and bend constraints."
+  },
+  {
+    "name": "Test & Ground Support",
+    "slug": "test-adapters",
+    "application": "Breakout cables and test adapters",
+    "alt": "A breakout adapter with three test branches",
+    "page": 12,
+    "purpose": "Connect equipment under test to laboratory instruments, production fixtures and automatic test equipment.",
+    "features": [
+      "Breakout looms and diagnostic cables",
+      "Bench interfaces and mating adapters",
+      "Harness identification and test records"
+    ],
+    "include": "Equipment interface, mating connectors and test-point mapping."
+  },
+  {
+    "name": "Integrated Wiring Kits",
+    "slug": "integrated-kits",
+    "application": "Harnesses with mounting hardware",
+    "alt": "A branched assembly with a mounting block",
+    "page": 12,
+    "purpose": "Receive a matched kit of harnesses and mechanical accessories or a pre-assembled unit ready for installation.",
+    "features": [
+      "Brackets, clamps and backshells",
+      "Terminal blocks, conduit and enclosures",
+      "Motor and actuator wiring subassemblies"
+    ],
+    "include": "Parts list, mounting drawings and kit or assembly preference."
+  }
+]
