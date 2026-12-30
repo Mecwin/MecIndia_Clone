@@ -10,12 +10,11 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 35
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       PYTHONUNBUFFERED: '1'
-      MECWIN_TEST_OUTPUT: ${{ runner.temp }}/mecwin-test-output
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,6 +42,8 @@ jobs:
           npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP" axe-core@4.10.3
           echo "AXE_PATH=$RUNNER_TEMP/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
       - name: Check local receiver and browser journeys
+        env:
+          MECWIN_TEST_OUTPUT: ${{ runner.temp }}/mecwin-test-output
         run: |
           python _engineering/test_inbox.py
           python -m http.server 8160 --bind 127.0.0.1 > "$RUNNER_TEMP/site.log" 2>&1 &
