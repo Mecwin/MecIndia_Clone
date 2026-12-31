@@ -39,7 +39,7 @@ def frameless_models(record):
     return models
 
 
-def frameless_page(record, crumbs, picture, button, icon, related):
+def frameless_page(record, crumbs, picture, button, icon, related, application_guide):
     models = frameless_models(record)
     choices, bands = [], []
     for index, m in enumerate(models):
@@ -93,6 +93,7 @@ def frameless_page(record, crumbs, picture, button, icon, related):
         <figcaption><span>Frameless BLDC motor</span><span hidden>Drag to rotate</span></figcaption>
       </figure>
     </section>
+    {application_guide}
     <section class="wrap fit-review">
       <figure><img src="/images/Our%20People.webp" alt="Mecwin colleagues reviewing a machined component" width="1024" height="500" loading="lazy">
       <figcaption>Design review · Bengaluru, India</figcaption></figure>

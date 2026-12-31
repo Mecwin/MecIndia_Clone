@@ -26,44 +26,48 @@ SELECTION = {
     'industrial-wiring-harnesses': 'Which sections move with the machine?',
     'custom-cable-assemblies': 'What can we learn from your sample?',
     'control-panel-wiring': 'Can a technician reach every terminal?',
-    'agriculture': 'How much water must reach the field each day?',
+    'agriculture': 'Surface or submersible pump?',
 }
 
 # A design decision for each market. The linked photographs show Mecwin's
 # own processes, independently of the illustrative industry scenes above.
 FIELD_NOTES = {
     'aerospace-space-defence': (
-        'How much air must the fan move at altitude?',
-        'Give us the airflow and pressure drop at each operating altitude. A fan selected from a sea-level test alone may move too little air through a crowded equipment rack.',
-        'works/testing', 'Motor test equipment', 'testing-validation'),
+        'How much space does a 60 mm core need?',
+        'In a joint with 100 mm of axial space, a 60 mm stator core leaves 40 mm for the winding ends and other components. Put the bearings, encoder and cable exit on the same section drawing before committing to the housing.',
+        'works/turning', 'CNC turning', 'mechanical-design'),
     'defence': (
-        'Which interfaces must stay unchanged?',
-        'For a replacement drive, start with the mounting points, available space and supply. Agree on a secure exchange with our team before sharing any controlled drawings.',
-        'works/turning', 'CNC turning', 'cnc-machining'),
+        'Can a cable pass continuity and still need rework?',
+        'The MWH-PC-2601 instrument lead has a screened pair and a separate shield termination. A continuity test can confirm the signal path while missing an open shield. Specify the bond check as a separate acceptance step.',
+        'works/harness-set', 'Cable assembly', 'harness-manufacturing'),
     'drones-uavs': (
-        'How long will the aircraft hover?',
-        'A thrust reading at take-off tells only part of the story. Give us the hover time and propeller limits so we can discuss current draw and temperature over the flight.',
-        'works/balance', 'Rotor balancing', 'motor-manufacturing'),
+        'What does an extra 1.2 A buy?',
+        'At 48 V and 50% throttle, the P60 Pin KV170 produces 685 gf more static thrust with a 22 × 6.6 propeller than with a 20 × 6. Current rises from 5.4 A to 6.6 A. For an endurance comparison, measure both at the same hover thrust.',
+        'works/balance', 'Rotor balancing', 'testing-validation'),
     'industrial': (
-        'Can the conveyor restart fully loaded?',
-        'A line can stop with every station occupied. Tell us the load on the belt and how quickly it must get moving again. We can then check starting torque alongside the normal running duty.',
+        'Will the joint tolerate a four-second peak?',
+        'Mecwin’s 3 N·m frameless motor has a 4 N·m peak rating for four seconds. A positioning cycle with repeated peaks also needs a thermal check. Include the dwell time, holding torque and cooling path in the test plan.',
         'works/testing', 'Motor test equipment', 'testing-validation'),
     'material-handling': (
-        'What happens on the steepest ramp?',
-        'Tell us the loaded truck mass, wheel diameter, gradient and restart conditions. The torque needed to pull away on a ramp can determine which drive wheel fits the job.',
+        'What turns a 3,000 rpm motor into a 1.5 m/s drive?',
+        'For a 180 mm wheel rolling without slip, 1.5 m/s works out to about 159 rpm. A motor running at 3,000 rpm would need an overall reduction of about 18.85 to 1. Check the loaded tyre diameter and ramp torque before choosing the gearbox.',
         'works/gear', 'Gear cutting', 'cnc-machining'),
     'off-highway': (
-        'How often does the pump start under pressure?',
-        'Two machines with the same pump can put different demands on a motor. Share the pressure at start-up, the time spent lifting and the wait between cycles.',
-        'works/testing', 'Motor test equipment', 'testing-validation'),
+        'Can the harness follow the machine through full travel?',
+        'On a moving attachment, the shortest cable route can pull on a connector at full extension. Mark the clamps and measure the service loop at both stops. On a screened signal pair, include a shield bond check after the movement test.',
+        'works/harness-set', 'Cable assembly', 'harness-manufacturing'),
     'process-chemical': (
-        'What changes as the process warms up?',
-        'A mixer may need its highest torque when the contents are cold. Describe the material at start-up and at working temperature so both conditions enter the drive review.',
-        'works/turning', 'CNC turning', 'cnc-machining'),
+        'Can two 0.18 kW motors drive the same pump?',
+        'At 50 Hz, two frame 63 motors deliver about 0.60 N·m at 2,850 rpm and 1.23 N·m at 1,400 rpm respectively. The slower motor supplies roughly twice the torque. A directly coupled impeller also runs at about half the speed, changing the flow and head.',
+        'works/testing', 'Motor test equipment', 'testing-validation'),
     'oil-gas': (
-        'Does the nameplate match the installation?',
-        'Bring the site classification and ambient temperature limits to the first review. Match the exact motor, its markings and certificate scope to the equipment specification.',
-        'works/stator', 'Stator assembly equipment', 'motor-manufacturing'),
+        'Will the pump panel fit through the door?',
+        'On a 300 hp refinery pump panel drawing, the cabinet stands 2,000 mm high. The canopy adds another 200 mm. Verify access, floor openings and cable entry against the released drawing before preparing the site.',
+        'works/engineering', 'Engineering workshop', 'mechanical-design'),
+    'agriculture': (
+        'How much water must the pump deliver each hour?',
+        'For example, a farm needing 60 m³ a day over six effective pumping hours needs an average flow of 10 m³/h. Check the pump curve at the total head and allow for changes in sunlight and water level through the season.',
+        'works/testing', 'Motor test equipment', 'testing-validation'),
 }
 
 # Keys match the marked parts in the accessible source diagrams. The static

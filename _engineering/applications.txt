@@ -1,0 +1,235 @@
+# [page|question] followed by application|selection guidance|brief inputs|next page
+[aerospace-space-defence|Which aircraft subsystem are you designing?]
+Equipment cooling|Start with the pressure drop through the installed duct. Compare airflow at the hottest operating point and the highest operating altitude.|Airflow, pressure drop, altitude and power supply|aerospace-motors
+Mechanism positioning|A frameless motor can use the mechanism’s own shaft. Check how the bearing seats locate the rotor and where heat leaves the stator.|Installation envelope, travel, holding torque and duty|frameless-motors
+Avionics connections|Review branch exits with the unit installed. The backshell and bend radius can take more space than the connector body.|Connector references, route and inspection requirements|aerospace-wiring-harnesses
+
+[defence|What needs to change in the assembly?]
+Replace an existing motor|Check the mounting face, shaft and electrical interface against the original unit. Agree how the replacement will be accepted under load.|Non-sensitive interface limits and acceptance criteria|defence-motors
+Move a cover or mechanism|Measure the load through the whole stroke. Identify where the actuator must hold and how the mechanism will be released for maintenance.|Travel, peak force, duty and environmental limits|custom-actuators
+Replace a cable assembly|Confirm connector keying, approved contacts and shield termination. Arrange a secure transfer before sharing any controlled information.|Assembly reference, revision and required records only|defence-wiring-harnesses
+
+[drones-uavs|Which part of the flight sets the motor load?]
+Sustained hover|Use the thrust required per rotor at take-off mass. Compare input current and winding temperature with the intended propeller at hover.|All-up mass, rotor count, battery and hover time|multirotor-motors
+Payload lift|A short take-off peak and a long loaded climb impose different thermal limits. Check voltage drop at the end of the flight as well as at launch.|Loaded mass, climb duration and propeller clearance|heavy-lift-drone-motors
+Climb and cruise|Static thrust helps assess launch. Check propeller speed and current in forward flight before estimating endurance at cruise.|Launch method, climb time, cruise speed and supply|fixed-wing-uav-motors
+
+[industrial|What does the machine need to do?]
+Restart a loaded conveyor|Work back from belt speed and roller diameter. Allow for a full line after a stop and check the drive current limit during acceleration.|Belt speed, roller diameter, payload and restart time|conveyors
+Index a rotary table|An axis may spend more time stopped than moving. Compare acceleration torque with the torque required to hold position between moves.|Table inertia, index angle, settling time and repeatability|integrated-servo-actuators
+Run a process fan|Start with the airflow profile through a shift. Compare fixed-speed operation with a variable-frequency drive and check motor cooling at the lowest speed.|Fan curve, supply, operating hours and speed range|industrial-motors
+
+[material-handling|Which function are you sizing?]
+Travel and traction|Size wheel torque for a loaded start on the steepest ramp. Then check continuous travel at the required speed on level ground.|Gross mass, wheel diameter, gradient and battery voltage|traction
+Lift and lower|Map the busiest lift sequence in a shift. A hydraulic drive also needs the pressure at breakaway and the flow required to reach lift speed.|Load, lift height, cycle time and starts per hour|lift-drives
+Steer at low speed|Turning a loaded truck on a high-friction floor can demand more assistance at standstill than during travel.|Axle load, steering ratio, tyre type and supply|steering
+
+[off-highway|Where does the machine need power?]
+Hydraulic power pack|For a tipper or compact excavator, distinguish starting with residual pressure from starting unloaded. Check the coldest oil condition.|Pump displacement, initial pressure, flow and oil temperature|hydraulic-pumps
+Auxiliary fan or pump|The auxiliary may run while the main drive is stationary. Check heat rejection inside the enclosure and the available battery power.|Load curve, bus voltage, dust exposure and cooling|auxiliary
+Electric actuator|Trace the linkage through tipping or deployment. Peak force can occur where the mounting geometry gives the shortest lever arm.|Pivot locations, stroke, load and holding requirement|linear-actuators
+
+[process-chemical|Which load does the drive see?]
+Metering or dosing|A dosing mechanism can impose a repeating torque peak. Check the lowest stable speed and the response to each stroke with the controller.|Dose rate, stroke frequency, speed range and feedback|controllers
+Gear or progressive cavity pump|Use viscosity at the coldest start and the pressure across the pump. Check the rated shaft speed before comparing motors by power.|Fluid, inlet and outlet pressures, speed and start frequency|pump-motor-speed
+Mixer or agitator|A settled batch can resist the first turn. Review breakaway torque, gearbox ratio and shaft loads with the actual mounting arrangement.|Impeller, batch conditions, starting torque and run time|custom-motors
+
+[oil-gas|What must the installation review cover?]
+Hazardous location|Check the exact equipment marking, certificate schedule and permitted operating conditions. A flameproof enclosure description alone cannot establish site acceptance.|Jurisdiction, zone, gas group, temperature class and ambient limits|quality
+Pump or compressor|Compare starting torque with the driven machine’s load curve. Check the supply voltage dip and how long acceleration takes under the worst starting condition.|Supply, load curve, inertia and permitted start current|industrial-motors
+Control panel interface|Trace each motor lead, indication and interlock to the panel terminals. Confirm which equipment is installed inside the classified area.|Terminal schedule, cable entries and installation boundaries|pump-control-panel
+
+[agriculture|What are you powering on the farm?]
+Solar irrigation|Daily water volume and total head determine the pump duty. Check the lowest seasonal water level before choosing a surface or submersible installation.|Daily volume, pumping head, bore size and solar array|controllers
+Remote pump monitoring|Start with a fault that triggers a site visit. Decide which electrical readings and run events the technician needs before travelling.|Pump sites, available signals, mobile coverage and service process|iot
+Crop spraying|Compare hover current with a full tank and a nearly empty tank. Check propeller clearance and the duration of each loaded flight.|Take-off mass, rotor count, tank capacity and battery voltage|drone-motors
+
+[motors|Where does the motor fit in your machine?]
+Standard frame|Use the nameplate and mounting dimensions to narrow the range. Match shaft speed and starting duty before choosing the frame.|Rated output, speed, supply and mounting code|industrial-motors
+Inside a mechanism|A separate stator and rotor can shorten the assembly when the machine already provides a shaft and bearings. Check concentricity at operating temperature.|Housing bore, shaft diameter, torque and cooling path|frameless-motors
+At a driven wheel|Start with wheel speed and tractive force. Check how much room remains for reduction gearing, tyre clearance and the brake.|Wheel size, load, travel speed and ramp gradient|geared-motors
+
+[controllers|Which motor and supply will the controller manage?]
+AC pump or conveyor|Compare the starting torque and minimum operating speed with the drive’s current limit. Verify motor cooling over the whole speed range.|Nameplate, mains voltage, load curve and control signal|industrial-motors
+BLDC or PMSM drive|Match the voltage limits and rotor feedback to the winding. Specify how quickly torque must respond when the load changes.|DC bus range, feedback type, peak current duration and stop behaviour|drive-development
+Solar pump with MPPT|Check the array’s open-circuit voltage in cold weather and its working voltage in heat. Match both to the controller and the pump motor.|Module data, string arrangement, pump rating and total head|agriculture
+
+[actuators|How does the load move?]
+Push or pull|Check the available length at both ends of travel. The actuator may need additional clearance for the connector, clevis and cable bend.|Stroke, force, retracted length and travel time|linear-actuators
+Rotate a joint|Calculate torque at the output through the full angle. Decide how much lost motion the joint can tolerate when it changes direction.|Travel angle, moment arm, torque and position tolerance|rotary-actuators
+Follow a motion profile|An axis that must settle between fast moves needs a feedback and control review. Define accuracy at the driven mechanism.|Motion profile, inertia, settling time and network interface|integrated-servo-actuators
+
+[drone-motors|What kind of aircraft are you building?]
+Multirotor|Compare propellers at the same required thrust. Check current at hover and temperature over the flight before choosing the winding.|Target thrust per rotor, propeller limits and cell count|multirotor-motors
+Fixed-wing UAV|Separate the launch and climb points from the longer cruise segment. The propeller sees different inflow at each speed.|Flight speeds, climb duration, propeller and battery|fixed-wing-uav-motors
+FPV aircraft|Check motor bolt spacing, shaft fit and propeller clearance first. Verify current during repeated throttle changes against the controller limits.|Frame, propeller, winding preference and ESC rating|fpv-drone-motors
+
+[wiring-harnesses|Where will the harness be installed?]
+Airborne equipment|Review the branch layout with the mating units in place. Agree on contact tooling, identification and the inspection records for each build.|Drawing revision, connector series and traceability needs|aerospace-wiring-harnesses
+Moving machinery|Separate moving and stationary runs. Specify bend radius and cycle count at the points where the cable changes direction.|Travel, routing, environment and flex life|industrial-wiring-harnesses
+Control cabinet|Use the terminal schedule to group power and signal runs. Confirm label orientation and access for replacement of individual conductors.|Cabinet layout, wire list, labels and test plan|control-panel-wiring
+
+[industrial-motors|How will the motor start?]
+Direct from the supply|Check that the line can deliver the starting current and that the load reaches speed within the permitted acceleration time.|Supply voltage and frequency, load torque and switching method|ac-induction
+Variable-speed operation|For a pump or fan, compare shaft torque at each speed. At low speed the motor’s own fan may provide less cooling.|Operating points, minimum speed, drive settings and duty|controllers
+High-inertia start|A loaded mill or crusher can need substantial starting torque over an extended period. Compare the MEC60 wound-rotor option with the site’s permitted starting current.|Inertia, starts per hour, supply and acceleration limit|motor-selection
+
+[aerospace-motors|Which interface sets the design limit?]
+Fan and duct|Check the installed fan curve at the operating altitude. Restricted inlets and bends can change the pressure the fan must overcome.|Flow, static pressure, altitude and inlet temperature|aerospace-space-defence
+Rotor and shaft|Where the mechanism carries the bearings, review the rotor fit and axial location with the housing tolerances. Include the thermal path into the structure.|Interface drawing, radial clearance and thermal limits|frameless-motor-fit
+Wiring and connector|Place the connection where it can be inspected after installation. Verify keying, pin assignment and strain relief with the equipment designer.|Connector family, lead exit, mating space and records|aerospace-wiring-harnesses
+
+[defence-motors|What is the scope of the motor review?]
+Replacement unit|Identify which shaft, flange and electrical interfaces must remain unchanged. Arrange an approved channel for any controlled files.|Non-sensitive reference, interface constraints and inspection route|defence
+Vehicle auxiliary|A fan or pump may run for long periods while the vehicle is stationary. Establish the available airflow and minimum supply voltage.|Duty, supply range and environmental limits|auxiliary
+Production release|Agree which records must accompany the first article and each subsequent batch. Identify any required witness inspections before quoting.|Required records, inspection authority and release stages|quality
+
+[frameless-motors|Which interface are you checking?]
+Housing fit|The mounting bore locates the stator. Check the housing tolerance and retention method over the full temperature range.|Bore, stack length, retention and thermal path|frameless-motor-fit
+Shaft and bearings|Add shaft runout, bearing clearance and deflection under load. Review the resulting rotor position around the full circumference.|Shaft drawing, bearing span, speed and external loads|mechanical-design
+Position feedback|Confirm where the encoder mounts and how its zero position relates to the rotor. Leave access for assembly and alignment.|Encoder interface, angular accuracy and available space|drive-development
+
+[geared-motors|Which output condition governs the gearbox?]
+Wheel traction|Convert travel speed to wheel rpm before choosing the ratio. Check the torque needed to pull away on a ramp separately from steady travel.|Wheel diameter, speed, gradient and loaded mass|drive-wheel-speed
+Conveyor restart|Use the driven roller diameter and belt speed to find output rpm. Include the breakaway load after a full line stop.|Roller size, payload, acceleration time and starts per hour|conveyors
+Frequent reversal|The output may change direction before the motor has cooled. Check backlash, reflected inertia and peak tooth loads over the repeating cycle.|Move angle, cycle time, inertia and allowable backlash|mechanical-design
+
+[custom-motors|What do you already have?]
+A duty cycle|Plot torque against speed for each part of the cycle. Include pauses and short overloads so the winding can be checked against the thermal duty.|Operating points, durations, supply and ambient temperature|electrical-design
+A fixed envelope|Start with the mounting face and shaft datum. Identify where the connector, cooling path and assembly tools must fit.|Outline drawing, shaft loads and keep-out zones|mechanical-design
+A prototype to industrialise|Record the operating points that the prototype already meets. Define the measurements and tolerances that a production sample must repeat.|Revision, test method, pilot quantity and annual demand|oem-manufacturing
+
+[multirotor-motors|Which operating point are you comparing?]
+Hover|Use the intended propeller and battery voltage to compare input power at the same thrust. Record ambient temperature and test duration.|Take-off mass, rotor count and hover time|uav-propeller-load
+Climb|Check how long the aircraft must sustain the climb before returning to hover. Account for the voltage at the controller under load.|Climb time, thrust target, voltage and current limits|controllers
+Spraying cycle|The aircraft carries less mass on each pass. Review current at the start and end of a tank and the time available to cool between flights.|Full and empty mass, pass duration and refill interval|agriculture
+
+[heavy-lift-drone-motors|What limits the loaded flight?]
+Propeller diameter|Compare motors with propellers that clear the frame and adjacent rotors. A larger propeller changes both current and reaction torque.|Rotor spacing, propeller limits and target thrust|uav-propeller-load
+Battery current|Check the combined current of all motors at take-off. Use the lowest loaded bus voltage expected during a mission.|Battery configuration, cable length and ESC current limit|controllers
+Repeated flights|A peak reading on a cool motor cannot predict the next climb after a quick turnaround. Define a repeatable heating and cooling sequence.|Loaded flight time, turnaround and temperature limits|testing-validation
+
+[fpv-drone-motors|What needs to match the frame?]
+Mounting pattern|Check the bolt circle, available thread depth and propeller hub. Allow for the thickness of the arm when choosing fasteners.|Arm drawing, hole spacing and propeller attachment|mechanical-design
+Battery and winding|Motor KV describes speed per volt under light load. Use propeller test data to judge the current the controller must handle.|Cell count, propeller diameter and pitch, ESC rating|bldc
+Propeller change|Changing pitch or blade count changes the load. Compare thrust and current at a common voltage before approving a substitution.|Original propeller, candidate propeller and test voltage|uav-propeller-load
+
+[fixed-wing-uav-motors|Which part of the flight needs review?]
+Launch and climb|Check the highest sustained climb load and the time spent there. Measure voltage at the controller during launch.|Launch condition, propeller and climb duration|controllers
+Cruise|Forward speed changes propeller loading. Use cruise measurements or a propeller map to assess endurance alongside static tests.|Airspeed, required thrust, rpm and endurance target|drones-uavs
+Motor installation|A cowling can restrict airflow around the motor. Plan a temperature check with the final inlet and outlet geometry.|Cowling section, motor mount and cooling openings|testing-validation
+
+[custom-uav-motors|Where does a standard motor fall short?]
+Airframe interface|Set the bolt pattern, propeller attachment and cable exit before changing the housing. Identify which dimensions cannot move.|Mount drawing, propeller hub and mass allowance|mechanical-design
+Electrical match|Work from thrust and propeller speed to review the winding, voltage and controller together. Include the loaded battery condition.|Thrust points, propeller, supply range and ESC limits|electrical-design
+Prototype test|Agree on a sequence of operating points and the measurements for each. Record both current and temperature against elapsed time.|Propeller reference, duty, cooling and acceptance limits|prototyping
+
+[linear-actuators|What happens along the stroke?]
+Lift a platform|The actuator force depends on linkage geometry. Check the least favourable lever arm and the required behaviour after power loss.|Load, pivot dimensions, stroke and holding method|lift-drives
+Push or position|Check the guide system for side loads and confirm the approach direction at the target. Compare positioning accuracy over repeated strokes.|Push force, speed, travel and repeatability|actuator-manufacturing
+Fit a restricted space|Measure between mounting centres when fully open and closed. Check clearance for the motor body, fasteners and cable exit.|Retracted length, extended length and mounting orientation|custom-actuators
+
+[rotary-actuators|What is the joint expected to do?]
+Move between stops|Allow for the inertia of the driven part and the available stopping angle. Identify how travel limits are detected.|Angle, move time, inertia and end limits|mechanical-design
+Hold a position|The load can exert its largest turning moment while stopped. Check holding duty, brake requirements and temperature rise.|Holding torque, dwell time and power-off behaviour|electromechanical-actuators
+Index repeatedly|Measure accuracy at the output after approaching from both directions. Include backlash and settling time in the acceptance test.|Step angle, cycles per hour and allowable error|integrated-servo-actuators
+
+[electromechanical-actuators|Which mechanism will move the load?]
+Screw drive|Check the relationship between screw lead, travel speed and motor rpm. Assess back-driving under the maximum external load.|Stroke, thrust, speed and holding requirement|linear-actuators
+Geared joint|Compare motor speed with output speed over the move. Include transmission efficiency, backlash and the space for feedback.|Peak torque, output angle, move time and reversal rate|rotary-actuators
+Linkage|Plot force and speed at the critical linkage positions. Verify the installation envelope with the moving part at both limits.|Pivot drawing, load direction and travel limits|custom-actuators
+
+[integrated-servo-actuators|Which part of the motion needs precision?]
+Positioning|Decide whether feedback is measured at the motor or at the load. Transmission compliance between them affects accuracy.|Output tolerance, encoder type and mechanical ratio|drive-development
+Following a profile|Review velocity and acceleration across the complete move. Test the highest tracking error during changes of direction.|Motion trace, load inertia and permitted tracking error|testing-validation
+Machine integration|Confirm bus timing, homing signals and how the axis should respond to loss of communication. Identify the controller responsible for each limit.|Network, update rate, feedback and stop sequence|embedded-software
+
+[custom-actuators|Which constraint drives the redesign?]
+Installation envelope|Check mounting centres and cable clearance at both ends of travel. Flag the service access needed after assembly.|Interface drawing, movement envelope and installation sequence|mechanical-design
+Load and holding|Separate moving force from stationary holding load. Agree what must happen following loss of supply before choosing a mechanism.|Load profile, dwell time and required power-off state|actuators
+First article|Define measurable checks for travel, force, repeatability and temperature. Set the duty cycle for the sample test.|Prototype quantity, test fixture and acceptance limits|prototyping
+
+[aerospace-wiring-harnesses|Which installation detail needs review?]
+Branch routing|Locate breakouts from a defined datum. Check backshell clearance, support points and minimum bend radius along the actual route.|Route drawing, branch lengths and connector orientation|aerospace-space-defence
+Connector termination|Match contact size and wire construction to the approved tooling. Identify the inspection method for crimp and shield termination.|Approved component list and termination requirements|harness-manufacturing
+First article records|Agree how each assembly is identified and which wire, contact and inspection records must accompany it. Confirm programme requirements before release.|Drawing revision, inspection plan and traceability scope|engineering-records
+
+[defence-wiring-harnesses|What must the cable assembly preserve?]
+Mating interface|Check connector keying, backshell orientation and service access against the existing equipment. Keep controlled drawings out of the initial enquiry.|Non-sensitive reference and secure transfer requirements|defence
+Shield continuity|Define the shield connection at each end and how continuity will be checked. Record any customer-approved termination method.|Cable type, termination method and test limits|instrument-cable
+Repeat production|Identify which parts permit approved equivalents. Agree how substitutions and batch inspection results will be recorded.|Revision, quantity and component approval process|quality
+
+[industrial-wiring-harnesses|How does the cable move in service?]
+Fixed machine wiring|Check connection points and service loops with panels and guards installed. Make labels readable from the maintenance position.|Equipment layout, termination list and label format|control-panel-wiring
+Moving axis|Measure bend radius at the tightest point in the cable carrier. Consider travel, speed and the number of reversals per shift.|Bend radius, travel, cycle count and exposure|industrial
+Motor feedback|Plan the encoder route alongside the power wiring. Confirm shielding, return conductors and pin assignments at both connectors.|Encoder type, cable length and grounding scheme|instrument-cable
+
+[custom-cable-assemblies|What can you supply for the first build?]
+A released drawing|Check the parts list against the connector views. Agree how to record revisions and handle components with long lead times.|Drawing number, revision, quantity and approved alternatives|harness-manufacturing
+An existing sample|Document lengths, labels and pin mapping. Confirm hidden details such as conductor size and shield termination with the design owner.|Sample condition, mating parts and intended environment|prototyping
+A connection list|Turn the equipment connections into a branch layout and test schedule. Confirm connector orientation from the correct mating face.|Endpoint list, routing sketch and continuity requirements|engineering-records
+
+[control-panel-wiring|Which part of the cabinet is being wired?]
+Motor power|Check conductor terminations, routing and bending space at the drive. Leave clearance to remove the terminals during service.|Panel layout, current rating and terminal types|pump-control-panel
+Sensor and control|Confirm the signal reference and shield connection for each circuit. Check polarity and wire identification against the input list.|I/O schedule, pin map and shield requirements|instrument-cable
+Door and field wiring|Allow for door travel without pulling on terminals. Verify the loop at both extremes and identify field connections separately.|Door geometry, cable entry points and label schedule|industrial-wiring-harnesses
+
+[traction|Which part of the route sets the load?]
+Level travel|Convert travel speed into loaded wheel rpm. Check whether the drive can travel continuously at that speed between stops.|Wheel diameter, speed, surface and loaded mass|drive-wheel-speed
+Ramp restart|A ramp start needs torque before the vehicle gains speed. Compare wheel grip, peak current and how long the truck stays on the slope.|Gradient, gross mass, driven wheels and battery limit|geared-motors
+Repeated stops|Review the full route with acceleration, braking and idle time. Check motor temperature after several representative trips.|Route length, stops per trip and trips per hour|controllers
+
+[hydraulic-pumps|How does the hydraulic circuit operate?]
+Cold start|Cold oil can require more shaft torque. Check the starting pressure and whether the circuit unloads during the first turn.|Oil grade, lowest temperature and initial pressure|off-highway
+Loaded lift|Use displacement and target flow to establish pump speed. Review the peak pressure separately from the pressure during travel.|Displacement, flow, pressure and lift time|lift-drives
+Repeated cycles|Include lowering and idle periods in the duty cycle. Check temperature rise at the most frequent operating sequence.|Cycle chart, battery range and ambient temperature|testing-validation
+
+[forklifts|Which forklift drive needs review?]
+Travel|Use the loaded truck mass and the steepest part of the route to check wheel torque. Include the maximum permitted acceleration.|Gross mass, grade, speed and tyre size|traction
+Mast lift|Size for the required lift speed with a full pallet. Include attachment weight when checking pump pressure and cycle time.|Capacity, attachment, lift speed and cycles per shift|hydraulic-pumps
+Steering|Check the steering demand at low speed with the actual axle load and tyre contact. Identify the available feedback signals.|Axle load, steering geometry and supply|steering
+
+[pallet-trucks|What limits the truck layout?]
+Tiller clearance|Check the swept envelope with the tiller at full lock. Allow for the brake release and cable exit above the drive wheel.|Wheel diameter, steering angle and mounting dimensions|geared-motors
+Loading ramp|Confirm the transition between level floor and ramp. Check a loaded restart at the steepest point and any threshold the wheel crosses.|Load, ramp gradient, threshold height and travel speed|traction
+Short lift|A short fork lift can repeat many times per hour. Size the pump motor using the busiest collection and delivery cycle.|Fork travel, lift time, pump pressure and start frequency|lift-drives
+
+[stackers|Which part of the stacking cycle is critical?]
+Raising a pallet|Account for the carriage, forks and load through the highest lift stage. Establish pump flow from the required vertical speed.|Capacity, lift height and target time|lift-drives
+Aisle travel|Frequent positioning moves can dominate the duty even on a short route. Include reversals between the rack and staging area.|Travel distance, loaded speed and stops per hour|traction
+Positioning at the rack|Check turning effort at low speed and wheel clearance during the approach. Allow for the change in axle loading with a pallet.|Turning radius, axle load and steering ratio|steering
+
+[steering|When is the steering demand highest?]
+Turning at rest|Specify the surface and tyre contact conditions. Check the torque at the steered wheel against the assistance available through the reduction stage.|Wheel load, tyre, surface and ratio|geared-motors
+Repeated reversals|Compare the commanded angle with actual wheel movement as direction changes. Include mechanical play and sensor resolution.|Angle range, reversal rate and allowable error|rotary-actuators
+Automatic guidance|Define where position is measured and how the controller reports a tracking fault. Review the vehicle interface with the integrator.|Feedback, interface, update rate and fault response|drive-development
+
+[lift-drives|How is the platform raised?]
+Hydraulic cylinder|Check required flow over the lift and pressure at breakaway. Allow for the starting current at the lowest battery voltage.|Cylinder size, lifting load, time and pressure|hydraulic-pumps
+Scissor mechanism|Force changes as the arms open. Check the geometry near the lowest position and the independent load-holding arrangement.|Pivot sketch, minimum height, load and travel|linear-actuators
+Screw or geared lift|Compare travel per motor revolution with the required lift speed. Check braking and back-driving under the maximum load.|Screw lead, gear ratio, load and holding time|electromechanical-actuators
+
+[reach-trucks|Which mast or travel movement are you sizing?]
+Extend the carriage|Measure horizontal force with the mast under load. Check the drive at both ends of reach and during direction changes.|Reach distance, carriage load and move time|linear-actuators
+Lift to rack height|Review the maximum lifting load and flow needed at each mast stage. Include the busiest sequence of picks.|Lift stages, pallet mass, pressure and cycle rate|lift-drives
+Enter a narrow aisle|Use wheel geometry and turning radius to check low-speed manoeuvring. Identify the position tolerance required at the rack.|Truck width, turning radius and steering feedback|steering
+
+[agv|What happens along the guided route?]
+Loaded departure|Check wheel torque when leaving the station with a full load. Establish the acceleration limit imposed by the payload.|Vehicle mass, payload, ramp grade and driven wheels|traction
+Continuous transfer|Use loaded wheel size to calculate rpm at line speed. Review losses through the gearbox for the longest uninterrupted trip.|Speed, wheel diameter and travel duration|drive-wheel-speed
+Station approach|Compare the distance travelled per feedback count with the required stopping tolerance. Include braking delay and tyre slip.|Docking speed, stopping distance and feedback interface|integrated-servo-actuators
+
+[amr|Which manoeuvre sets the drive requirement?]
+Turning in place|Counter-rotating wheels can draw substantial current on a high-grip floor. Assess wheel load and tyre scrub during a pivot.|Track width, surface, wheel load and turning rate|traction
+Variable routes|Use the busiest representative route to estimate temperature rise. Include queues and repeated accelerations after obstacles.|Payload, acceleration, stop frequency and idle time|testing-validation
+Precision docking|Define position tolerance at the payload transfer point. Check backlash and feedback resolution after a reversal.|Docking accuracy, wheel diameter and encoder data|drive-development
+
+[conveyors|Which part of the line are you driving?]
+Continuous belt|Use belt speed and pulley diameter to find running rpm. Review loaded belt pull and how the motor will be cooled at that speed.|Pulley diameter, speed, belt pull and shift duration|industrial-motors
+Accumulating rollers|Each zone may restart with a parcel resting on it. Check the maximum parcel load and the release interval between zones.|Roller size, package mass and starts per minute|geared-motors
+Sorting station|A sorter must move and settle before the next item arrives. Agree on timing, available angular travel and feedback.|Item spacing, line speed, angle and response time|rotary-actuators
+
+[auxiliary|Which accessory runs independently of travel?]
+Cooling fan|Check the fan curve with the installed guard and duct. Include the hottest period when the machine is stationary.|Airflow, pressure drop, voltage and ambient temperature|bldc
+Lubrication pump|Establish the flow required before the main machine starts. Check the torque demand at the lowest oil temperature.|Oil grade, pressure, displacement and run time|hydraulic-pumps
+Accessory mechanism|Define the available travel and the load at the end of motion. Verify access to the actuator with surrounding equipment installed.|Space, travel, force and duty cycle|custom-actuators

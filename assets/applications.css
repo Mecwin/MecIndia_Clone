@@ -1,0 +1,72 @@
+/* Shared application selection and enquiry handoff. */
+.use-guide{width:var(--measure);max-width:1320px;margin:0 auto;padding:clamp(38px,4vw,66px) 0;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:5%;align-items:start;border-bottom:1px solid var(--line)}
+:is(.buyer-catalogue,.industrial-page)>.use-guide{width:100%}
+.use-guide .kicker,.propeller-guide .kicker{margin-bottom:11px}
+.use-guide h2,.propeller-guide h2{margin:0 0 19px;color:var(--navy);font:750 clamp(26px,2.28vw,39px)/1.16 var(--font);letter-spacing:-.04em;text-wrap:balance}
+.use-guide svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.use-options{border-top:1px solid var(--line)}
+.use-options a{display:flex;align-items:center;gap:15px;min-height:53px;padding:12px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--navy);font:720 clamp(15px,1.13vw,18px)/1.38 var(--font);letter-spacing:-.015em}
+.use-options span{font:730 12px/1 var(--font);font-variant-numeric:tabular-nums;color:var(--ink)}
+.use-options svg{margin-left:auto;color:var(--accent)}
+.use-options a:hover{background:var(--paper)}
+.use-options [aria-selected="true"]{box-shadow:inset 3px 0 var(--accent);color:var(--accent);background:var(--tint)}
+.use-options [aria-selected="true"] span{color:var(--accent)}
+.use-content{display:grid;gap:14px;align-self:stretch;min-width:0}
+.use-case{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,2vw,36px);align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:var(--corner);padding:clamp(21px,2.2vw,34px)}
+.use-case[hidden]{display:none}
+.use-notes{display:flex;flex-direction:column;align-items:start}
+.use-notes h3{font:750 clamp(22px,1.74vw,28px)/1.19 var(--font);letter-spacing:-.03em;color:var(--navy);margin:0}
+.use-notes p,.use-inputs{font:400 clamp(15px,1.09vw,17px)/1.56 var(--body-font);color:var(--ink);text-wrap:pretty;margin:11px 0 16px}
+.use-inputs{width:100%;padding-top:13px;border-top:1px solid #cad9e5;margin:0 0 17px}
+.use-inputs strong{display:block;font:760 12px/1.45 var(--font);color:var(--copper);letter-spacing:.095em;text-transform:uppercase;margin-bottom:5px}
+.use-enquire{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:11px 17px;min-height:45px;margin-top:auto;background:var(--blue);border-radius:var(--corner);color:white;text-decoration:none;font:730 15px/1.35 var(--font)}
+.use-enquire:hover{background:var(--action-hover);color:white}
+.use-reference{align-self:center;display:block;text-decoration:none;min-width:0;color:var(--accent)}
+.use-reference img{display:block;height:clamp(148px,12vw,194px);width:100%;object-fit:cover;object-position:center;border-radius:var(--corner)}
+.use-reference.is-part{isolation:isolate}
+.use-reference.is-part img{object-fit:contain;mix-blend-mode:multiply}
+.use-reference span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;min-height:44px;font:725 15px/1.38 var(--font);letter-spacing:-.01em;text-wrap:pretty}
+.use-reference:hover span{text-decoration:underline;text-underline-offset:4px}
+.use-guide+.wrap>.pair:first-child{margin-top:0}
+.detail-cover .drawing-art:has(img.photo){background:none}
+.detail-cover .drawing-art img.photo{display:block;width:auto;height:auto;max-height:307px;max-width:100%;border-radius:var(--corner);margin:0}
+.offering .industry-uses{border-top:1px solid #cbdce9;margin:19px 0 0;padding-top:15px;font-size:15px;line-height:1.65}
+.industry-uses strong{display:block;font:730 16px/1.4 var(--font);color:var(--navy);margin-bottom:6px}
+.propeller-guide{padding:35px 0 20px}
+.propeller-guide [role=region]{overflow-x:auto}
+.propeller-guide p{max-width:84ch}
+.propeller-guide table{border-collapse:collapse;min-width:560px;width:100%;text-align:left}
+.propeller-guide :is(th,td){padding:14px 18px;font-size:16px;line-height:1.5;border-bottom:1px solid var(--line)}
+.propeller-guide thead th{background:var(--deep);color:white;font-family:var(--font)}
+.propeller-guide tbody th{font-family:var(--font);color:var(--navy)}
+.propeller-guide a{color:var(--accent)}
+@media(min-width:761px) and (max-width:1100px){
+ .use-guide{grid-template-columns:35% minmax(0,1fr);gap:4%}
+ .use-case{grid-template-columns:1fr;gap:14px}
+ .use-reference{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:15px}
+ .use-reference img{width:85px;height:62px}
+ .use-reference span{flex:1}
+}
+@media(max-width:760px){
+ .use-guide{grid-template-columns:minmax(0,1fr);gap:16px;width:91%;padding:32px 0}
+ .use-options a{min-height:46px;padding:10px 13px;gap:10px}
+ .use-case{grid-template-columns:minmax(0,1fr);padding:18px;gap:16px}
+ .use-reference{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+ .use-reference img{width:26%;height:66px}
+ .use-reference span{flex:1;font-size:14px;padding:0}
+ .use-enquire{font-size:14px}
+ .propeller-guide table{table-layout:fixed;min-width:0}
+ .propeller-guide :is(th,td){font-size:clamp(13px,3.6vw,15px);padding:8px 4px;overflow-wrap:anywhere}
+ .propeller-guide th:first-child{width:18%}
+ .propeller-guide th:nth-child(2){width:30%}
+ .propeller-guide thead th{font-size:clamp(12px,3.4vw,14px)}
+ .propeller-guide td a{display:flex;align-items:center;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .use-guide.ready .use-case{animation:mw-reveal var(--reveal)}
+}
+@media print{
+ .use-guide,.use-case[hidden]{display:block}
+ .use-options,.use-enquire{display:none}
+ .use-case{break-inside:avoid}
+}

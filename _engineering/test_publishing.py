@@ -7,6 +7,7 @@ import re
 from urllib.parse import parse_qs, urljoin, unquote, urlsplit
 from xml.etree import ElementTree
 
+import applications
 import knowledge
 from documents import REGISTER
 
@@ -115,6 +116,31 @@ def check_guides():
     print('Guide sources, regional metadata, sector links and enquiry topics passed.')
 
 
+def check_applications():
+    routes = {p for p in PUBLIC if re.fullmatch('/(products|industries|equipment)/[^/]+/', p)}
+    options = set(re.findall(r'<option value="([a-z0-9-]+)"',page('/rfq/')))
+    assert {p.split('/')[2] for p in routes} == set(applications.CHOICES)
+    for path in routes:
+        key = path.split('/')[2]
+        body = page(path)
+        assert body.count('id="application-guide"') == 1 and key in options, path
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)[1])['@graph']
+        parts = {part['url']:part for part in graph[2]['hasPart'] if part.get('@type')=='WebPageElement'}
+        for choice in applications.CHOICES[key]:
+            assert body.count(f'id="{choice.anchor}"') == 1, path
+            panel = body.split(f'id="{choice.anchor}"', 1)[1].split('</article>', 1)[0]
+            part = parts[BASE+path+'#'+choice.anchor]
+            assert part['name'] == choice.label and part['description'] == choice.advice
+            assert choice.advice in text(panel) and choice.inputs in text(panel), path
+            href, = re.findall('class="use-enquire" href="([^"]+)"', panel)
+            assert parse_qs(urlsplit(unescape(href)).query) == {'topic':[key], 'product':[choice.label]}
+    records = json.loads(Path('products.json').read_text())['entries']
+    for item in records:
+        path = urlsplit(item['url']).path
+        assert path in PUBLIC and page(path).count('class="spec-next"') == 1, path
+    print(f'{len(routes)} application guides and {len(records)} technical record links passed.')
+
+
 def check_metadata():
     titles, summaries = set(), set()
     for path in sorted(PUBLIC):
@@ -131,6 +157,7 @@ def check_metadata():
 
 if __name__ == '__main__':
     check_bookmarks()
+    check_applications()
     check_records()
     check_metadata()
     check_guides()

@@ -1,0 +1,12 @@
+/* Shared across the technical catalogue and the original model records. */
+.spec-next{display:flex;align-items:center;justify-content:space-between;gap:6%;box-sizing:border-box;width:min(89%,1320px);padding:clamp(22px,3.4vw,50px);margin:clamp(28px,4vw,64px) auto;background:var(--paper);border:1px solid var(--line);border-radius:6px;text-align:left}
+.spec-next h2{font:750 clamp(23px,2.1vw,34px)/1.2 var(--font);letter-spacing:-.032em;text-wrap:balance;color:var(--navy);margin:0}
+.spec-next h2::before{display:block;content:"";height:3px;width:36px;margin-bottom:16px;background:#bf4b12}
+.spec-next p{font:400 clamp(15px,1.15vw,18px)/1.58 var(--body-font);max-width:72ch;color:var(--ink);margin:12px 0 0}
+.spec-next a{display:inline-flex;align-items:center;gap:12px;color:var(--accent);font:720 16px/1.4 var(--font);text-decoration:none;min-height:44px;flex:none;max-width:32%}
+.spec-next svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spec-next a:hover,.spec-next a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px){
+ .spec-next{display:block;width:91%}
+ .spec-next a{margin-top:12px;max-width:100%}
+}

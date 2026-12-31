@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Steering Motors | Mecwin</title>
+<title>Electric Steering Motors for Material Handling | Mecwin</title>
 <meta name="description" content="Steering assistance requires repeatable torque at low speed and during direction changes.">
 <link rel="canonical" href="https://mecwinindia.com/equipment/steering/">
 <link rel="icon" href="/images/favicon_io/favicon-32x32.png">
-<meta property="og:title" content="Steering Motors | Mecwin">
+<meta property="og:title" content="Electric Steering Motors for Material Handling | Mecwin">
 <meta property="og:description" content="Steering assistance requires repeatable torque at low speed and during direction changes.">
 <meta property="og:url" content="https://mecwinindia.com/equipment/steering/">
 <meta property="og:image" content="https://mecwinindia.com/assets/steering.webp">
@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/inner.css?v=2">
 <script defer src="/assets/inner.js?v=2"></script>
+<link rel="stylesheet" href="/assets/applications.css?v=1">
+<script defer src="/assets/applications.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -71,13 +73,37 @@
     },
     {
       "@type": "WebPage",
-      "name": "Steering Motors",
+      "name": "Electric Steering Motors for Material Handling",
       "description": "Steering assistance requires repeatable torque at low speed and during direction changes.",
       "url": "https://mecwinindia.com/equipment/steering/",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://mecwinindia.com/#site"
-      }
+      },
+      "image": "https://mecwinindia.com/assets/steering.webp",
+      "publisher": {
+        "@id": "https://mecwinindia.com/#company"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Turning at rest",
+          "url": "https://mecwinindia.com/equipment/steering/#use-turning-at-rest",
+          "description": "Specify the surface and tyre contact conditions. Check the torque at the steered wheel against the assistance available through the reduction stage."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Repeated reversals",
+          "url": "https://mecwinindia.com/equipment/steering/#use-repeated-reversals",
+          "description": "Compare the commanded angle with actual wheel movement as direction changes. Include mechanical play and sensor resolution."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Automatic guidance",
+          "url": "https://mecwinindia.com/equipment/steering/#use-automatic-guidance",
+          "description": "Define where position is measured and how the controller reports a tracking fault. Review the vehicle interface with the integrator."
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -272,7 +298,29 @@
         <div class="drawing-art"><img class="studio" src="/assets/steering.webp" alt="Steering Motors example" loading="eager" fetchpriority="high"></div>
         <figcaption>Representative product · Steering Motors
         <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure></section></div></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure></section></div></div><section class="use-guide" id="application-guide" aria-labelledby="application-question">
+        <div class="use-picker"><div class="kicker">Application guide</div>
+        <h2 id="application-question">When is the steering demand highest?</h2>
+        <div class="use-options"><a href="#use-turning-at-rest" id="pick-1"><span>01</span>Turning at rest<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-repeated-reversals" id="pick-2"><span>02</span>Repeated reversals<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-automatic-guidance" id="pick-3"><span>03</span>Automatic guidance<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+        <div class="use-content"><article id="use-turning-at-rest" class="use-case">
+            <div class="use-notes"><h3>Turning at rest</h3><p>Specify the surface and tyre contact conditions. Check the torque at the steered wheel against the assistance available through the reduction stage.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Wheel load, tyre, surface and ratio</div>
+            <a class="use-enquire" href="/rfq/?topic=steering&amp;product=Turning%20at%20rest" aria-label="Discuss this application – Turning at rest">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference" href="/products/geared-motors/"><img alt="" loading="lazy" src="/assets/works/gear.webp">
+            <span>Geared Motors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-repeated-reversals" class="use-case">
+            <div class="use-notes"><h3>Repeated reversals</h3><p>Compare the commanded angle with actual wheel movement as direction changes. Include mechanical play and sensor resolution.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Angle range, reversal rate and allowable error</div>
+            <a class="use-enquire" href="/rfq/?topic=steering&amp;product=Repeated%20reversals" aria-label="Discuss this application – Repeated reversals">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference is-part" href="/products/rotary-actuators/"><img alt="" loading="lazy" src="/assets/ranges/industrial.webp">
+            <span>Rotary Actuators<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-automatic-guidance" class="use-case">
+            <div class="use-notes"><h3>Automatic guidance</h3><p>Define where position is measured and how the controller reports a tracking fault. Review the vehicle interface with the integrator.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Feedback, interface, update rate and fault response</div>
+            <a class="use-enquire" href="/rfq/?topic=steering&amp;product=Automatic%20guidance" aria-label="Discuss this application – Automatic guidance">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference" href="/services/drive-development/"><img alt="" loading="lazy" src="/assets/works/controls.webp">
+            <span>Motor Controller Development<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article></div></section>
     <div class="wrap"><section class="pair"><div><h2>Engineering considerations</h2><p>Measure breakaway effort with a loaded axle on the intended floor. Feedback resolution, gearing and backlash determine steering response.</p><a class="btn text" href="/resources/#handling">Material handling and automation PDFs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     <div><h2>What to include in a brief</h2><p>Axle load, steering torque, rotation limits and sensor interface.</p>
 

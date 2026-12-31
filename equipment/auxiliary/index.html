@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/inner.css?v=2">
+<link rel="stylesheet" href="/assets/applications.css?v=1">
+<script defer src="/assets/applications.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -76,7 +78,31 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://mecwinindia.com/#site"
-      }
+      },
+      "image": "https://mecwinindia.com/assets/test.webp",
+      "publisher": {
+        "@id": "https://mecwinindia.com/#company"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Cooling fan",
+          "url": "https://mecwinindia.com/equipment/auxiliary/#use-cooling-fan",
+          "description": "Check the fan curve with the installed guard and duct. Include the hottest period when the machine is stationary."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Lubrication pump",
+          "url": "https://mecwinindia.com/equipment/auxiliary/#use-lubrication-pump",
+          "description": "Establish the flow required before the main machine starts. Check the torque demand at the lowest oil temperature."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Accessory mechanism",
+          "url": "https://mecwinindia.com/equipment/auxiliary/#use-accessory-mechanism",
+          "description": "Define the available travel and the load at the end of motion. Verify access to the actuator with surrounding equipment installed."
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -267,7 +293,29 @@
     <div class="wrap"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/equipment/">Material Handling Applications</a></div>
     <section class="feature lead"><div><div class="kicker">Material Handling Applications</div>
     <h1>Off-Highway Auxiliary Motors</h1><p>Auxiliary motors run cooling fans, lubrication pumps and accessory mechanisms on off-highway equipment.</p>
-    <div class="actions"><a class="btn " href="/rfq/?topic=auxiliary">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><img class="photo" src="/assets/test.webp" alt="" loading="eager" fetchpriority="high"></section></div></div>
+    <div class="actions"><a class="btn " href="/rfq/?topic=auxiliary">Request a quote <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div><img class="photo" src="/assets/test.webp" alt="" loading="eager" fetchpriority="high"></section></div></div><section class="use-guide" id="application-guide" aria-labelledby="application-question">
+        <div class="use-picker"><div class="kicker">Application guide</div>
+        <h2 id="application-question">Which accessory runs independently of travel?</h2>
+        <div class="use-options"><a href="#use-cooling-fan" id="pick-1"><span>01</span>Cooling fan<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-lubrication-pump" id="pick-2"><span>02</span>Lubrication pump<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-accessory-mechanism" id="pick-3"><span>03</span>Accessory mechanism<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+        <div class="use-content"><article id="use-cooling-fan" class="use-case">
+            <div class="use-notes"><h3>Cooling fan</h3><p>Check the fan curve with the installed guard and duct. Include the hottest period when the machine is stationary.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Airflow, pressure drop, voltage and ambient temperature</div>
+            <a class="use-enquire" href="/rfq/?topic=auxiliary&amp;product=Cooling%20fan" aria-label="Discuss this application – Cooling fan">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference is-part" href="/technologies/bldc/"><img alt="" loading="lazy" src="/assets/sections/bldc.webp">
+            <span>Brushless DC Motors (BLDC)<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-lubrication-pump" class="use-case">
+            <div class="use-notes"><h3>Lubrication pump</h3><p>Establish the flow required before the main machine starts. Check the torque demand at the lowest oil temperature.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Oil grade, pressure, displacement and run time</div>
+            <a class="use-enquire" href="/rfq/?topic=auxiliary&amp;product=Lubrication%20pump" aria-label="Discuss this application – Lubrication pump">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference" href="/equipment/hydraulic-pumps/"><img alt="" loading="lazy" src="/assets/pump.webp">
+            <span>Hydraulic Pump Motors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-accessory-mechanism" class="use-case">
+            <div class="use-notes"><h3>Accessory mechanism</h3><p>Define the available travel and the load at the end of motion. Verify access to the actuator with surrounding equipment installed.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Space, travel, force and duty cycle</div>
+            <a class="use-enquire" href="/rfq/?topic=auxiliary&amp;product=Accessory%20mechanism" aria-label="Discuss this application – Accessory mechanism">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference is-part" href="/products/custom-actuators/"><img alt="" loading="lazy" src="/assets/ranges/actuator.webp">
+            <span>Custom Actuators<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article></div></section>
     <div class="wrap"><section class="pair"><div><h2>Engineering considerations</h2><p>Allow for restricted cooling, vibration and contamination near the installation. Review cold starts separately from continuous operation in a hot enclosure.</p><a class="btn text" href="/resources/#handling">Material handling and automation PDFs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     <div><h2>What to include in a brief</h2><p>Accessory load curve, supply variation, exposure, operating temperature and available space.</p>
 

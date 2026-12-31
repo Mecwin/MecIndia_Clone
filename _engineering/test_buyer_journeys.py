@@ -44,6 +44,27 @@ def check_quote(page, link, topic, context):
     expect(page.locator('#quote [type=submit]')).to_have_text('Prepare email')
 
 
+def check_applications(page):
+    open_local(page, '/ProductCatagory/MaterialHandling/Products/AGVs.html')
+    page.locator('.spec-next a').click()
+    expect(page).to_have_url(SITE+'/equipment/agv/#use-station-approach')
+    expect(page.locator('.use-case:visible h3')).to_have_text('Station approach')
+    page.get_by_role('tab', name='Station approach').press('ArrowDown')
+    expect(page.locator('.use-case:visible h3')).to_have_text('Loaded departure')
+    expect(page.locator('.use-options [aria-selected=true]')).to_be_focused()
+    page.keyboard.press('End')
+    page.reload()
+    expect(page.locator('.use-case:visible h3')).to_have_text('Station approach')
+    check_quote(page, page.locator('.use-case:visible .use-enquire'), 'agv', 'Station approach')
+    open_local(page, '/industries/industrial/#application-guide')
+    page.locator('.use-options a').nth(1).click()
+    check_quote(page, page.locator('.use-case:visible .use-enquire'), 'industrial', 'Index a rotary table')
+    open_local(page, '/products/drone-motors/#propellers')
+    expect(page.locator('#propellers tbody th')).to_have_text(['2807','3115','6215','8025'])
+    assert page.locator('#propellers [role=region]').evaluate('el => el.scrollWidth <= el.clientWidth')
+    check_quote(page, page.locator('#propellers tr',has_text='6215').locator('a'), 'drone-motors', '6215 motor test data')
+
+
 def check_directories(page):
     open_local(page, '/')
     expect(page.locator('#nav .current-section')).to_have_count(0)
@@ -325,6 +346,7 @@ if __name__ == '__main__':
             if scripted:
                 for width in (390, 1440):
                     page.set_viewport_size({'width': width, 'height': 880})
+                    check_applications(page)
                     check_knowledge(page)
                     print("Engineering guides, manufacturing journey and model tools passed at", width)
                     check_directories(page)
@@ -353,6 +375,8 @@ if __name__ == '__main__':
                 page.goto(SITE+'/company/capabilities/')
                 expect(page.locator('#workshop article:visible')).to_have_count(6)
                 page.goto(SITE+'/products/frameless-motors/')
+                expect(page.locator('.use-case:visible')).to_have_count(3)
+                expect(page.locator('.use-enquire:visible')).to_have_count(3)
                 expect(page.locator('.fit-options')).to_be_hidden()
                 expect(page.locator('.fit .actions a').last).to_be_visible()
                 expect(page.locator('#model-3d img')).to_be_visible()

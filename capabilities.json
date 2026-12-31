@@ -91,25 +91,25 @@
       "section": "resources"
     },
     {
-      "title": "Aerospace & Space",
+      "title": "Aerospace Motors, Actuators & Wiring Harnesses",
       "url": "https://mecwinindia.com/industries/aerospace-space-defence/",
       "description": "Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aircraft systems and space development programmes.",
       "section": "industries"
     },
     {
-      "title": "Defence",
+      "title": "Defence Motors, Actuators & Cable Assemblies",
       "url": "https://mecwinindia.com/industries/defence/",
       "description": "Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.",
       "section": "industries"
     },
     {
-      "title": "Drones & UAVs",
+      "title": "Drone & UAV Propulsion for Multirotor and Fixed-Wing Flight",
       "url": "https://mecwinindia.com/industries/drones-uavs/",
       "description": "Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.",
       "section": "industries"
     },
     {
-      "title": "Industrial Automation",
+      "title": "Industrial Automation Motors, Drives & Actuators",
       "url": "https://mecwinindia.com/industries/industrial/",
       "description": "Mecwin supplies induction motors, BLDC and PMSM drives, frameless motors and actuators for automated machinery. PMDC motors are also available for compact drives.",
       "section": "industries"
@@ -121,43 +121,43 @@
       "section": "industries"
     },
     {
-      "title": "Off-Highway Equipment",
+      "title": "Off-Highway Motors for Hydraulic Pumps & Auxiliary Drives",
       "url": "https://mecwinindia.com/industries/off-highway/",
       "description": "Mecwin develops high-torque drives, hydraulic pump motors, actuators and wiring harnesses for construction and mobile equipment.",
       "section": "industries"
     },
     {
-      "title": "Process & Chemical",
+      "title": "Motors & Drives for Process Pumps and Chemical Mixers",
       "url": "https://mecwinindia.com/industries/process-chemical/",
       "description": "Mecwin matches motors and controllers to the starting and running loads of pumps, agitators, mixers and compressors in process plants.",
       "section": "industries"
     },
     {
-      "title": "Oil & Gas",
+      "title": "Oil & Gas Motor Selection for Pumps and Compressors",
       "url": "https://mecwinindia.com/industries/oil-gas/",
       "description": "Mecwin supports industrial motor selection and custom flameproof motor development for refinery pumps, petrochemical equipment and compressor auxiliaries.",
       "section": "industries"
     },
     {
-      "title": "Agricultural Motors & Solar Pumping",
+      "title": "Solar Irrigation Pumps, Controllers & Agricultural Motors",
       "url": "https://mecwinindia.com/industries/agriculture/",
       "description": "Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.",
       "section": "industries"
     },
     {
-      "title": "Electric Motors",
+      "title": "Industrial, Geared & Custom Electric Motors for OEMs",
       "url": "https://mecwinindia.com/products/motors/",
       "description": "Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.",
       "section": "products"
     },
     {
-      "title": "Controllers & Drives",
+      "title": "Motor Controllers for Industrial Drives & Solar Pumps",
       "url": "https://mecwinindia.com/products/controllers/",
       "description": "Mecwin develops motor drives, electronic speed controllers and solar pump controllers. Start with the motor, available supply and the load at start-up.",
       "section": "products"
     },
     {
-      "title": "Motorised Actuators",
+      "title": "Linear, Rotary & Integrated Servo Actuators",
       "url": "https://mecwinindia.com/products/actuators/",
       "description": "Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.",
       "section": "products"
@@ -169,7 +169,7 @@
       "section": "products"
     },
     {
-      "title": "Drone Motors",
+      "title": "Brushless Drone Motors – Propeller Sizes & KV Options",
       "url": "https://mecwinindia.com/products/drone-motors/",
       "description": "Mecwin develops brushless motors for multirotor aircraft, UAVs and eVTOL propulsion programmes.",
       "section": "products"
@@ -295,13 +295,13 @@
       "section": "digital"
     },
     {
-      "title": "Traction Motors",
+      "title": "Traction Motors for Electric Material Handling Equipment",
       "url": "https://mecwinindia.com/equipment/traction/",
       "description": "Size a traction motor for repeated starts and sustained travel on warehouse ramps.",
       "section": "equipment"
     },
     {
-      "title": "Hydraulic Pump Motors",
+      "title": "Hydraulic Pump Motors for Lifts & Mobile Equipment",
       "url": "https://mecwinindia.com/equipment/hydraulic-pumps/",
       "description": "Match an electric drive to the flow and pressure demanded by a hydraulic circuit.",
       "section": "equipment"
@@ -325,13 +325,13 @@
       "section": "equipment"
     },
     {
-      "title": "Steering Motors",
+      "title": "Electric Steering Motors for Material Handling",
       "url": "https://mecwinindia.com/equipment/steering/",
       "description": "Steering assistance requires repeatable torque at low speed and during direction changes.",
       "section": "equipment"
     },
     {
-      "title": "Lift Motors",
+      "title": "Lift Motors for Scissor Lifts & Hydraulic Systems",
       "url": "https://mecwinindia.com/equipment/lift-drives/",
       "description": "Lift drives convert motor torque into controlled vertical movement on platforms and lifting equipment.",
       "section": "equipment"
@@ -343,19 +343,19 @@
       "section": "equipment"
     },
     {
-      "title": "Automated Guided Vehicle Motors",
+      "title": "AGV Drive Motors for Automated Guided Vehicles",
       "url": "https://mecwinindia.com/equipment/agv/",
       "description": "AGV drives move loads along defined routes between production and storage stations.",
       "section": "equipment"
     },
     {
-      "title": "Autonomous Mobile Robot Motors",
+      "title": "Drive Motors for Autonomous Mobile Robots (AMRs)",
       "url": "https://mecwinindia.com/equipment/amr/",
       "description": "AMR wheel drives support variable routes, frequent turns and controlled docking.",
       "section": "equipment"
     },
     {
-      "title": "Conveyor Drive Motors",
+      "title": "Conveyor Drive Motors for Belts, Rollers & Sorters",
       "url": "https://mecwinindia.com/equipment/conveyors/",
       "description": "Conveyor drives maintain line speed through changing parcel or bulk loads.",
       "section": "equipment"
@@ -493,109 +493,109 @@
       "section": "products"
     },
     {
-      "title": "Frameless Motors",
+      "title": "Frameless BLDC Motors – Torque, Dimensions & Fit",
       "url": "https://mecwinindia.com/products/frameless-motors/",
       "description": "A separate rotor and stator fit directly into the customer’s assembly. The host structure provides the bearings, housing and shaft.",
       "section": "products"
     },
     {
-      "title": "Geared Motors",
+      "title": "Geared Motors for Wheel Drives, Lifts & Conveyors",
       "url": "https://mecwinindia.com/products/geared-motors/",
       "description": "A motor and reduction stage deliver lower output speed and higher torque for wheel drives, conveyors and lifting equipment.",
       "section": "products"
     },
     {
-      "title": "Custom Motors",
+      "title": "Custom Electric Motor Design & OEM Manufacturing",
       "url": "https://mecwinindia.com/products/custom-motors/",
       "description": "Start with a load profile and an installation envelope. Mecwin develops motor windings, mechanical interfaces and feedback arrangements around your equipment.",
       "section": "products"
     },
     {
-      "title": "Multirotor Motors",
+      "title": "Brushless Multirotor Motors for UAVs & Spraying Drones",
       "url": "https://mecwinindia.com/products/multirotor-motors/",
       "description": "Brushless motors for multirotor platforms, selected with the propeller, electronic speed controller and battery as a system.",
       "section": "products"
     },
     {
-      "title": "Heavy-Lift Drone Motors",
+      "title": "Heavy-Lift Drone Motors for High-Payload UAVs",
       "url": "https://mecwinindia.com/products/heavy-lift-drone-motors/",
       "description": "Heavy-lift applications need a motor review against the aircraft’s mass, lift cycle and cooling limits. Request a custom assessment with your mounting drawing.",
       "section": "products"
     },
     {
-      "title": "FPV Drone Motors",
+      "title": "Brushless FPV Drone Motors – Frame, Propeller & KV",
       "url": "https://mecwinindia.com/products/fpv-drone-motors/",
       "description": "Compact brushless outrunners for FPV aircraft. Compare frame clearance, propeller load and winding KV with the intended supply and controller.",
       "section": "products"
     },
     {
-      "title": "Fixed-Wing UAV Motors",
+      "title": "Fixed-Wing UAV Motors for Climb & Cruise",
       "url": "https://mecwinindia.com/products/fixed-wing-uav-motors/",
       "description": "Specify a propulsion motor for climb and cruise. Identify the propeller and controller you will supply and any interfaces that need engineering review.",
       "section": "products"
     },
     {
-      "title": "Custom UAV Motors",
+      "title": "Custom UAV Motors for Airframe Integration",
       "url": "https://mecwinindia.com/products/custom-uav-motors/",
       "description": "Custom propulsion development for UAVs where the available mount, cooling path or electrical interface calls for a tailored motor.",
       "section": "products"
     },
     {
-      "title": "Linear Actuators",
+      "title": "Electric Linear Actuators for Lifting & Positioning",
       "url": "https://mecwinindia.com/products/linear-actuators/",
       "description": "Motorised linear actuators convert rotary motion into a controlled push or pull for positioning, adjustment and lifting.",
       "section": "products"
     },
     {
-      "title": "Rotary Actuators",
+      "title": "Electric Rotary Actuators for Positioning & Indexing",
       "url": "https://mecwinindia.com/products/rotary-actuators/",
       "description": "Rotary actuators move a shaft or joint through a defined angle. Typical applications include steering, valve positioning and equipment adjustment.",
       "section": "products"
     },
     {
-      "title": "Electromechanical Actuators",
+      "title": "Electromechanical Actuators for Linear & Rotary Motion",
       "url": "https://mecwinindia.com/products/electromechanical-actuators/",
       "description": "An electric motor, transmission and position sensing form an actuator for controlled motion in industrial or aerospace equipment.",
       "section": "products"
     },
     {
-      "title": "Integrated Servo Actuators",
+      "title": "Integrated Servo Actuators for Precision Motion",
       "url": "https://mecwinindia.com/products/integrated-servo-actuators/",
       "description": "A servo actuator combines the motor, position feedback and control electronics within a common assembly or closely coupled package.",
       "section": "products"
     },
     {
-      "title": "Custom Actuators",
+      "title": "Custom Electric Actuators for OEM Equipment",
       "url": "https://mecwinindia.com/products/custom-actuators/",
       "description": "Mecwin develops linear and rotary actuator assemblies for applications with specific loads, installation limits or control requirements.",
       "section": "products"
     },
     {
-      "title": "Aerospace Wiring Harnesses",
+      "title": "Aerospace Wiring Harnesses for Aircraft Systems",
       "url": "https://mecwinindia.com/products/aerospace-wiring-harnesses/",
       "description": "Cable assemblies for power, signal and instrumentation connections in aerospace equipment. Each build starts with a controlled drawing and connector schedule.",
       "section": "products"
     },
     {
-      "title": "Defence Wiring Harnesses",
+      "title": "Defence Wiring Harnesses for Power & Signal Connections",
       "url": "https://mecwinindia.com/products/defence-wiring-harnesses/",
       "description": "Wiring harnesses for defence equipment, including rack connections, sensors and power distribution assemblies.",
       "section": "products"
     },
     {
-      "title": "Industrial Wiring Harnesses",
+      "title": "Industrial Wiring Harnesses for Machines & Robotics",
       "url": "https://mecwinindia.com/products/industrial-wiring-harnesses/",
       "description": "Industrial cable assemblies connect motors, sensors and control cabinets on machines, robots and production lines.",
       "section": "products"
     },
     {
-      "title": "Custom Cable Assemblies",
+      "title": "Custom Cable Assemblies from Drawings or Samples",
       "url": "https://mecwinindia.com/products/custom-cable-assemblies/",
       "description": "Custom power, signal and data cable assemblies built around the mating interfaces and routing of your equipment.",
       "section": "products"
     },
     {
-      "title": "Control Panel Wiring",
+      "title": "Control Panel Wiring & Labelled Cable Assemblies",
       "url": "https://mecwinindia.com/products/control-panel-wiring/",
       "description": "Labelled cable sets and wiring harnesses for control cabinets, motor drives and instrumentation panels.",
       "section": "products"

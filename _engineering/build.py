@@ -12,6 +12,8 @@ import buyer_guides
 import knowledge
 import discovery
 import portfolio
+import applications
+import technical_paths
 import inner
 import evaluation
 import workshop
@@ -62,8 +64,9 @@ for row in (SRC/'divisions.txt').read_text().splitlines():
         divisions[parent]=[]
         continue
     k,title,photo,description,detail,inputs,related,items=row.split('|')
-    assert k not in pages and Path(f'assets/ranges/{photo}.webp').exists(),k
-    pages[k]=dict(group='products',title=title,img='ranges/'+photo,description=description,detail=detail,inputs=inputs,related=related.split())
+    image=('harnesses/' if parent=='wiring-harnesses' else 'ranges/')+photo
+    assert k not in pages and Path(f'assets/{image}.webp').exists(),k
+    pages[k]=dict(group='products',title=title,img=image,description=description,detail=detail,inputs=inputs,related=related.split())
     divisions[parent].append(k)
     family[k]=parent
     records[k]=items.split()
@@ -660,8 +663,8 @@ technical_notes={
         ('Example selection','For 50 Hz duty, the T3A631-2 catalogue entry lists 0.18 kW at 2,850 rpm in a size 63 frame. Confirm the load curve before selection.')]),
     'oil-gas':('Hazardous-area selection',[
         ('Low voltage','Choose the frame and rated output from the model data. Confirm the installation voltage, mounting and cooling arrangement.'),
-        ('High voltage','For high-voltage development enquiries, the profile lists 160 to 3,150 kW with 6 kV and 10 kV options. Confirm the design and approvals for your site.'),
-        ('Approval status','ATEX and PESO approvals are listed as pending in the company profile. Obtain the applicable certificate for the exact motor and site before specifying it.')]),
+        ('High voltage','For a high-voltage project in the 160 to 3,150 kW range, specify the 6 kV or 10 kV supply and starting method. Confirm design availability for the duty.'),
+        ('Approval status','ATEX and PESO approvals are pending. Obtain the applicable certificate for the exact motor and site before specifying it.')]),
     'drone-motors':('Outrunner motor selection',[
         ('2306','The 1,900 KV data sheet includes the motor outline and performance information for compact aircraft.'),
         ('2807','Use the 1,300 KV drawing to check shaft dimensions and the mounting pattern against the airframe.'),
@@ -917,6 +920,11 @@ def industrial_card(code, item):
       <a class="btn" href="{enquiry}" aria-label="Enquire about {code} motors">Enquire {icon('arrow')}</a></div>
     </article>'''
 
+assert set(applications.CHOICES)==set(groups['products'] + list(family) + groups['industries'] + groups['equipment'])
+
+def application_selector(key):
+    return applications.guide(key, pages, paths, names, knowledge.GUIDES, icon)
+
 def industrial_page():
     cards = ''.join(industrial_card(key,item) for key,item in industrial['ranges'].items())
     page = pages['industrial-motors']
@@ -929,6 +937,7 @@ def industrial_page():
     <div class="industrial-note"><p>Ratings vary by model. Confirm the required operating point before ordering.</p>
     <a href="mailto:{EMAIL}">{EMAIL}</a></div>
     {evaluation.ranges(industrial['ranges'])}
+    {application_selector('industrial-motors')}
     <section class="industrial-support"><div><h2>Motor selection</h2>
     <p>{esc(page['detail'])}</p>
     <div class="actions">{btn('/rfq/?topic=industrial-motors','Request a quote')}
@@ -974,15 +983,10 @@ def product_families(k):
             ('Select a motor','Identify the motor reference, winding, propeller and intended voltage. Confirm fit against a dimensioned drawing.'),
             ('Specify the interfaces','List the controller, connectors and mechanical interfaces you expect in the quotation. Identify the parts your team will supply.'),
             ('Request development','For custom or heavy-lift applications, separate prototype engineering and testing from recurring motor supply. Agree the acceptance data before ordering samples.')])
-    if k=='actuators':
-        content=buyer_guides.steps('Choosing a motion system',[
-            ('Linear travel','Specify stroke, force and travel time under load. Identify any holding load and what should happen when power is removed.'),
-            ('Rotary travel','Specify angular travel, output torque and positioning tolerance at the driven joint. Include any limits on backlash.'),
-            ('Feedback and control','For either motion, confirm which controller closes the position loop and whether feedback and electronics need to fit inside the assembly.')])
     return f"""<section class="wrap families" id="families"><div class="row"><h2>Choose a product range</h2>
     <div class="family-tools"><button type="button" data-compare-options hidden>Compare options</button>{downloads_link}</div></div>
     {tiles(divisions[k],True)}
-    {evaluation.families(k,divisions[k],pages,paths)}</section>"""+content
+    {evaluation.families(k,divisions[k],pages,paths)}</section>"""+application_selector(k)+content
 
 hub_photos={'services':'design/assembly','digital':'digital','products':'portfolio',
             'technologies':'design/assembly','industries':'markets/scene-0','resources':'works/turning'}
@@ -1123,7 +1127,7 @@ def application_guide(k):
             resources = link('defence','Defence capabilities')+link('defence-wiring-harnesses')+link('quality','Quality records')+related_specs(k)
         links = f'<section class="catalogue-resources"><h2>Engineering resources</h2><div class="spec-list">{resources}</div></section>'
     return f'''<div class="buyer-catalogue {k}">
-    <div class="breadcrumbs">{breadcrumbs}</div>{body}{links}
+    <div class="breadcrumbs">{breadcrumbs}</div>{body}{application_selector(k)}{links}
     {evaluation.families(k,divisions[k],pages,paths) if k in divisions else ''}</div>{cta(k)}'''
 
 def study_link(k):
@@ -1131,11 +1135,13 @@ def study_link(k):
 
 def field_note(k):
     question,explanation,image,caption,facility=inner.FIELD_NOTES[k]
+    reference=link('monitoring-pilot') if k=='agriculture' else study_link(k)
+    location='Product example' if image=='works/harness-set' else 'Bengaluru, India'
     return f'''<section class="wrap field-note">
-        <figure>{picture(image)}<figcaption>{esc(caption)} <span>Bengaluru, India</span></figcaption></figure>
+        <figure>{picture(image)}<figcaption>{esc(caption)} <span>{location}</span></figcaption></figure>
         <div><div class="kicker">Application note</div><h2>{esc(question)}</h2>
         <p>{esc(explanation)}</p><div class="actions">{btn(paths[facility],names[facility],'text')}
-        {study_link(k)}</div></div>
+        {reference}</div></div>
         </section>'''
 
 def industry_page(k):
@@ -1154,16 +1160,21 @@ def industry_page(k):
         category=download_sections[k]
         more+=btn('/resources/#'+category,downloads[category][0]+' PDFs','text')
     if k=='defence':more+=btn(paths['defence-psu-software'],'Defence & PSU software','text')
-    if k=='oil-gas':more+=btn(paths['electrical-design'],'Custom motor design','text')
+    if k=='oil-gas':
+        more+=btn('/ProductCatagory/IndustrialAutomation/Products/LowVoltageFlameproofInductionMotors.html','Low-voltage motor data','text')
+        more+=btn(paths['electrical-design'],'Custom motor design','text')
     if k=='oil-gas':more+=btn('/company/quality/#approvals','Approval enquiries','text')
     related=technical_section(k)+product_links(k)
     if k=='material-handling':
         related+=specialist.warehouse(compare_family)
     if k=='industrial':
-        related+=next_steps(['conveyors','motor-selection','iot'])
+        related+=next_steps(['conveyors','motor-selection','iot','oem-manufacturing'])
+    if k=='off-highway':related+=next_steps(['auxiliary','hydraulic-pumps','instrument-cable'])
+    if k=='aerospace-space-defence':related+=next_steps(['precision-machining','frameless-motor-fit','testing-validation'])
+    if k=='defence':related+=next_steps(['engineering-records','instrument-cable','public-sector'])
     if k=='process-chemical':
         related+=next_steps(['pump-control-panel','motor-selection'])
-    if k=='drones-uavs':related+=next_steps(['drone-motors','testing-validation','quality'])
+    if k=='drones-uavs':related+=next_steps(['drone-motors','uav-propeller-load','testing-validation','quality'])
     compare={'industrial':['bldc','pmsm','ac-induction','pmdc'],'process-chemical':['ac-induction','pmsm'],
              'oil-gas':['ac-induction'],'drones-uavs':['bldc'],'material-handling':['pmsm','bldc']}.get(k,[])
     tech_links=''
@@ -1172,15 +1183,15 @@ def industry_page(k):
         tech_links=f'''<nav class="wrap buyer-links" aria-label="Motor design guides">
         <strong>Motor technologies</strong>{guides}
         <a href="/technologies/?motor={compare[0]}#compare">Compare designs</a></nav>'''
-    title='Products for '+esc(names[k])
+    title=esc(applications.OFFER[k])
     if k=='process-chemical':
-        title='Will your pump start when the fluid is cold?'
         more=(btn(request(k,'Pump motor and controller'),'Review my pump duty')
               +btn(paths['pump-motor-speed'],'Compare two pump motors','text')+more)
     return head+f'''<div class="shade"><section class="wrap offering" id="options">
     <div><div class="kicker">What Mecwin offers</div><h2>{title}</h2>
-    <p>{esc(p['detail'])}</p><div class="actions">{more}</div></div>{preview_links(products.split())}</section></div>
-    {split_list('Typical applications',uses.split(' · '))}{tech_links}{field_note(k)}{related}
+    <p>{esc(p['detail'])}</p><div class="actions">{more}</div>
+    <p class="industry-uses"><strong>Typical applications</strong>{esc(uses)}</p></div>{preview_links(products.split())}</section></div>
+    {application_selector(k)}{tech_links}{field_note(k)}{related}
     <section class="wrap reviews">
     <div><h2>Engineering &amp; customisation</h2><p>{esc(design)}</p>{btn(paths['services'],'Engineering services','text')}</div>
     <div><h2>Manufacturing &amp; testing</h2><p>{esc(manufacturing)}</p><div class="detail-links">{''.join(link(t) for t in works.split())}</div></div>
@@ -1367,7 +1378,7 @@ def detail(k):
     if k=='frameless-motors':
         crumbs=' / '.join(link(t) for t in ('home','products','motors'))
         related=study_link(k)+''.join(link(key) for key in pages[k]['related'])
-        return evaluation.frameless_page(records[k][0],crumbs,picture,btn,icon,related)
+        return evaluation.frameless_page(records[k][0],crumbs,picture,btn,icon,related,application_selector(k))
     if k=='application-examples':
         return (feature(k,btn('#examples','Explore examples')+btn(paths['engineering-records'],'Inspection plans','text'))+
                 knowledge.study_list(picture,ARROW)+next_steps(['motor-selection','monitoring-pilot',knowledge.SUPPLIER])+cta(k))
@@ -1389,11 +1400,15 @@ def detail(k):
     if k in technologies:return technology_page(k)
     p=pages[k]
     group=p['group']
-    extra=''
-    if k in divisions:extra=product_families(k)
-    prefix=extra if k in divisions else ''
-    if prefix:extra=''
-    extra=(example_section(k) if k in examples else '')+technical_section(k)+product_links(k)+extra
+    if k in divisions:
+        prefix=product_families(k)
+    elif k in applications.CHOICES:
+        prefix=application_selector(k)
+    else:
+        prefix=''
+    extra=(example_section(k) if k in examples else '')+technical_section(k)+product_links(k)
+    if k=='drone-motors':
+        prefix+=applications.drone_examples()
     if k=='heavy-lift-drone-motors':
         extra+=next_steps(['prototyping','testing-validation'])
     if k=='control-panel-wiring':
@@ -1404,12 +1419,9 @@ def detail(k):
             ('Review each event','Ask a technician to record the observed cause, work performed and post-service reading. Track false alarms and missed events.'),
             ('Decide on rollout','Compare inspection frequency and missed faults against the baseline. Review the event log and agree changes before adding sites.')])
     if k=='controllers':
-        prefix=buyer_guides.steps('Choose a controller for the load',[
-            ('Industrial drives','For an AC pump or conveyor, check the supply, speed range, breakaway torque and cooling at low speed. Include the motor nameplate and load curve.'),
-            ('Brushless motor control','For BLDC and PMSM drives, match the inverter to the DC bus, current limits, rotor sensing and duty cycle. Specify any braking or positioning requirements.'),
-            ('Solar pump controllers','For an MPPT controller, match the solar array voltage and current to the pump motor. Include daily water demand, pumping head and remote monitoring needs.')])
         prefix+=f'<div class="wrap buyer-links">{link("drive-development","Custom controller development")}{link("iot","Nethra monitoring")}<a href="/resources/#controllers">Controller catalogues</a></div>'
     if k=='agriculture':
+        prefix+=field_note(k)
         extra+=f'<div class="wrap buyer-links"><strong>Other farm equipment</strong>{link("steering","Steering motors")}{link("drone-motors","Crop-spraying drone motors")}{link("multirotor-motors")}{link("heavy-lift-drone-motors")}</div>'
         extra+=f'<div class="wrap buyer-links"><a href="/resources/#controllers">Controller catalogues</a><a href="/contact/company-contacts.html">Pump service</a>{link("monitoring-pilot","Remote monitoring pilot")}</div>'
     if k=='ai-development':
@@ -1471,8 +1483,11 @@ def detail(k):
             if truck:
                 extra+=next_steps(['equipment',*p['related']])
     if k in divisions:actions=btn('#families','View product range')+btn('/rfq/?topic='+k,'Request a quote','text')
+    if k in applications.CHOICES and group!='equipment' and k not in ('motors','drone-motors'):
+        actions+=btn('#application-guide','Match my application','text')
     if k=='motors' or family.get(k)=='motors':
         actions+=btn(paths['motors']+'#by-technology','Filter by technology','text')
+    if k=='drone-motors':actions+=btn('#propellers','Compare propellers','text')
     if k=='motor-selection':actions=btn('#torque','Calculate torque')+btn('#compare','Compare motor types','text')
     if k in divisions and k in spec:resources+=btn(spec[k],'View technical details','text')
     if k=='motors':
@@ -1504,6 +1519,10 @@ def detail(k):
         visual=drawing(picture('sections/ac-induction','AC induction motor cutaway',True),
                        'Illustrative section · AC induction motor')
         style='instrument'
+    elif family.get(k)=='wiring-harnesses':
+        sample=next(row for row in motor_catalogues.HARNESSES if p['img']=='harnesses/'+row['slug'])
+        visual=drawing(picture(p['img'],sample['alt'],True),'Catalogue example · '+sample['name'])
+        style='instrument'
     elif k in family or p['img'] in cutouts or p['img'].startswith(('ranges/','sections/')):
         caption='Representative product · '+names[family.get(k,k)]
         if family.get(k)=='drone-motors':caption='Illustrative motor · Confirm the model drawing'
@@ -1518,7 +1537,7 @@ def detail(k):
     return f'''{cover}{prefix}{extra if k=='motor-selection' else solution_section(k)}
     <div class="wrap"><section class="pair"><div>{discussion}<p>{esc(p['detail'])}</p>{resources}</div>
     <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p>
-    {btn('/rfq/?topic='+k,'Prepare your enquiry','text') if group=='products' else ''}
+
     {workshop.related(k, ARROW)}</div></section></div>
     {extra if k!='motor-selection' else ''}{next_steps(p['related']+([knowledge.READING[k]] if k in knowledge.READING else [])) if group!='equipment' else ''}{rfq(k) if group in ('services','digital') else cta(k)}'''
 def hub(g):
@@ -1591,6 +1610,8 @@ def rfq(focus=None):
     <p class="wide" id="status" role="status">Send the draft from your email app, or copy the enquiry into webmail.</p>
     </form><noscript>Send your request directly to <a href="mailto:{EMAIL}">{EMAIL}</a>.</noscript></div>'''
 listing=[]
+technical_links=technical_paths.build(catalog,paths,icon)
+
 def render(k,title,description,body,img='factory',*,retained_path=None,topic=None):
     path=retained_path or paths[k]
     url=BASE+path
@@ -1695,8 +1716,18 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         guide_css+='\n<script defer src="/assets/workshop.js?v=2"></script>'
     if k in (knowledge.SUPPLIER,'engineering-records'):
         guide_css+='\n<script defer src="/assets/knowledge.js?v=2"></script>'
+    if k in applications.CHOICES:
+        guide_css+='\n<link rel="stylesheet" href="/assets/applications.css?v=1">\n<script defer src="/assets/applications.js?v=1"></script>'
+        applications.add_schema(graph,k,url,photo,org['@id'])
+        if k=='agriculture':
+            graph[2]['about']=[{'@type':'Thing','name':names[t],'url':BASE+paths[t]}
+                               for t in ['controllers','drone-motors','steering','iot']]
     if retained_path:
         retained[path]=(title,description)
+        source=Path(unquote(path.lstrip('/')))
+        if source in technical_links:
+            body+=technical_links[source]
+            guide_css+='\n'+technical_paths.STYLES
         specialist.add_schema(graph,k,path,photo,BASE,catalog)
         if k=='technical-index':
             graph[2]['@type']='CollectionPage'
@@ -1754,7 +1785,7 @@ for g in groups:
     render(g,'Engineering Knowledge Centre & Catalogues' if g=='resources' else sections[g],intro[g],hub(g),hub_photos.get(g,pages[groups[g][0]]['img']))
 for k,p in pages.items():
     meta=industrial if k=='industrial-motors' else motor_catalogues.META.get(k,p)
-    render(k,meta['title'],meta['description'],detail(k),p['img'])
+    render(k,applications.TITLES.get(k,meta['title']),meta['description'],detail(k),p['img'])
 for k,(title,description,image,topic) in knowledge.GUIDES.items():
     body=knowledge.guide(k,paths,link,btn,picture,detail_cover,request)
     render(k,title,description,body,image,topic=topic)
@@ -1822,6 +1853,9 @@ def make_index():
     terms[knowledge.SUPPLIER]='qualification audit vendor approval drawings CAD RFQ'
     terms['engineering-records']+=' CAD drawings interface models'
     terms['frameless-motors']+=' 3D rotor stator'
+    for key,items in applications.CHOICES.items():
+        terms[key]=' '.join([terms.get(key,''),*(item.label for item in items)])
+    terms['drone-motors']+=' '+' '.join(code for code,_,_ in applications.OUTRUNNERS)
     for slug,service in engineering.items():
         terms[slug]=' '.join([terms.get(slug,''),service['label'],service['summary'],*service['scope']])
     for item in listing:
@@ -1980,7 +2014,11 @@ for f in legacy_files:
     end=s.index('<main')
     assert start<end
     quote_url=product_quote(f)
-    s=s[:start]+legacy_head.replace('class="rfq" href="/rfq/"',f'class="rfq" href="{quote_url}"')+s[end:]
+    page_head=legacy_head
+    if f in technical_links:
+        page_head=page_head.replace('<script',technical_paths.STYLES+'\n<script',1)
+        s=technical_paths.refresh_legacy(s,technical_links[f])
+    s=s[:start]+page_head.replace('class="rfq" href="/rfq/"',f'class="rfq" href="{quote_url}"')+s[end:]
     s=re.sub(r'class="model-quote" href="[^"]+"',f'class="model-quote" href="{quote_url}"',s)
     s=re.sub(r'href="[^"]+"(?= data-mw-rfq=)',f'href="{quote_url}"',s)
     s=s.replace('app.272ce4a8.js"', 'app.272ce4a8.js?v=2"')

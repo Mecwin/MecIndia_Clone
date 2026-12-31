@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automated Guided Vehicle Motors | Mecwin</title>
+<title>AGV Drive Motors for Automated Guided Vehicles | Mecwin</title>
 <meta name="description" content="AGV drives move loads along defined routes between production and storage stations.">
 <link rel="canonical" href="https://mecwinindia.com/equipment/agv/">
 <link rel="icon" href="/images/favicon_io/favicon-32x32.png">
-<meta property="og:title" content="Automated Guided Vehicle Motors | Mecwin">
+<meta property="og:title" content="AGV Drive Motors for Automated Guided Vehicles | Mecwin">
 <meta property="og:description" content="AGV drives move loads along defined routes between production and storage stations.">
 <meta property="og:url" content="https://mecwinindia.com/equipment/agv/">
 <meta property="og:image" content="https://mecwinindia.com/assets/automated.webp">
@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/inner.css?v=2">
 <script defer src="/assets/inner.js?v=2"></script>
+<link rel="stylesheet" href="/assets/applications.css?v=1">
+<script defer src="/assets/applications.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -71,13 +73,37 @@
     },
     {
       "@type": "WebPage",
-      "name": "Automated Guided Vehicle Motors",
+      "name": "AGV Drive Motors for Automated Guided Vehicles",
       "description": "AGV drives move loads along defined routes between production and storage stations.",
       "url": "https://mecwinindia.com/equipment/agv/",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://mecwinindia.com/#site"
-      }
+      },
+      "image": "https://mecwinindia.com/assets/automated.webp",
+      "publisher": {
+        "@id": "https://mecwinindia.com/#company"
+      },
+      "hasPart": [
+        {
+          "@type": "WebPageElement",
+          "name": "Loaded departure",
+          "url": "https://mecwinindia.com/equipment/agv/#use-loaded-departure",
+          "description": "Check wheel torque when leaving the station with a full load. Establish the acceleration limit imposed by the payload."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Continuous transfer",
+          "url": "https://mecwinindia.com/equipment/agv/#use-continuous-transfer",
+          "description": "Use loaded wheel size to calculate rpm at line speed. Review losses through the gearbox for the longest uninterrupted trip."
+        },
+        {
+          "@type": "WebPageElement",
+          "name": "Station approach",
+          "url": "https://mecwinindia.com/equipment/agv/#use-station-approach",
+          "description": "Compare the distance travelled per feedback count with the required stopping tolerance. Include braking delay and tyre slip."
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -272,7 +298,29 @@
         <div class="drawing-art"><img class="studio" src="/assets/automated.webp" alt="Automated Guided Vehicle Motors example" loading="eager" fetchpriority="high"></div>
         <figcaption>Representative product · Automated Guided Vehicle Motors
         <button type="button" hidden aria-haspopup="dialog" class="inspect-art">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure></section></div></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg> Enlarge</button></figcaption></figure></section></div></div><section class="use-guide" id="application-guide" aria-labelledby="application-question">
+        <div class="use-picker"><div class="kicker">Application guide</div>
+        <h2 id="application-question">What happens along the guided route?</h2>
+        <div class="use-options"><a href="#use-loaded-departure" id="pick-1"><span>01</span>Loaded departure<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-continuous-transfer" id="pick-2"><span>02</span>Continuous transfer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a href="#use-station-approach" id="pick-3"><span>03</span>Station approach<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
+        <div class="use-content"><article id="use-loaded-departure" class="use-case">
+            <div class="use-notes"><h3>Loaded departure</h3><p>Check wheel torque when leaving the station with a full load. Establish the acceleration limit imposed by the payload.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Vehicle mass, payload, ramp grade and driven wheels</div>
+            <a class="use-enquire" href="/rfq/?topic=agv&amp;product=Loaded%20departure" aria-label="Discuss this application – Loaded departure">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference" href="/equipment/traction/"><img alt="" loading="lazy" src="/assets/lift.webp">
+            <span>Traction Motors<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-continuous-transfer" class="use-case">
+            <div class="use-notes"><h3>Continuous transfer</h3><p>Use loaded wheel size to calculate rpm at line speed. Review losses through the gearbox for the longest uninterrupted trip.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Speed, wheel diameter and travel duration</div>
+            <a class="use-enquire" href="/rfq/?topic=agv&amp;product=Continuous%20transfer" aria-label="Discuss this application – Continuous transfer">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference" href="/resources/drive-wheel-speed/"><img alt="" loading="lazy" src="/assets/lift.webp">
+            <span>Calculate wheel speed<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article><article id="use-station-approach" class="use-case">
+            <div class="use-notes"><h3>Station approach</h3><p>Compare the distance travelled per feedback count with the required stopping tolerance. Include braking delay and tyre slip.</p>
+            <div class="use-inputs"><strong>What to specify</strong>Docking speed, stopping distance and feedback interface</div>
+            <a class="use-enquire" href="/rfq/?topic=agv&amp;product=Station%20approach" aria-label="Discuss this application – Station approach">Discuss this application <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+            <a class="use-reference is-part" href="/products/integrated-servo-actuators/"><img alt="" loading="lazy" src="/assets/ranges/servo.webp">
+            <span>Integrated Servo Actuators<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
+        </article></div></section>
     <div class="wrap"><section class="pair"><div><h2>Engineering considerations</h2><p>Repeated docking requires smooth low-speed control. Wheel diameter, floor transitions and route gradients shape the torque profile.</p><a class="btn text" href="/resources/#handling">Material handling and automation PDFs <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     <div><h2>What to include in a brief</h2><p>Route length, stopping tolerance, payload, drive layout and encoder interface.</p>
 

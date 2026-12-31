@@ -1,0 +1,73 @@
+# File stem | review question | decision input | guide key[#application] | action
+[IndustrialAutomation]
+index|Which part of the machine sets the duty?|Start with the load at the roller, spindle or joint. Include the time allowed to accelerate and stop it.|industrial|Compare machine duties
+BLDCMotors|How will the motor start under load?|Check whether the controller can detect rotor position at standstill. Include the sensor type and available phase current.|controllers#bldc-or-pmsm-drive|Match a controller
+PMSMMotors|Can the drive follow the motion profile?|Check the torque at each speed against the drive current limit. Include the encoder interface and the time between peaks.|pmsm|Review synchronous operation
+PMDCMotors|How often will the shaft reverse?|Confirm the load at reversal and the current limit if the mechanism stalls. Allow room to service the brushes.|pmdc|Review brushed motor operation
+InductionMotors|What speed will the load see?|Check the loaded shaft speed at the supply frequency. Allow for slip when choosing the pulley or gearbox ratio.|ac-induction|See how slip affects speed
+LowVoltageInductionMotors|Will the replacement fit the existing base?|Check the shaft centre height, foot or flange pattern and terminal box position against the installed motor.|motors#standard-frame|Check the motor frame
+HighVoltageInductionMotors|What can the supply tolerate at start-up?|Include the permitted voltage dip, available starting current and driven inertia. Request the acceleration time at the specified voltage.|industrial-motors|Compare starting methods
+SlipRingInductionMotors|How long does acceleration take?|Provide the load curve, starts per hour and details of any existing rotor resistance starter for a coordinated review.|industrial-motors#high-inertia-start|Check a high-inertia start
+LowVoltageFlameproofInductionMotors|Which marking does the site require?|Confirm the zone, gas group, temperature class and local approval route. Request evidence for the exact motor and cable entries before specifying it.|oil-gas#hazardous-location|Check site requirements
+HighVoltageFlameproofMotors|What does the certificate cover?|Verify the exact frame, voltage, cooling arrangement and permitted starting method against the certificate schedule before ordering.|quality|Check approval status
+Pivote_motor|Where does the pivot see its highest load?|Mark the centre of gravity and pivot axis on the drawing. Include the holding positions and required travel time.|rotary-actuators#hold-a-position|Review holding torque
+Sorting_motor|How close together are the parcels?|Use the shortest gap and line speed to establish the time available to turn, divert and reset the wheel.|conveyors#sorting-station|Review sorting duty
+SpecialPurposeMotors|Which dimensions are fixed?|Identify the mounting face, shaft position and keep-out areas before trading motor diameter against length.|custom-motors#a-fixed-envelope|Review a custom fit
+
+[MaterialHandling]
+index|Are you sizing travel, lift or steering?|Separate each duty on a loaded cycle. A ramp start, hydraulic lift and turn at rest draw power at different times.|material-handling|Select a drive function
+AGVs|Where is the tightest stop on the route?|Give the approach speed, payload, stopping distance and floor condition at the docking station.|agv#station-approach|Check the station approach
+SpecialPurposeMotors|What speed is required at the tyre?|Use the loaded rolling diameter to translate vehicle speed into wheel rpm before choosing a gear ratio.|drive-wheel-speed|Work out wheel speed
+Scissorliftsapplication|What happens at the bottom of the stroke?|Use the linkage geometry to find the force needed to lift from the lowest position. Include platform mass and the full payload.|lift-drives#scissor-mechanism|Review scissor lift geometry
+Steering Motor|Does the truck turn while stationary?|Share the load on the steered wheel, tyre material and floor surface. These affect breakaway torque at rest.|steering#turning-at-rest|Review steering duty
+TippingApplication|How does the load move as the body tips?|Show the hinge, actuator pins and loaded centre of gravity at both ends of travel. Check the longest and shortest mounting distances.|electromechanical-actuators#linkage|Review the actuator linkage
+
+[WiringHarness]
+index|What can you share for a first build?|A pin list, sample or released drawing can start the review. Identify approved connectors and any parts that cannot be substituted.|custom-cable-assemblies|Choose a starting point
+HarnessforRobotics&Manufacturing|Where does the loom flex?|Identify fixed clamps and moving joints. Give the minimum bend radius and expected cycles for each moving section.|industrial-wiring-harnesses#moving-axis|Review a moving axis
+HarnessforAutomotive|What crosses the vehicle interface?|Mark bulkhead connectors, sealing points and branch lengths. Confirm the pinout and continuity checks for the first assembly.|custom-cable-assemblies#a-released-drawing|Prepare a drawing review
+aerospace|Which records must follow the assembly?|Specify the revision, contact tooling and traceability requirements. Arrange a secure channel for controlled data before sharing drawings.|aerospace-wiring-harnesses#first-article-records|Review first article records
+telecom|Where will the fibre terminate?|Identify the exchange rack, outdoor joints and subscriber drops. Count splices and connectors separately along each path.|solution-integration|Plan system integration
+plc|How much optical loss can the link tolerate?|Allow for fibre length, connectors, splices and maintenance margin when specifying the splitter ratio and number of stages.|solution-integration|Review the network interfaces
+fiber-access-terminal|How many drop cables leave the enclosure?|Include spare ports, incoming cable diameter and connector type. Check the mounting position allows access for later connections.|solution-integration|Plan the installation
+fiber-management-system|How much rack space is available?|Specify the rack width, available units, entry direction and patching density. Leave space for service loops and connector access.|solution-integration|Review rack integration
+fiber-patch-cords-pigtails|Do both ends match the installed equipment?|List the connector and polish at each end, fibre type and routed length. Identify any end that will be spliced in the field.|custom-cable-assemblies#a-connection-list|Prepare a connection list
+joint-closure-jc-96f-flat|Which fibres pass through uncut?|Distinguish express fibres from spliced fibres. Include cable diameters, entry locations and the required tray arrangement.|solution-integration|Review the field layout
+dome-splice-closure|Will the joint need to be reopened?|Allow for future branches, cable slack and access to the trays. Confirm the mounting method and exposure at the installation site.|solution-integration|Plan field integration
+
+[AerospaceDefence]
+index|Which aircraft interface must remain fixed?|Start with the mounting envelope, supply and connection points. Arrange an approved channel before sharing controlled documents.|aerospace-space-defence|Choose an aircraft subsystem
+UAV|What thrust is required in sustained flight?|Provide take-off mass, rotor count, battery voltage and the intended propeller. Compare current at your operating point.|uav-propeller-load|Compare propeller loads
+VTOL_Drones|Do lift and cruise use different motors?|Specify the hover interval, transition time and forward flight speed for each propulsion unit. Include the restart conditions for landing.|fixed-wing-uav-motors|Compare climb and cruise
+Frameless BLDC Motor|Where are the bearings located?|Check shaft support and housing alignment together. Leave axial space for winding ends and the feedback device.|frameless-motors|Compare motor dimensions
+FanMotors|What restriction does the scavenge system impose?|Specify the required flow at the installed pressure drop, including the expected condition of filters and ducting.|aerospace-motors#fan-and-duct|Review the fan and duct
+coolingfan2|Will the fan deliver the required flow in the rack?|Include inlet restrictions, exhaust clearance and the hottest inlet temperature. Request the fan curve for the proposed duty.|aerospace-space-defence#equipment-cooling|Check equipment cooling
+induction motor|What supply is available at the fan?|Check frequency, phase count and permissible starting current against the aircraft supply. Include the fan inertia and run time.|ac-induction|Review induction motor speed
+AgriculturalDrones|How does the load change during a sortie?|Compare hover current at full and nearly empty tank mass. Include the turnaround time between consecutive flights.|multirotor-motors#spraying-cycle|Review the spraying cycle
+CameraDrone|What is the steady observation load?|Include camera, gimbal and battery mass. Request current and temperature at the required hover thrust, with the chosen propeller.|multirotor-motors#hover|Check hover duty
+FPV|Does the winding suit the battery and propeller?|Identify the cell count, propeller pitch, available clearance and ESC current limit before choosing KV.|fpv-drone-motors#battery-and-winding|Check the electrical match
+
+[Agriculture]
+index|How much water must reach the field each day?|Include seasonal changes in water level, discharge height and pipe losses. These determine the pumping head at the required flow.|agriculture|Review farm applications
+DCsubmersible|How far does the water level fall during pumping?|Use the lowest operating water level, bore diameter and delivery elevation. Include rising main length and pipe diameter.|agriculture#solar-irrigation|Review solar irrigation
+DCsurface|Can the pump maintain suction throughout the season?|Measure the vertical distance from the lowest water level to the pump. Include suction pipe length, fittings and priming arrangements.|agriculture#solar-irrigation|Check the pumping duty
+solarAcSurface|Does the controller match the pump and array?|Compare motor nameplate current and voltage with the controller output. Supply the solar string arrangement and module data.|controllers#solar-pump-with-mppt|Review solar pump control
+Electric SUbmersiblepump|What voltage reaches the motor down the bore?|Include cable length, conductor size, starter and supply voltage. Check the expected voltage drop during starting and normal running.|industrial-motors|Review starting methods
+pumpController|What happens as sunlight changes?|Identify the solar array voltage range, motor type and minimum useful flow. Specify the restart and dry-run protection requirements.|controllers#solar-pump-with-mppt|Check the controller inputs
+Grosscutters|What is fitted to the output shaft?|Share the cutting head diameter, speed, inertia and coupling. Include the current limit for a blocked head.|custom-motors#a-duty-cycle|Describe the cutting duty
+Steernig motor|Where is the steering load highest?|Describe the ground surface, front axle load and steering linkage. Include the turn rate at low vehicle speed.|steering|Compare steering loads
+
+[IoT]
+index|Which event should trigger a service visit?|Choose one asset and the signals that can distinguish a normal stop from a fault. Agree who will respond to the alert.|iot|Explore Nethra monitoring
+Asset Tracking and Management|How will technicians identify a unit in the field?|Choose a persistent asset ID and agree how location, service history and replacements link to the existing register.|solution-integration|Connect the asset register
+Cloud-Based Monitoring and Control|What should happen during a network outage?|Set the local operating rules, authorised commands and data retention period before connecting the first site.|scada|Review supervisory control
+Energy Management System|Can two shifts be compared fairly?|Match meter intervals to shift boundaries and include production volume and idle time when comparing energy use.|iot|Review data collection
+Fault Detection and Diagnostics|What confirms a fault?|Select an event with a known maintenance outcome. Pair the readings before and after it with the technician’s findings.|ai-development|Review diagnostic data
+Lift and Escalator Monitoring and Control|Which signals can the service team read?|Identify the approved status outputs and event codes. Keep the monitoring interface separate from safety circuits.|solution-integration|Review system interfaces
+Lighting Control (Platform and Street Lighting)|How will the team recognise a failed circuit?|Compare the lighting schedule with measured current and switch feedback. Identify who checks an unexpected result.|scada|Plan circuit monitoring
+Pump Automation and Monitoring|Which readings justify a site visit?|Pair the run command with current and flow or pressure. Choose an example of a failed start to test the alert.|monitoring-pilot|Plan a pump pilot
+Smart Irrigation Control|How will you verify that water reached a zone?|Map each valve to its flow measurement and expected run time. Define what the operator sees when a valve fails to open.|agriculture#remote-pump-monitoring|Review field monitoring
+Substation Monitoring|Which events need a time-aligned record?|List the authorised meter and relay outputs, time source and expected event resolution for the monitoring system.|scada|Plan SCADA integration
+
+[AIML]
+index|How many learners need hands-on time together?|Set the batch size, practical exercises and number of simultaneous workstations before specifying robotics kits or shared compute.|skill-development|Plan a training centre
