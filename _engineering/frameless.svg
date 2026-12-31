@@ -1,0 +1,10 @@
+<svg id="sketch" role="img" hidden viewBox="0 0 620 390" aria-label="Stator diameter and core length comparison">
+<defs>
+<pattern id="core-hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(28)"><rect width="10" height="10" fill="#d4e6f4"/><path stroke="#accbe2" stroke-width="2" d="M0 0V10"/></pattern>
+<marker id="dimension-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5L0 7Z" fill="#aa480e"/></marker></defs>
+<g fill="url(#core-hatch)" stroke="#164b75" stroke-width="2.6"><circle id="face" cx="148" cy="206"/><rect id="side"/></g>
+<g stroke="#3c6384" stroke-dasharray="8 6" fill="none" stroke-width="1.9"><circle id="otherFace" cx="148" cy="206"/><rect id="otherSide"/></g>
+<path d="M15 206H605M148 86V323M464 86V323" stroke="#7396ac" stroke-dasharray="16 4 3 4"/>
+<g class="dim"><path id="leaders"/><path id="span1" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)"/><path id="span2" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)"/></g>
+<g text-anchor="middle"><g class="callout"><text id="od1" x="148" y="36"></text><text id="len1" x="464" y="36"></text></g>
+<g class="caption"><text x="148" y="365">Stator diameter</text><text x="464" y="365">Core length</text></g></g></svg>

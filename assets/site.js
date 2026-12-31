@@ -159,7 +159,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=12');
+      const response = await fetch('/assets/search.json?v=13');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({

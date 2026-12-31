@@ -25,6 +25,7 @@ def check_index(page):
     entries = page.locator('.model-directory a:visible')
     expect(entries).to_have_count(len(CATALOG) + 2)
     for code, target in [('31MET046-2460', 'PMDCMotors.html'), ('mt-rf-1.5', 'PMSMMotors.html'),
+                         ('MTBLDC15N270V5200R', 'Frameless%20BLDC%20Motor.html'),
                          ('MTH180-25-001', '/industries/material-handling/')]:
         search.fill(code)
         expect(entries).to_have_count(1)
@@ -136,9 +137,38 @@ def check_buyer_paths(page):
     viewer = page.get_by_role('dialog', name='Frameless Motors')
     expect(viewer).to_be_visible()
     expect(viewer.locator('img')).to_have_attribute('src', page.locator('.drawing img').get_attribute('src'))
+    viewer.locator('.zoom').click()
+    expect(viewer.locator('.magnified')).to_be_focused()
+    assert viewer.locator('.magnified').evaluate('el => el.scrollWidth > el.clientWidth')
     page.keyboard.press('Escape')
     expect(viewer).to_be_hidden()
     expect(enlarge).to_be_focused()
+    page.locator('.fit-views button').last.click()
+    expect(page.locator('#sketch')).to_be_visible()
+    expect(page.locator('#od1')).to_have_text('70 mm')
+    expect(page.locator('#len1')).to_have_text('60 mm')
+    page.locator('.fit-options button').last.click()
+    expect(page.locator('#od1')).to_have_text('100 mm')
+    expect(page.locator('#len1')).to_have_text('110 mm')
+    expect(page.locator('#otherFace')).to_have_attribute('r','70')
+    expect(page.locator('.fit-data dl:visible')).to_contain_text('20 N·m')
+    check_quote(page, page.locator('.fit .actions a').first, 'frameless-motors','MTBLDC15N270V5200R')
+
+    open_local(page, '/company/capabilities/#floor-machining')
+    expect(page.locator('#floor-machining')).to_be_visible()
+    page.locator('#workshop nav a').last.click()
+    expect(page.locator('#workshop article:visible')).to_have_id('floor-monitoring')
+    page.reload()
+    expect(page.locator('#workshop article:visible')).to_have_id('floor-monitoring')
+    page.locator('#floor-monitoring a').click()
+    expect(page.locator('.scenarios')).to_be_visible()
+    for family in ['motors','drone-motors','actuators','wiring-harnesses','industrial-motors']:
+        open_local(page, '/products/'+family+'/')
+        select = page.locator('.matrix select').first
+        select.select_option(index=2)
+        expect(page.locator('.matrix-links a').first).to_have_attribute('href',select.input_value())
+        expect(page.locator('.matrix select').last.locator('option').nth(2)).to_have_js_property('disabled',True)
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),family
 
     open_local(page, '/')
     page.locator('.factory-story a[href="/company/oem-manufacturing/"]').click()
@@ -208,7 +238,12 @@ if __name__ == '__main__':
                 expect(page.locator('#nav .cap-list:visible')).to_have_count(3)
                 expect(page.locator('.mobile-links a[href="/resources/"]')).to_be_visible()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                print('Technical links, catalogues and mobile navigation work without scripts.')
+                page.goto(SITE+'/company/capabilities/')
+                expect(page.locator('#workshop article:visible')).to_have_count(6)
+                page.goto(SITE+'/products/frameless-motors/')
+                expect(page.locator('.fit-options')).to_be_hidden()
+                expect(page.locator('.fit .actions a').last).to_be_visible()
+                print('Technical links, catalogues, factory stories and mobile navigation work without scripts.')
             page.close()
         browser.close()
         assert not errors, errors

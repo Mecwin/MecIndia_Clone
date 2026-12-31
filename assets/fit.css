@@ -1,0 +1,60 @@
+/* Dimensioned model selection. The photo remains a representative assembly. */
+.fit [hidden]{display:none!important}
+.fit .feature{grid-template-columns:45% minmax(0,1fr);gap:4%}
+.fit .feature h1{font-size:clamp(46px,4.65vw,72px);line-height:1.02}
+.fit-options h2{font:780 15px/1.5 var(--font);margin:25px 0 11px;letter-spacing:0}
+.fit-options [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:475px}
+.fit-options button{border-radius:var(--corner);position:relative;border:1px solid #a8bed3;background:white;padding:12px 15px;color:var(--navy);text-align:left;font-family:var(--font)}
+.fit-options button:after{content:"";width:15px;height:15px;border:1px solid #7791aa;border-radius:50%;position:absolute;top:17px;right:14px}
+.fit-options button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.fit-options button[aria-pressed=true]:after{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px white}
+.fit-options button:hover{border-color:var(--accent)}
+.fit-options strong{display:block;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.035em}
+.fit-options span{color:var(--ink);font-size:14px;font-weight:610}
+.fit-views{display:flex;gap:2px;padding:4px;width:max-content;max-width:100%;margin:0 auto 16px;border:1px solid #b9cddc;border-radius:7px;background:white}
+.fit-views button{color:var(--ink);border-radius:4px;min-height:44px;padding:9px 17px;font:730 14px var(--font)}
+.fit-views button:hover{color:var(--accent);background:var(--tint)}
+.fit-views button[aria-pressed=true]{background:var(--navy);color:white}
+.fit .drawing-art.measuring{background:none}
+.fit #sketch{width:100%;height:clamp(298px,26vw,425px);font-family:var(--font)}
+#sketch .dim{stroke:var(--copper);stroke-width:1.6;fill:none}
+#sketch .callout{font-size:21px;font-weight:770;fill:var(--copper)}
+#sketch .caption{font-size:20px;font-weight:700;fill:var(--navy)}
+.fit-data{background:var(--navy);color:white;font-family:var(--font)}
+.fit-data dl{display:grid;grid-template-columns:1.47fr repeat(4,1fr);padding-block:32px;margin-block:0}
+.fit-data dl div{border-left:1px solid #365069;padding:0 8px 0 var(--gutter)}
+.fit-data dl div:first-child{padding-left:0;border:none}
+.fit-data dt{font-size:14px;color:#c8dbee;font-weight:600}
+.fit-data dd{font-weight:710;font-size:clamp(19px,1.82vw,28px);letter-spacing:-.03em;margin:4px 0 0;line-height:1.5}
+.fit-data dl div:first-child dd{font-size:clamp(14px,1.38vw,22px);color:var(--pale-copper);line-height:2;letter-spacing:.01em}
+.fit+.fit-review.wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:7%;align-items:start;padding:var(--section-space) 0;margin-top:0}
+.fit-review figure{margin:0}
+.fit-review img{width:100%;height:auto;border-radius:var(--corner);object-fit:cover;aspect-ratio:1.55}
+.fit-review figcaption{padding-top:10px;font:600 13px/1.5 var(--font)}
+.fit-review h2{font-size:clamp(31px,3vw,45px);letter-spacing:-.044em;margin-bottom:20px}
+.fit-review details{border-top:1px solid var(--line)}
+.fit-review details:last-child{border-bottom:1px solid var(--line)}
+.fit-review summary{font:730 17px/1.5 var(--font);list-style:none;display:flex;justify-content:space-between;padding:17px 0;color:var(--navy);gap:22px;cursor:pointer}
+.fit-review summary::-webkit-details-marker{display:none}
+.fit-review summary:after{content:"+";font-size:22px;line-height:1;color:var(--accent)}
+.fit-review details[open] summary:after{content:"−"}
+.fit-review details p{margin:-5px 0 13px;text-wrap:pretty}
+.fit-review details a{display:inline-block;margin:0 16px 16px 0;font-size:15px;color:var(--accent)}
+@media(max-width:900px){
+ .fit .feature,.fit+.fit-review.wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+ .fit .feature h1{font-size:clamp(36px,8.4vw,53px)}
+ .fit-options [role=group]{max-width:none}
+ .fit-options button{padding:10px 12px}
+ .fit-options button:after{top:14px;right:9px}
+ .fit-data dl{grid-template-columns:1fr 1fr;gap:20px 0;padding:24px 0}
+ .fit-data dl div:first-child{grid-column:1/-1;border-bottom:1px solid #365069;padding-bottom:14px}
+ .fit-data dl div:nth-child(even){border:0;padding-left:0}
+ .fit-data dd,.fit-data dl div:first-child dd{font-size:20px;line-height:1.3}
+ .fit-review figure{grid-row:2}
+}
+@media(max-width:800px){
+ .fit #sketch{height:clamp(191px,55vw,296px)}
+ .fit-views button{padding-inline:12px}
+ #sketch :is(.caption,.callout){font-size:24px}
+}
+@media(prefers-reduced-motion:no-preference){.fit-data dl,.fit .drawing-art>*{animation:mw-reveal var(--reveal)}}

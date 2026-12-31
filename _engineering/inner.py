@@ -108,3 +108,27 @@ def diagram_controls(key):
                   for code,name,note in choices)
     return f'''<div class="reading" hidden><div class="reading-label">{label}</div>
         <div role="group" aria-label="{label}">{items}</div><p role="status"></p></div>'''
+
+
+# Percentages locate parts on the published 760 x 550 cutaways, independent of page width.
+SHAFT = (21, 58, 'Output shaft', 'The shaft carries torque to the load. Check the coupling and the radial load on the bearings.')
+COIL = (48, 30, 'Stator windings', 'Current in the fixed copper windings creates the field that drives the rotor.')
+PARTS = {
+    'bldc': [COIL, (56, 46, 'Permanent magnets', 'The rotor follows the sequence of fields produced by the electronic controller.'), SHAFT],
+    'pmsm': [COIL, (57, 48, 'Rotor', 'The magnets turn with the rotating stator field. A drive can control torque by adjusting the phase currents.'), SHAFT],
+    'pmdc': [(57, 47, 'Armature', 'The winding turns with the armature inside the stationary magnetic field.'),
+             (42, 52, 'Commutator end', 'At this end the rotating contacts switch the current carried by the armature.'), SHAFT],
+    'ac-induction': [COIL, (56, 47, 'Cage rotor', 'The speed difference between the rotor and field induces current in the bars.'), SHAFT],
+    'axial-flux': [(63, 29, 'Magnet poles', 'The coloured sectors mark alternate poles across the face of the disc.'),
+                   (47, 48, 'Rotor disc', 'The wide disc places the active region farther from the shaft. Flux crosses the air gap along the shaft axis.'),
+                   (30, 56, 'Shaft', 'Allow room for the shaft support and check the axial load on the bearings.')],
+    'eesm': [COIL, (56, 46, 'Wound rotor', 'DC excitation sets the rotor field strength. The winding also adds heat that must be removed.'), SHAFT],
+}
+
+
+def annotated_motor(key, image):
+    markers = ''.join(
+        f'<button type="button" style="left:{x}%;top:{y}%" aria-label="{i}. {escape(name)}" '
+        f'data-name="{escape(name)}" data-note="{escape(note)}" aria-pressed="false" hidden>{i}</button>'
+        for i,(x,y,name,note) in enumerate(PARTS[key],1))
+    return f'<div class="part-map" role="group" aria-label="Motor components">{image}{markers}</div>'

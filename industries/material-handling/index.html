@@ -14,13 +14,15 @@
 <meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/shell.css?v=16">
+<link rel="stylesheet" href="/assets/shell.css?v=17">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
-<link rel="stylesheet" href="/assets/site.css?v=12">
+<link rel="stylesheet" href="/assets/site.css?v=13">
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/motor-catalogues.css?v=2">
-<script defer src="/assets/motor-catalogues.js?v=4"></script>
-<link rel="stylesheet" href="/assets/inner.css?v=1">
+<script defer src="/assets/motor-catalogues.js?v=5"></script>
+<link rel="stylesheet" href="/assets/inner.css?v=2">
+<link rel="stylesheet" href="/assets/compare.css?v=1">
+<script defer src="/assets/compare.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -340,7 +342,7 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=15"></script>
+<script defer src="/assets/site.js?v=16"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -643,7 +645,16 @@
         </tr></tbody></table>
     <p class="no-products" hidden>No matching entries. Reset the filters to see all products.</p>
     <div class="model-bar" hidden><strong role="status"></strong><button type="button" class="clear-models">Clear</button>
+    <button type="button" data-compare-options hidden>Compare</button>
     <button type="button" class="btn review-models" aria-haspopup="dialog">Review enquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+    <section class="matrix" id="compare-options" hidden aria-labelledby="matrix-heading">
+        <div class="kicker">Side by side</div><h2 id="matrix-heading" tabindex="-1">Compare shortlisted products</h2>
+        <template></template>
+        <div class="matrix-controls">
+        <label>First option<select></select></label><label>Second option<select></select></label>
+        </div><div class="matrix-output"><div class="matrix-photos"></div>
+        <dl><div><dt>Model</dt><dd></dd><dd></dd></div><div><dt>Voltage</dt><dd></dd><dd></dd></div><div><dt>Power</dt><dd></dd><dd></dd></div><div><dt>Key specification</dt><dd></dd><dd></dd></div></dl><div class="matrix-links"><a></a><a></a></div></div>
+        <span class="matrix-status" role="status"></span></section>
     <section class="rating-note"><h2>Ratings and selection</h2><p>Ratings are nominal. AC voltage refers to the motor terminals. Battery and controller voltage may differ. Wheel load is per wheel and does not determine vehicle payload. Confirm the selected variant, duty cycle and mounting dimensions before ordering. PDF references count the cover as page 1.</p>
     <p>Need help with selection? <a href="mailto:marketing@mecwinindia.com">marketing@mecwinindia.com</a></p></section>
     <dialog class="buyer-sheet" aria-labelledby="review-title"><form method="dialog"><button aria-label="Close" class="close-sheet">×</button></form>

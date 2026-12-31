@@ -101,6 +101,7 @@
       item.button.textContent = added ? '✓ Added' : '+ Select';
       item.row.classList.toggle('chosen', added);
     }
+    root.dispatchEvent(new Event('mecwin:shortlist-change'));
     bar.hidden = selected.size === 0;
     get('.model-bar strong').textContent = selected.size + ' selected';
   }

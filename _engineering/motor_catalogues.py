@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from urllib.parse import quote
 
+import evaluation
+
 SOURCE = Path(__file__).resolve().parent
 APPLICATIONS = json.loads((SOURCE / 'aerospace.json').read_text())
 DEFENCE = json.loads((SOURCE / 'defence.json').read_text())
@@ -150,7 +152,8 @@ def harnesses(email, icon, request, catalogue):
             'Include prototype and batch quantities and your delivery date. Arrange a secure exchange for controlled drawings.')
         cards.append(application_card(item, photo+' alt="">', icon, f'f{i}', f't{i}', content, draft, image))
     heading = f'''<div class="catalogue-heading"><h1>Wiring Harnesses</h1>
-        <div class="harness-actions"><a href="#quality">Quality &amp; testing</a>
+        <div class="harness-actions"><button type="button" data-compare-options hidden>Compare applications</button>
+        <a href="#quality">Quality &amp; testing</a>
         <a class="btn" href="{catalogue}" download="Mecwin-Wiring-Harness.pdf">{icon('download')} <span>Download <span class="wide-label">catalogue · </span>PDF</span></a></div></div>
         <p class="harness-intro">From prototypes to production batches, we build to your drawings and check every harness for pin mapping and continuity.</p>'''
     return heading + application_grid(cards, 'Harness families',
@@ -203,7 +206,9 @@ def handling(email, icon):
     </tr></thead><tbody>{rows}</tbody></table>
     <p class="no-products" hidden>No matching entries. Reset the filters to see all products.</p>
     <div class="model-bar" hidden><strong role="status"></strong><button type="button" class="clear-models">Clear</button>
+    <button type="button" data-compare-options hidden>Compare</button>
     <button type="button" class="btn review-models" aria-haspopup="dialog">Review enquiry {icon('arrow')}</button></div>
+    {evaluation.comparison("Compare shortlisted products", ["Model","Voltage","Power","Key specification"])}
     <section class="rating-note"><h2>Ratings and selection</h2><p>{esc(data['ratings'])}</p>
     <p>Need help with selection? <a href="mailto:{email}">{email}</a></p></section>
     <dialog class="buyer-sheet" aria-labelledby="review-title">{CLOSE}

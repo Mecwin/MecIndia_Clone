@@ -23,7 +23,7 @@ AUDIT = VISUAL + ['/digital/skill-development/', '/digital/defence-psu-software/
                   '/About/Mecwin/Privacy/Nethra4G.html', '/equipment/stackers/',
                   '/ProductCatagory/WiringHarness/Products/telecom.html',
                   '/facilities/electronics-assembly/', '/products/industrial-motors/',
-                  '/products/motors/', '/technologies/pmsm/']
+                  '/products/motors/', '/technologies/pmsm/', '/company/capabilities/', '/products/wiring-harnesses/']
 
 
 def check_width(page, route, width):

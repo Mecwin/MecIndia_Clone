@@ -1,8 +1,7 @@
 /* Detailed views share the homepage's ink, winding and copper scale marks.
    Keep illustrated products on paper and editorial photography full bleed. */
-:root{--copper:#af4917;--pale-copper:#ffb27e;--drawing-board:url(detail-dial.svg) center/contain no-repeat}
+:root{--drawing-board:url(detail-dial.svg) center/contain no-repeat}
 main :is(.kicker,.quote-intro .label):before{background:var(--copper);mask:url(winding.svg) left center/contain no-repeat;width:46px;height:17px;flex:none}
-main .kicker{letter-spacing:.13em}
 main .breadcrumbs{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 9px;line-height:1.55;padding:24px 0}
 main .breadcrumbs a{font-weight:650}
 main :is(.catalog,.engineering-hub,.quote-intro) h1{letter-spacing:-.045em;line-height:1.1;font-weight:705;text-wrap:balance}
@@ -10,13 +9,13 @@ main{--measure:min(89%,1320px)}
 .detail-cover .wrap,.motor-guide.wrap,.detail-cover~.wrap,.detail-cover~:is(.shade,.cta,.metrics,#tour)>.wrap{width:var(--measure);max-width:none}
 .detail-cover{position:relative;isolation:isolate;background:linear-gradient(115deg,#f8fbfe,#ecf3f9);border-bottom:1px solid var(--line)}
 .detail-cover .feature,.guide-hero{gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:25px clamp(45px,4vw,68px)}
-.detail-cover h1,.guide-hero h1{font:690 clamp(40px,3.95vw,64px)/1.065 var(--font);letter-spacing:-.05em;overflow-wrap:anywhere;text-wrap:balance}
+.detail-cover h1,.guide-hero h1{font:var(--heading-weight) clamp(40px,3.95vw,64px)/1.065 var(--font);letter-spacing:-.05em;overflow-wrap:anywhere;text-wrap:balance}
 .detail-cover p,.guide-hero p{font-size:clamp(16px,1.26vw,19px);line-height:1.62;max-width:55ch;text-wrap:pretty}
 .detail-cover .actions,.guide-hero .actions{gap:10px 24px}
 .detail-cover .btn.text,.guide-hero .btn.text{min-height:44px;line-height:1.45}
 .detail-cover .btn.text:hover,.guide-hero .btn.text:hover{text-underline-offset:4px}
 .detail-cover .feature>img.photo{height:clamp(285px,25vw,388px)}
-.workshop .feature>img.photo{box-shadow:0 14px 30px #08274a14;border-radius:5px}
+.workshop .feature>img.photo{box-shadow:0 14px 30px #08274a14;border-radius:var(--corner)}
 .detail-cover+.shade{background:white}
 .scene+.shade:has(.offering){background:var(--paper)}
 .detail-cover+.wrap:not(.buyer-links),.detail-cover+.wrap>.pair:first-child{margin-top:clamp(32px,3.6vw,60px)}
@@ -24,7 +23,7 @@ main{--measure:min(89%,1320px)}
 .detail-cover+.wrap.families{margin-top:0;border:0}
 .detail-cover~.wrap>.pair:has(.kicker){background:none;border-radius:0;align-items:start;padding:0;grid-template-columns:1.05fr 1fr;gap:6%}
 .detail-cover~.wrap>.pair:has(.kicker)>div:first-child{padding:12px 0}
-.detail-cover~.wrap>.pair:has(.kicker)>div:last-child{background:var(--paper);padding:clamp(22px,2.4vw,36px);border:0;border-radius:5px}
+.detail-cover~.wrap>.pair:has(.kicker)>div:last-child{background:var(--paper);padding:clamp(22px,2.4vw,36px);border:0;border-radius:var(--corner)}
 .detail-cover~.wrap>.pair .kicker+h2,.field-note h2{font:730 clamp(26px,2.25vw,37px)/1.17 var(--font);letter-spacing:-.038em;text-wrap:balance}
 .detail-cover~.wrap>.pair p,.field-note p{line-height:1.68;text-wrap:pretty}
 .detail-cover~.wrap>.pair .btn.text,.field-note .btn.text{min-height:40px}
@@ -50,7 +49,7 @@ main .scene .kicker:before,main .guide-advice .kicker:before{background:var(--pa
 .offering{align-items:start}
 .offering>div:first-child{padding-top:12px}
 .offering .actions{gap:4px}
-.offering .jump-grid{border:none;padding:6px 4%;border-radius:5px;background:white}
+.offering .jump-grid{border:none;padding:6px 4%;border-radius:var(--corner);background:white}
 .offering .jump-grid a{min-height:77px;border-top:1px solid var(--line);font-size:18px}
 .offering .jump-grid a:first-child{border-top:none}
 .offering .jump-grid img{background:white;height:60px;width:88px}
@@ -58,7 +57,7 @@ main .scene .kicker:before,main .guide-advice .kicker:before{background:var(--pa
 .offering .jump-grid a:hover svg{transform:translateX(3px)}
 .field-note{display:grid;grid-template-columns:39% minmax(0,1fr);gap:6%;align-items:center;padding-block:clamp(26px,3vw,48px);border-block:1px solid var(--line)}
 .field-note figure{margin:0;background:none}
-.field-note img{width:100%;aspect-ratio:1.87;object-fit:cover;object-position:center 60%;border-radius:5px}
+.field-note img{width:100%;aspect-ratio:1.87;object-fit:cover;object-position:center 60%;border-radius:var(--corner)}
 .field-note figcaption{display:flex;gap:6px 16px;flex-wrap:wrap;justify-content:space-between;margin-top:9px;font:680 13px/1.5 var(--font)}
 .field-note figcaption span{font-weight:510}
 .field-note p{max-width:63ch}
@@ -93,7 +92,7 @@ html:has(.art-viewer[open]){overflow:hidden}
 
 /* Motor guide. Page switches and the drawing share a single drafting surface. */
 .guide-nav,.guide-hero{background:#f2f7fb;box-shadow:0 0 0 100vmax #f2f7fb;clip-path:inset(0 -100vmax)}
-.guide-nav nav a[aria-current]{border-color:#b65b29}
+.guide-nav nav a[aria-current]{border-color:var(--copper)}
 .guide-hero{padding-block:clamp(35px,3.7vw,61px)}
 .guide-hero h1{font-size:clamp(34px,3.45vw,56px)}
 .guide-hero .kicker span{color:var(--copper);letter-spacing:.05em}
@@ -146,13 +145,13 @@ main .handling-heading .kicker:before{background:var(--pale-copper)}
 .application-grid article{background:linear-gradient(142deg,#fff 0%,#f3f7fb 80%)}
 .application-grid article:hover,.application-grid article:focus-within{box-shadow:0 8px 22px #071d3510;border-color:#6da0c7}
 .application-grid article:not(:last-child) .application-tile>svg:first-child{color:#0658a0}
-.industrial-grid article,.application-grid article{border-radius:5px}
+.industrial-grid article,.application-grid article{border-radius:var(--corner)}
 main :is(.buyer-catalogue,.industrial-page,.catalog,.engineering-hub)>.breadcrumbs:before{content:"";flex:none;width:36px;height:14px;background:var(--copper);mask:url(winding.svg) left center/contain no-repeat;margin-right:4px}
 main .catalog>.breadcrumbs{border-bottom:1px solid var(--line);margin-bottom:30px}
 .catalog .intro{font-size:clamp(16px,1.2vw,19px);text-wrap:pretty;line-height:1.63}
 .optical-photo{background:var(--drawing-board),var(--studio);border-radius:6px}
 .optical-photo #mainImg{mix-blend-mode:multiply}
-.catalog .tiles a,.families .tiles a{border-radius:5px}
+.catalog .tiles a,.families .tiles a{border-radius:var(--corner)}
 .families .tiles a:has(img.studio){background:var(--studio);isolation:isolate}
 .families .tiles a:has(img.studio):hover,.catalog .tiles a:hover{border-color:#a1bfd9}
 .families .tiles img.studio{background:transparent;mix-blend-mode:multiply}
@@ -242,4 +241,51 @@ main .buyer-links,.spec-list{font-variant-numeric:tabular-nums}
  .inspect-art,.reading{display:none!important}
  .guide-nav,.guide-hero{box-shadow:none}
  .motor-diagram use[data-signal]{opacity:1!important}
+}
+
+/* Keep marker coordinates attached to the image, even when its container changes shape. */
+.part-map{position:relative;aspect-ratio:760/550;width:min(100%,clamp(360px,32vw,536px))}
+.guide-hero .part-map img{position:absolute;inset:0;height:100%;padding:0}
+.part-map button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:transparent;width:44px;height:44px;font:800 14px var(--font);color:white;isolation:isolate}
+.part-map button:before{content:"";position:absolute;inset:6px;background:var(--navy);border:2px solid white;border-radius:50%;z-index:-1;box-shadow:0 0 0 3px #061d3866}
+.part-map button:hover:before,.part-map [aria-pressed=true]:before{background:var(--copper);box-shadow:0 0 0 5px #ffb27e80}
+.part-note{min-height:4.5em;color:var(--ink);font-size:15px;line-height:1.5;text-wrap:pretty}
+.part-note strong{color:var(--navy)}
+.play-diagram{display:flex;gap:10px;align-items:center;padding:0;min-height:44px;color:var(--accent);font:730 14px var(--font)}
+.play-diagram:before{content:"";border-left:10px solid currentColor;border-block:6px solid transparent}
+.play-diagram:hover{text-decoration:underline;text-underline-offset:4px}
+.art-viewer h2{margin-right:auto}
+.art-viewer button.zoom{width:auto;padding:0 15px;border-radius:var(--corner);font:730 14px var(--font);color:var(--accent)}
+.art-viewer button:hover{background:var(--navy);color:white}
+.art-viewer .art-stage{height:min(61dvh,610px);overflow:auto;overscroll-behavior:contain}
+.art-viewer .art-stage img{height:100%;max-width:none;display:block}
+.art-viewer .magnified img{height:200%;width:200%}
+@media(max-width:800px){
+ .part-map{max-width:378px}
+ .part-note{font-size:14px}
+ .part-map button:before{inset:8px}
+ .art-viewer>div{flex-wrap:wrap;padding:12px 16px;gap:6px}
+ .art-viewer h2{width:100%}
+ .art-viewer button.zoom{margin-right:auto}
+ .art-viewer .art-stage{height:min(54dvh,82vw)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .motor-diagram [data-signal]{transition:opacity var(--reveal),stroke var(--quick),filter var(--quick)}
+ .motor-diagram rect.emphasis{transform-box:fill-box;transform-origin:left;animation:trace-field .45s ease-out}
+ .motor-diagram .selected-step{animation:energise .35s ease-out}
+ @keyframes trace-field{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+ @keyframes energise{from{box-shadow:inset 0 0 0 2px var(--copper)}to{box-shadow:inset 0 0 0 0 transparent}}
+}
+@media print{.part-map button,.part-note,.play-diagram{display:none}}
+
+/* Connect application notes directly to a visible piece of work in Bengaluru. */
+main .workshop-link{display:grid;grid-template-columns:82px minmax(0,1fr) 18px;gap:16px;align-items:center;margin-top:20px;border-top:1px solid #b9ccda;padding-top:20px;font:730 16px/1.42 var(--font);text-decoration:none;color:var(--navy)}
+main .workshop-link small{display:block;font:750 12px/1.45 var(--font);margin-bottom:6px;color:var(--copper)}
+main .workshop-link img{display:block;object-fit:cover;width:82px;height:72px;border-radius:var(--corner)}
+main .workshop-link svg{width:18px;height:18px;color:var(--accent)}
+main .workshop-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:550px){
+ main .workshop-link{grid-template-columns:60px minmax(0,1fr);font-size:15px;gap:12px}
+ main .workshop-link img{width:60px;height:64px}
+ main .workshop-link svg{display:none}
 }

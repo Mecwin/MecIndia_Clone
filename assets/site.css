@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 "Open Sans",Arial,sans-serif;color:var(--ink);background:white}
+body{margin:0;font:16px/1.58 var(--body-font);color:var(--ink);background:white}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{color:var(--navy);font-family:var(--font);line-height:1.2;font-weight:750;letter-spacing:-.03em}
+h1,h2,h3{color:var(--navy);font-family:var(--font);line-height:1.2;font-weight:var(--heading-weight);letter-spacing:-.03em}
 h1{font-size:clamp(36px,3.68vw,56px);letter-spacing:-.045em;line-height:1.1;margin:0 0 18px}
 h2{font-size:clamp(25px,2.1vw,32px)}
 h3{font-size:19px}
@@ -14,11 +14,11 @@ img{display:block;max-width:100%}
 .wrap{width:calc(100% - 80px);max-width:1200px;margin-inline:auto}
 .actions,.row,.quick-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .row{justify-content:space-between;gap:18px;margin-bottom:26px}
-.row h2,.group h2,.global h2,.disciplines h2{border-left:3px solid var(--sky);padding:5px 0 5px 14px}
+.row h2,.group h2,.global h2,.disciplines h2{border-left:3px solid var(--copper);padding:5px 0 5px 14px}
 .actions{margin-top:22px}
-.btn,.quick-links a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 21px;color:white;background:var(--blue);text-decoration:none;font:730 15px/1.4 var(--font);border-radius:4px}
+.btn,.quick-links a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:var(--target);padding:12px 21px;color:white;background:var(--blue);text-decoration:none;font:var(--button);border-radius:var(--corner)}
 .btn svg{display:none}
-.btn:hover{background:#075889;color:white}
+.btn:hover{background:var(--action-hover);color:white}
 .btn.text{padding:5px 0;color:var(--accent);background:none;text-decoration:none;min-height:36px;text-align:left;justify-content:start}
 .btn.text:hover{color:#0476a6;text-decoration:underline}
 .btn.outline{border:1px solid white;background:transparent}
@@ -265,7 +265,7 @@ h1{overflow-wrap:anywhere;font-size:clamp(31px,8.1vw,41px)}.flow{grid-template-c
 .principles h2{font-size:21px}
 .principles{margin-bottom:28px}
 /* Match product studios, service imagery and catalogues to the home collection. */
-main .kicker,.quote-intro .label{display:flex;align-items:center;gap:12px;font:790 12px/1.5 var(--font);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+main .kicker,.quote-intro .label{display:flex;align-items:center;gap:12px;font:var(--label);color:var(--accent);letter-spacing:var(--tracking);text-transform:uppercase;margin-bottom:16px}
 main .kicker:before,.quote-intro .label:before{content:"";width:36px;height:2px;background:#0099de}
 main .breadcrumbs{font:500 14px/1.55 var(--font)}
 main .breadcrumbs a{color:#315473;text-decoration:none}
