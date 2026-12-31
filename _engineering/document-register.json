@@ -124,5 +124,41 @@
     "reference": "TS8102324R0A",
     "review_team": "Pump engineering",
     "sha256": "5215c47e4f500a097b42f83ee8e346ce2b2899a1c1984fdbd929010f0eea627e"
+  },
+  "Documents/3Nm & 15Nm FRAMLESS BLDC MOTOR- REV - 001 1.pdf": {
+    "id": "K01",
+    "label": "Motor fit example",
+    "product": "/resources/frameless-motor-fit/",
+    "pages": 9,
+    "reference": "Edition to confirm",
+    "review_team": "Motor engineering",
+    "sha256": "a9fd1dee215a3b56f60f68a54076c9ab88926932e22e25f23ebf557530d5943c"
+  },
+  "Documents/agriculture/Download 300hp controller details.pdf": {
+    "id": "K02",
+    "label": "Panel layout review",
+    "product": "/resources/pump-control-panel/",
+    "pages": 5,
+    "reference": "Project 2025/15",
+    "review_team": "Electrical engineering",
+    "sha256": "c4bce7b7dfdee25c3ed5ff807f68869df125b1134f51d84729d5fcbc81f14caa"
+  },
+  "Documents/mecwin wiring harness Catalogue.pdf": {
+    "id": "K03",
+    "label": "Shield inspection example",
+    "product": "/resources/instrument-cable/",
+    "pages": 14,
+    "reference": "MWH-PC-2601 · Page 6",
+    "review_team": "Wiring harness engineering",
+    "sha256": "401422353d3772ae96de7bd8bef3f71a754977e7aab13ed292b0260707fb22ae"
+  },
+  "industries/material-handling/Mecwin-Material-Handling.pdf": {
+    "id": "K04",
+    "label": "Drive wheel calculation",
+    "product": "/resources/drive-wheel-speed/",
+    "pages": 32,
+    "reference": "180 mm wheel · Page 4",
+    "review_team": "Motor engineering",
+    "sha256": "a49001985fed47a7166313a9f3a20b0d515556cc58154d963bccee634f14d1bd"
   }
 }

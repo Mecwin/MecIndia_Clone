@@ -85,9 +85,9 @@
       "section": "equipment"
     },
     {
-      "title": "Engineering Resources",
+      "title": "Engineering Knowledge Centre & Catalogues",
       "url": "https://mecwinindia.com/resources/",
-      "description": "Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.",
+      "description": "Find Mecwin drawings, catalogues, motor calculations and engineering examples. Prepare an OEM supplier review for the US, UK or European Union.",
       "section": "resources"
     },
     {
@@ -411,7 +411,7 @@
     {
       "title": "Engineering Application Examples",
       "url": "https://mecwinindia.com/resources/application-examples/",
-      "description": "Explore a process pump motor comparison and a pump control panel drawing set. Trace each example to the published engineering reference.",
+      "description": "See how motor readings, equipment drawings and cable specifications guide a design review. Each example links to the original Mecwin reference.",
       "section": "resources"
     },
     {
@@ -599,6 +599,66 @@
       "url": "https://mecwinindia.com/products/control-panel-wiring/",
       "description": "Labelled cable sets and wiring harnesses for control cabinets, motor drives and instrumentation panels.",
       "section": "products"
+    },
+    {
+      "title": "Propeller load on the P60 UAV motor",
+      "url": "https://mecwinindia.com/resources/uav-propeller-load/",
+      "description": "At 48 V and 50% throttle, the P60 Pin KV170 draws 5.4 A with the 20 × 6 propeller and 6.6 A with the 22 × 6.6. What does the extra current buy?",
+      "section": "resources"
+    },
+    {
+      "title": "Choosing a replacement pump motor",
+      "url": "https://mecwinindia.com/resources/pump-motor-speed/",
+      "description": "Two 50 Hz frame 63 motors deliver 0.18 kW. At their listed speeds, one supplies about 0.60 N·m and the other 1.23 N·m.",
+      "section": "resources"
+    },
+    {
+      "title": "A 300 hp pump control panel",
+      "url": "https://mecwinindia.com/resources/pump-control-panel/",
+      "description": "The outline for a refinery pump shows a 2,000 mm cabinet height. The front elevation adds another 200 mm for the canopy. Both matter when planning access.",
+      "section": "resources"
+    },
+    {
+      "title": "From pallet truck speed to wheel rpm",
+      "url": "https://mecwinindia.com/resources/drive-wheel-speed/",
+      "description": "A truck travelling at 1.5 m/s needs about 159 rpm at a 180 mm wheel. The motor in the catalogue runs at 3,000 rpm. The gearbox connects those two speeds.",
+      "section": "resources"
+    },
+    {
+      "title": "Checking a shielded instrument cable",
+      "url": "https://mecwinindia.com/resources/instrument-cable/",
+      "description": "The MWH-PC-2601 ammeter patch cable connects a vehicle meter to its shunt. The inspection plan has to cover the signal pair and the shield separately.",
+      "section": "resources"
+    },
+    {
+      "title": "Will a frameless motor fit the joint?",
+      "url": "https://mecwinindia.com/resources/frameless-motor-fit/",
+      "description": "A 70 mm stator and a 60 mm core describe only part of a joint. Leave room for winding ends, the bearing arrangement and a route for heat to reach the housing.",
+      "section": "resources"
+    },
+    {
+      "title": "Sourcing a motor for US equipment",
+      "url": "https://mecwinindia.com/resources/us-motor-sourcing/",
+      "description": "Replacing a 60 Hz motor starts with the nameplate and the driven shaft. Send Mecwin the frame drawing, rated horsepower, loaded speed and delivery ZIP code.",
+      "section": "resources"
+    },
+    {
+      "title": "Specifying a UK drive retrofit",
+      "url": "https://mecwinindia.com/resources/uk-drive-retrofit/",
+      "description": "For a UK production line retrofit, give Mecwin the output shaft duty, existing drive settings, available shutdown window and site postcode.",
+      "section": "resources"
+    },
+    {
+      "title": "Qualifying a motor for EU machinery",
+      "url": "https://mecwinindia.com/resources/eu-oem-qualification/",
+      "description": "An EU equipment builder needs an agreed motor variant, a defined test duty and documents that match the destination. Start with the machine interface and country of installation.",
+      "section": "resources"
+    },
+    {
+      "title": "Supplier qualification checklist",
+      "url": "https://mecwinindia.com/resources/supplier-qualification/",
+      "description": "Plan a Mecwin supplier review from the first drawing request to sample acceptance and repeat orders. Select the evidence you need and save a checklist for your team.",
+      "section": "resources"
     },
     {
       "title": "Request a Quotation",

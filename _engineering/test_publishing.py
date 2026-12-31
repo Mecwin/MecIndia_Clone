@@ -7,6 +7,7 @@ import re
 from urllib.parse import urljoin, unquote, urlsplit
 from xml.etree import ElementTree
 
+import knowledge
 from documents import REGISTER
 
 SRC = Path(__file__).resolve().parent
@@ -71,6 +72,39 @@ def check_records():
     print('Document fingerprints, original policies, scan links and optical tables passed.')
 
 
+def check_guides():
+    oem = {node.text for node in ElementTree.parse('sitemap-oem.xml').findall('.//{*}loc')}
+    llms = Path('llms.txt').read_text()
+    resources = page('/resources/')
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', resources, re.S)[1])['@graph']
+    hub, = [node for node in graph if node['@type']=='CollectionPage']
+    indexed = {item['url'] for item in hub['mainEntity']['itemListElement']}
+    assert len({row['id'] for row in REGISTER.values()}) == len(REGISTER)
+    for key,(title,summary,_,topic) in knowledge.GUIDES.items():
+        path = '/resources/'+key+'/'
+        body = page(path)
+        assert BASE+path in indexed & oem and BASE+path in llms and path in PUBLIC & INDEX
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', body, re.S)[1])['@graph']
+        article = graph[2]['mainEntity']
+        assert article['@type']=='TechArticle' and article['url']==BASE+path
+        assert article['headline']==title and article['description']==summary
+        assert title in text(body) and summary in text(body)
+        assert '/rfq/?topic='+topic in body
+        if key in knowledge.STUDIES:
+            s = knowledge.STUDIES[key]
+            assert 1 <= s.page <= REGISTER[s.source]['pages']
+            assert article['citation']['url']==BASE+s.pdf
+            assert s.pdf in body and s.pdf in page('/resources/application-examples/')
+            assert s.finding in text(body)
+        if key in knowledge.MARKETS:
+            assert article['spatialCoverage']['name']==knowledge.MARKETS[key].region
+            assert path in page('/company/international/')
+    for sector,study in knowledge.READING.items():
+        path, = [route for route in PUBLIC if route.endswith('/'+sector+'/')]
+        assert '/resources/'+study+'/' in page(path), (sector,study)
+    print('Guide sources, regional metadata, sector links and enquiry topics passed.')
+
+
 def check_metadata():
     titles, summaries = set(), set()
     for path in sorted(PUBLIC):
@@ -89,3 +123,4 @@ if __name__ == '__main__':
     check_bookmarks()
     check_records()
     check_metadata()
+    check_guides()

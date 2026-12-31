@@ -62,6 +62,7 @@ def frameless_page(record, crumbs, picture, button, icon, related):
     <div class="fit-options" hidden><h2 id="fit-label">Compare by rated torque</h2>
     <div role="group" aria-labelledby="fit-label">{''.join(choices)}</div></div>
     <div class="actions">{button('/rfq/?topic=frameless-motors','Prepare enquiry')}
+    <a class="btn text" href="#model-3d" hidden>Explore in 3D</a>
     {button('/ProductCatagory/'+record,'Full specifications','text')}</div></div>
     <figure class="drawing">
       <div class="fit-views" role="group" aria-label="Motor illustration" hidden>
@@ -71,6 +72,25 @@ def frameless_page(record, crumbs, picture, button, icon, related):
       <button type="button" hidden aria-haspopup="dialog" class="inspect-art">{icon('plus')} Enlarge</button></figcaption>
     </figure></section></div>
     <div class="fit-data" aria-live="polite" aria-atomic="true" hidden>{''.join(bands)}</div></div>
+    <section class="wrap rotor-view" id="model-3d">
+      <div><div class="kicker">Inside the assembly</div><h2>How the rotor fits the stator</h2>
+      <p>The inner rotor turns with the machine shaft. The stator and its copper windings stay fixed in the housing.</p>
+      <div class="rotor-controls" hidden>
+        <label>Motor<select>{''.join(f'<option>{m["torque"]} N·m · {esc(m["model"])}</option>' for m in models)}</select></label>
+        <label>Viewing angle <span aria-hidden="true"></span>
+          <input id="view-angle" type="range" min="0" max="90" value="54"></label>
+        <label>Rotor separation <span aria-hidden="true"></span>
+          <input id="separation" type="range" min="0" max="100" value="100"></label>
+        <div><button type="button" class="btn">Assemble</button>
+        <button type="button" class="btn text">Reset view</button></div>
+      </div>
+      <p class="rotor-note">Only the stator outside diameter and core length follow the published dimensions. Internal parts and clearances are illustrative. Use an approved drawing to check fit.</p>
+      <a href="/resources/engineering-records/#drawings">Request an interface drawing</a></div>
+      <figure>{picture('ranges/frameless','Representative frameless rotor and stator')}
+        <canvas width="1000" height="660" role="img" hidden aria-label="Illustrative rotor and stator"></canvas>
+        <figcaption><span>Frameless BLDC motor</span><span hidden>Drag to rotate</span></figcaption>
+      </figure>
+    </section>
     <section class="wrap fit-review">
       <figure><img src="/images/Our%20People.webp" alt="Mecwin colleagues reviewing a machined component" width="1024" height="500" loading="lazy">
       <figcaption>Design review · Bengaluru, India</figcaption></figure>

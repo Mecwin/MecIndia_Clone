@@ -5,6 +5,8 @@
 ## Enquiries and technical data
 
 - [Contact Mecwin marketing](https://mecwinindia.com/rfq/): marketing@mecwinindia.com. Request a product, engineering review or manufacturing quotation.
+- [Engineering knowledge centre](https://mecwinindia.com/resources/)
+- [Drawings and CAD requests](https://mecwinindia.com/resources/engineering-records/#drawings)
 - [International OEM sourcing](https://mecwinindia.com/company/international/)
 - [OEM and contract manufacturing](https://mecwinindia.com/company/oem-manufacturing/)
 - [Indian PSU procurement](https://mecwinindia.com/company/public-sector/): Motors, drives & actuators, Pumps & energy systems, Aerospace, defence & wiring, Design & engineering services, Manufacturing & testing, IoT, SCADA & automation, Software & AI development, IT equipment & GPU servers.
@@ -128,11 +130,21 @@
 
 ## Engineering Resources
 
-- [Engineering Resources](https://mecwinindia.com/resources/): Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.
+- [Engineering Knowledge Centre & Catalogues](https://mecwinindia.com/resources/): Find Mecwin drawings, catalogues, motor calculations and engineering examples. Prepare an OEM supplier review for the US, UK or European Union.
 - [Engineering Records & Inspection Checklists](https://mecwinindia.com/resources/engineering-records/): Review a motor test plan, a wiring harness inspection checklist and the records to request with a first article or a production batch.
-- [Engineering Application Examples](https://mecwinindia.com/resources/application-examples/): Explore a process pump motor comparison and a pump control panel drawing set. Trace each example to the published engineering reference.
+- [Engineering Application Examples](https://mecwinindia.com/resources/application-examples/): See how motor readings, equipment drawings and cable specifications guide a design review. Each example links to the original Mecwin reference.
 - [Motor Selection Guide & Shaft Torque Calculator](https://mecwinindia.com/resources/motor-selection/): Compare BLDC, PMSM, PMDC, AC induction, axial flux and EESM motors. Calculate running torque from shaft power and speed, then check the duty cycle before choosing a model.
 - [Planning a Pump Monitoring Pilot](https://mecwinindia.com/resources/monitoring-pilot/): Plan a pump monitoring pilot around one decision. When should a maintenance team inspect a pump that is still running but delivering less water?
+- [Propeller load on the P60 UAV motor](https://mecwinindia.com/resources/uav-propeller-load/): At 48 V and 50% throttle, the P60 Pin KV170 draws 5.4 A with the 20 × 6 propeller and 6.6 A with the 22 × 6.6. What does the extra current buy?
+- [Choosing a replacement pump motor](https://mecwinindia.com/resources/pump-motor-speed/): Two 50 Hz frame 63 motors deliver 0.18 kW. At their listed speeds, one supplies about 0.60 N·m and the other 1.23 N·m.
+- [A 300 hp pump control panel](https://mecwinindia.com/resources/pump-control-panel/): The outline for a refinery pump shows a 2,000 mm cabinet height. The front elevation adds another 200 mm for the canopy. Both matter when planning access.
+- [From pallet truck speed to wheel rpm](https://mecwinindia.com/resources/drive-wheel-speed/): A truck travelling at 1.5 m/s needs about 159 rpm at a 180 mm wheel. The motor in the catalogue runs at 3,000 rpm. The gearbox connects those two speeds.
+- [Checking a shielded instrument cable](https://mecwinindia.com/resources/instrument-cable/): The MWH-PC-2601 ammeter patch cable connects a vehicle meter to its shunt. The inspection plan has to cover the signal pair and the shield separately.
+- [Will a frameless motor fit the joint?](https://mecwinindia.com/resources/frameless-motor-fit/): A 70 mm stator and a 60 mm core describe only part of a joint. Leave room for winding ends, the bearing arrangement and a route for heat to reach the housing.
+- [Sourcing a motor for US equipment](https://mecwinindia.com/resources/us-motor-sourcing/): Replacing a 60 Hz motor starts with the nameplate and the driven shaft. Send Mecwin the frame drawing, rated horsepower, loaded speed and delivery ZIP code.
+- [Specifying a UK drive retrofit](https://mecwinindia.com/resources/uk-drive-retrofit/): For a UK production line retrofit, give Mecwin the output shaft duty, existing drive settings, available shutdown window and site postcode.
+- [Qualifying a motor for EU machinery](https://mecwinindia.com/resources/eu-oem-qualification/): An EU equipment builder needs an agreed motor variant, a defined test duty and documents that match the destination. Start with the machine interface and country of installation.
+- [Supplier qualification checklist](https://mecwinindia.com/resources/supplier-qualification/): Plan a Mecwin supplier review from the first drawing request to sample acceptance and repeat orders. Select the evidence you need and save a checklist for your team.
 
 ## Specialist equipment and support
 

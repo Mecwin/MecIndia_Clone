@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/inner.css?v=2">
 <script defer src="/assets/inner.js?v=2"></script>
+<link rel="stylesheet" href="/assets/knowledge.css?v=1">
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -104,7 +105,7 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=16"></script>
+<script defer src="/assets/site.js?v=17"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -114,7 +115,7 @@
     <a class="email-line" href="mailto:marketing@mecwinindia.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>marketing@mecwinindia.com</a>
     <a class="global-link" href="/company/international/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Global sales</a>
     <a href="/contact/company-contacts.html">Contact us</a>
-    <details><summary>Resources</summary><div class="mega resources"><div class="mega-inner"><div class="menu-group"><a href="/resources/#catalogues">PDF catalogues</a><a href="/products.html">Model index</a><a href="/resources/motor-selection/">Motor selection guide</a><a href="/resources/motor-selection/#torque">Shaft torque calculator</a><a href="/resources/">All technical resources</a></div><div class="menu-group"><a href="/resources/engineering-records/">Engineering records</a><a href="/resources/application-examples/">Application examples</a><a href="/company/quality/">Quality &amp; certification records</a><a href="/resources/monitoring-pilot/">Pump monitoring pilot</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div><div class="consult"><a href="/company/international/">International enquiries</a><a href="/contact/company-contacts.html">Service &amp; support</a></div></div></details>
+    <details><summary>Resources</summary><div class="mega resources"><div class="mega-inner"><div class="menu-group"><a href="/resources/#catalogues">PDF catalogues</a><a href="/products.html">Model index</a><a href="/resources/motor-selection/">Motor selection guide</a><a href="/resources/motor-selection/#torque">Shaft torque calculator</a><a href="/resources/">Engineering knowledge centre</a></div><div class="menu-group"><a href="/resources/engineering-records/">Engineering records</a><a href="/resources/application-examples/">Application examples</a><a href="/company/quality/">Quality &amp; certification records</a><a href="/resources/supplier-qualification/">Supplier qualification</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div><div class="consult"><a href="/company/international/">International enquiries</a><a href="/contact/company-contacts.html">Service &amp; support</a></div></div></details>
     <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></a>
   </div></div>
   <div class="mast-row">
@@ -199,13 +200,16 @@
     <section class="wrap selection" id="torque">
     <div class="row"><h2>Shaft torque calculator</h2></div>
     <p>Use mechanical output power and speed at the same shaft. At 3 kW, reducing speed from 1,500 to 150 rpm increases running torque from about 19.1 to 191 N·m.</p>
+    <label hidden class="power-unit">Power unit
+      <select id="power-unit"><option value="kw">Kilowatts (kW)</option><option value="hp">Mechanical horsepower (hp)</option></select>
+    </label>
     <div class="torque-tool" hidden>
-      <label>Output power (kW)<input id="shaft-power" type="number" inputmode="decimal" step="any" min="0" placeholder="3"></label>
+      <label><span>Output power (kW)</span><input id="shaft-power" type="number" inputmode="decimal" step="any" min="0" placeholder="3"></label>
       <label>Shaft speed (rpm)<input id="shaft-speed" type="number" inputmode="decimal" step="any" min="0" placeholder="1500"></label>
       <div><strong>Running torque</strong><output for="shaft-power shaft-speed" aria-live="polite">Enter power and speed</output></div>
       <a class="btn" href="/rfq/?topic=motors">Request a motor quote</a>
     </div>
-    <p class="formula">Torque (N·m) ≈ 9,549.3 × power (kW) ÷ speed (rpm). Use values from the same operating point. A catalogue may list peak torque and rated speed separately. Check starting loads and gearbox efficiency before choosing a model.</p>
+    <p class="formula">Torque (N·m) ≈ 9,549.3 × power (kW) ÷ speed (rpm). One mechanical horsepower is approximately 0.746 kW. Use values from the same operating point. A catalogue may list peak torque and rated speed separately. Check starting loads and gearbox efficiency before choosing a model.</p>
     </section>
     <div class="wrap"><section class="pair"><div><h2>Checking the duty cycle</h2><p>Two machines with the same rated power can need different motors. A conveyor may need extra torque for a loaded start. A fan that runs all day needs enough cooling at its normal operating speed. Check both conditions against the motor’s torque–speed curve.</p></div>
     <div><h2>What to include in a brief</h2><p>List the speed, load and duration of each start, run, hold and rest period. Include the gearbox ratio, supply voltage, ambient temperature and space available for cooling.</p>

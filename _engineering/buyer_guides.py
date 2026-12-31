@@ -18,15 +18,7 @@ def oem():
     <p>Describe the job the assembly must do, the space it occupies and the connections to the rest of the machine.
     Agree on the prototype tests before committing to tooling.</p>
     <a href="/services/">Compare engineering services</a></div></section>
-    """ + steps('From first article to repeat orders', [
-        ('Review the specification', 'Define who owns the design and who can approve a change. Record the drawing revision, interfaces, expected annual demand and inspection plan.'),
-        ('Build and assess samples', 'Agree the sample quantity and witness points. Check the agreed dimensions and performance against acceptance limits. Record any deviations for review.'),
-        ('Release a pilot batch', 'Review assembly instructions, tooling, inspection sampling and traceability. Resolve changes before approving a repeat order.'),
-        ('Plan serial supply', 'Confirm batch sizes, packaging, delivery terms and records to accompany the shipment. Agree how supplier or drawing changes will be reviewed.')
-    ]) + """
-    <div class="wrap buyer-links"><a href="/company/capabilities/#tour">See the Bengaluru factory</a>
-    <a href="/resources/engineering-records/">Review inspection checklists</a>
-    <a href="/company/international/">Source from overseas</a></div>"""
+    """
 
 
 def records():
@@ -74,32 +66,6 @@ def records():
     <div class="wrap buyer-links"><a href="/facilities/testing-validation/">Testing facilities</a>
     <a href="/company/quality/#documents">Supplier qualification documents</a>
     <a href="/resources/application-examples/">Engineering examples</a></div>"""
-
-
-def applications():
-    return """
-    <section class="wrap record-plan" id="pump"><div><div class="kicker">Catalogue comparison</div>
-    <h2>Two 0.18 kW motors for different pump speeds</h2>
-    <p>A replacement pump motor has to match the driven speed as well as shaft power. These two 50 Hz models share a frame size and output.</p></div>
-    <div><table><caption>Process pump motors · Frame 63</caption>
-    <thead><tr><th scope="col">Model</th><th scope="col">Poles</th><th scope="col">Speed</th></tr></thead>
-    <tbody><tr><th scope="row">T3A631-2</th><td>2</td><td>2,850 rpm</td></tr>
-    <tr><th scope="row">T3A632-4</th><td>4</td><td>1,400 rpm</td></tr></tbody></table>
-    <p>At the same shaft power the slower motor supplies roughly twice the torque. Check the pump curve,
-    coupling dimensions and starting load before choosing either model.</p>
-    <a href="/Documents/Mecwin%20Induction%20Motors%20for%20Process%20Industry.pdf#page=2">Process pump catalogue, pages 2–3</a>
-    </div></section>
-    <section class="wrap record-plan" id="panel"><div><div class="kicker">Drawing review</div>
-    <h2>Control panel for a 300 hp submersible pump</h2>
-    <p>The published project drawing set for a refinery pump shows how the mechanical layout relates to the electrical design.</p></div>
-    <div><h3>What to check before ordering</h3>
-    <p>Compare the external views on page 2 with available access and cable entry space. Use the internal layout on page 3 to identify which components need maintenance access.</p>
-    <p>Pages 4–5 show supply and auxiliary circuits. Confirm the incoming supply and the boundary between panel wiring and site installation with the project engineer.</p>
-    <a href="/Documents/agriculture/Download%20300hp%20controller%20details.pdf#page=2">View the project drawings</a>
-    <p>These drawings illustrate the design scope. Commissioning results and site acceptance are outside this document.</p></div></section>
-    <div class="wrap buyer-links"><a href="/resources/motor-selection/#torque">Calculate shaft torque</a>
-    <a href="/products/control-panel-wiring/">Control panel wiring</a>
-    <a href="/resources/engineering-records/">Plan inspection records</a></div>"""
 
 
 def international():

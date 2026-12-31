@@ -20,6 +20,7 @@
   }
   function select(index) {
     const {d,l} = sizes[index];
+    document.querySelector('.rotor-controls select').selectedIndex = index;
     const other = sizes[1-index];
     choices.forEach((button,i) => {
       button.setAttribute('aria-pressed', String(i===index));
@@ -28,6 +29,7 @@
     for (const link of document.querySelectorAll('.fit .actions a:first-child,.masthead .rfq')) {
       link.href = choices[index].dataset.enquiry;
     }
+    root.dispatchEvent(new CustomEvent('motorchange', {detail:sizes[index]}));
     envelope('face', 'side', sizes[index]);
     envelope('otherFace', 'otherSide', other);
     part('od1').textContent = d + ' mm';

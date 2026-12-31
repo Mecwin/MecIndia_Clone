@@ -20,8 +20,9 @@
 <link rel="stylesheet" href="/assets/programmes.css?v=11">
 <link rel="stylesheet" href="/assets/inner.css?v=2">
 <script defer src="/assets/inner.js?v=2"></script>
-<link rel="stylesheet" href="/assets/fit.css?v=1">
-<script defer src="/assets/fit.js?v=1"></script>
+<link rel="stylesheet" href="/assets/fit.css?v=2">
+<script defer src="/assets/fit.js?v=2"></script>
+<script defer src="/assets/rotor.js?v=1"></script>
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -120,7 +121,7 @@
     }
   ]
 }</script>
-<script defer src="/assets/site.js?v=16"></script>
+<script defer src="/assets/site.js?v=17"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -130,7 +131,7 @@
     <a class="email-line" href="mailto:marketing@mecwinindia.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>marketing@mecwinindia.com</a>
     <a class="global-link" href="/company/international/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>Global sales</a>
     <a href="/contact/company-contacts.html">Contact us</a>
-    <details><summary>Resources</summary><div class="mega resources"><div class="mega-inner"><div class="menu-group"><a href="/resources/#catalogues">PDF catalogues</a><a href="/products.html">Model index</a><a href="/resources/motor-selection/">Motor selection guide</a><a href="/resources/motor-selection/#torque">Shaft torque calculator</a><a href="/resources/">All technical resources</a></div><div class="menu-group"><a href="/resources/engineering-records/">Engineering records</a><a href="/resources/application-examples/">Application examples</a><a href="/company/quality/">Quality &amp; certification records</a><a href="/resources/monitoring-pilot/">Pump monitoring pilot</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div><div class="consult"><a href="/company/international/">International enquiries</a><a href="/contact/company-contacts.html">Service &amp; support</a></div></div></details>
+    <details><summary>Resources</summary><div class="mega resources"><div class="mega-inner"><div class="menu-group"><a href="/resources/#catalogues">PDF catalogues</a><a href="/products.html">Model index</a><a href="/resources/motor-selection/">Motor selection guide</a><a href="/resources/motor-selection/#torque">Shaft torque calculator</a><a href="/resources/">Engineering knowledge centre</a></div><div class="menu-group"><a href="/resources/engineering-records/">Engineering records</a><a href="/resources/application-examples/">Application examples</a><a href="/company/quality/">Quality &amp; certification records</a><a href="/resources/supplier-qualification/">Supplier qualification</a><a href="/About/Mecwin/Warranty.html">Warranty terms</a></div></div><div class="consult"><a href="/company/international/">International enquiries</a><a href="/contact/company-contacts.html">Service &amp; support</a></div></div></details>
     <a href="/products.html" class="find" aria-label="Search Mecwin" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span></a>
   </div></div>
   <div class="mast-row">
@@ -212,6 +213,7 @@
             data-diameter="100" data-length="110" data-enquiry="/rfq/?topic=frameless-motors&amp;product=MTBLDC15N270V5200R">
             <strong>15 N·m</strong><span>270 V DC</span></button></div></div>
     <div class="actions"><a class="btn " href="/rfq/?topic=frameless-motors">Prepare enquiry <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <a class="btn text" href="#model-3d" hidden>Explore in 3D</a>
     <a class="btn text" href="/ProductCatagory/AerospaceDefence/Products/Frameless%20BLDC%20Motor.html">Full specifications <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div></div>
     <figure class="drawing">
       <div class="fit-views" role="group" aria-label="Motor illustration" hidden>
@@ -241,6 +243,25 @@
             <div><dt>Core length</dt><dd>110 mm</dd></div>
             <div><dt>Peak torque (4 s)</dt><dd>20 N·m</dd></div>
             <div><dt>Rated speed</dt><dd>&gt; 5,200 rpm</dd></div></dl></div></div>
+    <section class="wrap rotor-view" id="model-3d">
+      <div><div class="kicker">Inside the assembly</div><h2>How the rotor fits the stator</h2>
+      <p>The inner rotor turns with the machine shaft. The stator and its copper windings stay fixed in the housing.</p>
+      <div class="rotor-controls" hidden>
+        <label>Motor<select><option>3 N·m · MTBLDC3N100V5800R</option><option>15 N·m · MTBLDC15N270V5200R</option></select></label>
+        <label>Viewing angle <span aria-hidden="true"></span>
+          <input id="view-angle" type="range" min="0" max="90" value="54"></label>
+        <label>Rotor separation <span aria-hidden="true"></span>
+          <input id="separation" type="range" min="0" max="100" value="100"></label>
+        <div><button type="button" class="btn">Assemble</button>
+        <button type="button" class="btn text">Reset view</button></div>
+      </div>
+      <p class="rotor-note">Only the stator outside diameter and core length follow the published dimensions. Internal parts and clearances are illustrative. Use an approved drawing to check fit.</p>
+      <a href="/resources/engineering-records/#drawings">Request an interface drawing</a></div>
+      <figure><img class="studio" src="/assets/ranges/frameless.webp" alt="Representative frameless rotor and stator" loading="lazy" fetchpriority="auto">
+        <canvas width="1000" height="660" role="img" hidden aria-label="Illustrative rotor and stator"></canvas>
+        <figcaption><span>Frameless BLDC motor</span><span hidden>Drag to rotate</span></figcaption>
+      </figure>
+    </section>
     <section class="wrap fit-review">
       <figure><img src="/images/Our%20People.webp" alt="Mecwin colleagues reviewing a machined component" width="1024" height="500" loading="lazy">
       <figcaption>Design review · Bengaluru, India</figcaption></figure>
@@ -256,7 +277,7 @@
       <a href="/resources/engineering-records/#first-article">Inspection checklist</a>
       <a href="/company/quality/#certifications">Certificate scope</a></details></div>
     </section>
-    <nav class="wrap buyer-links" aria-label="Motor selection resources"><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/services/mechanical-design/">Mechanical Design &amp; Engineering</a>
+    <nav class="wrap buyer-links" aria-label="Motor selection resources"><a href="/resources/frameless-motor-fit/">Will a frameless motor fit the joint?</a><a href="/technologies/bldc/">Brushless DC Motors (BLDC)</a><a href="/technologies/pmsm/">Permanent Magnet Synchronous Motors (PMSM)</a><a href="/services/mechanical-design/">Mechanical Design &amp; Engineering</a>
     <a href="/products/motors/#by-technology">Filter by technology</a>
     <a href="/resources/#motors">Catalogues and technical PDFs</a></nav></main>
 <footer class="directory"><div class="wrap">

@@ -16,8 +16,11 @@ BASELINE = Path(__file__).with_name('visual-baseline.json')
 WIDTHS = (320, 390, 768, 1440)
 VISUAL = ['/', '/products/', '/technologies/', '/industries/', '/products.html', '/resources/', '/industries/material-handling/',
           '/ProductCatagory/WiringHarness/Products/plc.html', '/digital/', '/digital/iot/', '/rfq/',
-          '/products/frameless-motors/', '/technologies/bldc/', '/industries/industrial/']
-AUDIT = VISUAL + ['/digital/skill-development/', '/digital/defence-psu-software/',
+          '/products/frameless-motors/', '/technologies/bldc/', '/industries/industrial/',
+          '/resources/uav-propeller-load/', '/company/oem-manufacturing/', '/company/international/']
+AUDIT = VISUAL + ['/resources/engineering-records/', '/resources/supplier-qualification/',
+                  '/resources/application-examples/', '/resources/us-motor-sourcing/', '/resources/motor-selection/',
+                  '/digital/skill-development/', '/digital/defence-psu-software/',
                   '/ProductCatagory/IndustrialAutomation/Products/BLDCMotors.html',
                   '/ProductCatagory/AIML/index.html', '/About/Mecwin/Privacy/index.html',
                   '/About/Mecwin/Privacy/Nethra4G.html', '/equipment/stackers/',

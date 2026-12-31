@@ -159,7 +159,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=13');
+      const response = await fetch('/assets/search.json?v=14');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -207,28 +207,44 @@ if (finder && typeof finder.showModal === 'function') {
 }
 
 // Use mechanical shaft output, never the electrical input rating.
-function shaftTorque(power, speed) {
+function shaftTorque(power, speed, imperial = false) {
   const torque = power * 60000 / (2 * Math.PI * speed);
   if (!(power > 0 && speed > 0 && torque > 0 && Number.isFinite(torque))) return '';
-  return torque.toLocaleString('en-US', {maximumSignificantDigits:3}) + ' N·m';
+  const display = value => value.toLocaleString('en-US', {maximumSignificantDigits:3});
+  const metric = display(torque) + ' N·m';
+  return imperial ? display(torque / 1.35581794833) + ' lb·ft / ' + metric : metric;
 }
 const calculator = document.querySelector('.torque-tool');
 if (calculator) {
+  const unit = document.querySelector('#power-unit');
+  const hpToKw = 0.74569987158227;
   const power = calculator.querySelector('#shaft-power');
   const speed = calculator.querySelector('#shaft-speed');
   const result = calculator.querySelector('output');
   const request = calculator.querySelector('a');
   const destination = request.getAttribute('href');
   const update = () => {
-    const kw = power.valueAsNumber;
+    const imperial = unit.value === 'hp';
+    power.previousElementSibling.textContent = imperial ? 'Output power (hp)' : 'Output power (kW)';
+    power.placeholder = imperial ? '5' : '3';
+    const kw = imperial ? Number((power.valueAsNumber * hpToKw).toPrecision(8)) : power.valueAsNumber;
     const rpm = speed.valueAsNumber;
-    const estimate = shaftTorque(kw, rpm);
+    const estimate = shaftTorque(kw, rpm, imperial);
     result.value = estimate || (power.validity.badInput || speed.validity.badInput || kw <= 0 || rpm <= 0 ?
       'Use positive numbers' : 'Enter power and speed');
     request.textContent = estimate ? 'Enquire with estimate' : 'Request a motor quote';
     // Keep the two values in a URL fragment, outside the HTTP request.
     request.href = destination + (estimate ? '#' + new URLSearchParams({kw, rpm}) : '');
   };
+  unit.parentElement.hidden = false;
+  unit.addEventListener('change', () => {
+    const previous = power.valueAsNumber;
+    if (Number.isFinite(previous)) {
+      const converted = unit.value === 'hp' ? previous / hpToKw : previous * hpToKw;
+      power.value = Number(converted.toPrecision(8));
+    }
+    update();
+  });
   calculator.hidden = false;
   calculator.addEventListener('input', update);
   window.addEventListener('pageshow', update);

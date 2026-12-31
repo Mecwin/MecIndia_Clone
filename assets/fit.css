@@ -27,7 +27,7 @@
 .fit-data dt{font-size:14px;color:#c8dbee;font-weight:600}
 .fit-data dd{font-weight:710;font-size:clamp(19px,1.82vw,28px);letter-spacing:-.03em;margin:4px 0 0;line-height:1.5}
 .fit-data dl div:first-child dd{font-size:clamp(14px,1.38vw,22px);color:var(--pale-copper);line-height:2;letter-spacing:.01em}
-.fit+.fit-review.wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:7%;align-items:start;padding:var(--section-space) 0;margin-top:0}
+.fit-review.wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:7%;align-items:start;padding:var(--section-space) 0;margin-top:0}
 .fit-review figure{margin:0}
 .fit-review img{width:100%;height:auto;border-radius:var(--corner);object-fit:cover;aspect-ratio:1.55}
 .fit-review figcaption{padding-top:10px;font:600 13px/1.5 var(--font)}
@@ -41,7 +41,7 @@
 .fit-review details p{margin:-5px 0 13px;text-wrap:pretty}
 .fit-review details a{display:inline-block;margin:0 16px 16px 0;font-size:15px;color:var(--accent)}
 @media(max-width:900px){
- .fit .feature,.fit+.fit-review.wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+ .fit .feature,.fit-review.wrap{grid-template-columns:minmax(0,1fr);gap:32px}
  .fit .feature h1{font-size:clamp(36px,8.4vw,53px)}
  .fit-options [role=group]{max-width:none}
  .fit-options button{padding:10px 12px}
@@ -58,3 +58,28 @@
  #sketch :is(.caption,.callout){font-size:24px}
 }
 @media(prefers-reduced-motion:no-preference){.fit-data dl,.fit .drawing-art>*{animation:mw-reveal var(--reveal)}}
+
+/* The same selected motor drives the drawing, assembly and enquiry. */
+.rotor-view{display:grid;grid-template-columns:minmax(0, .77fr) minmax(0,1.23fr);gap:6%;align-items:center;padding:14px 0 var(--section-space);border-bottom:1px solid var(--line)}
+.rotor-view h2{font-size:clamp(30px,2.8vw,44px);letter-spacing:-.04em;text-wrap:balance}
+.rotor-view figure{margin:0;background:linear-gradient(145deg,#fafcfe,#e7eff6);position:relative;border-radius:var(--corner);overflow:hidden;border:1px solid var(--line)}
+.rotor-view figure:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#37598012 1px,transparent 1px),linear-gradient(90deg,#37598012 1px,transparent 1px);background-size:5% 7%;mask-image:linear-gradient(145deg,black,transparent 54%,black)}
+.rotor-view canvas,.rotor-view img{position:relative;display:block;width:100%;aspect-ratio:100/66;object-fit:contain;cursor:grab;touch-action:pan-y}
+.rotor-view canvas:active{cursor:grabbing}
+.rotor-view figcaption{padding:14px 4%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:var(--navy);font:650 14px/1.4 var(--font);color:white}
+.rotor-view figcaption span+span{color:var(--pale-copper)}
+.rotor-controls{margin-block:22px}
+.rotor-controls label{display:block;font:var(--button);color:var(--navy);margin-top:14px}
+.rotor-controls label span{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+.rotor-controls input,.rotor-controls select{margin:0;width:100%;display:block;height:40px;accent-color:var(--accent);cursor:pointer}
+.rotor-controls select{font:inherit;font-size:16px;color:var(--navy);background:white;border:1px solid #8098ae;padding:4px 9px;margin-top:6px;border-radius:var(--corner);height:46px}
+.rotor-controls>div{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:5px}
+.rotor-note{font-size:14px}
+.rotor-view a{color:var(--accent);font-size:15px}
+@media(max-width:900px){
+ .rotor-view{grid-template-columns:minmax(0,1fr);gap:16px}
+ .rotor-view figure{grid-row:1}
+ .rotor-controls{margin-block:14px}
+ .rotor-controls label{margin-top:7px}
+ .rotor-view figcaption{font-size:13px}
+}

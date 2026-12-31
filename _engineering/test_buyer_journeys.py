@@ -130,6 +130,81 @@ def check_directories(page):
     check_quote(page,page.locator('.compare-tool .btn'),'motors','Compare PMDC and Induction motors')
 
 
+def check_knowledge(page):
+    open_local(page, '/resources/')
+    expect(page.locator('.guide-shelf a')).to_have_count(9)
+    page.locator('.guide-shelf a[href$="#model-3d"]').click()
+    view = page.locator('#model-3d')
+    expect(view.locator('canvas')).to_be_visible()
+    view.locator('select').select_option(index=1)
+    expect(view.locator('figcaption')).to_contain_text('100 mm OD · 110 mm core')
+    expect(page.locator('.fit-options button').last).to_have_attribute('aria-pressed','true')
+    expect(page.locator('.fit .actions a').first).to_have_attribute(
+        'href','/rfq/?topic=frameless-motors&product=MTBLDC15N270V5200R')
+    view.locator('button').first.click()
+    expect(view.locator('#separation')).to_have_value('0')
+    view.locator('#view-angle').press('Home')
+    expect(view.locator('canvas')).to_have_attribute('aria-label',
+        'Illustrative frameless motor, 100 mm OD · 110 mm core, 0 degrees, 0% rotor separation.')
+    view.locator('#view-angle').press('End')
+    expect(view.locator('#view-angle')).to_have_value('90')
+    view.locator('button').last.click()
+    expect(view.locator('#view-angle')).to_have_value('54')
+    expect(view.locator('#separation')).to_have_value('100')
+    view.locator('a').click()
+    expect(page.locator('#drawings li')).to_have_count(4)
+    check_quote(page, page.locator('#drawings .btn'), 'engineering-records', 'Interface drawing or CAD file')
+
+    open_local(page, '/resources/motor-selection/#torque')
+    unit = page.locator('#power-unit')
+    result = page.locator('.torque-tool output')
+    unit.select_option('hp')
+    page.fill('#shaft-power','5')
+    page.fill('#shaft-speed','1750')
+    expect(result).to_have_text('15 lb·ft / 20.3 N·m')
+    unit.select_option('kw')
+    expect(result).to_have_text('20.3 N·m')
+    page.fill('#shaft-speed','0')
+    expect(result).to_have_text('Use positive numbers')
+    expect(page.locator('.torque-tool a')).to_have_attribute('href','/rfq/?topic=motors')
+    page.fill('#shaft-speed','1750')
+    page.locator('.torque-tool a').click()
+    assert '20.3 N·m' in page.input_value('[name=requirements]')
+
+    open_local(page, '/resources/supplier-qualification/')
+    review = page.locator('.qualification')
+    review.locator('input').first.uncheck()
+    expect(review.locator('[role=status]')).to_have_text('5 of 6 items selected')
+    with page.expect_download() as export:
+        review.locator('button').click()
+    text = export.value.path().read_text()
+    assert 'Site and scope' not in text and text.count('[ ]') == 5
+    assert 'Drawing and CAD' in text
+    for item in review.locator('input').all():
+        item.uncheck()
+    expect(review.locator('button')).to_be_disabled()
+
+    open_local(page, '/company/oem-manufacturing/#stage-3')
+    active = page.locator('#journey article:visible')
+    expect(active).to_have_id('stage-3')
+    page.locator('#journey button').click()
+    expect(active).to_have_id('stage-4')
+    page.reload()
+    expect(active).to_have_id('stage-4')
+    page.locator('#journey nav a').last.click()
+    page.locator('#journey button').click()
+    expect(active).to_have_id('stage-1')
+    open_local(page, '/company/international/')
+    page.locator('#locations nav a').first.click()
+    expect(page.locator('#houston')).to_be_focused()
+    page.locator('main a[href="/resources/us-motor-sourcing/"]').click()
+    check_quote(page,page.locator('main .example .btn'),'international','Sourcing a motor for US equipment')
+    open_local(page, '/industries/drones-uavs/')
+    page.locator('.field-note a[href="/resources/uav-propeller-load/"]').click()
+    expect(page.locator('.study-report table')).to_contain_text('2,801 gf')
+    check_quote(page,page.locator('.study-report .btn'),'drone-motors','Propeller load on the P60 UAV motor')
+
+
 def check_buyer_paths(page):
     open_local(page, '/products/frameless-motors/')
     enlarge = page.get_by_role('button', name='Enlarge', exact=True)
@@ -215,6 +290,8 @@ if __name__ == '__main__':
             if scripted:
                 for width in (390, 1440):
                     page.set_viewport_size({'width': width, 'height': 880})
+                    check_knowledge(page)
+                    print("Engineering guides, manufacturing journey and model tools passed at", width)
                     check_directories(page)
                     check_index(page)
                     check_buyer_paths(page)
@@ -243,6 +320,12 @@ if __name__ == '__main__':
                 page.goto(SITE+'/products/frameless-motors/')
                 expect(page.locator('.fit-options')).to_be_hidden()
                 expect(page.locator('.fit .actions a').last).to_be_visible()
+                expect(page.locator('#model-3d img')).to_be_visible()
+                expect(page.locator('#model-3d canvas')).to_be_hidden()
+                page.goto(SITE+'/company/oem-manufacturing/')
+                expect(page.locator('#journey article:visible')).to_have_count(5)
+                page.goto(SITE+'/resources/application-examples/')
+                expect(page.locator('.study-list article:visible')).to_have_count(6)
                 print('Technical links, catalogues, factory stories and mobile navigation work without scripts.')
             page.close()
         browser.close()

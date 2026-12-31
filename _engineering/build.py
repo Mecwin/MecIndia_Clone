@@ -9,6 +9,7 @@ from urllib.parse import quote, unquote
 
 import motor_catalogues
 import buyer_guides
+import knowledge
 import discovery
 import inner
 import evaluation
@@ -35,7 +36,7 @@ intro = {
     'digital':'Mecwin builds custom software, connects industrial equipment and develops AI applications. We also supply IT equipment and set up training labs.',
     'company':'Meet Mecwin and find engineering, manufacturing and sourcing contacts for your project.',
     'equipment':'Choose the machine or function to review drive sizing and prepare an application-specific enquiry.',
-    'resources':'Search Mecwin catalogues and technical data by product or model. Browse manuals, warranty terms and engineering guides.'
+    'resources':'Find Mecwin drawings, catalogues, motor calculations and engineering examples. Prepare an OEM supplier review for the US, UK or European Union.'
 }
 groups = {g:[] for g in sections}
 pages = {}
@@ -75,6 +76,10 @@ paths.update({g:f'/{g}/' for g in sections})
 paths.update(home='/',rfq='/rfq/',privacy='/privacy/')
 paths['facilities']=paths['capabilities']
 names = {k:v['title'] for k,v in pages.items()} | sections | dict(home='Home',rfq='Request a quote',privacy='Website privacy')
+for key,(title,_,image,_) in knowledge.GUIDES.items():
+    assert key not in paths and Path('assets',image+'.webp').is_file()
+    paths[key] = '/resources/'+key+'/'
+    names[key] = title
 org = {'@type':'Organization','contactPoint':[
        {'@type':'ContactPoint','contactType':'Sales','areaServed':'GB','telephone':'+447404031886','email':'sales@mecwinindia.com'},
        {'@type':'ContactPoint','contactType':'US representative','areaServed':'US','telephone':'+12814590111','email':'info@indus-usa.com'},
@@ -230,9 +235,9 @@ technology_menu=dropdown('Technologies',
 torque_link='<a href="/resources/motor-selection/#torque">Shaft torque calculator</a>'
 resources_menu=dropdown('Resources',
     '<div class="menu-group">'+downloads_link+'<a href="/products.html">Model index</a>'+
-    link('motor-selection','Motor selection guide')+torque_link+link('resources','All technical resources')+'</div>'+
+    link('motor-selection','Motor selection guide')+torque_link+link('resources','Engineering knowledge centre')+'</div>'+
     '<div class="menu-group">'+link('engineering-records','Engineering records')+link('application-examples','Application examples')+
-    link('quality','Quality & certification records')+link('monitoring-pilot','Pump monitoring pilot')+
+    link('quality','Quality & certification records')+link(knowledge.SUPPLIER,'Supplier qualification')+
     '<a href="/About/Mecwin/Warranty.html">Warranty terms</a></div>',
     'resources',shortcuts(link('international','International enquiries'),'<a href="/contact/company-contacts.html">Service &amp; support</a>'))
 company_menu=dropdown('Company','<div class="menu-group">'+link('company')+link('about')+link('international')+
@@ -752,13 +757,16 @@ def selection_guide():
     <section class="wrap selection" id="torque">
     <div class="row"><h2>Shaft torque calculator</h2></div>
     <p>Use mechanical output power and speed at the same shaft. At 3 kW, reducing speed from 1,500 to 150 rpm increases running torque from about 19.1 to 191 N·m.</p>
+    <label hidden class="power-unit">Power unit
+      <select id="power-unit"><option value="kw">Kilowatts (kW)</option><option value="hp">Mechanical horsepower (hp)</option></select>
+    </label>
     <div class="torque-tool" hidden>
-      <label>Output power (kW)<input id="shaft-power" type="number" inputmode="decimal" step="any" min="0" placeholder="3"></label>
+      <label><span>Output power (kW)</span><input id="shaft-power" type="number" inputmode="decimal" step="any" min="0" placeholder="3"></label>
       <label>Shaft speed (rpm)<input id="shaft-speed" type="number" inputmode="decimal" step="any" min="0" placeholder="1500"></label>
       <div><strong>Running torque</strong><output for="shaft-power shaft-speed" aria-live="polite">Enter power and speed</output></div>
       <a class="btn" href="/rfq/?topic=motors">Request a motor quote</a>
     </div>
-    <p class="formula">Torque (N·m) ≈ 9,549.3 × power (kW) ÷ speed (rpm). Use values from the same operating point. A catalogue may list peak torque and rated speed separately. Check starting loads and gearbox efficiency before choosing a model.</p>
+    <p class="formula">Torque (N·m) ≈ 9,549.3 × power (kW) ÷ speed (rpm). One mechanical horsepower is approximately 0.746 kW. Use values from the same operating point. A catalogue may list peak torque and rated speed separately. Check starting loads and gearbox efficiency before choosing a model.</p>
     </section>"""
 
 solutions=json.loads((SRC/'solutions.json').read_text())
@@ -941,7 +949,7 @@ def industrial_page():
     <a href="/ProductCatagory/IndustrialAutomation/Products/SlipRingInductionMotors.html">Slip ring induction motors</a>
     <a href="/ProductCatagory/IndustrialAutomation/Products/SpecialPurposeMotors.html">Special purpose motors</a>
     {btn(paths['motors']+'#by-technology','Filter by technology','text')}
-    {link('ac-induction')}{link('industrial')}</div></div></section>
+    {link('ac-induction')}{link('industrial')}{study_link('industrial-motors')}</div></div></section>
     </div>'''
 
 def industrial_list():
@@ -988,7 +996,7 @@ def product_families(k):
     {evaluation.families(k,divisions[k],pages,paths)}</section>"""+content
 
 hub_photos={'services':'design/assembly','digital':'digital','products':'portfolio',
-            'technologies':'design/assembly','industries':'markets/scene-0'}
+            'technologies':'design/assembly','industries':'markets/scene-0','resources':'works/turning'}
 
 def buying_directory(g):
     if g=='products':
@@ -1075,7 +1083,7 @@ def technology_page(k):
     <p>{esc(p['detail'])}</p>{technical}</div>
     <div><h2>Related products &amp; services</h2>
     {''.join(link(key) for key in t['related'])}
-    {link('motors','All electric motors')}
+    {link('motors','All electric motors')}{study_link(k)}
     <a href="/resources/motor-selection/#torque">Calculate shaft torque</a></div>
     </section>
     <section class="guide-contact">
@@ -1111,7 +1119,7 @@ def application_guide(k):
         catalogue = '/Documents/'+quote(docs[k][1])
         body = motor_catalogues.harnesses(EMAIL,icon,request,catalogue)
         resources = ''.join(link(child) for child in divisions[k])
-        resources += link('harness-manufacturing') + link('quality','Quality records')
+        resources += study_link(k) + link('harness-manufacturing') + link('quality','Quality records')
         resources += ''.join(link(m) for m in directories.markets[k])
         resources += btn(spec[k],'Technical directory','text') + btn('/resources/#systems','Harness PDFs','text')
         # Keep the product division's five established application routes accessible.
@@ -1129,12 +1137,16 @@ def application_guide(k):
     <div class="breadcrumbs">{breadcrumbs}</div>{body}{links}
     {evaluation.families(k,divisions[k],pages,paths) if k in divisions else ''}</div>{cta(k)}'''
 
+def study_link(k):
+    return link(knowledge.READING[k]) if k in knowledge.READING else ''
+
 def field_note(k):
     question,explanation,image,caption,facility=inner.FIELD_NOTES[k]
     return f'''<section class="wrap field-note">
         <figure>{picture(image)}<figcaption>{esc(caption)} <span>Bengaluru, India</span></figcaption></figure>
         <div><div class="kicker">Application note</div><h2>{esc(question)}</h2>
-        <p>{esc(explanation)}</p>{btn(paths[facility],names[facility],'text')}</div>
+        <p>{esc(explanation)}</p><div class="actions">{btn(paths[facility],names[facility],'text')}
+        {study_link(k)}</div></div>
         </section>'''
 
 def industry_page(k):
@@ -1214,6 +1226,7 @@ def capabilities_page():
     <p>Follow a motor through the factory, from press tooling and shaft machining to assembly and electrical testing.</p>
     <p>63-second photo tour · No audio</p>
     <details><summary>Tour description</summary><p>Ten photographs show the manufacturing floor, high-speed press, CNC lathe, gear hobbing machine, machining centre, magnet assembly equipment, balancing machine, assembly line, dynamometer and motor test equipment.</p></details>
+    {btn('/company/oem-manufacturing/#journey','Follow a custom motor project','text')}
     {btn(spec['capabilities'],'Browse facility photographs','text')}</div>
     <video controls playsinline preload="none" poster="/assets/plant.webp" aria-label="Mecwin facilities in Bengaluru, silent photograph sequence" src="/assets/works/bengaluru.mp4">
     <a href="/assets/works/bengaluru.mp4">Open the factory photo tour</a></video></div></section>
@@ -1352,22 +1365,27 @@ def quality_page():
     <div class="document-links">{requests}</div></section>
     <section class="cta"><div class="wrap row"><div><h2>Plan a supplier audit</h2>
     <p>Discuss technical compliance, manufacturing audits and qualification records with Mecwin.</p></div>
-    <div class="actions">{btn('#certifications','Download certificates','ghost')}{btn(request('quality','Supplier audit'),'Request a supplier audit')}</div></div></section>'''
+    <div class="actions">{btn(paths[knowledge.SUPPLIER],'Supplier checklist','ghost')}{btn('#certifications','Download certificates','ghost')}{btn(request('quality','Supplier audit'),'Request a supplier audit')}</div></div></section>'''
 
 def detail(k):
     if k in ('aerospace-motors','defence-motors','wiring-harnesses'):return application_guide(k)
     if k=='industrial-motors':return industrial_page()
     if k=='frameless-motors':
         crumbs=' / '.join(link(t) for t in ('home','products','motors'))
-        related=''.join(link(key) for key in pages[k]['related'])
+        related=study_link(k)+''.join(link(key) for key in pages[k]['related'])
         return evaluation.frameless_page(records[k][0],crumbs,picture,btn,icon,related)
-    guides = {'engineering-records':buyer_guides.records, 'oem-manufacturing':buyer_guides.oem,
-              'application-examples':buyer_guides.applications}
-    if k in guides:
-        return feature(k,btn('/rfq/?topic='+k,'Request a quote')+btn('/company/capabilities/#tour','Tour the factory','text'))+guides[k]()+cta(k)
+    if k=='application-examples':
+        return (feature(k,btn('#examples','Explore examples')+btn(paths['engineering-records'],'Inspection plans','text'))+
+                knowledge.study_list(picture,ARROW)+next_steps(['motor-selection','monitoring-pilot',knowledge.SUPPLIER])+cta(k))
+    if k=='engineering-records':
+        return (feature(k,btn('#drawings','Drawings and CAD')+btn(paths[knowledge.SUPPLIER],'Supplier checklist','text'))+
+                buyer_guides.records()+knowledge.drawings(btn,request)+cta(k))
+    if k=='oem-manufacturing':
+        return (feature(k,btn('#journey','Follow a motor project')+btn('/rfq/?topic='+k,'Request a quote','text'))+
+                buyer_guides.oem()+knowledge.journey()+next_steps(['capabilities',knowledge.SUPPLIER,'international'])+cta(k))
     if k=='international':
-        return (feature(k,btn('#destinations','Choose a market')+btn('#example','See a sample enquiry','text'))+
-                buyer_guides.international()+example_section(k)+'<div class="wrap">'+contact()+'</div>'+
+        return (feature(k,btn('#destinations','Choose a market')+btn('#locations','Regional contacts','text'))+
+                knowledge.locations()+knowledge.market_links(link)+buyer_guides.international()+example_section(k)+
                 next_steps(pages[k]['related'])+cta(k))
     if k=='quality':return quality_page()
     if k=='capabilities':return capabilities_page()
@@ -1501,8 +1519,9 @@ def detail(k):
     <div><h2>{inputs_heading}</h2><p>{esc(p['inputs'])}</p>
     {btn('/rfq/?topic='+k,'Prepare your enquiry','text') if group=='products' else ''}
     {workshop.related(k, ARROW)}</div></section></div>
-    {extra if k!='motor-selection' else ''}{next_steps(p['related']) if group!='equipment' else ''}{rfq(k) if group in ('services','digital') else cta(k)}'''
+    {extra if k!='motor-selection' else ''}{next_steps(p['related']+([knowledge.READING[k]] if k in knowledge.READING else [])) if group!='equipment' else ''}{rfq(k) if group in ('services','digital') else cta(k)}'''
 def hub(g):
+    if g=='resources':return knowledge.hub(paths,link,btn,picture,detail_cover,library,ARROW)
     if g=='services':return engineering_hub()
     if g=='digital':return digital_hub()
     if g in ('products','technologies','industries'):return buying_directory(g)
@@ -1515,8 +1534,7 @@ def hub(g):
         </div>{cta(g)}'''
     return f'''<section class="wrap catalog"><div class="breadcrumbs">{link('home')} / {esc(names[g])}</div><h1>{esc(names[g])}</h1>
     <p class="intro">{esc(intro[g])}</p>
-    {('<div class="buyer-links">'+link('technologies')+link('motor-selection','Torque calculator')+downloads_link+'</div>') if g=='resources' else ''}
-    {tiles(groups[g],True)}{library() if g=='resources' else ''}</section>{cta(g)}'''
+    {tiles(groups[g],True)}</section>{cta(g)}'''
 def topic_choices():
     hints={'digital':'Describe the task, number of users or sites, existing systems and target date. Use only non-sensitive information. For a tender, include the public reference and response deadline.'}
     options='<optgroup label="General enquiries">'+''.join(
@@ -1578,7 +1596,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     photo=BASE+'/assets/'+img+'.webp'
     if k=='optical-component':
         photo=BASE+'/images/'+quote(specialist.FIBRE[Path(path).stem]['images'][0])
-    group=pages.get(k,{}).get('group')
+    group='resources' if k in knowledge.GUIDES else pages.get(k,{}).get('group')
     if retained_path is None:
         listing.append(dict(title=title,url=url,description=description,section=group or k))
     graph=[org,{'@type':'WebSite','@id':BASE+'/#site','url':BASE+'/','name':NAME,'publisher':{'@id':org['@id']}},
@@ -1587,7 +1605,8 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if k=='industries':entries=list(directories.sectors)
     if k in ('home','products'):entries=list(directories.products)
     if k=='capabilities':entries=groups['facilities']
-    if entries and k!='resources':
+    if k=='resources':entries=groups[k]+list(knowledge.GUIDES)
+    if entries:
         if k!='home':
             graph[2]['@type']='CollectionPage'
         graph[2]['mainEntity']={'@type':'ItemList','name':names['products'] if k=='home' else names[k],
@@ -1602,6 +1621,8 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         graph.append({'@type':'Service','name':title,'url':url,'description':description,'provider':{'@id':org['@id']}})
     if k in ('engineering-records','application-examples'):
         graph[2]['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'author':{'@id':org['@id']},'url':url}
+    if k in knowledge.GUIDES:
+        graph[2]['mainEntity']=knowledge.article(k,BASE,org['@id'])
     if k in ('services','digital'):
         for entry,(key,service) in zip(graph[2]['mainEntity']['itemListElement'],programmes[k].items(),strict=True):
             entry.update(name=service['label'],description=service['summary'],image=BASE+f'/assets/{service_asset(key)}.webp')
@@ -1660,11 +1681,17 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         if 'class="drawing"' in body:
             guide_css+='\n<script defer src="/assets/inner.js?v=2"></script>'
     if k=='capabilities':
-        guide_css+='\n<link rel="stylesheet" href="/assets/workshop.css?v=1">\n<script defer src="/assets/workshop.js?v=1"></script>'
+        guide_css+='\n<link rel="stylesheet" href="/assets/workshop.css?v=1">\n<script defer src="/assets/workshop.js?v=2"></script>'
     if 'class="matrix"' in body:
         guide_css+='\n<link rel="stylesheet" href="/assets/compare.css?v=1">\n<script defer src="/assets/compare.js?v=1"></script>'
     if k=='frameless-motors':
-        guide_css+='\n<link rel="stylesheet" href="/assets/fit.css?v=1">\n<script defer src="/assets/fit.js?v=1"></script>'
+        guide_css+='\n<link rel="stylesheet" href="/assets/fit.css?v=2">\n<script defer src="/assets/fit.js?v=2"></script>\n<script defer src="/assets/rotor.js?v=1"></script>'
+    if k in knowledge.GUIDES or k in ('resources','motor-selection','application-examples','engineering-records','oem-manufacturing','international'):
+        guide_css+='\n<link rel="stylesheet" href="/assets/knowledge.css?v=1">'
+    if k=='oem-manufacturing':
+        guide_css+='\n<script defer src="/assets/workshop.js?v=2"></script>'
+    if k==knowledge.SUPPLIER:
+        guide_css+='\n<script defer src="/assets/knowledge.js?v=1"></script>'
     if retained_path:
         retained[path]=(title,description)
         specialist.add_schema(graph,k,path,photo,BASE,catalog)
@@ -1705,7 +1732,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <link rel="stylesheet" href="/assets/programmes.css?v=11">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=16"></script>
+<script defer src="/assets/site.js?v=17"></script>
 </head>
 <body>
 {page_header}
@@ -1720,10 +1747,13 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 render('home','Electric Motors, Actuators & Wiring Harnesses','Mecwin designs and manufactures electric motors, actuators, wiring harnesses and control systems in Bengaluru, India for OEMs worldwide.',home(),"motor-detail")
 for g in groups:
     if g=='facilities':continue
-    render(g,sections[g],intro[g],hub(g),hub_photos.get(g,pages[groups[g][0]]['img']))
+    render(g,'Engineering Knowledge Centre & Catalogues' if g=='resources' else sections[g],intro[g],hub(g),hub_photos.get(g,pages[groups[g][0]]['img']))
 for k,p in pages.items():
     meta=industrial if k=='industrial-motors' else motor_catalogues.META.get(k,p)
     render(k,meta['title'],meta['description'],detail(k),p['img'])
+for k,(title,description,image,topic) in knowledge.GUIDES.items():
+    body=knowledge.guide(k,paths,link,btn,picture,detail_cover,request)
+    render(k,title,description,body,image,topic=topic)
 render('rfq','Request a Quotation','Request a quote for equipment, manufacturing, engineering, software, AI or IT systems. Combine multiple items in one PSU enquiry.',rfq())
 render('privacy','Website privacy','Information about handling project enquiries and technical documents.',f'''<section class="wrap section"><h1>Website privacy</h1>
 <p class="intro">Mecwin uses the details you provide to assess your project, prepare a quotation and follow up on your request. Email drafts remain on your device until you send them. When online submission is enabled, enquiries go to the marketing team for review.</p>
@@ -1783,6 +1813,11 @@ def make_index():
         'capabilities':'factory visit virtual tour dynamometer testing machining CNC winding',
         'pcb-build-test':'PCB build and test electronics manufacturing'
     }
+    terms.update({slug:study.label+' '+study.verify for slug,study in knowledge.STUDIES.items()})
+    terms.update({slug:market.region+' '+market.title for slug,market in knowledge.MARKETS.items()})
+    terms[knowledge.SUPPLIER]='qualification audit vendor approval drawings CAD RFQ'
+    terms['engineering-records']+=' CAD drawings interface models'
+    terms['frameless-motors']+=' 3D rotor stator'
     for slug,service in engineering.items():
         terms[slug]=' '.join([terms.get(slug,''),service['label'],service['summary'],*service['scope']])
     for item in listing:
@@ -1877,6 +1912,8 @@ ET.indent(tree)
 tree.write('sitemap.xml',encoding='utf-8',xml_declaration=True)
 lines=['# '+NAME,'','> '+listing[0]['description'],'','## Enquiries and technical data','',
        f'- [Contact Mecwin marketing]({BASE}/rfq/): {EMAIL}. Request a product, engineering review or manufacturing quotation.',
+       f'- [Engineering knowledge centre]({BASE}/resources/)',
+       f'- [Drawings and CAD requests]({BASE}/resources/engineering-records/#drawings)',
        f'- [International OEM sourcing]({BASE}{paths["international"]})',
        f'- [OEM and contract manufacturing]({BASE}{paths["oem-manufacturing"]})',
        f'- [Indian PSU procurement]({BASE}/company/public-sector/): '+', '.join(psu_options.values())+'.',
@@ -1906,7 +1943,7 @@ legacy_head='''<!-- shared navigation -->
 <link rel="stylesheet" href="/assets/shell.css?v=17">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/technical.css?v=12">
-<script src="/assets/site.js?v=16" type="module"></script>
+<script src="/assets/site.js?v=17" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 generated_paths={Path(unquote(path.lstrip('/'))) for path in retained}
