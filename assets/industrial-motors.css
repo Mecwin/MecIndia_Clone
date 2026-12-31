@@ -6,7 +6,7 @@
 .industrial-heading h1,.industrial-page p{margin:0}
 .industrial-page svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .industrial-page .btn.text svg{display:none}
-.industrial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(14px,1.4vw,22px)}
+.industrial-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(14px,1.4vw,22px)}
 .industrial-grid article{--inset:clamp(16px,1.55vw,24px);display:flex;flex-direction:column;min-width:0;border-radius:8px;border:1px solid var(--line);background:white;overflow:hidden;box-shadow:0 4px 16px #08244007;font-size:15px;line-height:1.48}
 .industrial-grid article>*:not(.range-photo){margin-inline:var(--inset)}
 .range-photo{position:relative;isolation:isolate;background:linear-gradient(136deg,#f7fafc,#e7eff6);height:clamp(186px,15vw,232px);padding:24px 14px 8px}
@@ -19,7 +19,7 @@
 .industrial-grid h2{font-size:clamp(20px,1.55vw,23px);line-height:1.25;padding-top:20px;text-wrap:balance}
 .industrial-grid h2 span{display:inline-block}
 .industrial-grid li,.range-duty{text-wrap:pretty}
-.range-power{color:var(--accent);font:780 clamp(25px,2vw,30px)/1.26 var(--font);letter-spacing:-.035em;padding:10px 0 6px}
+.range-power{color:var(--accent);font:780 clamp(21px,1.68vw,28px)/1.26 var(--font);letter-spacing:-.035em;padding:10px 0 6px}
 .range-supply{color:var(--navy);font:700 15px/1.5 var(--font);padding-bottom:16px}
 .industrial-grid ul{border-block:1px solid var(--line);list-style:none;padding:14px 0;margin-block:0}
 .industrial-grid li+li{margin-top:6px}
@@ -58,7 +58,7 @@
   .range-actions a{gap:4px}
   .range-actions .btn{padding-inline:10px}
 }
-@media(max-width:1359px) and (min-width:1120px),(max-width:720px) and (min-width:620px),(max-width:365px){
+@media(max-width:1749px) and (min-width:1120px),(max-width:720px) and (min-width:620px),(max-width:365px){
   .range-actions{flex-direction:column;align-items:stretch;gap:0}
   .range-actions a{justify-content:center}
   .range-duty{padding-bottom:6px}
@@ -88,4 +88,11 @@
 .industrial-grid li,.range-duty{text-wrap:pretty}
 .range-power{padding-top:6px}
   .industrial-note{gap:6px}
+}
+
+@media(min-width:620px) and (max-width:1119px){
+ .industrial-grid article:last-child:nth-child(odd){
+  grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto}
+ .industrial-grid article:last-child .range-photo{grid-row:span 6;height:100%;min-height:222px}
+ #BLDC .range-photo img{transform:none}
 }

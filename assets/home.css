@@ -36,7 +36,8 @@ h2{font-size:clamp(34px,3.02vw,48px);text-wrap:balance}
 .story:first-child:after{background:linear-gradient(0deg,#000f25eb,transparent 22%),linear-gradient(90deg,#03152b 8%,#03152bcc 24%,transparent 54%)}
 .story:first-child:before{content:"";position:absolute;inset:0;background:url(stator.svg) 63% 50%/min(72vw,1240px) auto no-repeat;opacity:.31;mask-image:linear-gradient(90deg,transparent 22%,#000 42%,transparent 58%),linear-gradient(0deg,#000 10%,transparent 37%,transparent 62%,#000 90%);mask-composite:intersect;pointer-events:none}
 .hero :is(h1,h2){font-size:clamp(56px,4.92vw,85px);line-height:1.04;letter-spacing:-.052em;font-weight:680;max-width:11em}
-.copper{display:inline-block;width:.94em;color:transparent;background:url(ampersand.svg) left 68% / .9em auto no-repeat}
+.story:first-child h1{max-width:11.4em;font-size:clamp(36px,4.17vw,74px);text-wrap:balance}
+@media(max-width:760px){.story:first-child h1{max-width:100%;font-size:clamp(30px,9vw,48px)}}
 .story p{font-size:clamp(16px,1.23vw,20px);max-width:min(39vw,30em);line-height:1.56;margin:21px 0 28px;color:#e0ebf7}
 .hero .btn{padding-inline:24px}
 .hero .ghost{gap:10px}
@@ -107,12 +108,12 @@ html:has(#cutaway[open],.tour-viewer[open]){overflow:hidden}
 
 /* Product photography and the technical scale used across the directories. */
 .product-range{padding:clamp(40px,3.7vw,68px) 0 26px}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.7vw,28px)}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.7vw,28px)}
 .product-preview{position:relative;padding-bottom:45px;border-bottom:1px solid var(--line)}
 .card{display:flex;flex-direction:column;gap:19px}
-.card h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(18px,1.55vw,24px);line-height:1.2;letter-spacing:-.034em}
+.card h3{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(17px,1.31vw,22px);line-height:1.2;letter-spacing:-.034em}
 .card h3 svg{color:var(--accent);transition:transform .26s}
-.plate{display:grid;place-items:center;height:clamp(183px,15.4vw,248px);overflow:hidden;border-radius:var(--corner);background:var(--instrument)}
+.plate{display:grid;place-items:center;height:clamp(156px,13vw,206px);overflow:hidden;border-radius:var(--corner);background:var(--instrument)}
 .card img{width:100%;height:100%;padding:7% 8%;min-height:0;mix-blend-mode:multiply;transition:transform .32s}
 .card:hover img{transform:translateY(-3px) scale(1.045)}
 .card:hover h3 svg{transform:translate(2px,-2px)}
@@ -225,6 +226,10 @@ html:has(#cutaway[open],.tour-viewer[open]){overflow:hidden}
  .hero .btn svg,.connected .btn svg{width:16px}
  .eyebrow{font-size:11px;margin-bottom:13px}
  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .product-preview:last-child:nth-child(odd){grid-column:1/-1;padding-bottom:10px}
+ .product-preview:last-child:nth-child(odd) .card{display:grid;grid-template-columns:1fr 1fr;gap:inherit;column-gap:clamp(12px,2vw,19px)}
+ .product-preview:last-child:nth-child(odd) h3{padding-bottom:36px}
+ .product-preview:last-child:nth-child(odd) .pin{left:calc(50% + 8px);bottom:calc(50% - 43px)}
  .card h3{font-size:19px}
  .product-paths{gap:2px 22px}.product-paths a{font-size:14px}
  .industry-index{grid-template-columns:50% 1fr}

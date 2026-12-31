@@ -141,6 +141,6 @@ def families(key, items, pages, paths):
 
 
 def ranges(items):
-    entries = [(item['name'], code+'.webp', '#'+code, [item['power'], item['supply'],
+    entries = [(item['name'], item.get('image',code+'.webp'), '#'+code, [item['power'], item['supply'],
                 item['applications'], ' · '.join(item['features'])]) for code, item in items.items()]
     return comparison('Compare industrial motor ranges', ['Power','Supply','Typical use','Design notes'], entries)

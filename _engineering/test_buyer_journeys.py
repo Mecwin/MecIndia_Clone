@@ -15,7 +15,7 @@ def open_local(page, path):
     page.evaluate('document.fonts.ready')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), path
     expect(page.locator('#nav summary')).to_have_text([
-        'Products', 'Technologies', 'Industries', 'Capabilities', 'Software, IoT & AI/ML', 'Company'
+        'Products & Industries', 'Motor Technologies', 'Capabilities', 'Software, IoT & AI/ML', 'Company'
     ])
 
 
@@ -90,7 +90,7 @@ def check_directories(page):
     expect(page).to_have_url(SITE+'/products/')
     select = page.locator('#directory-filter')
     cards = page.locator('article[data-in]:visible')
-    expect(page.locator('#nav .current-section summary')).to_have_text('Products')
+    expect(page.locator('#nav .current-section summary')).to_have_text('Products & Industries')
     expect(cards).to_have_count(7)
     for option in select.locator('option').all():
         select.select_option(option.get_attribute('value'))
@@ -106,16 +106,27 @@ def check_directories(page):
     page.get_by_role('button', name='Clear filter').click()
     expect(select).to_be_focused()
     expect(select).to_have_value('')
-    expect(page.locator('.product-grid .range-links a:visible')).to_have_count(21)
+    expect(page.locator('.product-grid .range-links a:visible')).to_have_count(24)
+    select.select_option('process-chemical')
+    expect(cards.locator('h3')).to_have_text(['Electric Motors','Controllers & Drives'])
+    select.select_option('agriculture')
+    expect(cards.locator('h3')).to_have_text(['Drone Motors','Controllers & Drives','Solar pumping'])
     open_local(page, '/industries/')
     expect(cards).to_have_count(9)
     select.select_option('drone-motors')
     expect(page).to_have_url(SITE+'/industries/?product=drone-motors#applications')
     page.reload()
     expect(page.locator('.filter-target')).to_have_attribute('href','/products/drone-motors/')
-    expect(cards).to_have_count(1)
-    cards.locator('.range-link').click()
+    expect(cards).to_have_count(2)
+    expect(cards.locator('a[href="/industries/agriculture/"]')).to_be_visible()
+    cards.locator('a[href="/industries/drones-uavs/"]').click()
     expect(page).to_have_url(SITE+'/industries/drones-uavs/')
+    open_local(page, '/industries/process-chemical/')
+    expect(page.locator('#options a[href="/products/controllers/"]')).to_be_visible()
+    expect(page.locator('#discuss .btn')).to_have_attribute('href','/rfq/?topic=process-chemical')
+    page.locator('#options a',has_text='Review my pump duty').click()
+    expect(page.locator('[name=topic]')).to_have_value('process-chemical')
+    expect(page.locator('[name=application]')).to_have_value('Pump motor and controller — ')
     open_local(page, '/technologies/?motor=pmdc#compare')
     pair = page.locator('.compare-tool select')
     expect(pair.first).to_have_value('pmdc')
@@ -329,7 +340,7 @@ if __name__ == '__main__':
                 page.goto(SITE + '/products.html')
                 expect(page.locator('#model-query')).to_be_hidden()
                 expect(page.locator('.model-directory a:visible')).to_have_count(len(CATALOG) + 2)
-                for path,selector,count in [('/products/','.product-grid .range-links a',21),
+                for path,selector,count in [('/products/','.product-grid .range-links a',24),
                                             ('/industries/','.range-link',9),
                                             ('/technologies/','.range-link',6)]:
                     page.goto(SITE + path)

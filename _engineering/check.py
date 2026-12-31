@@ -29,8 +29,8 @@ class Page(HTMLParser):
         self.headings=0
         html=file.read_text()
         assert html.count('class="brand"')==1 and html.count('class="footer-intro"')==1,file
-        assert html.count('class="division-title"')==4,file
-        assert html.count('class="range-contents"')==4,file
+        assert html.count('class="portfolio-panel products-panel"')==5,file
+        assert html.count('class="portfolio-panel industries-panel"')==9,file
         assert not re.search(r'\b(medical|home[ -]?appliances?|EV motors?)\b',html,re.I),file
         self.feed(html)
         self.close()
@@ -146,7 +146,7 @@ assert [len(items) for items in divisions.values()]==[6,5,5,5]
 tech=set(json.loads(Path('_engineering/technologies.json').read_text()))
 assert tech=={'bldc','pmsm','pmdc','ac-induction','axial-flux','eesm'}
 navigation=Path('index.html').read_text().split('<nav aria-label="Main navigation"')[1].split('</nav>')[0]
-for group,keys in [('products',list(divisions)+sum(divisions.values(),[])),('technologies',tech)]:
+for group,keys in [('products',list(divisions)+['controllers']+sum(divisions.values(),[])),('technologies',tech)]:
     for key in keys:
         assert key in topics,key
         route=f'/{group}/{key}/'
@@ -155,12 +155,12 @@ for group,keys in [('products',list(divisions)+sum(divisions.values(),[])),('tec
 motor_page=Path('products/motors/index.html').read_text()
 for key in tech:
     assert f'data-motor="{key}"' in motor_page and f'data-matches="{key}"' in motor_page,key
-print('Four divisions, 21 categories and six technologies verified.')
+print('Five families, 21 specialist categories and six technologies verified.')
 
 # The browser fetches these fragments only when a visitor explores a product.
 # Validate the static fallback and the optional view against the same inventory.
 quick=json.loads(Path('assets/explorer.json').read_text())
-assert set(quick)==set(divisions)|tech
+assert set(quick)==set(divisions)|{'controllers'}|tech
 for key,fragment in quick.items():
     view=Page(Path('index.html'))
     view.links.clear()
@@ -173,17 +173,20 @@ for key,fragment in quick.items():
     assert view.enquiries=={key},(key,view.enquiries)
     assert view.pdfs<=listed,(key,view.pdfs-listed)
     assert all(anchor in ids[source] for source,anchor in view.fragments),key
-    if key in divisions:
+    if key=='controllers':
+        assert all(target(route) in view.links for route in
+                   ['/products/controllers/','/services/drive-development/','/services/pcb-build-test/','/digital/iot/'])
+    elif key in divisions:
         assert all(target(f'/products/{child}/') in view.links for child in divisions[key]),key
     else:
         assert target(f'/technologies/{key}/') in view.links,key
         assert ('class="operating-points"' in fragment)==(key not in {'eesm','axial-flux'}),key
     assert '<script' not in fragment and 'data:image/' not in fragment,key
 home=Path('index.html').read_text()
-assert home.count('class="pin"')==home.count('class="card"')==4
+assert home.count('class="pin"')==home.count('class="card"')==5
 assert home.count(' data-story')==3
 assert 'Design preview' not in home
-for section,keys in [('products',list(divisions)+sum(divisions.values(),[])),('technologies',tech)]:
+for section,keys in [('products',list(divisions)+['controllers']+sum(divisions.values(),[])),('technologies',tech)]:
     main=target('/'+section+'/').read_text().split('<main id="main">')[1].split('</main>')[0]
     for key in keys:
         assert f'href="/{section}/{key}/"' in main,key
@@ -214,7 +217,7 @@ for section,expected in [('industries',8),('services',6),('digital',8),('facilit
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
 assert re.findall('<summary>(.*?)</summary>', navigation)==[
-    'Products','Technologies','Industries','Capabilities','Software, IoT &amp; AI/ML','Company']
+    'Products &amp; Industries','Motor Technologies','Capabilities','Software, IoT &amp; AI/ML','Company']
 utility=home.split('<div class="utility">')[1].split('<div class="mast-row">')[0]
 assert re.findall('<summary>(.*?)</summary>',utility)==['Resources']
 resources=utility.split('<div class="mega resources">')[1]
@@ -223,7 +226,7 @@ for url in ['/resources/','/resources/#catalogues','/resources/motor-selection/#
     assert f'href="{url}"' in resources and f'href="{url}"' in navigation.split('class="mobile-links">')[1]
 for group in ['services','capabilities','quality']:
     assert f'aria-controls="cap-{group}"' in navigation and f'id="cap-{group}"' in navigation
-assert '/resources/#catalogues' in navigation.split('<summary>Products</summary>')[1].split('</details>')[0]
+assert '/resources/#catalogues' in navigation.split('<summary>Products &amp; Industries</summary>')[1].split('</details>')[0]
 assert '/industries/agriculture/' in navigation and '/products/controllers/' in navigation
 assert 'href="/digital/"' in home.split('<main',1)[1].split('</main>',1)[0]
 digital_hub=target('/digital/').read_text()

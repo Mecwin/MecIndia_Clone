@@ -49,7 +49,7 @@
       "cnc-machining actuator-manufacturing harness-manufacturing"
     ],
     "process-chemical": [
-      "industrial-motors custom-motors",
+      "industrial-motors custom-motors controllers",
       "Transfer pumps · Dosing systems · Agitators and mixers · Process ventilation",
       "For a mixer, size for starting viscosity as well as running load. Review shaft loading, lubrication, cooling and compatibility with the site environment.",
       "Plan shaft and flange inspection, insulation tests, run-up and thermal measurements under the specified duty.",

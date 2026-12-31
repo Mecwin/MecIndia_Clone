@@ -6,8 +6,8 @@ RANGES = {
     'motors': 'Motors matched to your load, speed, power supply and available space.',
     'drone-motors': 'Propulsion motors matched to the airframe, battery and propeller.',
     'actuators': 'Linear and rotary motion with gearing, position sensing and controls.',
+    'controllers': 'Motor drives, solar pump controllers and custom control electronics.',
     'wiring-harnesses': 'Power, signal and data assemblies made to your connection drawings.',
-    'controllers': 'Motor control electronics, embedded firmware and drive development.',
     'agriculture': 'Surface and submersible pumps, solar pump motors and controllers.',
     'material-handling': 'Traction, lifting and steering systems for warehouse equipment.',
 }
@@ -28,7 +28,7 @@ APPLICATIONS = {
     'off-highway':'Hydraulic power packs, tipping equipment and mobile machinery.',
     'process-chemical':'Transfer pumps, mixers, agitators and ventilation systems.',
     'oil-gas':'Refinery pumps, compressors and auxiliary equipment in process plants.',
-    'agriculture':'Solar water supply, irrigation pumps, controllers and remote monitoring.',
+    'agriculture':'Solar irrigation, pump monitoring, steering assistance and crop-spraying drones.',
 }
 
 # Short, parallel descriptions for side-by-side comparison with the full guides.
@@ -46,18 +46,20 @@ class Directories:
     def __init__(self, pages, divisions, markets, technologies, paths, names, arrow):
         self.pages, self.divisions, self.technologies = pages, divisions, technologies
         self.paths, self.names, self.arrow = paths, names, arrow
-        self.products = {**divisions, **COMPANIONS}
-        assert list(self.products) == list(RANGES)
+        routes = {**divisions, **COMPANIONS}
+        assert routes.keys() == RANGES.keys()
+        self.products = {k:routes[k] for k in RANGES}
+        self.families = {k:v for k,v in self.products.items() if k not in SHORT}
         assert list(technologies) == list(COMPARISON)
         assert list(markets) + ['agriculture'] == list(APPLICATIONS)
         # Derive both filters from the actual product links on the industry pages.
         self.sectors = {}
         self.destinations = {k:set(v[0].split()) for k,v in markets.items()}
+        self.destinations['agriculture'] = {'controllers','multirotor-motors','heavy-lift-drone-motors'}
         for market, products in self.destinations.items():
             destinations = products | {market}
             self.sectors[market] = [key for key, children in self.products.items()
                                     if key in destinations or (key in divisions and destinations.intersection(children))]
-        self.sectors['agriculture'] = ['agriculture','controllers']
         self.markets = {key:[sector for sector, keys in self.sectors.items() if key in keys] for key in RANGES}
         assert all(self.markets.values()) and all(self.sectors.values())
 
@@ -97,12 +99,12 @@ class Directories:
             <div class="range-image"><img src="/assets/{self.pages[key]['img']}.webp" alt="" loading="lazy"></div>
             <h3>{esc(title)}{self.arrow}</h3></a><p>{esc(RANGES[key])}</p>
             <div class="range-links">{links}</div></article>'''
-            if key in self.divisions:entries+=card
+            if key in self.families:entries+=card
             else:systems+=card
         return f'''<section class="wrap range-index" id="ranges">
         {self.filter_bar('Product families','industry',{k:self.names[k] for k in self.sectors})}
         <div class="range-cards product-grid">{entries}</div>
-        <h2 class="systems-title">Controls &amp; drive systems</h2>
+        <h2 class="systems-title">Solar pumping &amp; traction systems</h2>
         <div class="range-cards system-grid">{systems}</div></section>'''
 
     def industries_html(self):
@@ -112,7 +114,7 @@ class Directories:
             if key=='material-handling':
                 links=self.link('traction')+links
             if key=='agriculture':
-                links+=self.link('iot','Remote monitoring')
+                links+=self.link('steering','Steering motors')+self.link('iot','Nethra monitoring')
             image='hangar' if key=='aerospace-space-defence' else self.pages[key]['img']
             entries+=f'''<article data-in="{' '.join(groups)}">
             <a class="range-link" href="{self.paths[key]}"><div class="range-image">

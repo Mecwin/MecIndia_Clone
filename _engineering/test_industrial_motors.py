@@ -15,6 +15,7 @@ PDF = 'Mecwin-Standard-BLDC.pdf'
 RANGES = {
     'LV': 'LowVoltageInductionMotors.html',
     'HV': 'HighVoltageInductionMotors.html',
+    'MEC60': 'SlipRingInductionMotors.html',
     'PMDC': 'PMDCMotors.html',
 }
 TARGETS = {k: ORIGIN + '/ProductCatagory/IndustrialAutomation/Products/' + v for k,v in RANGES.items()}
@@ -53,7 +54,7 @@ def check_cards(page):
         expect(card.locator('li')).to_have_text(item['features'])
         expect(card.locator('.range-duty')).to_have_text(item['applications'])
         image = card.get_by_role('img', name=item['name'], exact=True)
-        expect(image).to_have_attribute('src', code+'.webp')
+        expect(image).to_have_attribute('src', item.get('image',code+'.webp'))
         assert image.evaluate('img => img.complete && img.naturalWidth > 0')
         link = card.get_by_role('link', name=f'Enquire about {code} motors', exact=True)
         draft = urlsplit(link.get_attribute('href'))
@@ -90,7 +91,7 @@ def check_layout(page):
             'cards => cards.every(c => c.scrollWidth <= c.clientWidth)'), width
         positions = page.locator('.range-actions .btn').evaluate_all(
             'links => links.map(l => l.getBoundingClientRect().top)')
-        assert len(set(positions)) == (1 if width >= 1120 else 2 if width >= 620 else 4), width
+        assert len(set(positions)) == (1 if width >= 1120 else 3 if width >= 620 else 5), width
 
 
 if __name__ == '__main__':
@@ -116,4 +117,4 @@ if __name__ == '__main__':
         assert not errors, errors
         context.close()
         browser.close()
-        print('Industrial motor ranges, four drafts, BLDC download, eight layouts and RFQ passed.')
+        print('Industrial motor ranges, five drafts, BLDC download, eight layouts and RFQ passed.')

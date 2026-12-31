@@ -37,7 +37,7 @@
   },
   "pages": [
     {
-      "title": "Electric Motors, Actuators & Wiring Harnesses",
+      "title": "Electric Motors & Motion Systems for Equipment Manufacturers",
       "url": "https://mecwinindia.com/",
       "description": "Mecwin designs and manufactures electric motors, actuators, wiring harnesses and control systems in Bengaluru, India for OEMs worldwide.",
       "section": "home"
@@ -45,13 +45,13 @@
     {
       "title": "Industries",
       "url": "https://mecwinindia.com/industries/",
-      "description": "Find motors, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.",
+      "description": "Find motors, controllers, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.",
       "section": "industries"
     },
     {
       "title": "Products",
       "url": "https://mecwinindia.com/products/",
-      "description": "Explore electric motors, actuators, wiring harnesses and drive systems. Filter by industry or look up a model you already use.",
+      "description": "Explore electric motors, drone motors, actuators, controllers and wiring harnesses. Filter by industry or look up a model you already use.",
       "section": "products"
     },
     {
@@ -129,7 +129,7 @@
     {
       "title": "Process & Chemical",
       "url": "https://mecwinindia.com/industries/process-chemical/",
-      "description": "Mecwin engineers process-duty induction motors for pumps, agitators, mixers and compressors in chemical, pharmaceutical, water treatment and food processing plants.",
+      "description": "Mecwin matches motors and controllers to the starting and running loads of pumps, agitators, mixers and compressors in process plants.",
       "section": "industries"
     },
     {
@@ -153,7 +153,7 @@
     {
       "title": "Controllers & Drives",
       "url": "https://mecwinindia.com/products/controllers/",
-      "description": "Mecwin develops motor controllers for BLDC, PMSM and PMDC systems, electronic speed controllers and embedded industrial drives.",
+      "description": "Mecwin develops motor drives, electronic speed controllers and solar pump controllers. Start with the motor, available supply and the load at start-up.",
       "section": "products"
     },
     {
@@ -477,7 +477,7 @@
     {
       "title": "Industrial motors",
       "url": "https://mecwinindia.com/products/industrial-motors/",
-      "description": "Compare Mecwin low- and high-voltage squirrel-cage induction motors, PMDC and BLDC motors by power, voltage and application. Request a model and quotation.",
+      "description": "Compare low- and high-voltage squirrel-cage, MEC60 slip-ring, PMDC and BLDC motors by power, supply, starting load and application. Request a model and quotation.",
       "section": "products"
     },
     {

@@ -1,6 +1,6 @@
 {
   "title": "Industrial motors",
-  "description": "Compare Mecwin low- and high-voltage squirrel-cage induction motors, PMDC and BLDC motors by power, voltage and application. Request a model and quotation.",
+  "description": "Compare low- and high-voltage squirrel-cage, MEC60 slip-ring, PMDC and BLDC motors by power, supply, starting load and application. Request a model and quotation.",
   "ranges": {
     "LV": {
       "name": "Low-voltage squirrel-cage motors",
@@ -17,6 +17,15 @@
       "features": ["2 to 12 poles · IP54 / IP55", "S1 continuous duty · IC611 cooling"],
       "applications": "Compressors, crushers and large pumps",
       "record": "IndustrialAutomation/Products/HighVoltageInductionMotors.html"
+    },
+    "MEC60": {
+      "name": "Slip-ring induction motors",
+      "power": "280–5,000 kW",
+      "supply": "6 kV or 10 kV AC · MEC60 series",
+      "features": ["4, 6 or 8 poles · IC611 cooling · IP55", "Fixed brushes or automatic brush lifting"],
+      "applications": "High-inertia starts for mills, crushers and conveyors.",
+      "record": "IndustrialAutomation/Products/SlipRingInductionMotors.html",
+      "image": "/assets/products/7d3f8e92d52e.webp"
     },
     "PMDC": {
       "name": "Permanent magnet DC motors",

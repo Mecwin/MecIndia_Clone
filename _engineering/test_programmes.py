@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 SITE = os.getenv("MECWIN_TEST_SITE", "http://127.0.0.1:8160").rstrip("/")
-MENUS = {"industries":8, "services":6, "digital":8}
+MENUS = {"industries":9, "services":6, "digital":8}
 
 
 def check_menus(page, width):
@@ -15,13 +15,16 @@ def check_menus(page, width):
         page.click(".menu")
     for group in ('industries', 'digital'):
         count = MENUS[group]
-        panel = page.locator(f"#nav .{group}.visual-grid")
-        summary = panel.locator("xpath=ancestor::details/summary")
-        summary.click()
+        selector = '#browse-industries' if group=='industries' else '.digital.visual-grid'
+        panel = page.locator('#nav '+selector)
+        panel.locator("xpath=ancestor::details/summary").click()
+        if group=='industries' and width < 1200:
+            page.click('[aria-controls=browse-industries]')
         expect(panel).to_be_visible()
-        expect(panel.locator("a")).to_have_count(count)
+        expect(panel.locator('.portfolio-row a' if group=='industries' else 'a')).to_have_count(count)
         assert panel.evaluate("el=>el.scrollWidth<=el.clientWidth"), (group, width)
-        assert not panel.locator('a[href*="/agriculture/"]').count()
+        if group=='industries':
+            expect(panel.locator('a[href="/industries/agriculture/"]')).to_be_visible()
         expect(page.locator("#nav details[open]")).to_have_count(1)
     page.locator('#nav summary',has_text='Capabilities').click()
     panel=page.locator('#nav details[open]')

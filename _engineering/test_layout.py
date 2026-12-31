@@ -36,7 +36,7 @@ def check_width(page, route, width):
         const issues = [];
         if (document.documentElement.scrollWidth > innerWidth) issues.push('page overflow');
         if (document.querySelectorAll('main h1').length !== 1) issues.push('main heading');
-        if (document.querySelectorAll('#nav summary').length !== 6) issues.push('navigation');
+        if (document.querySelectorAll('#nav summary').length !== 5) issues.push('navigation');
         let right = 0;
         for (const link of document.querySelectorAll('.masthead .menu, .masthead .rfq, .masthead .brand, #nav>details>summary')) {
             const rect = link.getBoundingClientRect();
