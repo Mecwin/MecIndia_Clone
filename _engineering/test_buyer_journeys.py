@@ -153,7 +153,18 @@ def check_knowledge(page):
     expect(view.locator('#separation')).to_have_value('100')
     view.locator('a').click()
     expect(page.locator('#drawings li')).to_have_count(4)
-    check_quote(page, page.locator('#drawings .btn'), 'engineering-records', 'Interface drawing or CAD file')
+    expect(page.locator('#drawings [data-drawing-for]:visible')).to_contain_text('MTBLDC15N270V5200R')
+    request = page.locator('#drawings .btn')
+    expect(page.locator('.masthead .rfq')).to_have_attribute('href',request.get_attribute('href'))
+    check_quote(page, request, 'engineering-records', 'Interface drawing or CAD file for MTBLDC15N270V5200R')
+    open_local(page, '/resources/engineering-records/?model=MTBLDC3N100V5800R#drawings')
+    selection = page.locator('#drawings [data-drawing-for]:visible')
+    expect(selection).to_contain_text('MTBLDC3N100V5800R')
+    selection.locator('a').click()
+    expect(selection).to_have_count(0)
+    open_local(page, '/resources/engineering-records/?model=unlisted#drawings')
+    expect(selection).to_have_count(0)
+    assert 'unlisted' not in request.get_attribute('href')
 
     open_local(page, '/resources/motor-selection/#torque')
     unit = page.locator('#power-unit')
@@ -169,7 +180,15 @@ def check_knowledge(page):
     expect(page.locator('.torque-tool a')).to_have_attribute('href','/rfq/?topic=motors')
     page.fill('#shaft-speed','1750')
     page.locator('.torque-tool a').click()
-    assert '20.3 N·m' in page.input_value('[name=requirements]')
+    requirements = page.locator('[name=requirements]')
+    expect(requirements).to_have_value('Shaft output: 3.7284994 kW at 1750 rpm. Estimated running torque: 20.3 N·m.')
+    open_local(page, '/resources/motor-selection/#torque')
+    unit.select_option('hp')
+    page.fill('#shaft-power','5')
+    page.fill('#shaft-speed','1750')
+    expect(page.locator('.torque-tool a')).to_have_attribute('href','/rfq/?topic=motors#hp=5&rpm=1750')
+    page.locator('.torque-tool a').click()
+    expect(requirements).to_have_value('Shaft output: 5 hp at 1750 rpm. Estimated running torque: 15 lb·ft / 20.3 N·m.')
 
     open_local(page, '/resources/supplier-qualification/')
     review = page.locator('.qualification')
@@ -179,10 +198,13 @@ def check_knowledge(page):
         review.locator('button').click()
     text = export.value.path().read_text()
     assert 'Site and scope' not in text and text.count('[ ]') == 5
-    assert 'Drawing and CAD' in text
+    assert 'Drawing and CAD' in text and '/resources/engineering-records/#drawings' in text
     for item in review.locator('input').all():
         item.uncheck()
     expect(review.locator('button')).to_be_disabled()
+
+    open_local(page, '/rfq/?topic=motors#kw=3&hp=5&rpm=1750')
+    expect(requirements).to_have_value('')
 
     open_local(page, '/company/oem-manufacturing/#stage-3')
     active = page.locator('#journey article:visible')
@@ -199,6 +221,8 @@ def check_knowledge(page):
     expect(page.locator('#houston')).to_be_focused()
     page.locator('main a[href="/resources/us-motor-sourcing/"]').click()
     check_quote(page,page.locator('main .example .btn'),'international','Sourcing a motor for US equipment')
+    open_local(page, '/resources/uk-drive-retrofit/')
+    check_quote(page, page.locator('.masthead .rfq'),'international','Specifying a UK drive retrofit')
     open_local(page, '/industries/drones-uavs/')
     page.locator('.field-note a[href="/resources/uav-propeller-load/"]').click()
     expect(page.locator('.study-report table')).to_contain_text('2,801 gf')

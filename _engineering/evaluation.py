@@ -44,7 +44,9 @@ def frameless_page(record, crumbs, picture, button, icon, related):
     choices, bands = [], []
     for index, m in enumerate(models):
         href = '/rfq/?' + urlencode(dict(topic='frameless-motors',product=m['model']))
+        drawing = '/resources/engineering-records/?' + urlencode(dict(model=m['model'])) + '#drawings'
         choices.append(f'''<button type="button" aria-pressed="{str(not index).lower()}"
+            data-drawing="{esc(drawing)}"
             data-diameter="{m['diameter']}" data-length="{m['length']}" data-enquiry="{esc(href)}">
             <strong>{m['torque']} N·m</strong><span>{m['voltage']} V DC</span></button>''')
         bands.append(f'''<dl class="wrap" {'hidden' if index else ''}>

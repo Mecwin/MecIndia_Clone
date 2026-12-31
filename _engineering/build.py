@@ -1379,7 +1379,7 @@ def detail(k):
                 knowledge.study_list(picture,ARROW)+next_steps(['motor-selection','monitoring-pilot',knowledge.SUPPLIER])+cta(k))
     if k=='engineering-records':
         return (feature(k,btn('#drawings','Drawings and CAD')+btn(paths[knowledge.SUPPLIER],'Supplier checklist','text'))+
-                buyer_guides.records()+knowledge.drawings(btn,request)+cta(k))
+                buyer_guides.records()+knowledge.drawings(btn,request,evaluation.frameless_models(records['frameless-motors'][0]))+cta(k))
     if k=='oem-manufacturing':
         return (feature(k,btn('#journey','Follow a motor project')+btn('/rfq/?topic='+k,'Request a quote','text'))+
                 buyer_guides.oem()+knowledge.journey()+next_steps(['capabilities',knowledge.SUPPLIER,'international'])+cta(k))
@@ -1606,6 +1606,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if k in ('home','products'):entries=list(directories.products)
     if k=='capabilities':entries=groups['facilities']
     if k=='resources':entries=groups[k]+list(knowledge.GUIDES)
+    if k=='application-examples':entries=list(knowledge.STUDIES)
     if entries:
         if k!='home':
             graph[2]['@type']='CollectionPage'
@@ -1619,7 +1620,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
             item.update(description=descriptions[name],image=BASE+'/assets/'+pages[name]['img']+'.webp')
     if k=='oem-manufacturing':
         graph.append({'@type':'Service','name':title,'url':url,'description':description,'provider':{'@id':org['@id']}})
-    if k in ('engineering-records','application-examples'):
+    if k=='engineering-records':
         graph[2]['mainEntity']={'@type':'TechArticle','headline':title,'description':description,'author':{'@id':org['@id']},'url':url}
     if k in knowledge.GUIDES:
         graph[2]['mainEntity']=knowledge.article(k,BASE,org['@id'])
@@ -1640,6 +1641,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
         graph[2]['about']=[{'@type':'Thing','name':name} for name in subjects]
     if group:
         crumbs=['home',group]
+        if k in knowledge.STUDIES:crumbs.append('application-examples')
         crumbs+=([family[k]] if k in family else [])+[k]
         graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':names[x],'item':BASE+paths[x]} for i,x in enumerate(crumbs,1)]})
         if k in family:
@@ -1685,13 +1687,13 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
     if 'class="matrix"' in body:
         guide_css+='\n<link rel="stylesheet" href="/assets/compare.css?v=1">\n<script defer src="/assets/compare.js?v=1"></script>'
     if k=='frameless-motors':
-        guide_css+='\n<link rel="stylesheet" href="/assets/fit.css?v=2">\n<script defer src="/assets/fit.js?v=2"></script>\n<script defer src="/assets/rotor.js?v=1"></script>'
+        guide_css+='\n<link rel="stylesheet" href="/assets/fit.css?v=2">\n<script defer src="/assets/fit.js?v=3"></script>\n<script defer src="/assets/rotor.js?v=1"></script>'
     if k in knowledge.GUIDES or k in ('resources','motor-selection','application-examples','engineering-records','oem-manufacturing','international'):
         guide_css+='\n<link rel="stylesheet" href="/assets/knowledge.css?v=1">'
     if k=='oem-manufacturing':
         guide_css+='\n<script defer src="/assets/workshop.js?v=2"></script>'
-    if k==knowledge.SUPPLIER:
-        guide_css+='\n<script defer src="/assets/knowledge.js?v=1"></script>'
+    if k in (knowledge.SUPPLIER,'engineering-records'):
+        guide_css+='\n<script defer src="/assets/knowledge.js?v=2"></script>'
     if retained_path:
         retained[path]=(title,description)
         specialist.add_schema(graph,k,path,photo,BASE,catalog)
@@ -1704,8 +1706,9 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
             graph[2]['about']={'@type':'Thing','name':names[topic],'url':BASE+paths[topic]}
     quote_key=topic or (k if group or k in ('products','technologies','industries','digital','services') else None)
     page_header=header.replace('class="rfq" href="/rfq/"', f'class="rfq" href="/rfq/?topic={quote_key}"') if quote_key else header
-    if k in ('optical-component','optical-range','cutter','training-labs'):
+    if k in knowledge.GUIDES or k in ('optical-component','optical-range','cutter','training-labs'):
         purpose = ('FTTH / ' if k.startswith('optical') else '') + title
+        if k==knowledge.SUPPLIER:purpose='Supplier qualification review'
         page_header=page_header.replace(f'class="rfq" href="/rfq/?topic={quote_key}"',
             f'class="rfq" href="/rfq/?topic={quote_key}&amp;product={quote(purpose, safe="")}"')
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,indent=2)
@@ -1732,7 +1735,7 @@ def render(k,title,description,body,img='factory',*,retained_path=None,topic=Non
 <link rel="stylesheet" href="/assets/programmes.css?v=11">{guide_css}
 <link rel="alternate" type="application/json" href="/capabilities.json">
 <script type="application/ld+json">{schema}</script>
-<script defer src="/assets/site.js?v=17"></script>
+<script defer src="/assets/site.js?v=18"></script>
 </head>
 <body>
 {page_header}
@@ -1943,7 +1946,7 @@ legacy_head='''<!-- shared navigation -->
 <link rel="stylesheet" href="/assets/shell.css?v=17">
 <link rel="stylesheet" href="/assets/explorer.css?v=9">
 <link rel="stylesheet" href="/assets/technical.css?v=12">
-<script src="/assets/site.js?v=17" type="module"></script>
+<script src="/assets/site.js?v=18" type="module"></script>
 <div class="mw-shell mw-top" id="top">'''+header.replace('#main"', '#main-content"')+'</div>\n'
 legacy_footer='<div class="mw-shell">'+footer+'</div>'
 generated_paths={Path(unquote(path.lstrip('/'))) for path in retained}

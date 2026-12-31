@@ -1,5 +1,20 @@
-// Generate a local working document. Only the printed prompts are included.
 (() => {
+  // Use the same published model list as the product selector.
+  const drawings = document.querySelector('#drawings');
+  if (drawings) {
+    const model = new URLSearchParams(location.search).get('model');
+    const selection = [...drawings.querySelectorAll('[data-drawing-for]')]
+      .find(item => item.dataset.drawingFor === model);
+    if (!selection) return;
+    const link = drawings.querySelector('.btn');
+    const url = new URL(link.href);
+    url.searchParams.set('product', url.searchParams.get('product') + ' for ' + model);
+    link.href = url.href;
+    document.querySelector('.masthead .rfq').href = url.href;
+    selection.hidden = false;
+    return;
+  }
+  // Generate a local working document. Only the printed prompts are included.
   const review = document.querySelector('.qualification');
   const save = review.querySelector('.save-plan');
   const button = save.querySelector('button');

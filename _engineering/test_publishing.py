@@ -4,7 +4,7 @@ from html import unescape
 import json
 from pathlib import Path
 import re
-from urllib.parse import urljoin, unquote, urlsplit
+from urllib.parse import parse_qs, urljoin, unquote, urlsplit
 from xml.etree import ElementTree
 
 import knowledge
@@ -79,6 +79,11 @@ def check_guides():
     graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', resources, re.S)[1])['@graph']
     hub, = [node for node in graph if node['@type']=='CollectionPage']
     indexed = {item['url'] for item in hub['mainEntity']['itemListElement']}
+    examples = page('/resources/application-examples/')
+    graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', examples, re.S)[1])['@graph']
+    collection, = [node for node in graph if node['@type']=='CollectionPage']
+    assert [i['url'] for i in collection['mainEntity']['itemListElement']] == [
+        BASE+'/resources/'+k+'/' for k in knowledge.STUDIES]
     assert len({row['id'] for row in REGISTER.values()}) == len(REGISTER)
     for key,(title,summary,_,topic) in knowledge.GUIDES.items():
         path = '/resources/'+key+'/'
@@ -89,8 +94,13 @@ def check_guides():
         assert article['@type']=='TechArticle' and article['url']==BASE+path
         assert article['headline']==title and article['description']==summary
         assert title in text(body) and summary in text(body)
-        assert '/rfq/?topic='+topic in body
+        header = unescape(re.search(r'<a class="rfq" href="([^"]+)"', body)[1])
+        fields = parse_qs(urlsplit(header).query)
+        purpose = 'Supplier qualification review' if key == knowledge.SUPPLIER else title
+        assert fields == {'topic':[topic], 'product':[purpose]},path
         if key in knowledge.STUDIES:
+            trail, = [node for node in graph if node['@type']=='BreadcrumbList']
+            assert trail['itemListElement'][-2]['item']==BASE+'/resources/application-examples/'
             s = knowledge.STUDIES[key]
             assert 1 <= s.page <= REGISTER[s.source]['pages']
             assert article['citation']['url']==BASE+s.pdf

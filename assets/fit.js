@@ -21,6 +21,7 @@
   function select(index) {
     const {d,l} = sizes[index];
     document.querySelector('.rotor-controls select').selectedIndex = index;
+    document.querySelector('#model-3d a').href = choices[index].dataset.drawing;
     const other = sizes[1-index];
     choices.forEach((button,i) => {
       button.setAttribute('aria-pressed', String(i===index));

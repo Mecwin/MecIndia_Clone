@@ -206,7 +206,7 @@ def market_body(key, link, button, request):
 
 REVIEW = (
     ('Site and scope', 'Confirm the legal entity, operating site, applicable processes, subcontracted work and the scope and validity of each required certificate.', 'quality', '#certifications'),
-    ('Drawing and CAD', 'State the part, issue, units, geometry format and mating interfaces. Agree a secure transfer method and document ownership before exchanging files.', 'engineering-records', '#first-article'),
+    ('Drawing and CAD', 'State the part, issue, units, geometry format and mating interfaces. Agree a secure transfer method and document ownership before exchanging files.', 'engineering-records', '#drawings'),
     ('Capacity and tooling', 'Separate prototype, pilot and annual quantities. Review tooling ownership, lead times, bottlenecks and change approval.', 'capabilities', '#workshop'),
     ('Performance tests', 'Set load points, cooling, test duration, measurement tolerances, calibration records and witness requirements.', 'engineering-records', '#motor'),
     ('Wiring inspection', 'Identify controlled connectors, approved substitutes, pin maps, electrical limits and the required fixture records.', 'engineering-records', '#harness'),
@@ -231,7 +231,7 @@ def supplier_body(paths, button, request):
     {button(request('oem-manufacturing','Supplier qualification review'),'Discuss qualification','text')}</nav>'''
 
 
-def drawings(button, request):
+def drawings(button, request, models):
     files = ''
     for key, page, label in (('frameless-motor-fit',2,'Frameless motor · Stator and rotor'),
                              ('uav-propeller-load',2,'P60 Pin · Motor outline'),
@@ -243,11 +243,15 @@ def drawings(button, request):
         files += f'''<li><a href="/{quote(s.source)}#page={page}">{label}</a>
         <span>PDF · Page {page} of {record['pages']} · {esc(reference)}</span>
         <a href="/resources/{key}/">Read the example</a></li>'''
+    choices = ''.join(f'<p hidden data-drawing-for="{esc(m["model"])}">Selected motor · '
+                      '<a href="/resources/engineering-records/#drawings">Clear selection</a><br>'
+                      f'<strong>{esc(m["model"])} · {m["torque"]}&nbsp;N·m</strong></p>'
+                      for m in models)
     return f'''<section class="wrap drawing-shelf" id="drawings">
     <div><div class="kicker">Document library</div><h2>Drawings and CAD requests</h2>
     <p>Use these catalogue references for initial review. Ask for an approved interface drawing or CAD file for the exact model and revision before cutting metal.</p>
     <p>Include the model, file format and mating dimensions. Arrange an NDA and secure transfer before sharing controlled information.</p>
-    {button(request('engineering-records','Interface drawing or CAD file'),'Request a drawing or CAD file')}</div>
+    {choices}{button(request('engineering-records','Interface drawing or CAD file'),'Request a drawing or CAD file')}</div>
     <ul>{files}</ul></section>'''
 
 
