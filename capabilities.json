@@ -43,15 +43,15 @@
       "section": "home"
     },
     {
-      "title": "Industries",
+      "title": "Industries & Equipment Applications",
       "url": "https://mecwinindia.com/industries/",
       "description": "Find motors, controllers, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.",
       "section": "industries"
     },
     {
-      "title": "Products",
+      "title": "Products & Industries",
       "url": "https://mecwinindia.com/products/",
-      "description": "Explore electric motors, drone motors, actuators, controllers and wiring harnesses. Filter by industry or look up a model you already use.",
+      "description": "Browse Mecwin motors, controllers, actuators and wiring harnesses by industry. Find a model or discuss your machine with an engineer.",
       "section": "products"
     },
     {
@@ -139,9 +139,9 @@
       "section": "industries"
     },
     {
-      "title": "Solar Irrigation Pumps, Controllers & Agricultural Motors",
+      "title": "Electric Tractor Powertrains & Solar Irrigation Pumps",
       "url": "https://mecwinindia.com/industries/agriculture/",
-      "description": "Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.",
+      "description": "Mecwin develops electric drives for agricultural equipment and supplies solar pumps and controllers for irrigation. Explore tractor powertrains, pumping systems and crop-spraying drone motors.",
       "section": "industries"
     },
     {
@@ -599,6 +599,30 @@
       "url": "https://mecwinindia.com/products/control-panel-wiring/",
       "description": "Labelled cable sets and wiring harnesses for control cabinets, motor drives and instrumentation panels.",
       "section": "products"
+    },
+    {
+      "title": "3115 Drone Motor | FPV drones",
+      "url": "https://mecwinindia.com/industries/drones-uavs/3115/",
+      "description": "Explore the Mecwin 3115 brushless motor for fpv drones. Review winding data (900 KV) and a 10″ propeller example, or request test data.",
+      "section": "industries"
+    },
+    {
+      "title": "2807 Drone Motor | FPV drones",
+      "url": "https://mecwinindia.com/industries/drones-uavs/2807/",
+      "description": "Explore the Mecwin 2807 brushless motor for fpv drones. Review winding data (1,300 / 1,500 / 1,700 KV) and a 7″ propeller example, or request test data.",
+      "section": "industries"
+    },
+    {
+      "title": "6215 Drone Motor | Agricultural drones",
+      "url": "https://mecwinindia.com/industries/drones-uavs/6215/",
+      "description": "Explore the Mecwin 6215 brushless motor for agricultural drones. Review winding data (160 / 170 / 200 / 320 KV) and a 20–22″ propeller example, or request test data.",
+      "section": "industries"
+    },
+    {
+      "title": "8025 Drone Motor | Heavy-lift propulsion",
+      "url": "https://mecwinindia.com/industries/drones-uavs/8025/",
+      "description": "Explore the Mecwin 8025 brushless motor for heavy-lift propulsion. Review winding data (190 KV) and a 25″ propeller example, or request test data.",
+      "section": "industries"
     },
     {
       "title": "Propeller load on the P60 UAV motor",

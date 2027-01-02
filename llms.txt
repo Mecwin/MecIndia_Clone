@@ -18,7 +18,7 @@
 
 ## Industries
 
-- [Industries](https://mecwinindia.com/industries/): Find motors, controllers, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.
+- [Industries & Equipment Applications](https://mecwinindia.com/industries/): Find motors, controllers, actuators and wiring harnesses for your equipment. Review the operating conditions, tests and records that matter in your industry.
 - [Aerospace Motors, Actuators & Wiring Harnesses](https://mecwinindia.com/industries/aerospace-space-defence/): Mecwin develops compact motors, motorised actuators, wiring harnesses and embedded controllers for aircraft systems and space development programmes.
 - [Defence Motors, Actuators & Cable Assemblies](https://mecwinindia.com/industries/defence/): Mecwin develops rugged motors, actuators, cable assemblies and motion systems for defence equipment manufacturers.
 - [Drone & UAV Propulsion for Multirotor and Fixed-Wing Flight](https://mecwinindia.com/industries/drones-uavs/): Mecwin develops propulsion motors for multirotor, FPV, heavy-lift and fixed-wing UAV platforms. Select a winding and mounting arrangement around the propeller and flight profile.
@@ -27,11 +27,15 @@
 - [Off-Highway Motors for Hydraulic Pumps & Auxiliary Drives](https://mecwinindia.com/industries/off-highway/): Mecwin develops high-torque drives, hydraulic pump motors, actuators and wiring harnesses for construction and mobile equipment.
 - [Motors & Drives for Process Pumps and Chemical Mixers](https://mecwinindia.com/industries/process-chemical/): Mecwin matches motors and controllers to the starting and running loads of pumps, agitators, mixers and compressors in process plants.
 - [Oil & Gas Motor Selection for Pumps and Compressors](https://mecwinindia.com/industries/oil-gas/): Mecwin supports industrial motor selection and custom flameproof motor development for refinery pumps, petrochemical equipment and compressor auxiliaries.
-- [Solar Irrigation Pumps, Controllers & Agricultural Motors](https://mecwinindia.com/industries/agriculture/): Mecwin offers solar pump motors, controllers and matched pump assemblies for agricultural water supply.
+- [Electric Tractor Powertrains & Solar Irrigation Pumps](https://mecwinindia.com/industries/agriculture/): Mecwin develops electric drives for agricultural equipment and supplies solar pumps and controllers for irrigation. Explore tractor powertrains, pumping systems and crop-spraying drone motors.
+- [3115 Drone Motor | FPV drones](https://mecwinindia.com/industries/drones-uavs/3115/): Explore the Mecwin 3115 brushless motor for fpv drones. Review winding data (900 KV) and a 10″ propeller example, or request test data.
+- [2807 Drone Motor | FPV drones](https://mecwinindia.com/industries/drones-uavs/2807/): Explore the Mecwin 2807 brushless motor for fpv drones. Review winding data (1,300 / 1,500 / 1,700 KV) and a 7″ propeller example, or request test data.
+- [6215 Drone Motor | Agricultural drones](https://mecwinindia.com/industries/drones-uavs/6215/): Explore the Mecwin 6215 brushless motor for agricultural drones. Review winding data (160 / 170 / 200 / 320 KV) and a 20–22″ propeller example, or request test data.
+- [8025 Drone Motor | Heavy-lift propulsion](https://mecwinindia.com/industries/drones-uavs/8025/): Explore the Mecwin 8025 brushless motor for heavy-lift propulsion. Review winding data (190 KV) and a 25″ propeller example, or request test data.
 
 ## Products
 
-- [Products](https://mecwinindia.com/products/): Explore electric motors, drone motors, actuators, controllers and wiring harnesses. Filter by industry or look up a model you already use.
+- [Products & Industries](https://mecwinindia.com/products/): Browse Mecwin motors, controllers, actuators and wiring harnesses by industry. Find a model or discuss your machine with an engineer.
 - [Industrial, Geared & Custom Electric Motors for OEMs](https://mecwinindia.com/products/motors/): Mecwin designs and manufactures application-specific electric motors, from compact frameless assemblies to high-voltage industrial machines.
 - [Motor Controllers for Industrial Drives & Solar Pumps](https://mecwinindia.com/products/controllers/): Mecwin develops motor drives, electronic speed controllers and solar pump controllers. Start with the motor, available supply and the load at start-up.
 - [Linear, Rotary & Integrated Servo Actuators](https://mecwinindia.com/products/actuators/): Mecwin develops linear, rotary and precision motorised actuators for positioning in aerospace and industrial equipment.

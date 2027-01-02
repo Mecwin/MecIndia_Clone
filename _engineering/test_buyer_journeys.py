@@ -23,8 +23,8 @@ def check_index(page):
     open_local(page, '/products.html')
     search = page.locator('#model-query')
     entries = page.locator('.model-directory a:visible')
-    expect(entries).to_have_count(len(CATALOG) + 2)
-    for code, target in [('31MET046-2460', 'PMDCMotors.html'), ('mt-rf-1.5', 'PMSMMotors.html'),
+    expect(entries).to_have_count(len(CATALOG) + 6)
+    for code, target in [('6215','/industries/drones-uavs/6215/'), ('31MET046-2460', 'PMDCMotors.html'), ('mt-rf-1.5', 'PMSMMotors.html'),
                          ('MTBLDC15N270V5200R', 'Frameless%20BLDC%20Motor.html'),
                          ('MTH180-25-001', '/industries/material-handling/')]:
         search.fill(code)
@@ -34,7 +34,7 @@ def check_index(page):
     expect(entries).to_have_count(0)
     expect(page.locator('#model-count')).to_contain_text('No matches')
     search.fill('')
-    expect(entries).to_have_count(len(CATALOG) + 2)
+    expect(entries).to_have_count(len(CATALOG) + 6)
 
 
 def check_quote(page, link, topic, context):
@@ -62,7 +62,7 @@ def check_applications(page):
     open_local(page, '/products/drone-motors/#propellers')
     expect(page.locator('#propellers tbody th')).to_have_text(['2807','3115','6215','8025'])
     assert page.locator('#propellers [role=region]').evaluate('el => el.scrollWidth <= el.clientWidth')
-    check_quote(page, page.locator('#propellers tr',has_text='6215').locator('a'), 'drone-motors', '6215 motor test data')
+    check_quote(page, page.locator('#propellers tr',has_text='6215').locator('td a'), 'drone-motors', '6215 motor test data')
 
 
 def check_directories(page):
@@ -102,7 +102,8 @@ def check_directories(page):
     for entry in page.locator('.markets a').all():
         entry.focus()
         expect(page.locator('.sector-photo.selected strong')).to_have_text(entry.inner_text())
-    page.locator('.market').nth(1).hover()
+    expect(page.locator('.markets a')).to_have_count(8)
+    page.locator('.market').nth(3).hover()
     expect(page.locator('.sector-photo.selected strong')).to_have_text('Industrial Automation')
     page.get_by_role('button',name='Previous highlight').click()
     expect(page.locator('[data-story]:visible')).to_contain_text('Software, IoT & AI/ML')
@@ -112,36 +113,49 @@ def check_directories(page):
     select = page.locator('#directory-filter')
     cards = page.locator('article[data-in]:visible')
     expect(page.locator('#nav .current-section summary')).to_have_text('Products & Industries')
-    expect(cards).to_have_count(7)
+    expect(cards).to_have_count(8)
+    shortcuts=page.locator('.family-strip a:visible')
+    expect(shortcuts).to_have_text(['Motors','Controllers & Drives','Actuators','Wiring Harnesses'])
     for option in select.locator('option').all():
         select.select_option(option.get_attribute('value'))
-        assert cards.count() and cards.evaluate_all('rows=>rows.every(item=>item.scrollWidth<=item.clientWidth)')
+        assert cards.count() and shortcuts.count() and cards.evaluate_all('rows=>rows.every(item=>item.scrollWidth<=item.clientWidth)')
     select.select_option('aerospace-space-defence')
-    expect(cards).to_have_count(3)
-    expect(page.locator('.product-grid .range-links a:visible')).to_have_text([
-        'Aerospace Motors','Frameless Motors','Electromechanical Actuators','Aerospace Wiring Harnesses'])
+    expect(cards).to_have_count(1)
+    expect(shortcuts).to_have_text(['Motors','Actuators','Wiring Harnesses'])
     expect(page).to_have_url(SITE+'/products/?industry=aerospace-space-defence#ranges')
     page.reload()
-    expect(cards).to_have_count(3)
+    expect(cards).to_have_count(1)
     expect(page.locator('.filter-target')).to_have_attribute('href','/industries/aerospace-space-defence/')
-    page.get_by_role('button', name='Clear filter').click()
+    page.get_by_role('button',name='Clear filter').click()
     expect(select).to_be_focused()
-    expect(select).to_have_value('')
-    expect(page.locator('.product-grid .range-links a:visible')).to_have_count(24)
+    expect(shortcuts).to_have_count(4)
     select.select_option('process-chemical')
-    expect(cards.locator('h3')).to_have_text(['Electric Motors','Controllers & Drives'])
+    expect(shortcuts).to_have_text(['Motors','Controllers & Drives'])
     select.select_option('agriculture')
-    expect(cards.locator('h3')).to_have_text(['Drone Motors','Controllers & Drives','Solar pumping'])
+    expect(shortcuts).to_have_text(['Motors','Controllers & Drives'])
+    page.locator('.catalogue-find').click()
+    page.fill('#finder input','6215')
+    page.locator('.matches a').first.click()
+    expect(page).to_have_url(SITE+'/industries/drones-uavs/6215/')
+    check_quote(page,page.locator('.series-layout .actions .btn').first,'drone-motors','6215 motor test data')
     open_local(page, '/industries/')
-    expect(cards).to_have_count(9)
-    select.select_option('drone-motors')
-    expect(page).to_have_url(SITE+'/industries/?product=drone-motors#applications')
+    expect(cards).to_have_count(8)
+    expect(select.locator('option')).to_have_count(5)
+    select.select_option('controllers')
+    expect(cards).to_have_count(4)
+    expect(page).to_have_url(SITE+'/industries/?product=controllers#applications')
     page.reload()
-    expect(page.locator('.filter-target')).to_have_attribute('href','/products/drone-motors/')
+    expect(page.locator('.filter-target')).to_have_attribute('href','/products/controllers/')
+    open_local(page,'/industries/?product=drone-motors#applications')
     expect(cards).to_have_count(2)
-    expect(cards.locator('a[href="/industries/agriculture/"]')).to_be_visible()
-    cards.locator('a[href="/industries/drones-uavs/"]').click()
-    expect(page).to_have_url(SITE+'/industries/drones-uavs/')
+    cards.locator('a[href="/industries/agriculture/"]').click()
+    page.locator('#options a[href="/industries/drones-uavs/6215/"]').click()
+    expect(page).to_have_url(SITE+'/industries/drones-uavs/6215/')
+    open_local(page,'/products/motors/')
+    shared_model = page.locator('#by-industry a[href="/industries/drones-uavs/6215/"]')
+    expect(shared_model).to_have_count(2)
+    shared_model.filter(has_text='6215 drone motor').click()
+    expect(page.locator('h1')).to_have_text('6215 drone motor')
     open_local(page, '/industries/process-chemical/')
     expect(page.locator('#options a[href="/products/controllers/"]')).to_be_visible()
     expect(page.locator('#discuss .btn')).to_have_attribute('href','/rfq/?topic=process-chemical')
@@ -361,9 +375,9 @@ if __name__ == '__main__':
                 expect(page.locator('.chapters button, .steps button, .pin-map button').filter(visible=True)).to_have_count(0)
                 page.goto(SITE + '/products.html')
                 expect(page.locator('#model-query')).to_be_hidden()
-                expect(page.locator('.model-directory a:visible')).to_have_count(len(CATALOG) + 2)
-                for path,selector,count in [('/products/','.product-grid .range-links a',24),
-                                            ('/industries/','.range-link',9),
+                expect(page.locator('.model-directory a:visible')).to_have_count(len(CATALOG) + 6)
+                for path,selector,count in [('/products/','.family-strip a',4),
+                                            ('/industries/','.industry-cards .range-link',8),
                                             ('/technologies/','.range-link',6)]:
                     page.goto(SITE + path)
                     expect(page.locator(selector+':visible')).to_have_count(count)

@@ -85,9 +85,11 @@ def international():
     ])
 
 
-def technical_index(catalog, base, models, handling):
+def technical_index(catalog, base, models, handling, drone_series):
     """Preserve legacy links and provide a static directory when filtering is unavailable."""
-    groups = {}
+    groups = {'Drone motor series': [
+        f'<a href="{url}" data-terms="UAV propulsion {escape(duty)}">{escape(title)}</a>'
+        for url,title,duty in drone_series]}
     for product in catalog:
         category = product['category'].replace('defense', 'defence').replace('fiber optics', 'fibre optics')
         terms = ' '.join([product.get('summary', ''), *models(product)])

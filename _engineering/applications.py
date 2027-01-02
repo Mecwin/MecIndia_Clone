@@ -105,7 +105,7 @@ OUTRUNNERS = [('2807','1,300 / 1,500 / 1,700','7″'), ('3115','900','10″'),
 
 def drone_examples():
     entries = ''.join(
-        f'<tr><th scope="row">{code}</th><td>{kv}</td><td>{prop}</td>'
+        f'<tr><th scope="row"><a href="/industries/drones-uavs/{code}/">{code}</a></th><td>{kv}</td><td>{prop}</td>'
         f'<td><a href="/rfq/?topic=drone-motors&amp;product={code}%20motor%20test%20data" aria-label="Request data for the {code} motor">Request data</a></td></tr>'
         for code,kv,prop in OUTRUNNERS)
     return f'''<section class="propeller-guide wrap" id="propellers">
@@ -128,7 +128,7 @@ TITLES = {
     'off-highway':'Off-Highway Motors for Hydraulic Pumps & Auxiliary Drives',
     'process-chemical':'Motors & Drives for Process Pumps and Chemical Mixers',
     'oil-gas':'Oil & Gas Motor Selection for Pumps and Compressors',
-    'agriculture':'Solar Irrigation Pumps, Controllers & Agricultural Motors',
+    'agriculture':'Electric Tractor Powertrains & Solar Irrigation Pumps',
     'motors':'Industrial, Geared & Custom Electric Motors for OEMs',
     'controllers':'Motor Controllers for Industrial Drives & Solar Pumps',
     'actuators':'Linear, Rotary & Integrated Servo Actuators',
@@ -160,6 +160,7 @@ TITLES = {
     'hydraulic-pumps':'Hydraulic Pump Motors for Lifts & Mobile Equipment',
 }
 OFFER = {
+    'agriculture':'Electric traction and solar irrigation',
     'aerospace-space-defence':'Cooling, positioning and onboard connections',
     'defence':'Replacement drives and new assemblies',
     'drones-uavs':'Match the motor to the propeller and battery',

@@ -1,34 +1,40 @@
 // The page contains every destination. Filtering never requires a fetch.
 const directoryFilter = document.querySelector('#directory-filter');
 if (directoryFilter) {
-  const cards = [...document.querySelectorAll('.range-cards [data-in]')];
   const index = directoryFilter.closest('.range-index');
-  const count = document.querySelector('.filter-count');
-  const response = document.querySelector('.filter-response');
+  const cards = [...index.querySelectorAll('.industry-cards article')];
+  const links = [...index.querySelectorAll('.family-strip a')];
+  const response = index.querySelector('.filter-response');
   const target = response.querySelector('a');
   const param = directoryFilter.name;
-  const saved = new URLSearchParams(location.search).get(param);
-  if ([...directoryFilter.options].some(option => option.value === saved)) {
-    directoryFilter.value = saved;
+  // Retain shared links from the previous five-family, nine-industry directory.
+  function restore() {
+    const saved = new URLSearchParams(location.search).get(param);
+    const legacy = {product:['drone-motors','agriculture','material-handling'],industry:['off-highway']};
+    if (legacy[param].includes(saved)) {
+      const label = { 'drone-motors':'Drone Motors', agriculture:'Solar pumping',
+                      'material-handling':'Traction systems','off-highway':'Off-Highway Equipment' }[saved];
+      const option = new Option(label, saved);
+      option.hidden = true;
+      option.dataset.page = (saved === 'drone-motors' ? '/products/' : '/industries/') + saved + '/';
+      if (![...directoryFilter.options].some(o => o.value === saved)) directoryFilter.add(option);
+    }
+    directoryFilter.value = saved || '';
+    applyFilter();
   }
   function applyFilter() {
     const key = directoryFilter.value;
-    index.classList.toggle('filtered', Boolean(key));
-    let matches = 0;
+    const match = key === 'off-highway' ? 'material-handling' : key;
     for (const card of cards) {
-      card.hidden = key !== '' && !card.dataset.in.split(' ').includes(key);
-      if (!card.hidden) matches++;
-      for (const link of card.querySelectorAll('[data-sectors]')) {
-        link.hidden = key !== '' && !link.dataset.sectors.split(' ').includes(key);
-      }
+      card.hidden = !!match && !card.dataset.in.split(' ').includes(match)
+        && card.querySelector('a').pathname !== '/industries/' + match + '/';
     }
-    index.style.setProperty('--matches', matches);
-    index.classList.toggle('single', matches === 1);
+    for (const link of links) link.hidden = !!match && !link.dataset.sectors.split(' ').includes(match);
     response.hidden = !key;
     if (key) {
       const option = directoryFilter.selectedOptions[0];
-      const unit = param === 'industry' ? ['product family', 'product families'] : ['industry', 'industries'];
-      count.textContent = matches + ' ' + unit[matches === 1 ? 0 : 1] + ' for ' + option.text;
+      const n = cards.filter(c => !c.hidden).length;
+      response.querySelector('.filter-count').textContent = n + (n === 1 ? ' industry' : ' industries') + ' shown';
       target.href = option.dataset.page;
       target.replaceChildren('Explore ' + option.text, target.querySelector('svg'));
     }
@@ -48,8 +54,8 @@ if (directoryFilter) {
     updateFilter();
     directoryFilter.focus();
   });
-  window.addEventListener('pageshow', applyFilter);
-  applyFilter();
+  window.addEventListener('pageshow', restore);
+  restore();
 }
 
 const compareTool = document.querySelector('.compare-tool');

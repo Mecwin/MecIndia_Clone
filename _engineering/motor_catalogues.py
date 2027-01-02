@@ -136,7 +136,7 @@ def harness_quality(email, icon):
         </ol></section>'''
 
 
-def harnesses(email, icon, request, catalogue):
+def harnesses(email, icon, request, catalogue, directory):
     cards = []
     for i, item in enumerate(HARNESSES, 1):
         body = (f"Dear Mecwin team,\n\nPlease quote for {item['name']}.\n\n"
@@ -156,7 +156,7 @@ def harnesses(email, icon, request, catalogue):
         <a href="#quality">Quality &amp; testing</a>
         <a class="btn" href="{catalogue}" download="Mecwin-Wiring-Harness.pdf">{icon('download')} <span>Download <span class="wide-label">catalogue · </span>PDF</span></a></div></div>
         <p class="harness-intro">From prototypes to production batches, we build to your drawings and check every harness for pin mapping and continuity.</p>'''
-    return heading + application_grid(cards, 'Harness families',
+    return heading + directory + application_grid(cards, 'Harness families',
         'Illustrative assemblies from the Mecwin catalogue. Select a family for specifications and a quote.', email) + harness_quality(email, icon)
 
 
@@ -187,8 +187,8 @@ def handling(email, icon):
     options = ''.join(f'<option>{esc(v)}</option>' for v in voltages)
     rows = ''.join(product_row(n,p) for n,p in enumerate(PRODUCTS,1))
     return f'''<div class="buyer-catalogue handling" id="model-finder">
-    <div class="handling-heading"><div><div class="kicker">Products / Material handling</div>
-    <h1>{esc(data['heading'])}</h1><p>{esc(data['intro'])}</p></div>
+    <div class="handling-heading"><div><div class="kicker">Material handling</div>
+    <h2>{esc(data['heading'])}</h2><p>{esc(data['intro'])}</p></div>
     <a class="btn" href="{PDF}" download="{PDF}">{icon('download')} Download catalogue · PDF</a></div>
     <dl class="handling-metrics">{metrics}</dl>
     <div class="model-controls" hidden>

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 
 SITE='http://127.0.0.1:8160'
 TECHNOLOGIES=['bldc','pmsm','pmdc','ac-induction','axial-flux','eesm']
-FAMILIES=['motors','drone-motors','actuators','controllers','wiring-harnesses']
+FAMILIES=['motors','controllers','actuators','wiring-harnesses']
 
 def resources(page, width):
     toggle = page.locator('.utility summary')
@@ -41,7 +41,7 @@ def exercise(page, width):
     for n,k in enumerate(FAMILIES):
         page.locator('.pin').nth(n).click()
         expect(panel).to_be_visible()
-        expect(panel.locator('.child')).to_have_count({'motors':6,'controllers':3}.get(k,5))
+        expect(panel.locator('.child')).to_have_count({'motors':7,'controllers':3}.get(k,5))
         expect(panel.locator('.bottom .btn')).to_have_attribute('href',f'/rfq/?topic={k}')
         page.keyboard.press('Escape')
         expect(panel).not_to_be_visible()
@@ -54,22 +54,15 @@ def exercise(page, width):
         first.hover()
         expect(page.locator('.portfolio')).to_be_visible()
     first.click()
-    expect(page.locator('#browse-products .portfolio-row a').first).to_have_attribute('href','/products/motors/')
-    expect(page.locator('.portfolio-row')).to_have_count(14)
-    if width < 1200:
-        page.click('[aria-controls=browse-industries]')
-    page.click('[data-choice=process-chemical]')
-    preview = page.locator('.portfolio-panel:visible')
-    expect(preview.locator('a[href="/products/controllers/"]')).to_be_visible()
-    expect(preview.locator('a[href="/resources/pump-motor-speed/"]')).to_be_visible()
-    if width <= 700:
-        page.click('.portfolio-back')
-        expect(page.locator('[data-choice=process-chemical]')).to_be_focused()
-    if width < 1200:
-        page.click('[aria-controls=browse-products]')
-    page.locator('[data-choice=motors]').press('Enter')
-    expect(page.locator('.portfolio-preview')).to_be_focused()
-    preview.locator('.view-all').click()
+    expect(page.locator('#browse-products a')).to_have_text(['Motors','Controllers & Drives','Actuators','Wiring Harnesses'])
+    expect(page.locator('#browse-industries a')).to_have_text(['Aerospace & Space','Ground Defence','Drones & UAVs','Industrial Automation','Material Handling','Process & Chemical','Oil & Gas','Agriculture'])
+    expect(page.locator('.portfolio [data-choice]')).to_have_count(0)
+    expect(page.locator('.catalogue-tools a[href="/industries/off-highway/"]')).to_be_visible()
+    page.locator('#browse-industries a[href="/industries/process-chemical/"]').press('Enter')
+    expect(page.locator('#options a[href="/products/controllers/"]')).to_be_visible()
+    expect(page.locator('#options a[href="/resources/pump-motor-speed/"]')).to_be_visible()
+    page.goto(SITE+'/')
+    page.locator('.products [data-family=motors]').click()
     panel.locator('[data-mode=technology]').click()
     for i,k in enumerate(TECHNOLOGIES):
         panel.locator(f'[data-tech="{k}"]').click()

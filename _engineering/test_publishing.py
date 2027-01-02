@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 import applications
 import knowledge
+import portfolio
 from documents import REGISTER
 
 SRC = Path(__file__).resolve().parent
@@ -141,6 +142,25 @@ def check_applications():
     print(f'{len(routes)} application guides and {len(records)} technical record links passed.')
 
 
+def check_motor_series():
+    oem = {node.text for node in ElementTree.parse('sitemap-oem.xml').findall('.//{*}loc')}
+    shared = ['/products.html', '/products/motors/', '/products/drone-motors/', '/industries/drones-uavs/']
+    for code,kv,prop in applications.OUTRUNNERS:
+        path = portfolio.model_path(code)
+        assert path in PUBLIC & INDEX and BASE+path in oem
+        for route in shared:
+            assert f'href="{path}"' in page(route), (route,code)
+        body = page(path)
+        assert kv in body and prop in body
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',body,re.S)[1])['@graph']
+        product = graph[2]['about']
+        assert (product['@type'],product['model'],product['url']) == ('Product',code,BASE+path)
+        header, = re.findall(r'<a class="rfq" href="([^"]+)"',body)
+        assert parse_qs(urlsplit(unescape(header)).query) == {'topic':['drone-motors'],'product':[code+' drone motor']}
+    assert f'href="{portfolio.model_path("6215")}"' in page('/industries/agriculture/')
+    print('Shared drone motor records, winding data and model-specific enquiries passed.')
+
+
 def check_metadata():
     titles, summaries = set(), set()
     for path in sorted(PUBLIC):
@@ -160,4 +180,5 @@ if __name__ == '__main__':
     check_applications()
     check_records()
     check_metadata()
+    check_motor_series()
     check_guides()

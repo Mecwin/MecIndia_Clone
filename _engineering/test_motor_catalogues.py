@@ -109,7 +109,7 @@ def check_guide(page, route, desktop):
     topic = route.split('/')[-2]
     if motors:
         page.goto(SITE + '/industries/defence/')
-        page.locator(f'.lead a[href="{DEF}"]').click()
+        page.locator(f'#options a[href="{DEF}"]').click()
     else:
         page.goto(SITE + route)
     check_page(page, route, 'Ground Defence Motors' if motors else 'Wiring Harnesses', 8)

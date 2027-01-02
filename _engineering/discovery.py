@@ -1,34 +1,27 @@
 """Static, interlinked product, technology and industry directories."""
 from html import escape as esc
 
+import portfolio
+
 # Descriptions are selection guidance, not model ratings or approval claims.
 RANGES = {
     'motors': 'Motors matched to your load, speed, power supply and available space.',
-    'drone-motors': 'Propulsion motors matched to the airframe, battery and propeller.',
     'actuators': 'Linear and rotary motion with gearing, position sensing and controls.',
     'controllers': 'Motor drives, solar pump controllers and custom control electronics.',
     'wiring-harnesses': 'Power, signal and data assemblies made to your connection drawings.',
-    'agriculture': 'Surface and submersible pumps, solar pump motors and controllers.',
-    'material-handling': 'Traction, lifting and steering systems for warehouse equipment.',
-}
-SHORT = {'agriculture':'Solar pumping', 'material-handling':'Drive wheels & traction'}
-COMPANIONS = {
-    'controllers':['drive-development','pcb-build-test','iot'],
-    'agriculture':['controllers','monitoring-pilot','iot'],
-    'material-handling':['traction','lift-drives','steering','equipment'],
 }
 
 # One line for each market, including agriculture, which has its own pump catalogue.
 APPLICATIONS = {
     'aerospace-space-defence':'Cabin ventilation, instrument positioning and avionics interconnects.',
-    'defence':'Auxiliary drives, equipment cooling and rugged cable assemblies.',
-    'drones-uavs':'Multirotor, heavy-lift and fixed-wing propulsion systems.',
+    'defence':'Vehicle traction, steering, auxiliary drives and rugged cable assemblies.',
+    'drones-uavs':'FPV, crop-spraying and heavy-lift drones, plus custom propulsion.',
     'industrial':'Conveyors, robot joints, packaging machinery and indexing tables.',
     'material-handling':'Forklifts, pallet trucks, automated guided vehicles and conveyors.',
     'off-highway':'Hydraulic power packs, tipping equipment and mobile machinery.',
-    'process-chemical':'Transfer pumps, mixers, agitators and ventilation systems.',
+    'process-chemical':'Drives for diaphragm, metering, gear, progressive cavity and lobe pumps.',
     'oil-gas':'Refinery pumps, compressors and auxiliary equipment in process plants.',
-    'agriculture':'Solar irrigation, pump monitoring, steering assistance and crop-spraying drones.',
+    'agriculture':'Electric tractor powertrains, solar irrigation and crop-spraying drones.',
 }
 
 # Short, parallel descriptions for side-by-side comparison with the full guides.
@@ -46,22 +39,19 @@ class Directories:
     def __init__(self, pages, divisions, markets, technologies, paths, names, arrow):
         self.pages, self.divisions, self.technologies = pages, divisions, technologies
         self.paths, self.names, self.arrow = paths, names, arrow
-        routes = {**divisions, **COMPANIONS}
-        assert routes.keys() == RANGES.keys()
-        self.products = {k:routes[k] for k in RANGES}
-        self.families = {k:v for k,v in self.products.items() if k not in SHORT}
+        routes = {**divisions, 'controllers':['drive-development','pcb-build-test','iot']}
+        self.families = {key:routes[key] for key in portfolio.FAMILIES}
+        self.families['motors'] = [*divisions['motors'], 'drone-motors']
+        assert self.families.keys() == RANGES.keys()
         assert list(technologies) == list(COMPARISON)
-        assert list(markets) + ['agriculture'] == list(APPLICATIONS)
-        # Derive both filters from the actual product links on the industry pages.
+        assert set(portfolio.INDUSTRIES) | {'off-highway'} == set(markets) == set(APPLICATIONS)
         self.sectors = {}
-        self.destinations = {k:set(v[0].split()) for k,v in markets.items()}
-        self.destinations['agriculture'] = {'controllers','multirotor-motors','heavy-lift-drone-motors'}
-        for market, products in self.destinations.items():
-            destinations = products | {market}
-            self.sectors[market] = [key for key, children in self.products.items()
-                                    if key in destinations or (key in divisions and destinations.intersection(children))]
-        self.markets = {key:[sector for sector, keys in self.sectors.items() if key in keys] for key in RANGES}
-        assert all(self.markets.values()) and all(self.sectors.values())
+        for sector in portfolio.INDUSTRIES:
+            kinds = {family for family,_,_ in portfolio.rows(sector) if family}
+            assert kinds and kinds <= self.families.keys(), sector
+            self.sectors[sector] = [k for k in self.families if k in kinds]
+        self.markets = {key:[sector for sector, keys in self.sectors.items() if key in keys] for key in self.families}
+        assert all(self.markets.values())
 
     def link(self, key, label=None, match=None):
         attr='' if match is None else f' data-sectors="{esc(" ".join(match))}"'
@@ -84,47 +74,37 @@ class Directories:
         <div class="filter-response" hidden><p class="filter-count" role="status"></p>
         <a class="filter-target">{self.arrow}</a><button type="button">Clear filter</button></div>'''
 
-    def products_html(self):
-        entries=systems=''
-        for key,children in self.products.items():
-            links=''
-            for child in children:
-                matches=None
-                if key in self.divisions:
-                    matches=[industry for industry,items in self.destinations.items() if child in items or key in items]
-                links+=self.link(child,match=matches)
-            title=SHORT.get(key,self.names[key])
-            card=f'''<article data-in="{' '.join(self.markets[key])}">
-            <a class="range-link" href="{self.paths[key]}">
-            <div class="range-image"><img src="/assets/{self.pages[key]['img']}.webp" alt="" loading="lazy"></div>
-            <h3>{esc(title)}{self.arrow}</h3></a><p>{esc(RANGES[key])}</p>
-            <div class="range-links">{links}</div></article>'''
-            if key in self.families:entries+=card
-            else:systems+=card
-        return f'''<section class="wrap range-index" id="ranges">
-        {self.filter_bar('Product families','industry',{k:self.names[k] for k in self.sectors})}
-        <div class="range-cards product-grid">{entries}</div>
-        <h2 class="systems-title">Solar pumping &amp; traction systems</h2>
-        <div class="range-cards system-grid">{systems}</div></section>'''
-
-    def industries_html(self):
-        entries=''
-        for key,groups in self.sectors.items():
-            links=''.join(self.link(k,SHORT.get(k)) for k in groups if k!=key)
-            if key=='material-handling':
-                links=self.link('traction')+links
-            if key=='agriculture':
-                links+=self.link('steering','Steering motors')+self.link('iot','Nethra monitoring')
-            image='hangar' if key=='aerospace-space-defence' else self.pages[key]['img']
-            entries+=f'''<article data-in="{' '.join(groups)}">
-            <a class="range-link" href="{self.paths[key]}"><div class="range-image">
-            <img src="/assets/{image}.webp" alt="" loading="lazy">
-            <h3>{esc(self.names[key])}{self.arrow}</h3></div></a><p>{esc(APPLICATIONS[key])}</p>
-            <div class="range-links">{links}</div></article>'''
-        choices={k:SHORT.get(k,self.names[k]) for k in RANGES}
-        return f'''<section class="wrap range-index" id="applications">
-        {self.filter_bar('Industry applications','product family',choices)}
-        <div class="range-cards sector-grid">{entries}</div></section>'''
+    def catalogue(self, products, search_icon):
+        cards = shortcuts = ''
+        for key,label in portfolio.FAMILIES.items():
+            shortcuts += f"""<a class="family-link" href="{self.paths[key]}" data-sectors="{' '.join(self.markets[key])}">
+                <img src="/assets/{self.pages[key]['img']}.webp" alt="">{esc(label)}{self.arrow}</a>"""
+        for sector,(label,summary) in portfolio.INDUSTRIES.items():
+            memberships = [sector] if products else self.sectors[sector]
+            if not products and sector in ('agriculture','drones-uavs'):
+                memberships = [*memberships,'drone-motors']
+            further = '' if products else '<div class="family-tags">'+''.join(
+                self.link(k,portfolio.FAMILIES[k]) for k in self.sectors[sector])+'</div>'
+            cards+=f"""<article data-in="{' '.join(memberships)}">
+                <a class="range-link" href="{self.paths[sector]}">
+                <img src="/assets/{self.pages[sector]['img']}.webp" alt="">
+                <h3>{esc(label)}{self.arrow}</h3></a>
+                <p>{esc(summary if products else APPLICATIONS[sector])}</p>{further}</article>"""
+        if products:
+            title,anchor='Products & Industries','ranges'
+            desc='Choose your industry or find the component you need.'
+            choices={k:label for k,(label,_) in portfolio.INDUSTRIES.items()}
+            controls=self.filter_bar('Browse by industry','industry',choices)
+            intro=f'<nav class="family-strip" aria-label="Find by product">{shortcuts}</nav>'
+        else:
+            title,anchor='Industries','applications'
+            desc='Explore equipment, drive systems and engineering examples by industry.'
+            controls=self.filter_bar('Industry applications','product family',portfolio.FAMILIES)
+            intro=''
+        return f"""<section class="wrap range-index catalogue-index" id="{anchor}">
+            <div class="catalogue-title"><div><h1>{esc(title)}</h1><p>{desc}</p></div>
+            <a class="catalogue-find" href="/products.html">{search_icon}Find a model or application</a></div>
+            {intro}{controls}<div class="industry-cards">{cards}</div></section>"""
 
     def technologies_html(self):
         cards=options=data=''

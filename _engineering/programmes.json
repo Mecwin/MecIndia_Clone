@@ -40,6 +40,14 @@
       "Agree on load test records, component identification and machine-level safety responsibilities before releasing a batch.",
       "cnc-machining motor-manufacturing testing-validation"
     ],
+    "agriculture": [
+      "steering controllers drone-motors iot",
+      "Electric tractor powertrains · Borewell pumps · Solar irrigation · Crop spraying",
+      "For electric traction, define the vehicle duty and integration scope. For irrigation, match the pump and controller to the available solar array and the water demand.",
+      "Agree on the operating points to check, including pump flow at the specified head or motor torque through the vehicle duty cycle.",
+      "Confirm local electrical requirements, documentation, warranty and service arrangements for the destination country.",
+      "motor-manufacturing electronics-assembly testing-validation"
+    ],
     "off-highway": [
       "custom-motors hydraulic-pumps actuators industrial-wiring-harnesses",
       "Excavator auxiliaries · Mobile hydraulic power packs · Tipping equipment · Compactors",

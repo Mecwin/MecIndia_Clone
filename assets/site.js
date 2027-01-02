@@ -3,46 +3,6 @@ const nav = document.querySelector('#nav');
 const masthead = nav.closest('.masthead');
 const resourceMenu = masthead.querySelector('.utility details');
 const capabilityButtons = nav.querySelectorAll('.cap-title button');
-// Keep the label links usable without scripts. Arrows reveal selection advice.
-function initPortfolio(portfolio) {
-  const choices = [...portfolio.querySelectorAll('[data-choice]')];
-  const switches = [...portfolio.querySelectorAll('.portfolio-switch button')];
-  const detail = portfolio.querySelector('.portfolio-preview');
-  const phone = matchMedia('(max-width:700px)');
-  const panels = choices.map(button => document.getElementById(button.getAttribute('aria-controls')));
-  const remembered = [choices[0], portfolio.querySelector('[data-choice="process-chemical"]')];
-  let active;
-  function select(button) {
-    const group = button.closest('.portfolio-list');
-    const index = switches.findIndex(tab => tab.getAttribute('aria-controls') === group.id);
-    remembered[index] = active = button;
-    portfolio.dataset.browse = group.id;
-    switches.forEach((tab,i) => tab.setAttribute('aria-pressed', String(i === index)));
-    choices.forEach((choice,i) => {
-      choice.setAttribute('aria-pressed', String(choice === button));
-      panels[i].hidden = choice !== button;
-    });
-  }
-  switches.forEach((tab,i) => tab.addEventListener('click', () => select(remembered[i])));
-  for (const button of choices) {
-    button.addEventListener('click', event => {
-      select(button);
-      if (phone.matches || event.detail === 0) {
-        detail.focus({preventScroll:true});
-        detail.scrollIntoView({block:'nearest'});
-      }
-    });
-  }
-  portfolio.querySelector('.portfolio-back').addEventListener('click', () => {
-    active.focus({preventScroll:true});
-    portfolio.scrollIntoView({block:'start'});
-  });
-  const current = choices.find(choice => choice.previousElementSibling.pathname === location.pathname);
-  select(current || remembered[phone.matches ? 0 : 1]);
-}
-const portfolio = nav.querySelector('.portfolio');
-if (portfolio) initPortfolio(portfolio);
-
 function inMenus(target) {
   return nav.contains(target) || resourceMenu.contains(target);
 }
@@ -189,9 +149,11 @@ if (finder && typeof finder.showModal === 'function') {
     }
     results.append(rows);
   }
-  trigger.addEventListener('click',async event => {
+  let returnFocus = trigger;
+  async function openFinder(event) {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
+    returnFocus = event.currentTarget;
     closeMenu();
     finder.showModal();
     input.focus();
@@ -199,7 +161,7 @@ if (finder && typeof finder.showModal === 'function') {
     if (data) return;
     message.textContent = 'Loading products and documents…';
     try {
-      const response = await fetch('/assets/search.json?v=14');
+      const response = await fetch('/assets/search.json?v=15');
       if (!response.ok) throw Error();
       const list = await response.json();
       data = list.map(item => ({
@@ -211,7 +173,9 @@ if (finder && typeof finder.showModal === 'function') {
     } catch {
       message.textContent = 'Search is unavailable. Browse the product directory or PDF catalogues below.';
     }
-  });
+  }
+  trigger.addEventListener('click',openFinder);
+  document.querySelector('.catalogue-find')?.addEventListener('click',openFinder);
   input.addEventListener('input', update);
   finder.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -243,7 +207,7 @@ if (finder && typeof finder.showModal === 'function') {
     }
     if (event.target.closest('a:not([download])')) finder.close();
   });
-  finder.addEventListener('close', () => trigger.focus({preventScroll:true}));
+  finder.addEventListener('close', () => returnFocus.focus({preventScroll:true}));
 }
 
 // Use mechanical shaft output, never the electrical input rating.
@@ -624,7 +588,7 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
   // Load the small build-generated collection only for interested visitors.
   function loadViews() {
     if (!request) {
-      request = fetch('/assets/explorer.json?v=9').then(response => {
+      request = fetch('/assets/explorer.json?v=10').then(response => {
         if (!response.ok) throw new Error('Quick view unavailable');
         return response.json();
       }).then(views => content = views).catch(() => { request = null; });
@@ -728,9 +692,10 @@ if (modelQuery) {
 }
 
 // Use canonical page links first. Use the section root for deeper product pages.
-const navPages = [...nav.querySelectorAll('details .mega-inner a'),
-  ...resourceMenu.querySelectorAll('.mega-inner a')].filter(a =>
-  a.origin === location.origin && !a.hash && !a.search && !a.closest('.portfolio-preview, .portfolio-tools'));
+const navPages = [...nav.querySelectorAll('details .mega-inner a:not(.catalogue-tools a)'),
+  ...resourceMenu.querySelectorAll('.mega-inner a'),
+  ...nav.querySelectorAll('.catalogue-tools a')].filter(a =>
+  a.origin === location.origin && !a.hash && !a.search);
 const currentPage = navPages.find(a => a.pathname === location.pathname);
 const currentSection = currentPage || navPages.find(a =>
   a.pathname !== '/' && a.pathname.endsWith('/') && location.pathname.startsWith(a.pathname));

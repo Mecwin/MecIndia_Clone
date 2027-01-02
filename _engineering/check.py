@@ -29,8 +29,8 @@ class Page(HTMLParser):
         self.headings=0
         html=file.read_text()
         assert html.count('class="brand"')==1 and html.count('class="footer-intro"')==1,file
-        assert html.count('class="portfolio-panel products-panel"')==5,file
-        assert html.count('class="portfolio-panel industries-panel"')==9,file
+        assert html.count('class="catalogue-destination"')==12,file
+        assert 'data-choice=' not in html and 'portfolio-preview' not in html,file
         assert not re.search(r'\b(medical|home[ -]?appliances?|EV motors?)\b',html,re.I),file
         self.feed(html)
         self.close()
@@ -146,21 +146,33 @@ assert [len(items) for items in divisions.values()]==[6,5,5,5]
 tech=set(json.loads(Path('_engineering/technologies.json').read_text()))
 assert tech=={'bldc','pmsm','pmdc','ac-induction','axial-flux','eesm'}
 navigation=Path('index.html').read_text().split('<nav aria-label="Main navigation"')[1].split('</nav>')[0]
+families=['motors','controllers','actuators','wiring-harnesses']
+sectors=['aerospace-space-defence','defence','drones-uavs','industrial','material-handling',
+         'process-chemical','oil-gas','agriculture']
+assert re.findall('class="catalogue-destination" href="/industries/([^/]+)/"',navigation)==sectors
+assert re.findall('class="catalogue-destination" href="/products/([^/]+)/"',navigation)==families
 for group,keys in [('products',list(divisions)+['controllers']+sum(divisions.values(),[])),('technologies',tech)]:
     for key in keys:
-        assert key in topics,key
         route=f'/{group}/{key}/'
-        assert f'href="{route}"' in navigation and target(route) in new,route
+        assert key in topics and target(route) in new,route
+        if group=='technologies' or key in families:
+            assert f'href="{route}"' in navigation,route
+        if key in divisions or key=='controllers':
+            parent=target('/products/motors/' if key=='drone-motors' else '/products/').read_text()
+            assert f'href="{route}"' in parent,route
+        for parent,children in divisions.items():
+            if key in children:
+                assert f'href="{route}"' in target('/products/'+parent+'/').read_text(),route
         assert f'/rfq/?topic={key}' in target(route).read_text(),route
 motor_page=Path('products/motors/index.html').read_text()
 for key in tech:
     assert f'data-motor="{key}"' in motor_page and f'data-matches="{key}"' in motor_page,key
-print('Five families, 21 specialist categories and six technologies verified.')
+print('Four families, eight industries, 21 specialist categories and six technologies verified.')
 
 # The browser fetches these fragments only when a visitor explores a product.
 # Validate the static fallback and the optional view against the same inventory.
 quick=json.loads(Path('assets/explorer.json').read_text())
-assert set(quick)==set(divisions)|{'controllers'}|tech
+assert set(quick)==set(families)|tech
 for key,fragment in quick.items():
     view=Page(Path('index.html'))
     view.links.clear()
@@ -183,10 +195,10 @@ for key,fragment in quick.items():
         assert ('class="operating-points"' in fragment)==(key not in {'eesm','axial-flux'}),key
     assert '<script' not in fragment and 'data:image/' not in fragment,key
 home=Path('index.html').read_text()
-assert home.count('class="pin"')==home.count('class="card"')==5
+assert home.count('class="pin"')==home.count('class="card"')==4
 assert home.count(' data-story')==3
 assert 'Design preview' not in home
-for section,keys in [('products',list(divisions)+['controllers']+sum(divisions.values(),[])),('technologies',tech)]:
+for section,keys in [('products',families),('technologies',tech),('industries',sectors)]:
     main=target('/'+section+'/').read_text().split('<main id="main">')[1].split('</main>')[0]
     for key in keys:
         assert f'href="/{section}/{key}/"' in main,key
@@ -205,7 +217,8 @@ for surface in [service_menu,
 print('Product finder links, specification tables and six engineering service entries verified.')
 
 # Keep the new application, service and facility routes tied to the shared navigation.
-for section,expected in [('industries',8),('services',6),('digital',8),('facilities',8)]:
+assert set(programmes['industries'])==set(sectors)|{'off-highway'}
+for section,expected in [('industries',9),('services',6),('digital',8),('facilities',8)]:
     assert len(programmes[section])==expected
     for slug in programmes[section]:
         url=f'/{section}/{slug}/'
@@ -216,6 +229,7 @@ for section,expected in [('industries',8),('services',6),('digital',8),('facilit
             assert html.count('id="quote"')==1 and f'option selected value="{slug}"' in html,url
         if section=='industries':
             assert 'id="discuss"' in html and 'id="options"' in html,url
+            if slug in sectors:assert 'class="sector-list"' in html,url
 assert re.findall('<summary>(.*?)</summary>', navigation)==[
     'Products &amp; Industries','Motor Technologies','Capabilities','Software, IoT &amp; AI/ML','Company']
 utility=home.split('<div class="utility">')[1].split('<div class="mast-row">')[0]
